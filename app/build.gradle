@@ -33,7 +33,7 @@ android {
         }
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         ndk {
-            abiFilters "x86", "arm64-v8a", "x86_64"
+            abiFilters "arm64-v8a"
         }
     }
 
@@ -72,6 +72,10 @@ dependencies {
     compileOnly project(":hidden-apis")
     implementation project(':tasker-engine')
     implementation project(':coroutine-ui-automator')
+    implementation project(':assists')
+    implementation project(':assists-log')
+    implementation project(':assists-mp')
+    implementation project(':assists-opcv')
     implementation project(':shared-library')
 
     // shizuku
@@ -79,8 +83,8 @@ dependencies {
     implementation "dev.rikka.shizuku:provider:$shizuku_version"
     // ktx
     implementation "androidx.core:core-ktx:$ktx_version"
-    implementation 'androidx.activity:activity-ktx:1.8.0'
-    implementation 'androidx.fragment:fragment-ktx:1.6.1'
+    implementation 'androidx.activity:activity-ktx:1.9.0'
+    implementation 'androidx.fragment:fragment-ktx:1.6.2'
     // kt reflection
     implementation "org.jetbrains.kotlin:kotlin-reflect:$kotlin_version"
     // design
@@ -90,7 +94,7 @@ dependencies {
     implementation "org.jetbrains.kotlinx:kotlinx-coroutines-core:$coroutine_version"
     implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:$coroutine_version"
     // ktor
-    def ktor_version = '2.3.5'
+    def ktor_version = '2.3.13'
     implementation "io.ktor:ktor-serialization-kotlinx-json:$ktor_version"
     implementation "io.ktor:ktor-serialization-kotlinx-json:$ktor_version"
     implementation("io.ktor:ktor-client-core:$ktor_version")

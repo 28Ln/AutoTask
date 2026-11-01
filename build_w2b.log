@@ -1,0 +1,382 @@
+Unzipping C:\Users\Administrator\.gradle\wrapper\dists\gradle-8.13-bin\ap7pdhvhnjtc6mxtzz89gkh0c\gradle-8.13-bin.zip to C:\Users\Administrator\.gradle\wrapper\dists\gradle-8.13-bin\ap7pdhvhnjtc6mxtzz89gkh0c
+
+Welcome to Gradle 8.13!
+
+Here are the highlights of this release:
+ - Daemon JVM auto-provisioning
+ - Enhancements for Scala plugin and JUnit testing
+ - Improvements for build authors and plugin developers
+
+For more details see https://docs.gradle.org/8.13/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :app
+WARNING: The option setting 'android.experimental.legacyTransform.forceNonIncremental=true' is experimental.
+The current default is 'false'.
+WARNING: The option setting 'android.defaults.buildfeatures.buildconfig=true' is deprecated.
+The current default is 'false'.
+It will be removed in version 10.0 of the Android Gradle plugin.
+To keep using this feature, add the following to your module-level build.gradle files:
+    android.buildFeatures.buildConfig = true
+or from Android Studio, click: `Refactor` > `Migrate BuildConfig to Gradle Build Files`.
+Checking the license for package Android SDK Platform 36 in E:\Program Files\Android\SDK\licenses
+License for package Android SDK Platform 36 accepted.
+Preparing "Install Android SDK Platform 36 (revision 2)".
+"Install Android SDK Platform 36 (revision 2)" ready.
+Installing Android SDK Platform 36 in E:\Program Files\Android\SDK\platforms\android-36
+"Install Android SDK Platform 36 (revision 2)" complete.
+"Install Android SDK Platform 36 (revision 2)" finished.
+[=========                              ] 25%                                   
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :hidden-apis:preBuild UP-TO-DATE
+> Task :hidden-apis:preDebugBuild UP-TO-DATE
+> Task :tasker-engine:preBuild UP-TO-DATE
+> Task :tasker-engine:preDebugBuild UP-TO-DATE
+> Task :hidden-apis:compileDebugAidl
+> Task :tasker-engine:compileDebugAidl
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:dataBindingMergeDependencyArtifactsDebug
+> Task :app:generateDebugResValues
+> Task :app:generateDebugResources
+> Task :coroutine-ui-automator:preBuild UP-TO-DATE
+> Task :coroutine-ui-automator:preDebugBuild UP-TO-DATE
+> Task :coroutine-ui-automator:generateDebugResValues
+> Task :coroutine-ui-automator:generateDebugResources
+> Task :coroutine-ui-automator:packageDebugResources
+> Task :shared-library:preBuild UP-TO-DATE
+> Task :shared-library:preDebugBuild UP-TO-DATE
+> Task :shared-library:generateDebugResValues
+> Task :shared-library:generateDebugResources
+> Task :shared-library:packageDebugResources
+> Task :tasker-engine:generateDebugResValues
+> Task :tasker-engine:generateDebugResources
+> Task :tasker-engine:packageDebugResources
+> Task :ui-automator:preBuild UP-TO-DATE
+> Task :ui-automator:preDebugBuild UP-TO-DATE
+> Task :ui-automator:generateDebugResValues
+> Task :ui-automator:generateDebugResources
+> Task :ui-automator:packageDebugResources
+> Task :app:compileDebugAidl
+
+> Task :app:mergeDebugResources
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:549:4: Multiple substitutions specified in non-positional format of string resource string/format_coordinate. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:203:4: Multiple substitutions specified in non-positional format of string resource string/format_copy_file. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:494:4: Multiple substitutions specified in non-positional format of string resource string/format_drag. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:93:4: Multiple substitutions specified in non-positional format of string resource string/format_duration. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:164:4: Multiple substitutions specified in non-positional format of string resource string/format_error_min_max_not_in_scope. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:409:4: Multiple substitutions specified in non-positional format of string resource string/format_gesture_desc. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:576:4: Multiple substitutions specified in non-positional format of string resource string/format_import_tasks_failed. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:220:4: Multiple substitutions specified in non-positional format of string resource string/format_move_file. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:224:4: Multiple substitutions specified in non-positional format of string resource string/format_perform_input_text. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:121:4: Multiple substitutions specified in non-positional format of string resource string/format_pkg_collection_desc. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:188:4: Multiple substitutions specified in non-positional format of string resource string/format_range. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:317:4: Multiple substitutions specified in non-positional format of string resource string/format_scoped_distance_name. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:560:4: Multiple substitutions specified in non-positional format of string resource string/format_scroll_args. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:502:4: Multiple substitutions specified in non-positional format of string resource string/format_simple_vibration_pattern. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:391:4: Multiple substitutions specified in non-positional format of string resource string/format_snapshot_filename. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:309:4: Multiple substitutions specified in non-positional format of string resource string/format_swipe_args. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:448:4: Multiple substitutions specified in non-positional format of string resource string/format_task_archive_name. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:348:4: Multiple substitutions specified in non-positional format of string resource string/format_task_snapshot_info_1. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:388:4: Multiple substitutions specified in non-positional format of string resource string/format_task_snapshots. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:418:4: Multiple substitutions specified in non-positional format of string resource string/format_wait_for_idle_desc. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\options.xml:86:4: Multiple substitutions specified in non-positional format of string resource string/is_certain_app. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\options.xml:87:4: Multiple substitutions specified in non-positional format of string resource string/not_is_certain_app. Did you mean to add the formatted="false" attribute?
+
+> Task :app:packageDebugResources
+> Task :coroutine-ui-automator:processDebugNavigationResources
+> Task :shared-library:processDebugNavigationResources
+> Task :tasker-engine:processDebugNavigationResources
+> Task :ui-automator:processDebugNavigationResources
+> Task :app:processDebugNavigationResources
+> Task :app:dataBindingTriggerDebug
+> Task :app:generateDebugBuildConfig
+> Task :ui-automator:writeDebugAarMetadata
+> Task :shared-library:writeDebugAarMetadata
+> Task :coroutine-ui-automator:writeDebugAarMetadata
+> Task :tasker-engine:writeDebugAarMetadata
+> Task :tasker-engine:parseDebugLocalResources
+> Task :coroutine-ui-automator:parseDebugLocalResources
+> Task :shared-library:parseDebugLocalResources
+> Task :ui-automator:parseDebugLocalResources
+> Task :app:parseDebugLocalResources
+> Task :app:compileDebugNavigationResources
+> Task :coroutine-ui-automator:generateDebugRFile
+> Task :tasker-engine:generateDebugRFile
+> Task :shared-library:generateDebugRFile
+> Task :ui-automator:generateDebugRFile
+> Task :app:checkDebugAarMetadata
+> Task :app:dataBindingGenBaseClassesDebug
+> Task :app:mapDebugSourceSetPaths
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :coroutine-ui-automator:extractDeepLinksDebug
+> Task :shared-library:extractDeepLinksDebug
+> Task :tasker-engine:extractDeepLinksDebug
+> Task :ui-automator:extractDeepLinksDebug
+> Task :shared-library:compileDebugLibraryResources
+> Task :coroutine-ui-automator:compileDebugLibraryResources
+> Task :tasker-engine:compileDebugLibraryResources
+> Task :coroutine-ui-automator:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :ui-automator:compileDebugLibraryResources
+> Task :coroutine-ui-automator:generateDebugBuildConfig
+> Task :shared-library:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :shared-library:generateDebugBuildConfig
+> Task :tasker-engine:processDebugManifest
+> Task :ui-automator:processDebugManifest
+> Task :shared-library:processDebugManifest
+> Task :coroutine-ui-automator:processDebugManifest
+> Task :shared-library:compileDebugKotlin
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :ui-automator:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :shared-library:javaPreCompileDebug
+> Task :ui-automator:generateDebugBuildConfig
+> Task :ui-automator:compileDebugKotlin NO-SOURCE
+> Task :ui-automator:javaPreCompileDebug
+> Task :coroutine-ui-automator:javaPreCompileDebug
+
+> Task :ui-automator:compileDebugJavaWithJavac
+注: 某些输入文件使用或覆盖了已过时的 API。
+注: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+
+> Task :hidden-apis:generateDebugBuildConfig
+> Task :hidden-apis:generateDebugResValues
+> Task :hidden-apis:generateDebugResources
+> Task :hidden-apis:packageDebugResources
+> Task :hidden-apis:processDebugNavigationResources
+> Task :hidden-apis:parseDebugLocalResources
+> Task :ui-automator:bundleLibCompileToJarDebug
+> Task :hidden-apis:javaPreCompileDebug
+> Task :tasker-engine:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :hidden-apis:generateDebugRFile
+> Task :tasker-engine:generateDebugBuildConfig
+> Task :hidden-apis:compileDebugJavaWithJavac
+> Task :tasker-engine:javaPreCompileDebug
+> Task :hidden-apis:bundleLibCompileToJarDebug
+> Task :app:javaPreCompileDebug
+> Task :app:mergeDebugShaders
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :coroutine-ui-automator:mergeDebugShaders
+> Task :coroutine-ui-automator:compileDebugShaders NO-SOURCE
+> Task :coroutine-ui-automator:generateDebugAssets UP-TO-DATE
+> Task :coroutine-ui-automator:mergeDebugAssets
+> Task :shared-library:mergeDebugShaders
+> Task :shared-library:compileDebugShaders NO-SOURCE
+> Task :shared-library:generateDebugAssets UP-TO-DATE
+> Task :shared-library:mergeDebugAssets
+> Task :tasker-engine:mergeDebugShaders
+> Task :tasker-engine:compileDebugShaders NO-SOURCE
+> Task :tasker-engine:generateDebugAssets UP-TO-DATE
+> Task :tasker-engine:mergeDebugAssets
+> Task :ui-automator:mergeDebugShaders
+> Task :ui-automator:compileDebugShaders NO-SOURCE
+> Task :ui-automator:generateDebugAssets UP-TO-DATE
+> Task :ui-automator:mergeDebugAssets
+> Task :app:mergeDebugAssets
+> Task :app:desugarDebugFileDependencies
+> Task :ui-automator:processDebugJavaRes NO-SOURCE
+> Task :app:compressDebugAssets
+> Task :ui-automator:bundleLibRuntimeToJarDebug
+> Task :app:checkDebugDuplicateClasses
+> Task :shared-library:compileDebugJavaWithJavac
+> Task :shared-library:bundleLibCompileToJarDebug
+> Task :shared-library:bundleLibRuntimeToJarDebug
+> Task :shared-library:processDebugJavaRes
+> Task :coroutine-ui-automator:compileDebugKotlin
+> Task :app:processDebugManifestForPackage
+> Task :coroutine-ui-automator:compileDebugJavaWithJavac
+> Task :coroutine-ui-automator:bundleLibCompileToJarDebug
+> Task :coroutine-ui-automator:bundleLibRuntimeToJarDebug
+> Task :coroutine-ui-automator:processDebugJavaRes
+
+> Task :tasker-engine:compileDebugKotlin
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/tasker-engine/src/main/java/top/xjunz/tasker/engine/dto/AppletArgumentSerializer.kt:77:13 'val isValueInnate: Boolean' is deprecated. Only for compatibility use.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/tasker-engine/src/main/java/top/xjunz/tasker/engine/dto/AppletArgumentSerializer.kt:82:39 'val SEPARATOR: String' is deprecated. No longer used from version 1.1.3(16).
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/tasker-engine/src/main/java/top/xjunz/tasker/engine/dto/AppletArgumentSerializer.kt:85:31 'val SERIALIZED_NULL_VALUE_IN_COLLECTION_PLACEHOLDER: String' is deprecated. No longer used from version 1.1.3(16).
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/tasker-engine/src/main/java/top/xjunz/tasker/engine/dto/AppletDTO.kt:86:17 'val serialized: String?' is deprecated. No longer used after version code 15, preserved for compatibility reason.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/tasker-engine/src/main/java/top/xjunz/tasker/engine/dto/AppletDTO.kt:144:13 'val serialized: String?' is deprecated. No longer used after version code 15, preserved for compatibility reason.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/tasker-engine/src/main/java/top/xjunz/tasker/engine/dto/AppletDTO.kt:144:80 'val serialized: String?' is deprecated. No longer used after version code 15, preserved for compatibility reason.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/tasker-engine/src/main/java/top/xjunz/tasker/engine/task/TaskSnapshot.kt:81:33 'static fun <T : Any!> readParcelableArray(p0: Parcel, p1: ClassLoader?, p2: Class<T!>): Array<(out) T!>?' is deprecated. Deprecated in Java.
+
+> Task :tasker-engine:compileDebugJavaWithJavac
+> Task :tasker-engine:bundleLibCompileToJarDebug
+> Task :tasker-engine:bundleLibRuntimeToJarDebug
+> Task :tasker-engine:processDebugJavaRes
+> Task :app:mergeDebugJniLibFolders
+> Task :coroutine-ui-automator:mergeDebugJniLibFolders
+> Task :coroutine-ui-automator:mergeDebugNativeLibs NO-SOURCE
+> Task :shared-library:mergeDebugJniLibFolders
+> Task :shared-library:mergeDebugNativeLibs NO-SOURCE
+> Task :coroutine-ui-automator:copyDebugJniLibsProjectOnly
+> Task :shared-library:copyDebugJniLibsProjectOnly
+> Task :tasker-engine:mergeDebugJniLibFolders
+> Task :tasker-engine:mergeDebugNativeLibs NO-SOURCE
+> Task :tasker-engine:copyDebugJniLibsProjectOnly
+> Task :ui-automator:mergeDebugJniLibFolders
+> Task :ui-automator:mergeDebugNativeLibs NO-SOURCE
+> Task :ui-automator:copyDebugJniLibsProjectOnly
+> Task :app:mergeExtDexDebug
+> Task :app:mergeLibDexDebug
+> Task :app:mergeDebugNativeLibs NO-SOURCE
+> Task :app:stripDebugDebugSymbols NO-SOURCE
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :coroutine-ui-automator:stripDebugDebugSymbols NO-SOURCE
+> Task :coroutine-ui-automator:checkDebugAarMetadata
+> Task :coroutine-ui-automator:copyDebugJniLibsProjectAndLocalJars
+> Task :app:processDebugResources
+> Task :coroutine-ui-automator:extractDebugAnnotations
+> Task :app:kaptGenerateStubsDebugKotlin
+> Task :coroutine-ui-automator:extractDeepLinksForAarDebug
+> Task :coroutine-ui-automator:mergeDebugGeneratedProguardFiles
+> Task :coroutine-ui-automator:mergeDebugConsumerProguardFiles
+> Task :coroutine-ui-automator:prepareDebugArtProfile
+> Task :coroutine-ui-automator:prepareLintJarForPublish
+> Task :hidden-apis:checkDebugAarMetadata
+> Task :hidden-apis:mergeDebugJniLibFolders
+> Task :hidden-apis:mergeDebugNativeLibs NO-SOURCE
+> Task :hidden-apis:stripDebugDebugSymbols NO-SOURCE
+> Task :hidden-apis:copyDebugJniLibsProjectAndLocalJars
+> Task :hidden-apis:extractDebugAnnotations
+> Task :hidden-apis:extractDeepLinksForAarDebug
+> Task :hidden-apis:mergeDebugShaders
+> Task :hidden-apis:compileDebugShaders NO-SOURCE
+> Task :hidden-apis:generateDebugAssets UP-TO-DATE
+> Task :hidden-apis:mergeDebugAssets
+> Task :hidden-apis:mergeDebugGeneratedProguardFiles
+> Task :hidden-apis:mergeDebugConsumerProguardFiles
+> Task :hidden-apis:prepareDebugArtProfile
+> Task :hidden-apis:prepareLintJarForPublish
+> Task :coroutine-ui-automator:mergeDebugJavaResource
+> Task :hidden-apis:processDebugManifest
+> Task :coroutine-ui-automator:syncDebugLibJars
+> Task :coroutine-ui-automator:bundleDebugAar
+> Task :coroutine-ui-automator:assembleDebug
+> Task :hidden-apis:processDebugJavaRes
+> Task :hidden-apis:writeDebugAarMetadata
+> Task :shared-library:stripDebugDebugSymbols NO-SOURCE
+> Task :shared-library:checkDebugAarMetadata
+> Task :hidden-apis:mergeDebugJavaResource
+> Task :shared-library:copyDebugJniLibsProjectAndLocalJars
+> Task :hidden-apis:syncDebugLibJars
+> Task :hidden-apis:bundleDebugAar
+> Task :hidden-apis:assembleDebug
+> Task :shared-library:extractDebugAnnotations
+> Task :shared-library:extractDeepLinksForAarDebug
+> Task :shared-library:mergeDebugGeneratedProguardFiles
+> Task :shared-library:mergeDebugConsumerProguardFiles
+> Task :shared-library:prepareDebugArtProfile
+> Task :shared-library:prepareLintJarForPublish
+> Task :shared-library:mergeDebugJavaResource
+> Task :tasker-engine:checkDebugAarMetadata
+> Task :shared-library:syncDebugLibJars
+> Task :shared-library:bundleDebugAar
+> Task :shared-library:assembleDebug
+> Task :tasker-engine:stripDebugDebugSymbols NO-SOURCE
+> Task :tasker-engine:copyDebugJniLibsProjectAndLocalJars
+> Task :tasker-engine:extractDebugAnnotations
+> Task :tasker-engine:extractDeepLinksForAarDebug
+> Task :tasker-engine:mergeDebugGeneratedProguardFiles
+> Task :tasker-engine:mergeDebugConsumerProguardFiles
+> Task :tasker-engine:prepareDebugArtProfile
+> Task :tasker-engine:prepareLintJarForPublish
+> Task :ui-automator:checkDebugAarMetadata
+> Task :ui-automator:stripDebugDebugSymbols NO-SOURCE
+> Task :ui-automator:copyDebugJniLibsProjectAndLocalJars
+> Task :tasker-engine:mergeDebugJavaResource
+> Task :ui-automator:extractDebugAnnotations
+> Task :tasker-engine:syncDebugLibJars
+> Task :tasker-engine:bundleDebugAar
+> Task :tasker-engine:assembleDebug
+> Task :ui-automator:extractDeepLinksForAarDebug
+> Task :ui-automator:mergeDebugGeneratedProguardFiles
+> Task :ui-automator:mergeDebugConsumerProguardFiles
+> Task :ui-automator:prepareDebugArtProfile
+> Task :ui-automator:prepareLintJarForPublish
+> Task :ui-automator:mergeDebugJavaResource
+> Task :ui-automator:syncDebugLibJars
+> Task :ui-automator:bundleDebugAar
+> Task :ui-automator:assembleDebug
+
+> Task :app:kaptGenerateStubsDebugKotlin
+w: Support for language version 2.0+ in kapt is in Alpha and must be enabled explicitly. Falling back to 1.9.
+
+> Task :app:kaptDebugKotlin
+
+> Task :app:compileDebugKotlin FAILED
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/App.kt:13:12 Unresolved reference 'blankj'.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/App.kt:55:9 Unresolved reference 'Utils'.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/bridge/A11yUiAutomatorBridge.kt:21:35 Argument type mismatch: actual type is 'top.xjunz.tasker.service.A11yAutomatorService', but 'android.accessibilityservice.AccessibilityService' was expected.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/bridge/A11yUiAutomatorBridge.kt:25:31 Argument type mismatch: actual type is 'top.xjunz.tasker.service.A11yAutomatorService', but 'android.accessibilityservice.AccessibilityService' was expected.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/bridge/OverlayToastBridge.kt:56:13 None of the following candidates is applicable:
+constructor(p0: Context!, p1: Resources.Theme!): ContextThemeWrapper
+constructor(p0: Context!, p1: Int): ContextThemeWrapper
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/service/A11yAutomatorService.kt:13:12 Unresolved reference 'ven'.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/service/A11yAutomatorService.kt:14:12 Unresolved reference 'ven'.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/service/A11yAutomatorService.kt:59:30 Unresolved reference 'AssistsService'.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/service/A11yAutomatorService.kt:115:41 Unresolved reference 'mainLooper'.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/service/A11yAutomatorService.kt:152:5 'onServiceConnected' overrides nothing.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/service/A11yAutomatorService.kt:153:15 Unresolved reference 'onServiceConnected'.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/service/A11yAutomatorService.kt:155:13 Unresolved reference 'AssistsCore'.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/service/A11yAutomatorService.kt:155:30 Unresolved reference 'applicationContext'.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/service/A11yAutomatorService.kt:159:53 Unresolved reference 'mainLooper'.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/service/A11yAutomatorService.kt:184:13 Unresolved reference 'disableSelf'.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/service/A11yAutomatorService.kt:205:43 Argument type mismatch: actual type is 'top.xjunz.tasker.service.A11yAutomatorService', but 'android.content.Context' was expected.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/service/A11yAutomatorService.kt:208:9 Unresolved reference 'performGlobalAction'.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/service/A11yAutomatorService.kt:208:29 Unresolved reference 'GLOBAL_ACTION_HOME'.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/service/A11yAutomatorService.kt:215:5 'onConfigurationChanged' overrides nothing.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/service/A11yAutomatorService.kt:216:15 Unresolved reference 'onConfigurationChanged'.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/service/A11yAutomatorService.kt:221:43 Argument type mismatch: actual type is 'top.xjunz.tasker.service.A11yAutomatorService', but 'android.content.Context' was expected.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/service/A11yAutomatorService.kt:226:5 'onAccessibilityEvent' overrides nothing.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/service/A11yAutomatorService.kt:227:15 Unresolved reference 'onAccessibilityEvent'.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/service/A11yAutomatorService.kt:231:5 'onKeyEvent' overrides nothing.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/service/A11yAutomatorService.kt:241:22 Unresolved reference 'onKeyEvent'.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/service/A11yAutomatorService.kt:252:5 'onInterrupt' overrides nothing.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/service/A11yAutomatorService.kt:256:5 'onDestroy' overrides nothing.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/service/A11yAutomatorService.kt:257:15 Unresolved reference 'onDestroy'.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/service/A11yAutomatorService.kt:294:9 Unresolved reference 'disableSelf'.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/applet/criterion/BoundsCriterion.kt:17:5 Inline property cannot have a backing field.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/applet/criterion/NumberRangeCriterion.kt:14:49 Inline property cannot have a backing field.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/applet/option/AppletOption.kt:34:5 Inline property cannot have a backing field.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/applet/option/registry/ApplicationCriterionRegistry.kt:108:43 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'android.content.pm.ApplicationInfo?'.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/inspector/overlay/InspectorViewOverlay.kt:195:47 Unresolved reference 'rootInActiveWindow'.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/inspector/overlay/InspectorViewOverlay.kt:202:37 Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+fun AccessibilityNodeInfo.freeze(): StableNodeInfo
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/inspector/overlay/InspectorViewOverlay.kt:211:21 Argument type mismatch: actual type is 'kotlin.Int', but 'android.graphics.Rect' was expected.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/inspector/overlay/InspectorViewOverlay.kt:211:46 Argument type mismatch: actual type is 'java.util.concurrent.Executor', but 'kotlin.Int' was expected.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/inspector/overlay/InspectorViewOverlay.kt:211:77 Too many arguments for 'fun takeScreenshot(crop: Rect, rotation: Int): Bitmap'.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/model/PackageInfoWrapper.kt:32:31 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'android.content.pm.ApplicationInfo?'.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/model/PackageInfoWrapper.kt:41:47 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'android.content.pm.ApplicationInfo?'.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/model/PackageInfoWrapper.kt:42:35 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'android.content.pm.ApplicationInfo?'.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/model/PackageInfoWrapper.kt:47:36 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'android.content.pm.ApplicationInfo?'.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/util/ApplicationIconLoader.kt:29:32 Argument type mismatch: actual type is 'android.content.pm.ApplicationInfo?', but 'android.content.pm.ApplicationInfo' was expected.
+
+[Incubating] Problems report is available at: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileDebugKotlin'.
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+   > Compilation error. See log for more details
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.13/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 27m 58s
+190 actionable tasks: 190 executed

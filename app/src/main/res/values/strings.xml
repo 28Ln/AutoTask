@@ -618,4 +618,11 @@
     <string name="restart_app">重启应用</string>
     <string name="send_to">发送到…</string>
     <string name="notification_owner_app_name">发送通知的应用名称</string>
+    <string name="llm_query">LLM 文本问答</string>
+    <string name="llm_decide">LLM 看屏决策</string>
+    <string name="llm_actions">LLM 智能决策</string>
+    <string name="llm_prompt">提问内容（支持引用上游结果）</string>
+    <string name="llm_objective">操作目标（自然语言描述）</string>
+    <string name="tip_llm_query">将文本发给 LLM，输出可作为下游规则的引用值</string>
+    <string name="tip_llm_decide">截图并采集控件树交给 LLM 决策，自动执行返回的动作序列；敏感界面自动拦截</string>
 </resources>

@@ -2,17 +2,17 @@
 buildscript {
 
     ext {
-        compile_sdk_version = 34
+        compile_sdk_version = 36
         min_sdk_version = 24
-        target_sdk_version = 34
-        kotlin_version = "1.8.21"
+        target_sdk_version = 36
+        kotlin_version = "2.1.0"
         refine_version = '4.4.0'
         shizuku_version = '13.1.5'
-        ktor_version = '2.3.5'
+        ktor_version = '2.3.13'
         appcompat_version = "1.6.1"
         coroutine_version = '1.7.3'
-        serialization_version = '1.6.21'
-        ktx_version = '1.12.0'
+        serialization_version = '2.1.0'
+        ktx_version = '1.13.1'
     }
     def localProperties = new Properties()
     localProperties.load(new FileInputStream(rootProject.file("local.properties")))
@@ -28,7 +28,7 @@ buildscript {
         }
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:8.1.2'
+        classpath 'com.android.tools.build:gradle:8.13.2'
         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
         classpath "dev.rikka.tools.refine:gradle-plugin:$refine_version"
         // classpath 're.obfuscator:dprotect-gradle:1.0.0'

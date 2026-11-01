@@ -11,6 +11,7 @@ import top.xjunz.tasker.task.applet.option.registry.ApplicationActionRegistry
 import top.xjunz.tasker.task.applet.option.registry.ApplicationCriterionRegistry
 import top.xjunz.tasker.task.applet.option.registry.BootstrapOptionRegistry
 import top.xjunz.tasker.task.applet.option.registry.ControlActionRegistry
+import top.xjunz.tasker.task.applet.option.registry.LLMActionRegistry
 import top.xjunz.tasker.task.applet.option.registry.EventCriterionRegistry
 import top.xjunz.tasker.task.applet.option.registry.FileActionRegistry
 import top.xjunz.tasker.task.applet.option.registry.GestureActionRegistry
@@ -85,6 +86,9 @@ object AppletOptionFactory : AppletFactory {
     private val vibrationActionRegistry =
         VibrationActionRegistry(BootstrapOptionRegistry.ID_VIBRATION_ACTION_REGISTRY)
 
+    val llmActionRegistry =
+        LLMActionRegistry(BootstrapOptionRegistry.ID_LLM_ACTION_REGISTRY)
+
     val uiObjectFlowRegistry =
         UiObjectFlowRegistry(BootstrapOptionRegistry.ID_UI_OBJECT_FLOW_REGISTRY)
 
@@ -109,6 +113,7 @@ object AppletOptionFactory : AppletFactory {
         shellCmdActionRegistry,
         fileActionRegistry,
         vibrationActionRegistry,
+        llmActionRegistry,
         /* control */
         uiObjectFlowRegistry,
     )

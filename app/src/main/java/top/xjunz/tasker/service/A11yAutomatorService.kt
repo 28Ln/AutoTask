@@ -10,6 +10,8 @@ import android.accessibilityservice.IAccessibilityServiceClient
 import android.app.IUiAutomationConnection
 import android.app.UiAutomation
 import android.app.UiAutomationHidden
+import com.ven.assists.AssistsCore
+import com.ven.assists.service.AssistsService
 import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.Rect
@@ -29,6 +31,7 @@ import top.xjunz.shared.ktx.casted
 import top.xjunz.shared.trace.logcatStackTrace
 import top.xjunz.shared.utils.unsupportedOperation
 import top.xjunz.tasker.Preferences
+import top.xjunz.tasker.app
 import top.xjunz.tasker.bridge.A11yUiAutomatorBridge
 import top.xjunz.tasker.bridge.OverlayToastBridge
 import top.xjunz.tasker.engine.runtime.Event
@@ -54,7 +57,7 @@ import java.lang.ref.WeakReference
  *
  * @author xjunz 2022/07/12
  */
-class A11yAutomatorService : AccessibilityService(), AutomatorService, IUiAutomationConnection,
+class A11yAutomatorService : AssistsService(), AutomatorService, IUiAutomationConnection,
     LifecycleOwner, LifecycleEventObserver {
 
     companion object {
@@ -150,6 +153,7 @@ class A11yAutomatorService : AccessibilityService(), AutomatorService, IUiAutoma
     override fun onServiceConnected() {
         super.onServiceConnected()
         try {
+            AssistsCore.init(app)
             isInspectorMode = FLAG_REQUEST_INSPECTOR_MODE
             instance = WeakReference(this)
 
@@ -221,6 +225,7 @@ class A11yAutomatorService : AccessibilityService(), AutomatorService, IUiAutoma
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent) {
+        super.onAccessibilityEvent(event)
         callbacks?.onAccessibilityEvent(event)
     }
 

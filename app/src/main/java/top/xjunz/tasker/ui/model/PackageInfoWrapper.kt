@@ -29,7 +29,7 @@ class PackageInfoWrapper(val source: PackageInfo) {
     var selectedActCount: Int = 0
 
     val label: CharSequence by lazy {
-        source.applicationInfo.loadLabel(ContextBridge.getContext().packageManager)
+        source.applicationInfo?.loadLabel(ContextBridge.getContext().packageManager) ?: source.packageName
     }
 
     var packageName: String = source.packageName
@@ -38,13 +38,16 @@ class PackageInfoWrapper(val source: PackageInfo) {
         app.packageManager.getLaunchIntentForPackage(source.packageName)?.component?.className
     }
 
-    fun isSystemApp() = source.applicationInfo.flags and ApplicationInfo.FLAG_SYSTEM != 0 ||
-            source.applicationInfo.flags and ApplicationInfo.FLAG_UPDATED_SYSTEM_APP != 0
+    fun isSystemApp(): Boolean {
+        val flags = source.applicationInfo?.flags ?: 0
+        return flags and ApplicationInfo.FLAG_SYSTEM != 0 ||
+                flags and ApplicationInfo.FLAG_UPDATED_SYSTEM_APP != 0
+    }
 
     private var suspicion = -1L
 
     val apkSize by lazy {
-        File(source.applicationInfo.sourceDir).length()
+        File(source.applicationInfo?.sourceDir ?: "").length()
     }
 
     /**

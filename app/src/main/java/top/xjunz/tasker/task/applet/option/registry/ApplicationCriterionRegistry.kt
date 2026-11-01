@@ -105,8 +105,8 @@ class ApplicationCriterionRegistry(id: Int) : AppletOptionRegistry(id) {
     @AppletOrdinal(0x01_00)
     private val isSystem = invertibleApplicationOption(R.string.is_system_app) {
         propertyCriterion<ComponentInfoWrapper> {
-            it.packageInfo.applicationInfo.flags and
-                    (ApplicationInfo.FLAG_SYSTEM or ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) != 0
+            val flags = it.packageInfo.applicationInfo?.flags ?: 0
+            flags and (ApplicationInfo.FLAG_SYSTEM or ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) != 0
         }
     }
 

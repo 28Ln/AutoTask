@@ -1,0 +1,515 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :app
+WARNING: The option setting 'android.experimental.legacyTransform.forceNonIncremental=true' is experimental.
+The current default is 'false'.
+WARNING: The option setting 'android.defaults.buildfeatures.buildconfig=true' is deprecated.
+The current default is 'false'.
+It will be removed in version 10.0 of the Android Gradle plugin.
+To keep using this feature, add the following to your module-level build.gradle files:
+    android.buildFeatures.buildConfig = true
+or from Android Studio, click: `Refactor` > `Migrate BuildConfig to Gradle Build Files`.
+
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :hidden-apis:preBuild UP-TO-DATE
+> Task :hidden-apis:preDebugBuild UP-TO-DATE
+> Task :hidden-apis:compileDebugAidl UP-TO-DATE
+> Task :tasker-engine:preBuild UP-TO-DATE
+> Task :tasker-engine:preDebugBuild UP-TO-DATE
+> Task :tasker-engine:compileDebugAidl UP-TO-DATE
+> Task :app:compileDebugAidl
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:dataBindingMergeDependencyArtifactsDebug UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :assists:preBuild UP-TO-DATE
+> Task :assists:preDebugBuild UP-TO-DATE
+> Task :assists:generateDebugResValues
+> Task :assists:generateDebugResources
+> Task :assists:packageDebugResources
+> Task :assists-log:preBuild UP-TO-DATE
+> Task :assists-log:preDebugBuild UP-TO-DATE
+> Task :assists-log:generateDebugResValues
+> Task :assists-log:generateDebugResources
+> Task :assists-log:packageDebugResources
+> Task :assists-mp:preBuild UP-TO-DATE
+> Task :assists-mp:preDebugBuild UP-TO-DATE
+> Task :assists-mp:generateDebugResValues
+> Task :assists-mp:generateDebugResources
+> Task :assists-mp:packageDebugResources
+> Task :assists-opcv:preBuild UP-TO-DATE
+> Task :assists-opcv:preDebugBuild UP-TO-DATE
+> Task :assists-opcv:generateDebugResValues
+> Task :assists-opcv:generateDebugResources
+> Task :assists-opcv:packageDebugResources
+> Task :coroutine-ui-automator:preBuild UP-TO-DATE
+> Task :coroutine-ui-automator:preDebugBuild UP-TO-DATE
+> Task :coroutine-ui-automator:generateDebugResValues UP-TO-DATE
+> Task :coroutine-ui-automator:generateDebugResources UP-TO-DATE
+> Task :coroutine-ui-automator:packageDebugResources UP-TO-DATE
+> Task :shared-library:preBuild UP-TO-DATE
+> Task :shared-library:preDebugBuild UP-TO-DATE
+> Task :shared-library:generateDebugResValues UP-TO-DATE
+> Task :shared-library:generateDebugResources UP-TO-DATE
+> Task :shared-library:packageDebugResources UP-TO-DATE
+> Task :tasker-engine:generateDebugResValues UP-TO-DATE
+> Task :tasker-engine:generateDebugResources UP-TO-DATE
+> Task :tasker-engine:packageDebugResources UP-TO-DATE
+> Task :ui-automator:preBuild UP-TO-DATE
+> Task :ui-automator:preDebugBuild UP-TO-DATE
+> Task :ui-automator:generateDebugResValues UP-TO-DATE
+> Task :ui-automator:generateDebugResources UP-TO-DATE
+> Task :ui-automator:packageDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :assists:processDebugNavigationResources
+> Task :assists-log:processDebugNavigationResources
+> Task :assists-mp:processDebugNavigationResources
+> Task :assists-opcv:processDebugNavigationResources
+> Task :coroutine-ui-automator:processDebugNavigationResources UP-TO-DATE
+> Task :shared-library:processDebugNavigationResources UP-TO-DATE
+> Task :tasker-engine:processDebugNavigationResources UP-TO-DATE
+> Task :ui-automator:processDebugNavigationResources UP-TO-DATE
+
+> Task :app:mergeDebugResources
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:549:4: Multiple substitutions specified in non-positional format of string resource string/format_coordinate. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:203:4: Multiple substitutions specified in non-positional format of string resource string/format_copy_file. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:494:4: Multiple substitutions specified in non-positional format of string resource string/format_drag. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:93:4: Multiple substitutions specified in non-positional format of string resource string/format_duration. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:164:4: Multiple substitutions specified in non-positional format of string resource string/format_error_min_max_not_in_scope. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:409:4: Multiple substitutions specified in non-positional format of string resource string/format_gesture_desc. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:576:4: Multiple substitutions specified in non-positional format of string resource string/format_import_tasks_failed. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:220:4: Multiple substitutions specified in non-positional format of string resource string/format_move_file. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:224:4: Multiple substitutions specified in non-positional format of string resource string/format_perform_input_text. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:121:4: Multiple substitutions specified in non-positional format of string resource string/format_pkg_collection_desc. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:188:4: Multiple substitutions specified in non-positional format of string resource string/format_range. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:317:4: Multiple substitutions specified in non-positional format of string resource string/format_scoped_distance_name. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:560:4: Multiple substitutions specified in non-positional format of string resource string/format_scroll_args. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:502:4: Multiple substitutions specified in non-positional format of string resource string/format_simple_vibration_pattern. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:391:4: Multiple substitutions specified in non-positional format of string resource string/format_snapshot_filename. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:309:4: Multiple substitutions specified in non-positional format of string resource string/format_swipe_args. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:448:4: Multiple substitutions specified in non-positional format of string resource string/format_task_archive_name. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:348:4: Multiple substitutions specified in non-positional format of string resource string/format_task_snapshot_info_1. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:388:4: Multiple substitutions specified in non-positional format of string resource string/format_task_snapshots. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:418:4: Multiple substitutions specified in non-positional format of string resource string/format_wait_for_idle_desc. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\options.xml:86:4: Multiple substitutions specified in non-positional format of string resource string/is_certain_app. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\options.xml:87:4: Multiple substitutions specified in non-positional format of string resource string/not_is_certain_app. Did you mean to add the formatted="false" attribute?
+
+> Task :app:processDebugNavigationResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :assists:dataBindingMergeDependencyArtifactsDebug
+> Task :coroutine-ui-automator:parseDebugLocalResources UP-TO-DATE
+> Task :coroutine-ui-automator:generateDebugRFile UP-TO-DATE
+> Task :shared-library:parseDebugLocalResources UP-TO-DATE
+> Task :shared-library:generateDebugRFile UP-TO-DATE
+> Task :assists-mp:parseDebugLocalResources
+> Task :assists-log:parseDebugLocalResources
+> Task :assists-opcv:parseDebugLocalResources
+> Task :tasker-engine:parseDebugLocalResources UP-TO-DATE
+> Task :assists:parseDebugLocalResources
+> Task :assists-log:generateDebugRFile
+> Task :assists:dataBindingGenBaseClassesDebug
+> Task :assists:generateDebugRFile
+> Task :assists-mp:generateDebugRFile
+> Task :tasker-engine:generateDebugRFile UP-TO-DATE
+> Task :assists-opcv:generateDebugRFile
+> Task :ui-automator:parseDebugLocalResources UP-TO-DATE
+> Task :ui-automator:generateDebugRFile UP-TO-DATE
+> Task :app:dataBindingGenBaseClassesDebug
+> Task :app:dataBindingTriggerDebug UP-TO-DATE
+> Task :app:generateDebugBuildConfig UP-TO-DATE
+> Task :assists:writeDebugAarMetadata
+> Task :assists-log:writeDebugAarMetadata
+> Task :assists-mp:writeDebugAarMetadata
+> Task :assists-opcv:writeDebugAarMetadata
+> Task :coroutine-ui-automator:writeDebugAarMetadata UP-TO-DATE
+> Task :shared-library:writeDebugAarMetadata UP-TO-DATE
+> Task :tasker-engine:writeDebugAarMetadata UP-TO-DATE
+> Task :ui-automator:writeDebugAarMetadata UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:checkDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :assists:extractDeepLinksDebug
+> Task :assists-log:extractDeepLinksDebug
+> Task :assists-mp:extractDeepLinksDebug
+> Task :assists-log:processDebugManifest
+> Task :assists:processDebugManifest
+> Task :assists-opcv:extractDeepLinksDebug
+> Task :assists-mp:processDebugManifest
+> Task :coroutine-ui-automator:extractDeepLinksDebug UP-TO-DATE
+> Task :coroutine-ui-automator:processDebugManifest UP-TO-DATE
+> Task :shared-library:extractDeepLinksDebug UP-TO-DATE
+> Task :assists-opcv:processDebugManifest
+> Task :shared-library:processDebugManifest UP-TO-DATE
+> Task :tasker-engine:extractDeepLinksDebug UP-TO-DATE
+> Task :tasker-engine:processDebugManifest UP-TO-DATE
+> Task :ui-automator:extractDeepLinksDebug UP-TO-DATE
+> Task :ui-automator:processDebugManifest UP-TO-DATE
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:processDebugManifestForPackage
+> Task :assists-log:compileDebugLibraryResources
+> Task :assists-mp:compileDebugLibraryResources
+> Task :assists:compileDebugLibraryResources
+> Task :coroutine-ui-automator:compileDebugLibraryResources UP-TO-DATE
+> Task :assists-opcv:compileDebugLibraryResources
+> Task :shared-library:compileDebugLibraryResources UP-TO-DATE
+> Task :tasker-engine:compileDebugLibraryResources UP-TO-DATE
+> Task :ui-automator:compileDebugLibraryResources UP-TO-DATE
+> Task :assists:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :assists:generateDebugBuildConfig
+> Task :assists-log:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :assists:javaPreCompileDebug
+> Task :assists-log:generateDebugBuildConfig
+> Task :assists-mp:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :assists-log:javaPreCompileDebug
+> Task :assists-mp:generateDebugBuildConfig
+> Task :assists-opcv:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :assists-mp:javaPreCompileDebug
+> Task :assists-opcv:generateDebugBuildConfig
+> Task :coroutine-ui-automator:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :assists-opcv:javaPreCompileDebug
+> Task :coroutine-ui-automator:generateDebugBuildConfig UP-TO-DATE
+> Task :shared-library:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :shared-library:generateDebugBuildConfig UP-TO-DATE
+> Task :app:processDebugResources
+> Task :shared-library:compileDebugKotlin UP-TO-DATE
+> Task :shared-library:javaPreCompileDebug UP-TO-DATE
+> Task :shared-library:compileDebugJavaWithJavac UP-TO-DATE
+> Task :shared-library:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :ui-automator:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :ui-automator:generateDebugBuildConfig UP-TO-DATE
+> Task :ui-automator:compileDebugKotlin NO-SOURCE
+> Task :ui-automator:javaPreCompileDebug UP-TO-DATE
+> Task :ui-automator:compileDebugJavaWithJavac UP-TO-DATE
+> Task :ui-automator:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :coroutine-ui-automator:compileDebugKotlin UP-TO-DATE
+> Task :coroutine-ui-automator:javaPreCompileDebug UP-TO-DATE
+> Task :coroutine-ui-automator:compileDebugJavaWithJavac UP-TO-DATE
+> Task :coroutine-ui-automator:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :hidden-apis:generateDebugBuildConfig UP-TO-DATE
+> Task :hidden-apis:generateDebugResValues UP-TO-DATE
+> Task :hidden-apis:generateDebugResources UP-TO-DATE
+> Task :hidden-apis:packageDebugResources UP-TO-DATE
+> Task :hidden-apis:processDebugNavigationResources UP-TO-DATE
+> Task :hidden-apis:parseDebugLocalResources UP-TO-DATE
+> Task :hidden-apis:generateDebugRFile UP-TO-DATE
+> Task :hidden-apis:javaPreCompileDebug UP-TO-DATE
+> Task :hidden-apis:compileDebugJavaWithJavac UP-TO-DATE
+> Task :hidden-apis:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :tasker-engine:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :tasker-engine:generateDebugBuildConfig UP-TO-DATE
+> Task :tasker-engine:compileDebugKotlin UP-TO-DATE
+> Task :tasker-engine:javaPreCompileDebug UP-TO-DATE
+> Task :tasker-engine:compileDebugJavaWithJavac UP-TO-DATE
+> Task :tasker-engine:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:mergeDebugShaders UP-TO-DATE
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :assists:mergeDebugShaders
+> Task :assists:compileDebugShaders NO-SOURCE
+> Task :assists:generateDebugAssets UP-TO-DATE
+> Task :assists:mergeDebugAssets
+> Task :assists-log:mergeDebugShaders
+> Task :assists-log:compileDebugShaders NO-SOURCE
+> Task :assists-log:generateDebugAssets UP-TO-DATE
+> Task :assists-log:mergeDebugAssets
+> Task :assists-mp:mergeDebugShaders
+> Task :assists-mp:compileDebugShaders NO-SOURCE
+> Task :assists-mp:generateDebugAssets UP-TO-DATE
+> Task :assists-mp:mergeDebugAssets
+> Task :assists-opcv:mergeDebugShaders
+> Task :assists-opcv:compileDebugShaders NO-SOURCE
+> Task :assists-opcv:generateDebugAssets UP-TO-DATE
+> Task :assists-opcv:mergeDebugAssets
+> Task :coroutine-ui-automator:mergeDebugShaders UP-TO-DATE
+> Task :coroutine-ui-automator:compileDebugShaders NO-SOURCE
+> Task :coroutine-ui-automator:generateDebugAssets UP-TO-DATE
+> Task :coroutine-ui-automator:mergeDebugAssets UP-TO-DATE
+> Task :shared-library:mergeDebugShaders UP-TO-DATE
+> Task :shared-library:compileDebugShaders NO-SOURCE
+> Task :shared-library:generateDebugAssets UP-TO-DATE
+> Task :shared-library:mergeDebugAssets UP-TO-DATE
+> Task :tasker-engine:mergeDebugShaders UP-TO-DATE
+> Task :tasker-engine:compileDebugShaders NO-SOURCE
+> Task :tasker-engine:generateDebugAssets UP-TO-DATE
+> Task :tasker-engine:mergeDebugAssets UP-TO-DATE
+> Task :ui-automator:mergeDebugShaders UP-TO-DATE
+> Task :ui-automator:compileDebugShaders NO-SOURCE
+> Task :ui-automator:generateDebugAssets UP-TO-DATE
+> Task :ui-automator:mergeDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :tasker-engine:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :shared-library:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :ui-automator:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :coroutine-ui-automator:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :app:desugarDebugFileDependencies UP-TO-DATE
+> Task :coroutine-ui-automator:processDebugJavaRes UP-TO-DATE
+> Task :shared-library:processDebugJavaRes UP-TO-DATE
+> Task :tasker-engine:processDebugJavaRes UP-TO-DATE
+> Task :ui-automator:processDebugJavaRes NO-SOURCE
+> Task :app:compressDebugAssets
+> Task :app:mergeDebugJniLibFolders UP-TO-DATE
+> Task :assists:mergeDebugJniLibFolders
+> Task :assists:mergeDebugNativeLibs NO-SOURCE
+> Task :assists:copyDebugJniLibsProjectOnly
+> Task :assists-log:mergeDebugJniLibFolders
+> Task :assists-log:mergeDebugNativeLibs NO-SOURCE
+> Task :assists-log:copyDebugJniLibsProjectOnly
+> Task :assists-mp:mergeDebugJniLibFolders
+> Task :assists-mp:mergeDebugNativeLibs NO-SOURCE
+> Task :app:checkDebugDuplicateClasses
+> Task :assists-mp:copyDebugJniLibsProjectOnly
+> Task :assists-opcv:mergeDebugJniLibFolders
+> Task :assists-opcv:mergeDebugNativeLibs NO-SOURCE
+> Task :assists-opcv:copyDebugJniLibsProjectOnly
+> Task :coroutine-ui-automator:mergeDebugJniLibFolders UP-TO-DATE
+> Task :coroutine-ui-automator:mergeDebugNativeLibs NO-SOURCE
+> Task :coroutine-ui-automator:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :shared-library:mergeDebugJniLibFolders UP-TO-DATE
+> Task :shared-library:mergeDebugNativeLibs NO-SOURCE
+> Task :shared-library:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :tasker-engine:mergeDebugJniLibFolders UP-TO-DATE
+> Task :tasker-engine:mergeDebugNativeLibs NO-SOURCE
+> Task :tasker-engine:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :ui-automator:mergeDebugJniLibFolders UP-TO-DATE
+> Task :ui-automator:mergeDebugNativeLibs NO-SOURCE
+> Task :ui-automator:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :app:validateSigningDebug UP-TO-DATE
+> Task :app:writeDebugAppMetadata UP-TO-DATE
+> Task :app:writeDebugSigningConfigVersions UP-TO-DATE
+> Task :assists:stripDebugDebugSymbols NO-SOURCE
+> Task :assists:checkDebugAarMetadata
+> Task :assists:copyDebugJniLibsProjectAndLocalJars
+> Task :assists:extractDeepLinksForAarDebug
+> Task :assists:prepareDebugArtProfile
+> Task :assists:prepareLintJarForPublish
+> Task :assists-log:stripDebugDebugSymbols NO-SOURCE
+> Task :assists-log:copyDebugJniLibsProjectAndLocalJars
+> Task :assists-log:checkDebugAarMetadata
+> Task :assists-log:extractDeepLinksForAarDebug
+> Task :assists-log:prepareDebugArtProfile
+> Task :assists-log:prepareLintJarForPublish
+> Task :assists-mp:stripDebugDebugSymbols NO-SOURCE
+> Task :assists-mp:checkDebugAarMetadata
+> Task :assists-mp:copyDebugJniLibsProjectAndLocalJars
+> Task :assists-mp:extractDeepLinksForAarDebug
+> Task :assists-mp:prepareDebugArtProfile
+> Task :assists-mp:prepareLintJarForPublish
+> Task :app:mergeDebugNativeLibs
+> Task :app:mergeExtDexDebug
+> Task :assists:compileDebugKotlin
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/assists/src/main/java/com/ven/assists/AssistsCore.kt:955:9 'fun getBoundsInParent(p0: Rect!): Unit' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/assists/src/main/java/com/ven/assists/AssistsCore.kt:1323:55 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/assists/src/main/java/com/ven/assists/AssistsCore.kt:1872:44 'fun removeView(view: View?): Unit' is deprecated. 使用removeWindow.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/assists/src/main/java/com/ven/assists/AssistsCore.kt:1924:44 'fun removeView(view: View?): Unit' is deprecated. 使用removeWindow.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/assists/src/main/java/com/ven/assists/AssistsCore.kt:2238:25 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/assists/src/main/java/com/ven/assists/window/AssistsWindowManager.kt:69:23 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/assists/src/main/java/com/ven/assists/window/AssistsWindowManager.kt:69:38 'fun getMetrics(p0: DisplayMetrics!): Unit' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/assists/src/main/java/com/ven/assists/window/AssistsWindowManager.kt:488:45 'fun removeView(view: View?): Unit' is deprecated. 使用removeWindow.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/assists/src/main/java/com/ven/assists/window/AssistsWindowWrapper.kt:269:88 'fun removeView(view: View?): Unit' is deprecated. 使用removeWindow.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/assists/src/main/java/com/ven/assists/window/WindowMinimizeManager.kt:204:30 'fun removeView(view: View?): Unit' is deprecated. 使用removeWindow.
+
+> Task :assists-opcv:checkDebugAarMetadata
+> Task :assists:compileDebugJavaWithJavac
+> Task :assists:processDebugJavaRes
+> Task :assists:bundleLibRuntimeToJarDebug
+> Task :assists:bundleLibCompileToJarDebug
+> Task :assists:extractDebugAnnotations
+> Task :app:stripDebugDebugSymbols
+> Task :assists:mergeDebugGeneratedProguardFiles
+> Task :assists:mergeDebugConsumerProguardFiles
+> Task :assists-opcv:stripDebugDebugSymbols NO-SOURCE
+> Task :assists-opcv:copyDebugJniLibsProjectAndLocalJars
+> Task :assists-opcv:extractDeepLinksForAarDebug
+> Task :assists-opcv:prepareDebugArtProfile
+> Task :assists-opcv:prepareLintJarForPublish
+> Task :coroutine-ui-automator:checkDebugAarMetadata UP-TO-DATE
+> Task :coroutine-ui-automator:stripDebugDebugSymbols NO-SOURCE
+> Task :coroutine-ui-automator:copyDebugJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :coroutine-ui-automator:extractDebugAnnotations UP-TO-DATE
+> Task :coroutine-ui-automator:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :coroutine-ui-automator:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :coroutine-ui-automator:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :coroutine-ui-automator:prepareDebugArtProfile UP-TO-DATE
+> Task :coroutine-ui-automator:prepareLintJarForPublish UP-TO-DATE
+> Task :coroutine-ui-automator:mergeDebugJavaResource UP-TO-DATE
+> Task :coroutine-ui-automator:syncDebugLibJars UP-TO-DATE
+> Task :coroutine-ui-automator:bundleDebugAar UP-TO-DATE
+> Task :coroutine-ui-automator:assembleDebug UP-TO-DATE
+> Task :hidden-apis:checkDebugAarMetadata UP-TO-DATE
+> Task :hidden-apis:mergeDebugJniLibFolders UP-TO-DATE
+> Task :hidden-apis:mergeDebugNativeLibs NO-SOURCE
+> Task :hidden-apis:stripDebugDebugSymbols NO-SOURCE
+> Task :hidden-apis:copyDebugJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :assists:mergeDebugJavaResource
+> Task :hidden-apis:extractDebugAnnotations UP-TO-DATE
+> Task :assists:syncDebugLibJars
+> Task :assists:bundleDebugAar
+> Task :assists:assembleDebug
+> Task :hidden-apis:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :hidden-apis:mergeDebugShaders UP-TO-DATE
+> Task :hidden-apis:compileDebugShaders NO-SOURCE
+> Task :hidden-apis:generateDebugAssets UP-TO-DATE
+> Task :hidden-apis:mergeDebugAssets UP-TO-DATE
+> Task :hidden-apis:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :hidden-apis:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :hidden-apis:prepareDebugArtProfile UP-TO-DATE
+> Task :hidden-apis:prepareLintJarForPublish UP-TO-DATE
+> Task :hidden-apis:processDebugManifest UP-TO-DATE
+> Task :hidden-apis:processDebugJavaRes UP-TO-DATE
+> Task :hidden-apis:mergeDebugJavaResource UP-TO-DATE
+> Task :hidden-apis:syncDebugLibJars UP-TO-DATE
+> Task :hidden-apis:writeDebugAarMetadata UP-TO-DATE
+> Task :hidden-apis:bundleDebugAar UP-TO-DATE
+> Task :hidden-apis:assembleDebug UP-TO-DATE
+> Task :shared-library:checkDebugAarMetadata UP-TO-DATE
+> Task :shared-library:stripDebugDebugSymbols NO-SOURCE
+> Task :shared-library:copyDebugJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :shared-library:extractDebugAnnotations UP-TO-DATE
+> Task :shared-library:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :shared-library:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :shared-library:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :shared-library:prepareDebugArtProfile UP-TO-DATE
+> Task :shared-library:prepareLintJarForPublish UP-TO-DATE
+> Task :shared-library:mergeDebugJavaResource UP-TO-DATE
+> Task :shared-library:syncDebugLibJars UP-TO-DATE
+> Task :shared-library:bundleDebugAar UP-TO-DATE
+> Task :shared-library:assembleDebug UP-TO-DATE
+> Task :tasker-engine:checkDebugAarMetadata UP-TO-DATE
+> Task :tasker-engine:stripDebugDebugSymbols NO-SOURCE
+> Task :tasker-engine:copyDebugJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :tasker-engine:extractDebugAnnotations UP-TO-DATE
+> Task :tasker-engine:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :tasker-engine:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :tasker-engine:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :tasker-engine:prepareDebugArtProfile UP-TO-DATE
+> Task :tasker-engine:prepareLintJarForPublish UP-TO-DATE
+> Task :tasker-engine:mergeDebugJavaResource UP-TO-DATE
+> Task :tasker-engine:syncDebugLibJars UP-TO-DATE
+> Task :tasker-engine:bundleDebugAar UP-TO-DATE
+> Task :tasker-engine:assembleDebug UP-TO-DATE
+> Task :ui-automator:checkDebugAarMetadata UP-TO-DATE
+> Task :ui-automator:stripDebugDebugSymbols NO-SOURCE
+> Task :ui-automator:copyDebugJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :ui-automator:extractDebugAnnotations UP-TO-DATE
+> Task :ui-automator:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :ui-automator:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :ui-automator:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :ui-automator:prepareDebugArtProfile UP-TO-DATE
+> Task :ui-automator:prepareLintJarForPublish UP-TO-DATE
+> Task :ui-automator:mergeDebugJavaResource UP-TO-DATE
+> Task :ui-automator:syncDebugLibJars UP-TO-DATE
+> Task :ui-automator:bundleDebugAar UP-TO-DATE
+> Task :ui-automator:assembleDebug UP-TO-DATE
+> Task :assists-log:compileDebugKotlin
+
+> Task :assists-mp:compileDebugKotlin
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/assists-mp/src/main/java/com/ven/assists/mp/MPManager.kt:185:24 'fun <T : Parcelable!> getParcelableExtra(p0: String!): T?' is deprecated. Deprecated in Java.
+
+> Task :assists-log:compileDebugJavaWithJavac
+> Task :assists-log:bundleLibCompileToJarDebug
+> Task :assists-mp:compileDebugJavaWithJavac
+> Task :assists-mp:bundleLibCompileToJarDebug
+> Task :assists-log:bundleLibRuntimeToJarDebug
+> Task :assists-mp:bundleLibRuntimeToJarDebug
+> Task :assists-log:processDebugJavaRes
+> Task :assists-mp:processDebugJavaRes
+> Task :assists-log:extractDebugAnnotations
+> Task :assists-log:mergeDebugGeneratedProguardFiles
+> Task :assists-log:mergeDebugConsumerProguardFiles
+> Task :assists-log:mergeDebugJavaResource
+> Task :assists-mp:extractDebugAnnotations
+> Task :assists-log:syncDebugLibJars
+> Task :assists-log:bundleDebugAar
+> Task :assists-log:assembleDebug
+> Task :assists-mp:mergeDebugGeneratedProguardFiles
+> Task :assists-mp:mergeDebugConsumerProguardFiles
+> Task :assists-mp:mergeDebugJavaResource
+> Task :assists-mp:syncDebugLibJars
+> Task :assists-mp:bundleDebugAar
+> Task :assists-mp:assembleDebug
+> Task :assists-opcv:compileDebugKotlin
+> Task :assists-opcv:compileDebugJavaWithJavac
+> Task :assists-opcv:bundleLibCompileToJarDebug
+> Task :assists-opcv:bundleLibRuntimeToJarDebug
+> Task :assists-opcv:processDebugJavaRes
+> Task :assists-opcv:extractDebugAnnotations
+> Task :assists-opcv:mergeDebugGeneratedProguardFiles
+> Task :assists-opcv:mergeDebugConsumerProguardFiles
+> Task :assists-opcv:mergeDebugJavaResource
+> Task :assists-opcv:syncDebugLibJars
+> Task :assists-opcv:bundleDebugAar
+> Task :assists-opcv:assembleDebug
+> Task :app:mergeLibDexDebug
+
+> Task :app:kaptGenerateStubsDebugKotlin
+w: Support for language version 2.0+ in kapt is in Alpha and must be enabled explicitly. Falling back to 1.9.
+
+> Task :app:kaptDebugKotlin
+
+> Task :app:compileDebugKotlin FAILED
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/service/A11yAutomatorService.kt:155:30 Argument type mismatch: actual type is 'android.content.Context!', but 'android.app.Application' was expected.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/applet/criterion/BoundsCriterion.kt:17:5 Inline property cannot have a backing field.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/applet/criterion/NumberRangeCriterion.kt:14:49 Inline property cannot have a backing field.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/applet/option/AppletOption.kt:34:5 Inline property cannot have a backing field.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/applet/option/registry/ApplicationCriterionRegistry.kt:108:43 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'android.content.pm.ApplicationInfo?'.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/applet/option/registry/LLMActionRegistry.kt:36:42 Unresolved reference 'llm_query'.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/applet/option/registry/LLMActionRegistry.kt:37:33 Argument type mismatch: actual type is 'kotlin.coroutines.SuspendFunction2<Arg?, ERROR CLASS: Cannot infer type for parameter runtime, top.xjunz.tasker.engine.applet.base.AppletResult>', but 'kotlin.coroutines.SuspendFunction1<Arg?, top.xjunz.tasker.engine.applet.base.AppletResult>' was expected.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/applet/option/registry/LLMActionRegistry.kt:37:40 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/applet/option/registry/LLMActionRegistry.kt:48:34 Unresolved reference 'failedResult'.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/applet/option/registry/LLMActionRegistry.kt:52:42 Unresolved reference 'llm_prompt'.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/applet/option/registry/LLMActionRegistry.kt:53:34 Unresolved reference 'tip_llm_query'.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/applet/option/registry/LLMActionRegistry.kt:56:43 Unresolved reference 'llm_decide'.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/applet/option/registry/LLMActionRegistry.kt:57:33 Argument type mismatch: actual type is 'kotlin.coroutines.SuspendFunction2<Arg?, ERROR CLASS: Cannot infer type for parameter runtime, top.xjunz.tasker.engine.applet.base.AppletResult>', but 'kotlin.coroutines.SuspendFunction1<Arg?, top.xjunz.tasker.engine.applet.base.AppletResult>' was expected.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/applet/option/registry/LLMActionRegistry.kt:57:40 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/applet/option/registry/LLMActionRegistry.kt:62:64 Suspend function 'suspend fun takeScreenshotAsDataUrl(): String' should be called only from a coroutine or another suspend function.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/applet/option/registry/LLMActionRegistry.kt:65:26 Unresolved reference 'findObject'.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/applet/option/registry/LLMActionRegistry.kt:65:66 Unresolved reference 'sel'.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/applet/option/registry/LLMActionRegistry.kt:71:65 Unresolved reference 'AccessibilityNodeInfo'.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/applet/option/registry/LLMActionRegistry.kt:98:45 Suspend function 'suspend fun execute(plan: ActionExecutor.LlmPlan, env: ActionExecutor.ActionEnv): ActionExecutor.ExecResult' should be called only from a coroutine or another suspend function.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/applet/option/registry/LLMActionRegistry.kt:105:34 Unresolved reference 'failedResult'.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/applet/option/registry/LLMActionRegistry.kt:109:42 Unresolved reference 'llm_objective'.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/applet/option/registry/LLMActionRegistry.kt:110:34 Unresolved reference 'tip_llm_decide'.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/applet/option/registry/LLMActionRegistry.kt:144:33 Unresolved reference 'findObject'.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/applet/option/registry/LLMActionRegistry.kt:145:46 Unresolved reference 'sel'.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/applet/option/registry/LLMActionRegistry.kt:171:32 Unresolved reference 'findObject'.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/llm/LlmClient.kt:127:31 Suspend function 'suspend fun HttpClient.post(urlString: String, block: HttpRequestBuilder.() -> Unit = ...): HttpResponse' should be called only from a coroutine or another suspend function.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/llm/LlmClient.kt:135:88 Suspend function 'suspend fun HttpResponse.bodyAsText(fallbackCharset: Charset = ...): String' should be called only from a coroutine or another suspend function.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/llm/LlmClient.kt:137:29 Suspend function 'suspend fun <reified T> HttpResponse.body(): T' should be called only from a coroutine or another suspend function.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/llm/ScreenshotProvider.kt:68:17 Argument type mismatch: actual type is 'java.util.concurrent.Executor!', but 'android.graphics.Rect' was expected.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/llm/ScreenshotProvider.kt:68:39 Argument type mismatch: actual type is 'top.xjunz.tasker.task.llm.<anonymous>', but 'kotlin.Int' was expected.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/model/PackageInfoWrapper.kt:32:31 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'android.content.pm.ApplicationInfo?'.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/model/PackageInfoWrapper.kt:41:47 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'android.content.pm.ApplicationInfo?'.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/model/PackageInfoWrapper.kt:42:35 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'android.content.pm.ApplicationInfo?'.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/model/PackageInfoWrapper.kt:47:36 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'android.content.pm.ApplicationInfo?'.
+e: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/util/ApplicationIconLoader.kt:29:32 Argument type mismatch: actual type is 'android.content.pm.ApplicationInfo?', but 'android.content.pm.ApplicationInfo' was expected.
+
+[Incubating] Problems report is available at: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileDebugKotlin'.
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+   > Compilation error. See log for more details
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.13/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 6m 21s
+322 actionable tasks: 149 executed, 173 up-to-date

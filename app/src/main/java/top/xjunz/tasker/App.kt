@@ -10,6 +10,7 @@ import android.content.res.Resources.Theme
 import android.os.Build
 import org.lsposed.hiddenapibypass.HiddenApiBypass
 import rikka.sui.Sui
+import com.blankj.utilcode.util.Utils
 import java.io.File
 import java.lang.ref.WeakReference
 
@@ -51,6 +52,7 @@ class App : Application() {
         super.onCreate()
         instance = this
         Sui.init(BuildConfig.APPLICATION_ID)
+        Utils.init(this)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             HiddenApiBypass.addHiddenApiExemptions("")
         }

@@ -1,0 +1,53 @@
+plugins {
+    id 'com.android.library'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.ven.assists.base'
+    compileSdk compile_sdk_version
+
+    defaultConfig {
+        minSdk min_sdk_version
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        consumerProguardFiles "consumer-rules.pro"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+    buildFeatures {
+        viewBinding true
+    }
+}
+
+dependencies {
+    implementation "androidx.core:core-ktx:1.13.1"
+    implementation "androidx.activity:activity-ktx:1.9.0"
+    implementation "androidx.appcompat:appcompat:1.6.1"
+    implementation platform("org.jetbrains.kotlin:kotlin-bom:2.1.0")
+    api "com.blankj:utilcodex:1.31.1"
+
+    // OkHttp 网络库
+    api "com.squareup.okhttp3:okhttp:4.10.0"
+
+    // Gson JSON库
+    api "com.google.code.gson:gson:2.11.0"
+
+    // MMKV 键值存储（api 可传递：下游模块 / 插件均可直接使用，避免重复声明）
+    api "com.tencent:mmkv:2.2.4"
+
+    implementation 'com.google.mlkit:text-recognition-chinese:16.0.1'
+}
