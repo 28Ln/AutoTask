@@ -13,9 +13,18 @@ import java.lang.reflect.ParameterizedType
 object ReflectionUtil {
 
     fun <T : Any> Any.requireFieldFromSuperClass(fieldName: String): T {
-        return javaClass.superclass.getDeclaredField(fieldName).apply {
-            isAccessible = true
-        }.get(this)!!.casted()
+        // 沿父类链向上查找（融合后直接父类可能是中间层如 AssistsService，
+        // 而目标字段定义在更上层的 AccessibilityService 中）
+        var clazz: Class<*>? = javaClass.superclass
+        while (clazz != null) {
+            runCatching {
+                return clazz.getDeclaredField(fieldName).apply {
+                    isAccessible = true
+                }.get(this)!!.casted()
+            }
+            clazz = clazz.superclass
+        }
+        throw NoSuchFieldException("$fieldName not found in superclass chain of ${javaClass.name}")
     }
 
     fun Class<*>.superClassFirstParameterizedType(): Class<*> {

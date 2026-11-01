@@ -267,7 +267,9 @@ class A11yAutomatorService : AssistsService(), AutomatorService, IUiAutomationCo
             inspector.dismiss()
         }
         if (::uiAutomationHidden.isInitialized) {
-            uiAutomationHidden.disconnect()
+            // 服务可能在 UiAutomation 尚未完成连接时被快速销毁（如无障碍设置竞态重启），
+            // 此时 disconnect() 会抛 IllegalStateException 导致崩溃，故捕获
+            runCatching { uiAutomationHidden.disconnect() }
         }
         instance?.clear()
         lifecycleRegistry.currentState = Lifecycle.State.DESTROYED
