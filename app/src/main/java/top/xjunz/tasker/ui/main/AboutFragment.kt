@@ -31,6 +31,7 @@ import kotlinx.coroutines.withContext
 import top.xjunz.shared.utils.illegalArgument
 import top.xjunz.tasker.Preferences
 import top.xjunz.tasker.R
+import top.xjunz.tasker.ui.common.TextEditorDialog
 import top.xjunz.tasker.app
 import top.xjunz.tasker.autostart.AutoStartUtil
 import top.xjunz.tasker.databinding.FragmentAboutBinding
@@ -222,6 +223,8 @@ class AboutFragment : BaseFragment<FragmentAboutBinding>(), ScrollTarget,
                 updateOption()
             }
 
+            MainOption.LlmSettings -> showLlmSettingsDialog()
+
             MainOption.ExportTasks -> {
                 toast(R.string.select_export_path)
                 saveToSAFLauncher.launch(
@@ -240,5 +243,28 @@ class AboutFragment : BaseFragment<FragmentAboutBinding>(), ScrollTarget,
     override fun onActivityResult(result: Uri?) {
         if (result == null) return
         viewModel.saveTasksArchiveToStorage(requireActivity().contentResolver, result)
+    }
+
+    private fun showLlmSettingsDialog() {
+        // 链式顺序配置：BaseURL → Model → API Key（可空），每项确认后弹下一项
+        TextEditorDialog().init(
+            R.string.llm_settings.str, Preferences.llmBaseUrl
+        ) { input ->
+            Preferences.llmBaseUrl = input
+            TextEditorDialog().init(
+                R.string.llm_model.str, Preferences.llmModel
+            ) { model ->
+                Preferences.llmModel = model
+                TextEditorDialog().init(
+                    R.string.llm_api_key.str, Preferences.llmApiKey
+                ) { key ->
+                    Preferences.llmApiKey = key
+                    null
+                }.setAllowEmptyInput().setHint("sk-… (可留空，本地 Ollama 无需 Key)")
+                    .show(childFragmentManager)
+                null
+            }.setAllowEmptyInput().show(childFragmentManager)
+            null
+        }.setAllowEmptyInput().setHint("http://127.0.0.1:11434/v1").show(childFragmentManager)
     }
 }

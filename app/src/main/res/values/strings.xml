@@ -621,6 +621,9 @@
     <string name="llm_query">LLM 文本问答</string>
     <string name="llm_decide">LLM 看屏决策</string>
     <string name="llm_actions">LLM 智能决策</string>
+    <string name="llm_settings">LLM 服务配置</string>
+    <string name="llm_model">模型名称</string>
+    <string name="llm_api_key">API Key</string>
     <string name="llm_prompt">提问内容（支持引用上游结果）</string>
     <string name="llm_objective">操作目标（自然语言描述）</string>
     <string name="tip_llm_query">将文本发给 LLM，输出可作为下游规则的引用值</string>

@@ -53,6 +53,7 @@ class App : Application() {
         instance = this
         Sui.init(BuildConfig.APPLICATION_ID)
         Utils.init(this)
+        top.xjunz.tasker.task.llm.SafetyPolicy.init(this, Preferences.llmAllowSensitiveWrite)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             HiddenApiBypass.addHiddenApiExemptions("")
         }

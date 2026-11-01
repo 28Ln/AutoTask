@@ -10,7 +10,9 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.view.accessibility.AccessibilityNodeInfo
+import top.xjunz.tasker.Preferences
 import top.xjunz.tasker.R
+import top.xjunz.tasker.app
 import top.xjunz.tasker.bridge.ContextBridge
 import top.xjunz.tasker.engine.applet.action.singleArgAction
 import top.xjunz.tasker.engine.applet.base.AppletResult
@@ -205,14 +207,22 @@ class LLMActionRegistry(id: Int) : AppletOptionRegistry(id) {
     }
 }
 
-/** LLM 配置存取薄封装 */
+/** LLM 配置存取：从 Preferences 读取（设置页可修改），SafetyPolicy 开关一并管理 */
 object LlmConfigStore {
-    @Volatile
-    private var cached: LlmClient.LlmConfig? = null
 
-    fun load(): LlmClient.LlmConfig = cached ?: LlmClient.LlmConfig().also { cached = it }
+    fun load(): LlmClient.LlmConfig = LlmClient.LlmConfig(
+        baseUrl = Preferences.llmBaseUrl,
+        model = Preferences.llmModel,
+        apiKey = Preferences.llmApiKey,
+    )
 
     fun update(config: LlmClient.LlmConfig) {
-        cached = config
+        Preferences.llmBaseUrl = config.baseUrl
+        Preferences.llmModel = config.model
+        Preferences.llmApiKey = config.apiKey
+    }
+
+    fun init() {
+        SafetyPolicy.init(app, Preferences.llmAllowSensitiveWrite)
     }
 }

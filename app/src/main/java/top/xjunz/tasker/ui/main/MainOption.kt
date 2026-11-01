@@ -10,6 +10,7 @@ import androidx.appcompat.app.AppCompatDelegate
 import top.xjunz.tasker.BuildConfig
 import top.xjunz.tasker.Preferences
 import top.xjunz.tasker.R
+import top.xjunz.tasker.ktx.str
 import top.xjunz.tasker.app
 import top.xjunz.tasker.autostart.AutoStartUtil
 import top.xjunz.tasker.upForGrabs
@@ -60,6 +61,10 @@ sealed class MainOption(
 
     object Feedback : MainOption(R.string.feedback_and_communicate, R.drawable.baseline_chat_24)
 
+    object LlmSettings : MainOption(R.string.llm_settings, R.drawable.ic_outline_lock_24, desc = {
+        Preferences.llmModel.ifBlank { R.string.not_is_enabled.str }
+    })
+
     object VersionInfo : MainOption(R.string.version_info, R.drawable.baseline_info_24, desc = {
         BuildConfig.VERSION_NAME
     })
@@ -72,9 +77,9 @@ sealed class MainOption(
 
     companion object {
         val ALL_OPTIONS = if (upForGrabs) {
-            arrayOf(ExportTasks, AutoStart, WakeLock, NightMode, Feedback, VersionInfo, About)
+            arrayOf(ExportTasks, AutoStart, WakeLock, LlmSettings, NightMode, Feedback, VersionInfo, About)
         } else {
-            arrayOf(ExportTasks, AutoStart, NightMode, Feedback, VersionInfo, About)
+            arrayOf(ExportTasks, AutoStart, LlmSettings, NightMode, Feedback, VersionInfo, About)
         }
     }
 }

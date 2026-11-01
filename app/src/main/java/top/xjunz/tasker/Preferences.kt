@@ -37,6 +37,35 @@ object Preferences {
 
     var recordedVersionCode by global.primitive("recorded_version_code", -1)
 
+    var llmBaseUrl by global.string("llm_base_url", "http://127.0.0.1:11434/v1")
+
+    var llmModel by global.string("llm_model", "qwen2.5vl:7b")
+
+    var llmApiKey by global.string("llm_api_key", "")
+
+    var llmAllowSensitiveWrite by global.primitive("llm_allow_sensitive_write", false)
+
+    private fun SharedPreferences.string(
+        name: String,
+        defValue: String
+    ): StringConfiguration {
+        return StringConfiguration(this, name, defValue)
+    }
+
+    class StringConfiguration(
+        private val sp: SharedPreferences,
+        private val key: String,
+        private val defValue: String
+    ) : ReadWriteProperty<Any, String> {
+        override fun getValue(thisRef: Any, property: KProperty<*>): String {
+            return sp.getString(key, defValue) ?: defValue
+        }
+
+        override fun setValue(thisRef: Any, property: KProperty<*>, value: String) {
+            sp.edit { putString(key, value) }
+        }
+    }
+
     private fun <T> SharedPreferences.nullable(
         name: String,
         defValue: T?
