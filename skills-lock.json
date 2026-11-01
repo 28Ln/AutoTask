@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "skills": {
+    "code-review": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "skillPath": "skills/engineering/code-review/SKILL.md",
+      "computedHash": "c2745e2be960b82b9fddd82cf45265f42431e7b045c403f297b25f0f311e9210"
+    },
+    "limrun-android-emulator": {
+      "source": "limrun-inc/skills",
+      "sourceType": "github",
+      "skillPath": "skills/limrun-android-emulator/SKILL.md",
+      "computedHash": "7a39ff1ce7c871f9282694e566f4e976b619e96650b89da06bb5f5f494488a44"
+    },
+    "limrun-gradle": {
+      "source": "limrun-inc/skills",
+      "sourceType": "github",
+      "skillPath": "skills/limrun-gradle/SKILL.md",
+      "computedHash": "0eaec7eda5ea2088de9810d6c1ca7ba61ef5ff22ae0511974e7be90736d61d83"
+    }
+  }
+}
