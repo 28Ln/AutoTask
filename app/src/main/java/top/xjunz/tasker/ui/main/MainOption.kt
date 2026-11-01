@@ -12,7 +12,6 @@ import top.xjunz.tasker.Preferences
 import top.xjunz.tasker.R
 import top.xjunz.tasker.app
 import top.xjunz.tasker.autostart.AutoStartUtil
-import top.xjunz.tasker.service.isPremium
 import top.xjunz.tasker.upForGrabs
 
 /**
@@ -24,13 +23,6 @@ sealed class MainOption(
     var desc: () -> Any? = { null },
     @StringRes var longDesc: Int = -1
 ) {
-    object PremiumStatus : MainOption(R.string.premium_status, R.drawable.ic_verified_24px, desc = {
-        if (isPremium) {
-            R.string.activated
-        } else {
-            R.string.not_activated
-        }
-    })
 
     object ExportTasks :
         MainOption(R.string.export_all_tasks, R.drawable.baseline_backup_24)
@@ -69,11 +61,7 @@ sealed class MainOption(
     object Feedback : MainOption(R.string.feedback_and_communicate, R.drawable.baseline_chat_24)
 
     object VersionInfo : MainOption(R.string.version_info, R.drawable.baseline_info_24, desc = {
-        if (app.updateInfo.value?.hasUpdates() == true) {
-            R.string.new_version_detected
-        } else {
-            BuildConfig.VERSION_NAME
-        }
+        BuildConfig.VERSION_NAME
     })
 
     object About : MainOption(
@@ -86,7 +74,7 @@ sealed class MainOption(
         val ALL_OPTIONS = if (upForGrabs) {
             arrayOf(ExportTasks, AutoStart, WakeLock, NightMode, Feedback, VersionInfo, About)
         } else {
-            arrayOf(PremiumStatus, ExportTasks, AutoStart, NightMode, Feedback, VersionInfo, About)
+            arrayOf(ExportTasks, AutoStart, NightMode, Feedback, VersionInfo, About)
         }
     }
 }

@@ -84,7 +84,6 @@ class GlobalActionRegistry(id: Int) : AppletOptionRegistry(id) {
             )
         }
     }.restrictApiLevel(Build.VERSION_CODES.P)
-        .premiumOnly()
 
     @AppletOrdinal(0x0007)
     val setRotation = appletOption(R.string.rotate_screen) {

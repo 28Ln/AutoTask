@@ -17,9 +17,7 @@ import top.xjunz.tasker.engine.task.EventDispatcher
 import top.xjunz.tasker.engine.task.TaskManager
 import top.xjunz.tasker.engine.task.TaskScheduler
 import top.xjunz.tasker.engine.task.XTask
-import top.xjunz.tasker.service.isPremium
 import kotlin.coroutines.CoroutineContext
-import kotlin.system.exitProcess
 
 /**
  * @author xjunz 2022/08/05
@@ -28,7 +26,7 @@ class ResidentTaskScheduler(private val taskManager: TaskManager<*, *>) : EventD
     TaskScheduler<Array<Event>>() {
 
     companion object {
-        const val MAX_ENABLED_RESIDENT_TASKS_FOR_NON_PREMIUM_USER = 3
+        const val MAX_ENABLED_RESIDENT_TASKS = Int.MAX_VALUE
     }
 
     override val taskType: Int = XTask.TYPE_RESIDENT
@@ -69,11 +67,7 @@ class ResidentTaskScheduler(private val taskManager: TaskManager<*, *>) : EventD
     }
 
     private fun getResidentTasks(): List<XTask> {
-        val tasks = taskManager.getEnabledResidentTasks()
-        if (!isPremium && tasks.size > MAX_ENABLED_RESIDENT_TASKS_FOR_NON_PREMIUM_USER) {
-            exitProcess(-1)
-        }
-        return tasks
+        return taskManager.getEnabledResidentTasks()
     }
 
     override fun onEvents(events: Array<Event>) {

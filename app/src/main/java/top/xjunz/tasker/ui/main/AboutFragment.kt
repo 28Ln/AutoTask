@@ -43,11 +43,9 @@ import top.xjunz.tasker.ktx.show
 import top.xjunz.tasker.ktx.str
 import top.xjunz.tasker.ktx.text
 import top.xjunz.tasker.ktx.toast
-import top.xjunz.tasker.premium.PremiumMixin
 import top.xjunz.tasker.service.currentService
 import top.xjunz.tasker.service.floatingInspector
 import top.xjunz.tasker.service.isFloatingInspectorShown
-import top.xjunz.tasker.service.isPremium
 import top.xjunz.tasker.service.serviceController
 import top.xjunz.tasker.task.storage.TaskStorage
 import top.xjunz.tasker.task.storage.TaskStorage.X_TASK_FILE_ARCHIVE_SUFFIX
@@ -56,8 +54,6 @@ import top.xjunz.tasker.task.storage.TaskStorage.getFileName
 import top.xjunz.tasker.ui.base.BaseFragment
 import top.xjunz.tasker.ui.base.inlineAdapter
 import top.xjunz.tasker.ui.main.MainViewModel.Companion.peekMainViewModel
-import top.xjunz.tasker.ui.purchase.PurchaseDialog
-import top.xjunz.tasker.ui.purchase.PurchaseDialog.Companion.showPurchaseDialog
 import top.xjunz.tasker.util.ClickListenerUtil.setNoDoubleClickListener
 import top.xjunz.tasker.util.Feedbacks
 import top.xjunz.tasker.util.formatCurrentTime
@@ -150,19 +146,6 @@ class AboutFragment : BaseFragment<FragmentAboutBinding>(), ScrollTarget,
         observe(mvm.paddingBottom) {
             binding.rvOption.updatePadding(bottom = it)
         }
-        observe(PremiumMixin.premiumStatusLiveData) {
-            adapter.notifyItemChanged(
-                MainOption.ALL_OPTIONS.indexOf(MainOption.PremiumStatus), true
-            )
-            adapter.notifyItemChanged(
-                MainOption.ALL_OPTIONS.indexOf(MainOption.AutoStart), true
-            )
-        }
-        observe(app.updateInfo) {
-            adapter.notifyItemChanged(
-                MainOption.ALL_OPTIONS.indexOf(MainOption.VersionInfo), true
-            )
-        }
         observeError(viewModel.onSaveToStorageError)
     }
 
@@ -221,15 +204,10 @@ class AboutFragment : BaseFragment<FragmentAboutBinding>(), ScrollTarget,
                 popupMenu.show()
             }
 
-            MainOption.PremiumStatus -> PurchaseDialog().show(childFragmentManager)
             MainOption.VersionInfo -> VersionInfoDialog().show(childFragmentManager)
             MainOption.AutoStart -> {
-                if (!isPremium) {
-                    showPurchaseDialog(R.string.tip_auto_start_need_premium)
-                } else {
-                    AutoStartUtil.toggleAutoStart(!AutoStartUtil.isAutoStartEnabled)
-                    updateOption()
-                }
+                AutoStartUtil.toggleAutoStart(!AutoStartUtil.isAutoStartEnabled)
+                updateOption()
             }
 
             MainOption.WakeLock -> {

@@ -11,15 +11,10 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import io.ktor.client.statement.bodyAsText
-import io.ktor.http.HttpStatusCode
 import kotlinx.coroutines.launch
-import kotlinx.serialization.json.Json
 import top.xjunz.shared.ktx.casted
 import top.xjunz.tasker.Preferences
 import top.xjunz.tasker.R
-import top.xjunz.tasker.api.Client
-import top.xjunz.tasker.api.UpdateInfo
 import top.xjunz.tasker.app
 import top.xjunz.tasker.ktx.format
 import top.xjunz.tasker.ktx.isTrue
@@ -51,8 +46,6 @@ class MainViewModel : ViewModel(), ServiceController.ServiceStateListener {
 
     private val onDialogDismissed = MutableLiveData<DialogStackManager.StackEntry>()
 
-    private val client = Client()
-
     val taskNumbers = Array<MutableLiveData<Int>>(3) { MutableLiveData() }
 
     val appbarHeight = MutableLiveData<Int>()
@@ -72,12 +65,6 @@ class MainViewModel : ViewModel(), ServiceController.ServiceStateListener {
     val serviceBindingError = MutableLiveData<Any?>()
 
     val operatingMode = MutableLiveData(OperatingMode.CURRENT)
-
-    val checkingForUpdates = MutableLiveData<Boolean>()
-
-    val checkingForUpdatesError = MutableLiveData<String>()
-
-    var showUpdateDialog = true
 
     val requestShareFile = MutableLiveData<File>()
 
@@ -138,32 +125,6 @@ class MainViewModel : ViewModel(), ServiceController.ServiceStateListener {
         }
     }
 
-    fun checkForUpdates() {
-        viewModelScope.launch {
-            checkingForUpdates.setValueIfObserved(true)
-            runCatching {
-                client.checkForUpdates()
-            }.onSuccess { response ->
-                if (response.status == HttpStatusCode.OK) {
-                    runCatching {
-                        Json.decodeFromString<UpdateInfo>(response.bodyAsText())
-                    }.onFailure {
-                        checkingForUpdatesError.setValueIfObserved(it.message)
-                    }.onSuccess {
-                        app.updateInfo.value = it
-                    }
-                } else {
-                    checkingForUpdatesError.setValueIfObserved(
-                        R.string.format_request_failed.format(response.status)
-                    )
-                }
-            }.onFailure {
-                checkingForUpdatesError.value = R.string.format_request_failed.format(it.message)
-            }
-            checkingForUpdates.setValueIfObserved(false)
-        }
-    }
-
     override fun onStartBinding() {
         isServiceBinding.postValue(true)
     }
@@ -209,6 +170,5 @@ class MainViewModel : ViewModel(), ServiceController.ServiceStateListener {
 
     override fun onCleared() {
         super.onCleared()
-        client.close()
     }
 }

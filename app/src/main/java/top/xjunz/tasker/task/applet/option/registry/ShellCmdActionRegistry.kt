@@ -19,12 +19,10 @@ class ShellCmdActionRegistry(id: Int) : AppletOptionRegistry(id) {
         ShellCmdAction(false)
     }.withValueArgument<String>(R.string.shell_cmd)
         .shizukuOnly()
-        .premiumOnly()
 
     @AppletOrdinal(0x0002)
     val executeShFile = appletOption(R.string.execute_sh_file) {
         ShellCmdAction(true)
     }.withValueArgument<String>(R.string.file_path, VariantArgType.TEXT_FILE_PATH)
         .shizukuOnly()
-        .premiumOnly()
 }

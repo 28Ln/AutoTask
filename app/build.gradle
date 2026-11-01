@@ -73,11 +73,6 @@ dependencies {
     implementation project(':tasker-engine')
     implementation project(':coroutine-ui-automator')
     implementation project(':shared-library')
-    implementation project(':ssl')
-
-    def appCenterSdkVersion = '5.0.2'
-    implementation "com.microsoft.appcenter:appcenter-analytics:${appCenterSdkVersion}"
-    implementation "com.microsoft.appcenter:appcenter-crashes:${appCenterSdkVersion}"
 
     // shizuku
     implementation "dev.rikka.shizuku:api:$shizuku_version"

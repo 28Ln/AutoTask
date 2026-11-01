@@ -27,7 +27,6 @@ import top.xjunz.tasker.engine.task.XTask
 import top.xjunz.tasker.isAppProcess
 import top.xjunz.tasker.isPrivilegedProcess
 import top.xjunz.tasker.ktx.isAlive
-import top.xjunz.tasker.premium.PremiumMixin
 import top.xjunz.tasker.task.applet.option.AppletOptionFactory
 import top.xjunz.tasker.task.event.A11yEventDispatcher
 import top.xjunz.tasker.task.event.MetaEventDispatcher
@@ -152,14 +151,6 @@ class ShizukuAutomatorService : IRemoteAutomatorService.Stub, AutomatorService {
         } else {
             residentTaskScheduler.isSuppressed = suppress
         }
-    }
-
-    override fun setPremiumContextStoragePath(path: String) {
-        PremiumMixin.premiumContextStoragePath = path
-    }
-
-    override fun loadPremiumContext() {
-        PremiumMixin.loadPremiumFromFileSafely()
     }
 
     @Privileged

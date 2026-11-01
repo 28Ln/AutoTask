@@ -1,0 +1,270 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. See https://docs.gradle.org/8.0/userguide/gradle_daemon.html#sec:disabling_the_daemon.
+Daemon will be stopped at the end of the build 
+
+> Configure project :app
+WARNING: The option setting 'android.experimental.legacyTransform.forceNonIncremental=true' is experimental.
+The current default is 'false'.
+
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :hidden-apis:preBuild UP-TO-DATE
+> Task :hidden-apis:preDebugBuild UP-TO-DATE
+> Task :hidden-apis:compileDebugAidl UP-TO-DATE
+> Task :tasker-engine:preBuild UP-TO-DATE
+> Task :tasker-engine:preDebugBuild UP-TO-DATE
+> Task :tasker-engine:compileDebugAidl UP-TO-DATE
+> Task :app:dataBindingMergeDependencyArtifactsDebug UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :coroutine-ui-automator:preBuild UP-TO-DATE
+> Task :coroutine-ui-automator:preDebugBuild UP-TO-DATE
+> Task :coroutine-ui-automator:generateDebugResValues UP-TO-DATE
+> Task :coroutine-ui-automator:generateDebugResources UP-TO-DATE
+> Task :coroutine-ui-automator:packageDebugResources UP-TO-DATE
+> Task :shared-library:preBuild UP-TO-DATE
+> Task :shared-library:preDebugBuild UP-TO-DATE
+> Task :shared-library:generateDebugResValues UP-TO-DATE
+> Task :shared-library:generateDebugResources UP-TO-DATE
+> Task :shared-library:packageDebugResources UP-TO-DATE
+> Task :tasker-engine:generateDebugResValues UP-TO-DATE
+> Task :tasker-engine:generateDebugResources UP-TO-DATE
+> Task :tasker-engine:packageDebugResources UP-TO-DATE
+> Task :ui-automator:preBuild UP-TO-DATE
+> Task :ui-automator:preDebugBuild UP-TO-DATE
+> Task :ui-automator:generateDebugResValues UP-TO-DATE
+> Task :ui-automator:generateDebugResources UP-TO-DATE
+> Task :ui-automator:packageDebugResources UP-TO-DATE
+> Task :app:compileDebugAidl
+
+> Task :app:mergeDebugResources
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:549:4: Multiple substitutions specified in non-positional format of string resource string/format_coordinate. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:203:4: Multiple substitutions specified in non-positional format of string resource string/format_copy_file. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:494:4: Multiple substitutions specified in non-positional format of string resource string/format_drag. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:93:4: Multiple substitutions specified in non-positional format of string resource string/format_duration. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:164:4: Multiple substitutions specified in non-positional format of string resource string/format_error_min_max_not_in_scope. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:409:4: Multiple substitutions specified in non-positional format of string resource string/format_gesture_desc. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:576:4: Multiple substitutions specified in non-positional format of string resource string/format_import_tasks_failed. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:220:4: Multiple substitutions specified in non-positional format of string resource string/format_move_file. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:224:4: Multiple substitutions specified in non-positional format of string resource string/format_perform_input_text. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:121:4: Multiple substitutions specified in non-positional format of string resource string/format_pkg_collection_desc. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:188:4: Multiple substitutions specified in non-positional format of string resource string/format_range. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:317:4: Multiple substitutions specified in non-positional format of string resource string/format_scoped_distance_name. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:560:4: Multiple substitutions specified in non-positional format of string resource string/format_scroll_args. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:502:4: Multiple substitutions specified in non-positional format of string resource string/format_simple_vibration_pattern. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:391:4: Multiple substitutions specified in non-positional format of string resource string/format_snapshot_filename. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:309:4: Multiple substitutions specified in non-positional format of string resource string/format_swipe_args. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:448:4: Multiple substitutions specified in non-positional format of string resource string/format_task_archive_name. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:348:4: Multiple substitutions specified in non-positional format of string resource string/format_task_snapshot_info_1. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:388:4: Multiple substitutions specified in non-positional format of string resource string/format_task_snapshots. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:418:4: Multiple substitutions specified in non-positional format of string resource string/format_wait_for_idle_desc. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\options.xml:86:4: Multiple substitutions specified in non-positional format of string resource string/is_certain_app. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\options.xml:87:4: Multiple substitutions specified in non-positional format of string resource string/not_is_certain_app. Did you mean to add the formatted="false" attribute?
+
+> Task :app:packageDebugResources
+> Task :coroutine-ui-automator:parseDebugLocalResources UP-TO-DATE
+> Task :coroutine-ui-automator:processDebugManifest UP-TO-DATE
+> Task :coroutine-ui-automator:generateDebugRFile UP-TO-DATE
+> Task :shared-library:parseDebugLocalResources UP-TO-DATE
+> Task :shared-library:processDebugManifest UP-TO-DATE
+> Task :shared-library:generateDebugRFile UP-TO-DATE
+> Task :tasker-engine:parseDebugLocalResources UP-TO-DATE
+> Task :tasker-engine:processDebugManifest UP-TO-DATE
+> Task :tasker-engine:generateDebugRFile UP-TO-DATE
+> Task :ui-automator:parseDebugLocalResources UP-TO-DATE
+> Task :ui-automator:processDebugManifest UP-TO-DATE
+> Task :ui-automator:generateDebugRFile UP-TO-DATE
+> Task :app:dataBindingTriggerDebug UP-TO-DATE
+> Task :app:generateDebugBuildConfig UP-TO-DATE
+> Task :coroutine-ui-automator:writeDebugAarMetadata UP-TO-DATE
+> Task :shared-library:writeDebugAarMetadata UP-TO-DATE
+> Task :tasker-engine:writeDebugAarMetadata UP-TO-DATE
+> Task :ui-automator:writeDebugAarMetadata UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :coroutine-ui-automator:extractDeepLinksDebug UP-TO-DATE
+> Task :shared-library:extractDeepLinksDebug UP-TO-DATE
+> Task :tasker-engine:extractDeepLinksDebug UP-TO-DATE
+> Task :ui-automator:extractDeepLinksDebug UP-TO-DATE
+> Task :app:checkDebugAarMetadata
+> Task :app:parseDebugLocalResources
+> Task :app:processDebugMainManifest
+> Task :app:dataBindingGenBaseClassesDebug
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :coroutine-ui-automator:compileDebugLibraryResources UP-TO-DATE
+> Task :shared-library:compileDebugLibraryResources UP-TO-DATE
+> Task :tasker-engine:compileDebugLibraryResources UP-TO-DATE
+> Task :ui-automator:compileDebugLibraryResources UP-TO-DATE
+> Task :coroutine-ui-automator:generateDebugBuildConfig UP-TO-DATE
+> Task :shared-library:generateDebugBuildConfig UP-TO-DATE
+> Task :shared-library:compileDebugKotlin UP-TO-DATE
+> Task :shared-library:javaPreCompileDebug UP-TO-DATE
+> Task :shared-library:compileDebugJavaWithJavac UP-TO-DATE
+> Task :shared-library:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :ui-automator:generateDebugBuildConfig UP-TO-DATE
+> Task :ui-automator:compileDebugKotlin NO-SOURCE
+> Task :ui-automator:javaPreCompileDebug UP-TO-DATE
+> Task :ui-automator:compileDebugJavaWithJavac UP-TO-DATE
+> Task :ui-automator:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :coroutine-ui-automator:compileDebugKotlin UP-TO-DATE
+> Task :coroutine-ui-automator:javaPreCompileDebug UP-TO-DATE
+> Task :coroutine-ui-automator:compileDebugJavaWithJavac UP-TO-DATE
+> Task :coroutine-ui-automator:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :hidden-apis:generateDebugBuildConfig UP-TO-DATE
+> Task :hidden-apis:generateDebugResValues UP-TO-DATE
+> Task :hidden-apis:generateDebugResources UP-TO-DATE
+> Task :hidden-apis:packageDebugResources UP-TO-DATE
+> Task :hidden-apis:parseDebugLocalResources UP-TO-DATE
+> Task :hidden-apis:processDebugManifest UP-TO-DATE
+> Task :hidden-apis:generateDebugRFile UP-TO-DATE
+> Task :hidden-apis:javaPreCompileDebug UP-TO-DATE
+> Task :hidden-apis:compileDebugJavaWithJavac UP-TO-DATE
+> Task :hidden-apis:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :tasker-engine:generateDebugBuildConfig UP-TO-DATE
+> Task :tasker-engine:compileDebugKotlin UP-TO-DATE
+> Task :tasker-engine:javaPreCompileDebug UP-TO-DATE
+> Task :tasker-engine:compileDebugJavaWithJavac UP-TO-DATE
+> Task :tasker-engine:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:mergeDebugShaders UP-TO-DATE
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :coroutine-ui-automator:mergeDebugShaders UP-TO-DATE
+> Task :coroutine-ui-automator:compileDebugShaders NO-SOURCE
+> Task :coroutine-ui-automator:generateDebugAssets UP-TO-DATE
+> Task :coroutine-ui-automator:packageDebugAssets UP-TO-DATE
+> Task :shared-library:mergeDebugShaders UP-TO-DATE
+> Task :shared-library:compileDebugShaders NO-SOURCE
+> Task :shared-library:generateDebugAssets UP-TO-DATE
+> Task :shared-library:packageDebugAssets UP-TO-DATE
+> Task :tasker-engine:mergeDebugShaders UP-TO-DATE
+> Task :tasker-engine:compileDebugShaders NO-SOURCE
+> Task :tasker-engine:generateDebugAssets UP-TO-DATE
+> Task :tasker-engine:packageDebugAssets UP-TO-DATE
+> Task :ui-automator:mergeDebugShaders UP-TO-DATE
+> Task :ui-automator:compileDebugShaders NO-SOURCE
+> Task :ui-automator:generateDebugAssets UP-TO-DATE
+> Task :ui-automator:packageDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets UP-TO-DATE
+> Task :app:compressDebugAssets UP-TO-DATE
+> Task :tasker-engine:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :shared-library:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :ui-automator:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :coroutine-ui-automator:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :app:desugarDebugFileDependencies UP-TO-DATE
+> Task :coroutine-ui-automator:processDebugJavaRes UP-TO-DATE
+> Task :shared-library:processDebugJavaRes UP-TO-DATE
+> Task :tasker-engine:processDebugJavaRes UP-TO-DATE
+> Task :ui-automator:processDebugJavaRes NO-SOURCE
+> Task :app:mergeDebugJniLibFolders UP-TO-DATE
+> Task :coroutine-ui-automator:mergeDebugJniLibFolders UP-TO-DATE
+> Task :coroutine-ui-automator:mergeDebugNativeLibs NO-SOURCE
+> Task :coroutine-ui-automator:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :shared-library:mergeDebugJniLibFolders UP-TO-DATE
+> Task :shared-library:mergeDebugNativeLibs NO-SOURCE
+> Task :shared-library:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :tasker-engine:mergeDebugJniLibFolders UP-TO-DATE
+> Task :tasker-engine:mergeDebugNativeLibs NO-SOURCE
+> Task :tasker-engine:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :ui-automator:mergeDebugJniLibFolders UP-TO-DATE
+> Task :ui-automator:mergeDebugNativeLibs NO-SOURCE
+> Task :ui-automator:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :app:checkDebugDuplicateClasses
+> Task :app:mergeDebugNativeLibs
+> Task :app:stripDebugDebugSymbols
+> Task :app:validateSigningDebug UP-TO-DATE
+> Task :app:writeDebugAppMetadata UP-TO-DATE
+> Task :app:writeDebugSigningConfigVersions UP-TO-DATE
+> Task :coroutine-ui-automator:stripDebugDebugSymbols NO-SOURCE
+> Task :coroutine-ui-automator:copyDebugJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :coroutine-ui-automator:extractDebugAnnotations UP-TO-DATE
+> Task :coroutine-ui-automator:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :coroutine-ui-automator:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :coroutine-ui-automator:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :coroutine-ui-automator:prepareDebugArtProfile UP-TO-DATE
+> Task :coroutine-ui-automator:prepareLintJarForPublish UP-TO-DATE
+> Task :coroutine-ui-automator:mergeDebugJavaResource UP-TO-DATE
+> Task :coroutine-ui-automator:syncDebugLibJars UP-TO-DATE
+> Task :coroutine-ui-automator:bundleDebugAar UP-TO-DATE
+> Task :coroutine-ui-automator:assembleDebug UP-TO-DATE
+> Task :hidden-apis:mergeDebugJniLibFolders UP-TO-DATE
+> Task :hidden-apis:mergeDebugNativeLibs NO-SOURCE
+> Task :hidden-apis:stripDebugDebugSymbols NO-SOURCE
+> Task :hidden-apis:copyDebugJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :hidden-apis:extractDebugAnnotations UP-TO-DATE
+> Task :hidden-apis:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :hidden-apis:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :hidden-apis:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :hidden-apis:mergeDebugShaders UP-TO-DATE
+> Task :hidden-apis:compileDebugShaders NO-SOURCE
+> Task :hidden-apis:generateDebugAssets UP-TO-DATE
+> Task :hidden-apis:packageDebugAssets UP-TO-DATE
+> Task :hidden-apis:prepareDebugArtProfile UP-TO-DATE
+> Task :hidden-apis:prepareLintJarForPublish UP-TO-DATE
+> Task :hidden-apis:processDebugJavaRes UP-TO-DATE
+> Task :hidden-apis:mergeDebugJavaResource UP-TO-DATE
+> Task :hidden-apis:syncDebugLibJars UP-TO-DATE
+> Task :hidden-apis:writeDebugAarMetadata UP-TO-DATE
+> Task :hidden-apis:bundleDebugAar UP-TO-DATE
+> Task :hidden-apis:assembleDebug UP-TO-DATE
+> Task :shared-library:stripDebugDebugSymbols NO-SOURCE
+> Task :shared-library:copyDebugJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :shared-library:extractDebugAnnotations UP-TO-DATE
+> Task :shared-library:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :shared-library:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :shared-library:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :shared-library:prepareDebugArtProfile UP-TO-DATE
+> Task :shared-library:prepareLintJarForPublish UP-TO-DATE
+> Task :shared-library:mergeDebugJavaResource UP-TO-DATE
+> Task :shared-library:syncDebugLibJars UP-TO-DATE
+> Task :shared-library:bundleDebugAar UP-TO-DATE
+> Task :shared-library:assembleDebug UP-TO-DATE
+> Task :tasker-engine:stripDebugDebugSymbols NO-SOURCE
+> Task :tasker-engine:copyDebugJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :tasker-engine:extractDebugAnnotations UP-TO-DATE
+> Task :tasker-engine:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :tasker-engine:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :tasker-engine:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :tasker-engine:prepareDebugArtProfile UP-TO-DATE
+> Task :tasker-engine:prepareLintJarForPublish UP-TO-DATE
+> Task :tasker-engine:mergeDebugJavaResource UP-TO-DATE
+> Task :tasker-engine:syncDebugLibJars UP-TO-DATE
+> Task :tasker-engine:bundleDebugAar UP-TO-DATE
+> Task :tasker-engine:assembleDebug UP-TO-DATE
+> Task :ui-automator:stripDebugDebugSymbols NO-SOURCE
+> Task :ui-automator:copyDebugJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :ui-automator:extractDebugAnnotations UP-TO-DATE
+> Task :ui-automator:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :ui-automator:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :ui-automator:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :ui-automator:prepareDebugArtProfile UP-TO-DATE
+> Task :ui-automator:prepareLintJarForPublish UP-TO-DATE
+> Task :ui-automator:mergeDebugJavaResource UP-TO-DATE
+> Task :ui-automator:syncDebugLibJars UP-TO-DATE
+> Task :ui-automator:bundleDebugAar UP-TO-DATE
+> Task :ui-automator:assembleDebug UP-TO-DATE
+> Task :app:processDebugResources FAILED
+> Task :app:mergeLibDexDebug
+> Task :app:mergeExtDexDebug
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:processDebugResources'.
+> A failure occurred while executing com.android.build.gradle.internal.res.LinkApplicationAndroidResourcesTask$TaskAction
+   > Android resource linking failed
+     top.xjunz.tasker.app-mergeDebugResources-41:/layout/item_main_option.xml:78: error: resource string/activate_premium (aka top.xjunz.tasker:string/activate_premium) not found.
+     error: failed linking file resources.
+
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+
+* Get more help at https://help.gradle.org
+
+BUILD FAILED in 39s
+171 actionable tasks: 14 executed, 157 up-to-date

@@ -36,19 +36,15 @@ import top.xjunz.tasker.engine.applet.util.hierarchy
 import top.xjunz.tasker.engine.dto.XTaskDTO
 import top.xjunz.tasker.engine.task.XTask
 import top.xjunz.tasker.ktx.*
-import top.xjunz.tasker.premium.PremiumMixin
 import top.xjunz.tasker.service.floatingInspector
-import top.xjunz.tasker.service.isPremium
 import top.xjunz.tasker.service.serviceController
 import top.xjunz.tasker.task.applet.option.AppletOptionFactory
 import top.xjunz.tasker.task.inspector.InspectorMode
 import top.xjunz.tasker.task.runtime.LocalTaskManager
 import top.xjunz.tasker.task.runtime.LocalTaskManager.isEnabled
-import top.xjunz.tasker.task.runtime.ResidentTaskScheduler
 import top.xjunz.tasker.task.storage.TaskStorage
 import top.xjunz.tasker.ui.base.DialogStackMixin
 import top.xjunz.tasker.ui.outer.GlobalCrashHandler
-import top.xjunz.tasker.ui.purchase.PurchaseDialog.Companion.showPurchaseDialog
 import top.xjunz.tasker.ui.service.ServiceStarterDialog
 import top.xjunz.tasker.ui.task.editor.FlowEditorDialog
 import top.xjunz.tasker.ui.task.inspector.FloatingInspectorDialog
@@ -139,7 +135,6 @@ class MainActivity : AppCompatActivity(), DialogStackManager.Callback {
         if (!Preferences.privacyPolicyAcknowledged) {
             PrivacyPolicyDialog().show(supportFragmentManager)
         }
-        mainViewModel.checkForUpdates()
         if (intent.action == Intent.ACTION_VIEW && intent.scheme == "content") {
             mainViewModel.requestImportTask.value = intent
         }
@@ -189,27 +184,15 @@ class MainActivity : AppCompatActivity(), DialogStackManager.Callback {
                     val title = if (task.isEnabled) R.string.prompt_disable_task.text
                     else R.string.prompt_enable_task.text
                     makeSimplePromptDialog(msg = title) {
-                        if (!task.isEnabled && !isPremium && LocalTaskManager.getEnabledResidentTasks().size ==
-                            ResidentTaskScheduler.MAX_ENABLED_RESIDENT_TASKS_FOR_NON_PREMIUM_USER
-                        ) {
-                            showPurchaseDialog(R.string.tip_purchase_premium_max_resident_tasks)
-                        } else {
-                            viewModel.toggleTask(task)
-                        }
+                        viewModel.toggleTask(task)
                     }.setNeutralButton(
                         if (task.isEnabled) R.string.disable_all_tasks else R.string.enable_all_tasks
                     ) { _, _ ->
                         val tasks = TaskStorage.getAllTasks().filter {
                             it.isResident && it.isEnabled == task.isEnabled
                         }.toList()
-                        if (!task.isEnabled && !isPremium && tasks.size + LocalTaskManager.getEnabledResidentTasks().size >
-                            ResidentTaskScheduler.MAX_ENABLED_RESIDENT_TASKS_FOR_NON_PREMIUM_USER
-                        ) {
-                            showPurchaseDialog(R.string.tip_purchase_premium_max_resident_tasks)
-                        } else {
-                            tasks.forEach {
-                                viewModel.toggleTask(it)
-                            }
+                        tasks.forEach {
+                            viewModel.toggleTask(it)
                         }
                     }.show().also {
                         it.getButton(DialogInterface.BUTTON_NEUTRAL)
@@ -287,28 +270,6 @@ class MainActivity : AppCompatActivity(), DialogStackManager.Callback {
         ) {
             mainViewModel.toggleService()
         }
-        observe(PremiumMixin.premiumStatusLiveData) {
-            if (it && !upForGrabs) {
-                binding.tvTitle.setDrawableEnd(R.drawable.ic_verified_24px)
-            } else {
-                binding.tvTitle.setDrawableEnd(null)
-            }
-        }
-        observe(app.updateInfo) {
-            if (it.hasUpdates() && mainViewModel.showUpdateDialog) {
-                MaterialAlertDialogBuilder(this).setTitle(R.string.has_updates)
-                    .setMessage(it.formatToString())
-                    .setOnDismissListener {
-                        mainViewModel.showUpdateDialog = false
-                    }
-                    .setOnCancelListener {
-                        mainViewModel.showUpdateDialog = false
-                    }
-                    .setPositiveButton(R.string.download) { _, _ ->
-                        viewUrlSafely("https://spark.appc02.com/tasker")
-                    }.setNegativeButton(android.R.string.cancel, null).show()
-            }
-        }
         observeTransient(mainViewModel.requestShareFile) {
             currentOperatingFile = it
             fileShareLauncher.launch(
@@ -339,7 +300,6 @@ class MainActivity : AppCompatActivity(), DialogStackManager.Callback {
             Preferences.showToggleRelationTip = true
             Preferences.showSwipeToRemoveTip = true
             Preferences.showLongClickToSelectTip = true
-            PremiumMixin.clearPremium()
         }
         if (BuildConfig.DEBUG) {
             binding.tvTitle.setOnLongClickListener {

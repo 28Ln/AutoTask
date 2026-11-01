@@ -10,9 +10,4 @@
 -obfuscate-strings class top.xjunz.tasker.service.A11yAutomatorService {
     *;
 }
--obfuscate-strings class top.xjunz.tasker.premium.PremiumMixin {
-    *;
-}
--obfuscate-strings class top.xjunz.tasker.api.Client {
-    *;
-}
+

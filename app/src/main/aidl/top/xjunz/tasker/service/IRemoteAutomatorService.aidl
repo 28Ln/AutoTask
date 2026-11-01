@@ -29,10 +29,6 @@ interface IRemoteAutomatorService {
 
     void stopOneshotTask(long id) = 12;
 
-    void setPremiumContextStoragePath(in String path) = 13;
-
-    void loadPremiumContext() = 14;
-
     void acquireWakeLock() = 15;
 
     void releaseWakeLock() = 16;

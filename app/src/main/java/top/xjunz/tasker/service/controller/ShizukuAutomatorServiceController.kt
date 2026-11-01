@@ -18,7 +18,6 @@ import top.xjunz.tasker.BuildConfig
 import top.xjunz.tasker.Preferences
 import top.xjunz.tasker.engine.dto.toDTO
 import top.xjunz.tasker.ktx.whenAlive
-import top.xjunz.tasker.premium.PremiumMixin
 import top.xjunz.tasker.service.IRemoteAutomatorService
 import top.xjunz.tasker.service.ShizukuAutomatorService
 import top.xjunz.tasker.task.runtime.LocalTaskManager
@@ -56,8 +55,6 @@ object ShizukuAutomatorServiceController : ShizukuServiceController<ShizukuAutom
                         remote.destroy()
                     } else {
                         try {
-                            remote.setPremiumContextStoragePath(PremiumMixin.premiumContextStoragePath)
-                            remote.loadPremiumContext()
                             if (Build.VERSION.SDK_INT >= 31) {
                                 val field =
                                     Typeface::class.java.getDeclaredField("sSystemFontMapSharedMemory")

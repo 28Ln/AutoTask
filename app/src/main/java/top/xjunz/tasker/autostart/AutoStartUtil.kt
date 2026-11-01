@@ -15,7 +15,6 @@ import top.xjunz.tasker.BuildConfig
 import top.xjunz.tasker.R
 import top.xjunz.tasker.app
 import top.xjunz.tasker.ktx.toast
-import top.xjunz.tasker.service.isPremium
 import top.xjunz.tasker.util.ShizukuUtil
 
 /**
@@ -46,7 +45,7 @@ object AutoStartUtil {
     }.isSuccess
 
     val isAutoStartEnabled
-        get() = isPremium && isComponentEnabled(
+        get() = isComponentEnabled(
             myAutoStartComponentName, false
         ) && isShizukuAutoStartEnabled
 

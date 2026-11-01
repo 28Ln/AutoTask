@@ -15,7 +15,6 @@ import top.xjunz.tasker.engine.applet.action.doubleArgsAction
 import top.xjunz.tasker.engine.applet.action.simpleSingleArgAction
 import top.xjunz.tasker.engine.applet.action.simpleSingleNonNullArgAction
 import top.xjunz.tasker.isPrivilegedProcess
-import top.xjunz.tasker.service.ensurePremium
 import top.xjunz.tasker.task.applet.anno.AppletOrdinal
 import top.xjunz.tasker.task.applet.flow.ref.ComponentInfoWrapper
 import top.xjunz.tasker.task.applet.value.VariantArgType
@@ -65,17 +64,15 @@ class ApplicationActionRegistry(id: Int) : AppletOptionRegistry(id) {
     @AppletOrdinal(0x0002)
     val launchActivity = appletOption(R.string.launch_activity) {
         simpleSingleNonNullArgAction<String> {
-            ensurePremium()
             ActivityManagerBridge.startComponent(it)
             true
         }
     }.withValueArgument<String>(R.string.activity, VariantArgType.TEXT_ACTIVITY)
         .withSingleValueDescriber<String> {
-            ensurePremium()
             val comp = ComponentName.unflattenFromString(it)!!
             PackageManagerBridge.loadLabelOfPackage(comp.packageName)
                 .toString() + "/" + it.substringAfterLast("/")
-        }.premiumOnly()
+        }
 
     @AppletOrdinal(0x0003)
     val viewUri = appletOption(R.string.view_uri) {

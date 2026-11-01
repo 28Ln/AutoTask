@@ -33,7 +33,6 @@ import top.xjunz.tasker.engine.applet.base.Applet
 import top.xjunz.tasker.engine.applet.base.ContainerFlow
 import top.xjunz.tasker.engine.applet.base.Flow
 import top.xjunz.tasker.ktx.*
-import top.xjunz.tasker.service.isPremium
 import top.xjunz.tasker.task.applet.option.AppletOption
 import top.xjunz.tasker.task.applet.option.AppletOptionFactory
 import top.xjunz.tasker.task.inspector.FloatingInspector
@@ -44,10 +43,8 @@ import top.xjunz.tasker.ui.common.PreferenceHelpDialog
 import top.xjunz.tasker.ui.main.ColorScheme
 import top.xjunz.tasker.ui.main.EventCenter.doOnEventReceived
 import top.xjunz.tasker.ui.main.EventCenter.doOnEventRoutedWithValue
-import top.xjunz.tasker.ui.purchase.PurchaseDialog.Companion.showPurchaseDialog
 import top.xjunz.tasker.ui.task.inspector.FloatingInspectorDialog
 import top.xjunz.tasker.ui.task.showcase.TaskCreatorDialog
-import top.xjunz.tasker.upForGrabs
 import top.xjunz.tasker.util.ClickListenerUtil.setNoDoubleClickListener
 
 /**
@@ -86,9 +83,7 @@ class AppletSelectorDialog : BaseDialogFragment<DialogAppletSelectorBinding>() {
             itemView.setNoDoubleClickListener {
                 val position = adapterPosition
                 val option = viewModel.options[position]
-                if (!isPremium && option.isPremiumOnly) {
-                    showPurchaseDialog(R.string.tip_premium_only_applet)
-                } else if (option.isValid) {
+                if (option.isValid) {
                     viewModel.requestAppendOption.value = option to position
                 }
             }
@@ -123,14 +118,6 @@ class AppletSelectorDialog : BaseDialogFragment<DialogAppletSelectorBinding>() {
                     binding.tvBadge.text = R.string.format_api_level.format(option.minApiLevel)
                 } else {
                     binding.tvBadge.text += " | " + R.string.format_api_level.format(option.minApiLevel)
-                }
-            }
-            if (option.isPremiumOnly && !upForGrabs) {
-                binding.tvBadge.isVisible = true
-                if (binding.tvBadge.text.isNullOrEmpty()) {
-                    binding.tvBadge.text = R.string.premium.str
-                } else {
-                    binding.tvBadge.text += " | " + R.string.premium.str
                 }
             }
             if (viewModel.animateItems) {
