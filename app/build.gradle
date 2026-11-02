@@ -26,8 +26,8 @@ android {
         applicationId "top.xjunz.tasker"
         minSdkVersion min_sdk_version
         targetSdkVersion target_sdk_version
-        versionCode 18
-        versionName "2.0.0-fusion"
+        versionCode 19
+        versionName "2.1.0-fusion"
         if (gradle.startParameter.taskNames.any { it.toLowerCase().contains("debug") }) {
             versionName += "-debug"
         }

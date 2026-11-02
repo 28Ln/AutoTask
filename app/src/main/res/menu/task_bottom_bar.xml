@@ -20,6 +20,16 @@
         android:title="@string/oneshot_task" />
 
     <item
+        android:id="@+id/item_llm_panel"
+        android:icon="@drawable/ic_baseline_auto_awesome_24"
+        android:title="@string/llm_panel" />
+
+    <item
+        android:id="@+id/item_trading_panel"
+        android:icon="@drawable/ic_baseline_show_chart_24"
+        android:title="@string/trading_panel" />
+
+    <item
         android:id="@+id/item_more"
         android:icon="@drawable/ic_tune_24px"
         android:title="@string/more" />

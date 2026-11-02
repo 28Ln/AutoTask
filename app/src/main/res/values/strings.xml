@@ -691,6 +691,29 @@
     <string name="llm_sensitive_write_title">敏感界面允许写操作（当前：%s）</string>
     <string name="toggle_on">允许</string>
     <string name="toggle_off">禁止</string>
+    <!-- fusion 新增：LLM / 交易面板页 -->
+    <string name="llm_panel">LLM 智能体</string>
+    <string name="format_llm_base_url">服务地址: %1$s</string>
+    <string name="format_llm_model">模型: %1$s</string>
+    <string name="format_llm_api_key">API Key: %1$s</string>
+    <string name="llm_key_not_set">未设置</string>
+    <string name="llm_allow_sensitive_write">敏感界面允许写操作</string>
+    <string name="llm_connectivity_test">连通性测试</string>
+    <string name="llm_test_send">发送测试请求</string>
+    <string name="llm_test_running">请求中…</string>
+    <string name="format_llm_test_ok">连接正常\n模型回显: %1$s</string>
+    <string name="format_llm_test_fail">连接失败: %1$s</string>
+    <string name="llm_usage_title">在任务中使用</string>
+    <string name="desc_llm_panel_usage">编辑任务时, 在「LLM 智能决策」分类下添加: 文本问答(llm_query)将文本发给模型并引用返回值; 看屏决策(llm_decide)截图交给模型自动执行动作序列。敏感界面(支付/登录等)默认拦截写操作。</string>
+    <string name="trading_panel">交易平台</string>
+    <string name="trading_tasks">交易任务</string>
+    <string name="trading_preset_tasks">预置交易任务</string>
+    <string name="desc_trading_presets">导入币安事件合约等预置自动化任务</string>
+    <string name="desc_group_panel_entry">查看分组统计、风控配置与最近信号</string>
+    <string name="signal_enable">启用信号中心</string>
+    <string name="signal_disable">停止信号中心</string>
+    <string name="format_signal_status_on">信号中心: 运行中 · 端口 %1$d</string>
+    <string name="format_signal_status_off">信号中心: 未启用</string>
 
     <!-- 平台信号（SignalHub，fusion 新增） -->
     <string name="signal_hub">平台信号中心</string>

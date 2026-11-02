@@ -50,6 +50,8 @@ import top.xjunz.tasker.ui.outer.GlobalCrashHandler
 import top.xjunz.tasker.ui.service.ServiceStarterDialog
 import top.xjunz.tasker.ui.task.editor.FlowEditorDialog
 import top.xjunz.tasker.ui.task.inspector.FloatingInspectorDialog
+import top.xjunz.tasker.ui.panels.LlmPanelFragment
+import top.xjunz.tasker.ui.panels.TradingPanelFragment
 import top.xjunz.tasker.ui.task.showcase.*
 import top.xjunz.tasker.util.ClickListenerUtil.setNoDoubleClickListener
 import top.xjunz.tasker.util.ClickListenerUtil.setOnDoubleClickListener
@@ -73,7 +75,7 @@ class MainActivity : AppCompatActivity(), DialogStackManager.Callback {
 
     private val viewModel by viewModels<TaskShowcaseViewModel>()
 
-    private val scrollTargets = arrayOfNulls<ScrollTarget>(4)
+    private val scrollTargets = arrayOfNulls<ScrollTarget>(6)
 
     private lateinit var fabBehaviour: HideBottomViewOnScrollBehavior<View>
 
@@ -81,20 +83,24 @@ class MainActivity : AppCompatActivity(), DialogStackManager.Callback {
         get() = intArrayOf(
             R.id.item_running_tasks,
             R.id.item_resident_tasks,
-            R.id.item_oneshot_tasks
+            R.id.item_oneshot_tasks,
+            R.id.item_llm_panel,
+            R.id.item_trading_panel
         )
 
     private val viewPagerAdapter by lazy {
         object : FragmentStateAdapter(this) {
 
-            override fun getItemCount(): Int = 4
+            override fun getItemCount(): Int = 6
 
             override fun createFragment(position: Int): Fragment {
                 val f = when (position) {
                     0 -> EnabledTaskFragment()
                     1 -> ResidentTaskFragment()
                     2 -> OneshotTaskFragment()
-                    3 -> AboutFragment()
+                    3 -> LlmPanelFragment()
+                    4 -> TradingPanelFragment()
+                    5 -> AboutFragment()
                     else -> illegalArgument()
                 }
                 scrollTargets[position] = f
@@ -356,7 +362,9 @@ class MainActivity : AppCompatActivity(), DialogStackManager.Callback {
                 fabBehaviour.slideUp(binding.fabAction, true)
                 binding.appBar.setLiftOnScrollTargetView(scrollTargets[position]?.getScrollTarget())
                 for (i in 0..bottomItemIds.lastIndex) {
-                    binding.bottomBar.getOrCreateBadge(bottomItemIds[i]).isVisible = i == position
+                    // The trailing "more" page has no badge; hide all badges on it.
+                    binding.bottomBar.getOrCreateBadge(bottomItemIds[i])
+                        .isVisible = i == position && position < bottomItemIds.lastIndex
                 }
             }
         })
