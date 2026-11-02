@@ -693,6 +693,7 @@
     <string name="toggle_off">禁止</string>
     <!-- fusion 新增：LLM / 交易面板页 -->
     <string name="llm_panel">LLM 智能体</string>
+    <string name="hub_panel">智能中心</string>
     <string name="format_llm_base_url">服务地址: %1$s</string>
     <string name="format_llm_model">模型: %1$s</string>
     <string name="format_llm_api_key">API Key: %1$s</string>
