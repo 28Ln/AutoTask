@@ -70,7 +70,11 @@ class ControlActionRegistry(id: Int) : AppletOptionRegistry(id) {
         .withResult<Int>(R.string.repeated_count)
         .withResult<String>(R.string.repeated_count)
         .withSingleValueAppletDescriber<Int> { applet, t ->
-            R.string.format_repeat.formatSpans(t.toString().foreColored().clickToEdit(applet))
+            R.string.format_repeat.formatSpans(
+                // 0 或 -1 表示无限循环
+                (if (t != null && t <= 0) R.string.infinite_loop.str else t.toString())
+                    .foreColored().clickToEdit(applet)
+            )
         }
 
     @AppletOrdinal(0x00_05)

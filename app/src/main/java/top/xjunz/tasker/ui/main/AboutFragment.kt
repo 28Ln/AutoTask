@@ -246,7 +246,8 @@ class AboutFragment : BaseFragment<FragmentAboutBinding>(), ScrollTarget,
     }
 
     private fun showLlmSettingsDialog() {
-        // 链式顺序配置：BaseURL → Model → API Key（可空），每项确认后弹下一项
+        // 链式顺序配置：BaseURL → Model → API Key（可空）→ 敏感界面写开关（二选一），
+        // 每项确认后弹下一项
         TextEditorDialog().init(
             R.string.llm_settings.str, Preferences.llmBaseUrl
         ) { input ->
@@ -259,6 +260,7 @@ class AboutFragment : BaseFragment<FragmentAboutBinding>(), ScrollTarget,
                     R.string.llm_api_key.str, Preferences.llmApiKey
                 ) { key ->
                     Preferences.llmApiKey = key
+                    showLlmSensitiveWriteDialog()
                     null
                 }.setAllowEmptyInput().setHint("sk-… (可留空，本地 Ollama 无需 Key)")
                     .show(childFragmentManager)
@@ -266,5 +268,28 @@ class AboutFragment : BaseFragment<FragmentAboutBinding>(), ScrollTarget,
             }.setAllowEmptyInput().show(childFragmentManager)
             null
         }.setAllowEmptyInput().setHint("http://127.0.0.1:11434/v1").show(childFragmentManager)
+    }
+
+    /**
+     * 第四个弹窗：敏感界面是否允许写操作（默认禁止）。
+     * 用 TextEditorDialog 的下拉数据实现二选一，当前值回显在标题里；
+     * 切换后需同步刷新 SafetyPolicy 的运行时开关。
+     */
+    private fun showLlmSensitiveWriteDialog() {
+        val options = arrayOf(R.string.toggle_off.str, R.string.toggle_on.str)
+        val current = Preferences.llmAllowSensitiveWrite
+        val title = R.string.llm_sensitive_write_title.format(
+            (if (current) R.string.toggle_on else R.string.toggle_off).str
+        )
+        TextEditorDialog().init(title, options[if (current) 1 else 0]) { input ->
+            val allow = input == options[1]
+            if (allow != current) {
+                Preferences.llmAllowSensitiveWrite = allow
+                // 同步运行时开关（SafetyPolicy 已在 App.onCreate 完成首次初始化）
+                top.xjunz.tasker.task.llm.SafetyPolicy.init(app, allow)
+                toast(if (allow) R.string.toggle_on else R.string.toggle_off)
+            }
+            null
+        }.setAllowEmptyInput().setDropDownData(options, options).show(childFragmentManager)
     }
 }

@@ -56,6 +56,7 @@ open class BootstrapOptionRegistry : AppletOptionRegistry(ID_BOOTSTRAP_REGISTRY)
         const val ID_FILE_ACTION_REGISTRY = 0x57
         const val ID_VIBRATION_ACTION_REGISTRY = 0x58
         const val ID_LLM_ACTION_REGISTRY = 0x59
+        const val ID_HARDWARE_ACTION_REGISTRY = 0x5A
 
         const val ID_UI_OBJECT_FLOW_REGISTRY = 0x60
     }
@@ -125,7 +126,8 @@ open class BootstrapOptionRegistry : AppletOptionRegistry(ID_BOOTSTRAP_REGISTRY)
             shellCmdActions,
             fileActions,
             vibrationActions,
-            llmActions
+            llmActions,
+            hardwareActions
         )
     }
 
@@ -266,4 +268,8 @@ open class BootstrapOptionRegistry : AppletOptionRegistry(ID_BOOTSTRAP_REGISTRY)
     @AppletOrdinal(0x0043)
     val llmActions =
         flowOptionWithId<PhantomFlow>(ID_LLM_ACTION_REGISTRY, R.string.llm_actions)
+
+    @AppletOrdinal(0x0044)
+    val hardwareActions =
+        flowOptionWithId<PhantomFlow>(ID_HARDWARE_ACTION_REGISTRY, R.string.hardware_actions)
 }

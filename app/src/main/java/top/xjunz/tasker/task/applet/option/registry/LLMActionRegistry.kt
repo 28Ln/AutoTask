@@ -12,7 +12,6 @@ import android.content.Intent
 import android.view.accessibility.AccessibilityNodeInfo
 import top.xjunz.tasker.Preferences
 import top.xjunz.tasker.R
-import top.xjunz.tasker.app
 import top.xjunz.tasker.bridge.ContextBridge
 import top.xjunz.tasker.engine.applet.action.singleArgAction
 import top.xjunz.tasker.engine.applet.base.AppletResult
@@ -116,17 +115,30 @@ class LLMActionRegistry(id: Int) : AppletOptionRegistry(id) {
         return NodeTreeSerializer.serialize(root!!.freeze())
     }
 
+    /**
+     * 取前台包名（单点实现，供决策前置检查与动作环境共用）。
+     *
+     * 不走反射也不经 [top.xjunz.tasker.uiautomator.CoroutineUiDevice]：本项目的
+     * CoroutineUiDevice 并未桥接 UiDevice#getCurrentPackageName（无 UiDevice 实例可调），
+     * 而 ui-automator 中 QueryController#getCurrentPackageName 的实现本身就是取根窗口
+     * 节点的 packageName，这里直接经无障碍服务获得同样的结果。
+     */
     private fun foregroundPackage(): String? = runCatching {
-        val m = uiDevice.javaClass.methods.firstOrNull { it.name == "getCurrentPackageName" }
-        m?.invoke(uiDevice) as? String
+        val service = a11yAutomatorService
+        val root = service.windows.firstNotNullOfOrNull { it.root }
+            ?: service.rootInActiveWindow
+        root?.packageName?.toString()
     }.getOrNull()
 
-    private class UiAutomatorActionEnv(override val callerKey: String) : ActionExecutor.ActionEnv {
+    /**
+     * 动作原语环境。[callerKey] 不使用 objective 原文（同一目标的多次决策应共享限流桶，
+     * 且原文作为键无稳定性可言），改用 "llm:" 前缀 + objective 哈希，稳定且不外泄目标内容。
+     */
+    private inner class UiAutomatorActionEnv(objective: String) : ActionExecutor.ActionEnv {
 
-        override fun foregroundPackage(): String? = runCatching {
-            val m = uiDevice.javaClass.methods.firstOrNull { it.name == "getCurrentPackageName" }
-            m?.invoke(uiDevice) as? String
-        }.getOrNull()
+        override val callerKey: String = "llm:" + objective.hashCode().toString(16)
+
+        override fun foregroundPackage(): String? = this@LLMActionRegistry.foregroundPackage()
 
         override fun screenTextSnapshot(): String? = null
 
@@ -220,9 +232,5 @@ object LlmConfigStore {
         Preferences.llmBaseUrl = config.baseUrl
         Preferences.llmModel = config.model
         Preferences.llmApiKey = config.apiKey
-    }
-
-    fun init() {
-        SafetyPolicy.init(app, Preferences.llmAllowSensitiveWrite)
     }
 }

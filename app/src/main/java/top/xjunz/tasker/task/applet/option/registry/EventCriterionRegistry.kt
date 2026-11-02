@@ -97,6 +97,53 @@ class EventCriterionRegistry(id: Int) : AppletOptionRegistry(id) {
     @AppletOrdinal(0X0012)
     val networkUnavailable =
         eventFilterOption(Event.EVENT_ON_NETWORK_AVAILABLE, R.string.on_network_unavailable)
+
+    /*
+     * fusion 新增的设备状态事件（屏幕/充电/锁屏/应用装卸/电量），
+     * 由 DeviceStateEventDispatcher 与 BatteryEventDispatcher 分发。
+     */
+
+    @AppletOrdinal(0x0013)
+    val screenOn = eventFilterOption(Event.EVENT_SCREEN_ON, R.string.on_screen_on)
+
+    @AppletOrdinal(0x0014)
+    val screenOff = eventFilterOption(Event.EVENT_SCREEN_OFF, R.string.on_screen_off)
+
+    @AppletOrdinal(0x0015)
+    val powerConnected =
+        eventFilterOption(Event.EVENT_POWER_CONNECTED, R.string.on_power_connected)
+
+    @AppletOrdinal(0x0016)
+    val powerDisconnected =
+        eventFilterOption(Event.EVENT_POWER_DISCONNECTED, R.string.on_power_disconnected)
+
+    @AppletOrdinal(0x0017)
+    val keyguardLocked =
+        eventFilterOption(Event.EVENT_KEYGUARD_LOCKED, R.string.on_keyguard_locked)
+
+    @AppletOrdinal(0x0018)
+    val keyguardUnlocked =
+        eventFilterOption(Event.EVENT_KEYGUARD_UNLOCKED, R.string.on_keyguard_unlocked)
+
+    @AppletOrdinal(0x0019)
+    val packageAdded = eventFilterOption(Event.EVENT_PACKAGE_ADDED, R.string.on_package_added)
+        .withResult<ComponentInfoWrapper>(R.string.installed_app)
+        .withResult<String>(R.string.installed_app_pkg_name)
+
+    @AppletOrdinal(0x001A)
+    val packageRemoved =
+        eventFilterOption(Event.EVENT_PACKAGE_REMOVED, R.string.on_package_removed)
+            .withResult<ComponentInfoWrapper>(R.string.removed_app)
+            .withResult<String>(R.string.removed_app_pkg_name)
+
+    @AppletOrdinal(0x001B)
+    val batteryCapacityChanged = eventFilterOption(
+        Event.EVENT_BATTERY_CAPACITY_CHANGED, R.string.format_battery_capacity_changed
+    ).withValueArgument<Int>(R.string.battery_capacity_threshold, VariantArgType.INT_PERCENT)
+        .withSingleValueDescriber<Int> { "$it%" }
+        .withResult<Int>(R.string.battery_capacity)
+        .hasCompositeTitle()
+
     /* @AppletOrdinal(0x0005)
      val primaryClipChanged =
          eventFilterOption(Event.EVENT_ON_PRIMARY_CLIP_CHANGED, R.string.on_primary_clip_changed)

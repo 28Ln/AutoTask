@@ -74,6 +74,51 @@ class Event private constructor(
 
         const val EVENT_ON_NETWORK_UNAVAILABLE = 14
 
+        /**
+         * 屏幕亮起时（fusion 新增）。
+         */
+        const val EVENT_SCREEN_ON = 15
+
+        /**
+         * 屏幕熄灭时（fusion 新增）。
+         */
+        const val EVENT_SCREEN_OFF = 16
+
+        /**
+         * 充电电源接入时（fusion 新增）。
+         */
+        const val EVENT_POWER_CONNECTED = 17
+
+        /**
+         * 充电电源断开时（fusion 新增）。
+         */
+        const val EVENT_POWER_DISCONNECTED = 18
+
+        /**
+         * 电量百分比发生变化时（fusion 新增）。
+         */
+        const val EVENT_BATTERY_CAPACITY_CHANGED = 19
+
+        /**
+         * 有应用被安装时（fusion 新增）。
+         */
+        const val EVENT_PACKAGE_ADDED = 20
+
+        /**
+         * 有应用被卸载时（fusion 新增）。
+         */
+        const val EVENT_PACKAGE_REMOVED = 21
+
+        /**
+         * 设备被锁屏时（fusion 新增）。
+         */
+        const val EVENT_KEYGUARD_LOCKED = 22
+
+        /**
+         * 设备被解锁时（fusion 新增）。
+         */
+        const val EVENT_KEYGUARD_UNLOCKED = 23
+
         fun obtain(
             eventType: Int,
             pkgName: String? = null,
@@ -98,6 +143,15 @@ class Event private constructor(
             EVENT_ON_PRIMARY_CLIP_CHANGED -> "primaryClipChanged"
             EVENT_ON_TICK -> "tick"
             EVENT_ON_TOAST_RECEIVED -> "toastNotificationReceived"
+            EVENT_SCREEN_ON -> "screenOn"
+            EVENT_SCREEN_OFF -> "screenOff"
+            EVENT_POWER_CONNECTED -> "powerConnected"
+            EVENT_POWER_DISCONNECTED -> "powerDisconnected"
+            EVENT_BATTERY_CAPACITY_CHANGED -> "batteryCapacityChanged"
+            EVENT_PACKAGE_ADDED -> "pkgAdded"
+            EVENT_PACKAGE_REMOVED -> "pkgRemoved"
+            EVENT_KEYGUARD_LOCKED -> "keyguardLocked"
+            EVENT_KEYGUARD_UNLOCKED -> "keyguardUnlocked"
             else -> "undefined"
         }
         return "Event(type=$typeName, compInfo=$componentInfo)"

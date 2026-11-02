@@ -8,6 +8,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import rikka.shizuku.Shizuku
+import top.xjunz.tasker.service.StandbyForegroundService
 import top.xjunz.tasker.service.controller.ShizukuAutomatorServiceController
 import top.xjunz.tasker.util.ShizukuUtil
 
@@ -30,6 +31,10 @@ class AutoStarter : BroadcastReceiver() {
         if (intent.action == Intent.ACTION_BOOT_COMPLETED
             || intent.action == Intent.ACTION_LOCKED_BOOT_COMPLETED
         ) {
+            // 启动待机保活壳服务，将进程锚定为前台服务（仅当用户开启了开机自启时）
+            if (AutoStartUtil.isMyAutoStartComponentEnabled) {
+                StandbyForegroundService.start(context)
+            }
             Shizuku.addBinderReceivedListenerSticky(oneShotBinderReceivedListener)
         }
     }

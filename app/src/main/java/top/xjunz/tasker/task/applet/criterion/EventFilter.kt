@@ -10,6 +10,7 @@ import top.xjunz.tasker.engine.runtime.Event
 import top.xjunz.tasker.engine.runtime.TaskRuntime
 import top.xjunz.tasker.task.applet.flow.ref.ComponentInfoWrapper
 import top.xjunz.tasker.task.applet.flow.ref.NotificationReferent
+import top.xjunz.tasker.task.event.BatteryEventDispatcher
 import top.xjunz.tasker.task.event.ClipboardEventDispatcher
 import top.xjunz.tasker.task.event.NetworkEventDispatcher
 
@@ -43,6 +44,18 @@ class EventFilter(private val eventType: Int) : Applet() {
 
                 Event.EVENT_ON_WIFI_CONNECTED, Event.EVENT_ON_WIFI_DISCONNECTED -> {
                     AppletResult.succeeded(hit.getExtra(NetworkEventDispatcher.EXTRA_WIFI_SSID))
+                }
+
+                //fusion 新增：电量变化事件将当前电量百分比作为结果值暴露；
+                //若用户指定了阈值参数，则仅在电量到达该阈值时命中
+                Event.EVENT_BATTERY_CAPACITY_CHANGED -> {
+                    val capacity = hit.getExtra<Int>(BatteryEventDispatcher.EXTRA_CAPACITY)
+                    val threshold = singleValue as Int?
+                    if (threshold == null || capacity == threshold) {
+                        AppletResult.succeeded(capacity)
+                    } else {
+                        AppletResult.EMPTY_FAILURE
+                    }
                 }
 
                 else -> ComponentInfoWrapper.wrap(hit.componentInfo).asResult()

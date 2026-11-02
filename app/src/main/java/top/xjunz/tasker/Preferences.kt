@@ -45,6 +45,8 @@ object Preferences {
 
     var llmAllowSensitiveWrite by global.primitive("llm_allow_sensitive_write", false)
 
+    var flashlightOn by global.primitive("flashlight_on", false)
+
     private fun SharedPreferences.string(
         name: String,
         defValue: String

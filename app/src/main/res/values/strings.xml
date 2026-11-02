@@ -233,7 +233,8 @@
     <string name="delay">延时</string>
     <string name="format_delay">延时%s后</string>
     <string name="loop">循环</string>
-    <string name="format_repeat">循环执行%d次</string>
+    <string name="format_repeat">循环执行%s次</string>
+    <string name="infinite_loop">无限循环</string>
     <string name="control_actions">流程控制</string>
     <string name="remove">移除</string>
     <string name="add_comment">添加说明</string>
@@ -567,7 +568,11 @@
     <string name="file">文件</string>
     <string name="specified_destination">指定位置</string>
     <string name="file_operations">文件操作</string>
-    <string name="loop_count">循环次数</string>
+    <string name="loop_count">循环次数（0=无限）</string>
+    <string name="standby_service_channel">待机保活</string>
+    <string name="standby_service_channel_desc">设备重启后保持服务存活的常驻通知</string>
+    <string name="standby_service_running">自动化待机中</string>
+    <string name="standby_service_running_desc">点击进入应用恢复服务</string>
     <string name="on_file_created">当文件被创建时</string>
     <string name="on_file_deleted">当文件被删除时</string>
     <string name="tap_to_import_preset_tasks">点击此处导入预置任务</string>
@@ -593,6 +598,22 @@
     <string name="on_network_available">当连接到网络时</string>
     <string name="on_network_unavailable">当网络连接断开时</string>
     <string name="network_status">网络状态</string>
+    <!-- fusion 新增：设备状态事件 -->
+    <string name="on_screen_on">当屏幕亮起时</string>
+    <string name="on_screen_off">当屏幕熄灭时</string>
+    <string name="on_power_connected">当充电接入时</string>
+    <string name="on_power_disconnected">当充电断开时</string>
+    <string name="on_keyguard_locked">当设备被锁屏时</string>
+    <string name="on_keyguard_unlocked">当设备被解锁时</string>
+    <string name="on_package_added">当应用被安装时</string>
+    <string name="installed_app">被安装的应用</string>
+    <string name="installed_app_pkg_name">被安装的应用包名</string>
+    <string name="on_package_removed">当应用被卸载时</string>
+    <string name="removed_app">被卸载的应用</string>
+    <string name="removed_app_pkg_name">被卸载的应用包名</string>
+    <string name="format_battery_capacity_changed">当电量变化到%s时</string>
+    <string name="battery_capacity_threshold">电量阈值</string>
+    <string name="battery_capacity">当前电量</string>
     <string name="format_move_file">移动%s到%s</string>
     <string name="tip_copy_file">源文件将会被复制到目标文件的位置</string>
     <string name="tip_move_file">源文件将会被移动到目标文件的位置。如果目标文件是文件夹，那么源文件将会被移动到该文件夹下。</string>
@@ -628,4 +649,18 @@
     <string name="llm_objective">操作目标（自然语言描述）</string>
     <string name="tip_llm_query">将文本发给 LLM，输出可作为下游规则的引用值</string>
     <string name="tip_llm_decide">截图并采集控件树交给 LLM 决策，自动执行返回的动作序列；敏感界面自动拦截</string>
+
+    <string name="hardware_actions">硬件/媒体</string>
+    <string name="toggle_flashlight">手电筒开关</string>
+    <string name="tip_toggle_flashlight">切换手电筒状态（当前状态在应用内记录）</string>
+    <string name="turn_volume_up">媒体音量+</string>
+    <string name="turn_volume_down">媒体音量-</string>
+    <string name="play_sound">播放音频文件</string>
+    <string name="audio_file_path">音频文件路径</string>
+    <string name="tip_play_sound">播放指定的音频文件，播放完毕后自动释放资源</string>
+    <string name="play_ringtone">播放系统铃声</string>
+    <string name="tip_play_ringtone">播放系统默认提示音（通知铃声）</string>
+    <string name="llm_sensitive_write_title">敏感界面允许写操作（当前：%s）</string>
+    <string name="toggle_on">允许</string>
+    <string name="toggle_off">禁止</string>
 </resources>

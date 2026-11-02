@@ -45,9 +45,11 @@ object AutoStartUtil {
     }.isSuccess
 
     val isAutoStartEnabled
-        get() = isComponentEnabled(
-            myAutoStartComponentName, false
-        ) && isShizukuAutoStartEnabled
+        get() = isMyAutoStartComponentEnabled && isShizukuAutoStartEnabled
+
+    /** 本应用开机自启 receiver 组件是否处于启用状态（不含 Shizuku 侧的开关） */
+    val isMyAutoStartComponentEnabled
+        get() = isComponentEnabled(myAutoStartComponentName, false)
 
     fun toggleAutoStart(enabled: Boolean) {
         if (isAutoStartEnabled == enabled) return

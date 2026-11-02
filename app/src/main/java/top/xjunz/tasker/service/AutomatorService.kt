@@ -14,6 +14,8 @@ import top.xjunz.tasker.engine.runtime.TaskRuntime
 import top.xjunz.tasker.engine.task.XTask
 import top.xjunz.tasker.task.applet.flow.ref.ComponentInfoWrapper
 import top.xjunz.tasker.task.event.A11yEventDispatcher
+import top.xjunz.tasker.task.event.BatteryEventDispatcher
+import top.xjunz.tasker.task.event.DeviceStateEventDispatcher
 import top.xjunz.tasker.task.event.MetaEventDispatcher
 import top.xjunz.tasker.task.event.NetworkEventDispatcher
 import top.xjunz.tasker.task.event.PollEventDispatcher
@@ -61,6 +63,9 @@ interface AutomatorService {
         eventDispatcher.registerEventDispatcher(a11yEventDispatcher)
         eventDispatcher.registerEventDispatcher(PollEventDispatcher(looper))
         eventDispatcher.registerEventDispatcher(NetworkEventDispatcher())
+        //fusion 新增：设备状态（屏幕亮灭/充电插拔/锁屏解锁/应用装卸）与电量变化事件分发
+        eventDispatcher.registerEventDispatcher(DeviceStateEventDispatcher())
+        eventDispatcher.registerEventDispatcher(BatteryEventDispatcher())
         //eventDispatcher.registerEventDispatcher(ClipboardEventDispatcher())
         eventDispatcher.addCallback(residentTaskScheduler)
         eventDispatcher.addCallback(oneshotTaskScheduler)

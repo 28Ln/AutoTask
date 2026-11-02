@@ -13,3 +13,7 @@
 .externalNativeBuild
 .cxx
 sign.properties
+build_*.log
+screen*.png
+.kotlin/
+agents/
