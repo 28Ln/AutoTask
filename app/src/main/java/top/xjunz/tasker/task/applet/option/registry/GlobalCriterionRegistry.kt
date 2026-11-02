@@ -11,6 +11,7 @@ import top.xjunz.tasker.engine.applet.criterion.booleanCriterion
 import top.xjunz.tasker.ktx.format
 import top.xjunz.tasker.task.applet.anno.AppletOrdinal
 import top.xjunz.tasker.task.applet.criterion.NumberRangeCriterion.Companion.simpleNumberRangeCriterion
+import top.xjunz.tasker.task.applet.criterion.WindowVisibleCriterion
 import top.xjunz.tasker.task.applet.value.VariantArgType
 
 /**
@@ -53,5 +54,14 @@ class GlobalCriterionRegistry(id: Int) : AppletOptionRegistry(id) {
             R.string.format_percent_range.format(first, last)
         }
     }
+
+    /*
+     * fusion 新增：指定包名的窗口当前可见（format_is_window_visible 语义）。
+     * 包名留空则以当前活动窗口的包名为准；支持取反（窗口不可见才算满足）。
+     */
+    @AppletOrdinal(0x0012)
+    val isWindowVisible = invertibleAppletOption(R.string.is_window_visible) {
+        WindowVisibleCriterion()
+    }.withAnonymousSingleValueArgument<String>(VariantArgType.TEXT_PACKAGE_NAME)
 
 }

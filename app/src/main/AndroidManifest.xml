@@ -141,6 +141,11 @@
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
         </receiver>
+
+        <!-- fusion：风控确认放行接收器——用户点按确认通知后放行对应分组的挂起执行 -->
+        <receiver
+            android:name=".task.risk.RiskConfirmReceiver"
+            android:exported="false" />
     </application>
 
 </manifest>

@@ -20,6 +20,7 @@ import top.xjunz.tasker.task.applet.option.registry.GlobalCriterionRegistry
 import top.xjunz.tasker.task.applet.option.registry.HardwareActionRegistry
 import top.xjunz.tasker.task.applet.option.registry.NetworkCriterionRegistry
 import top.xjunz.tasker.task.applet.option.registry.ShellCmdActionRegistry
+import top.xjunz.tasker.task.applet.option.registry.SignalCriterionRegistry
 import top.xjunz.tasker.task.applet.option.registry.TextActionRegistry
 import top.xjunz.tasker.task.applet.option.registry.TextCriterionRegistry
 import top.xjunz.tasker.task.applet.option.registry.TimeCriterionRegistry
@@ -93,6 +94,9 @@ object AppletOptionFactory : AppletFactory {
     val hardwareActionRegistry =
         HardwareActionRegistry(BootstrapOptionRegistry.ID_HARDWARE_ACTION_REGISTRY)
 
+    val signalCriterionRegistry =
+        SignalCriterionRegistry(BootstrapOptionRegistry.ID_SIGNAL_CRITERION_REGISTRY)
+
     val uiObjectFlowRegistry =
         UiObjectFlowRegistry(BootstrapOptionRegistry.ID_UI_OBJECT_FLOW_REGISTRY)
 
@@ -107,6 +111,7 @@ object AppletOptionFactory : AppletFactory {
         globalInfoRegistry,
         textRegistry,
         networkRegistry,
+        signalCriterionRegistry,
         /* action */
         controlActionRegistry,
         globalActionRegistry,

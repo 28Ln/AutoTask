@@ -57,6 +57,7 @@ open class BootstrapOptionRegistry : AppletOptionRegistry(ID_BOOTSTRAP_REGISTRY)
         const val ID_VIBRATION_ACTION_REGISTRY = 0x58
         const val ID_LLM_ACTION_REGISTRY = 0x59
         const val ID_HARDWARE_ACTION_REGISTRY = 0x5A
+        const val ID_SIGNAL_CRITERION_REGISTRY = 0x5B
 
         const val ID_UI_OBJECT_FLOW_REGISTRY = 0x60
     }
@@ -111,7 +112,8 @@ open class BootstrapOptionRegistry : AppletOptionRegistry(ID_BOOTSTRAP_REGISTRY)
             textCriteria,
             timeCriteria,
             globalCriteria,
-            networkCriteria
+            networkCriteria,
+            signalCriteria
         )
     }
 
@@ -224,6 +226,10 @@ open class BootstrapOptionRegistry : AppletOptionRegistry(ID_BOOTSTRAP_REGISTRY)
     @AppletOrdinal(0x0016)
     val networkCriteria =
         flowOptionWithId<PhantomFlow>(ID_NETWORK_CRITERION_REGISTRY, R.string.network_status)
+
+    @AppletOrdinal(0x0017)
+    val signalCriteria =
+        flowOptionWithId<PhantomFlow>(ID_SIGNAL_CRITERION_REGISTRY, R.string.signal_hub)
 
     @AppletOrdinal(0x0020)
     val globalActions =

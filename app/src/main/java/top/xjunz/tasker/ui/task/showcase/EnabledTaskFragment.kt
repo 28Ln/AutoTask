@@ -31,13 +31,13 @@ class EnabledTaskFragment : BaseTaskShowcaseFragment() {
         observeTransient(viewModel.onTaskToggled) {
             if (it.isEnabled) {
                 taskList.add(it)
-                adapter.notifyItemInserted(taskList.lastIndex)
                 if (taskList.size == 1) togglePlaceholder(false)
+                refreshEntriesAndNotify()
             } else {
                 val index = taskList.indexOf(it)
                 check(index >= 0)
                 taskList.removeAt(index)
-                adapter.notifyItemRemoved(index)
+                refreshEntriesAndNotify()
                 if (taskList.isEmpty()) togglePlaceholder(true)
             }
             notifyBadgeNumberChanged()

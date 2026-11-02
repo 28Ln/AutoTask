@@ -10,6 +10,7 @@ import androidx.appcompat.app.AppCompatDelegate
 import top.xjunz.tasker.BuildConfig
 import top.xjunz.tasker.Preferences
 import top.xjunz.tasker.R
+import top.xjunz.tasker.ktx.format
 import top.xjunz.tasker.ktx.str
 import top.xjunz.tasker.app
 import top.xjunz.tasker.autostart.AutoStartUtil
@@ -65,6 +66,17 @@ sealed class MainOption(
         Preferences.llmModel.ifBlank { R.string.not_is_enabled.str }
     })
 
+    object SignalPlatform :
+        MainOption(R.string.signal_platform_settings, R.drawable.ic_baseline_link_24, desc = {
+            if (Preferences.signalEnabled) {
+                R.string.format_signal_hub_running.format(
+                    Preferences.signalPort, "POST /signal"
+                )
+            } else {
+                R.string.not_is_enabled.str
+            }
+        })
+
     object VersionInfo : MainOption(R.string.version_info, R.drawable.baseline_info_24, desc = {
         BuildConfig.VERSION_NAME
     })
@@ -77,9 +89,9 @@ sealed class MainOption(
 
     companion object {
         val ALL_OPTIONS = if (upForGrabs) {
-            arrayOf(ExportTasks, AutoStart, WakeLock, LlmSettings, NightMode, Feedback, VersionInfo, About)
+            arrayOf(ExportTasks, AutoStart, WakeLock, LlmSettings, SignalPlatform, NightMode, Feedback, VersionInfo, About)
         } else {
-            arrayOf(ExportTasks, AutoStart, LlmSettings, NightMode, Feedback, VersionInfo, About)
+            arrayOf(ExportTasks, AutoStart, LlmSettings, SignalPlatform, NightMode, Feedback, VersionInfo, About)
         }
     }
 }

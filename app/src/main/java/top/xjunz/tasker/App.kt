@@ -57,6 +57,8 @@ class App : Application() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             HiddenApiBypass.addHiddenApiExemptions("")
         }
+        // fusion 新增：按开关拉起平台信号中心（SignalHub）
+        top.xjunz.tasker.task.signal.SignalHub.maybeStartOnAppCreate()
     }
 
     fun sharedPrefsOf(name: String): SharedPreferences {

@@ -9,6 +9,7 @@ import top.xjunz.tasker.R
 import top.xjunz.tasker.task.applet.anno.AppletOrdinal
 import top.xjunz.tasker.task.applet.flow.ContainsUiObject
 import top.xjunz.tasker.task.applet.flow.UiObjectMatches
+import top.xjunz.tasker.task.applet.flow.UiObjectParentMatches
 import top.xjunz.tasker.task.applet.value.VariantArgType
 
 /**
@@ -31,6 +32,20 @@ class UiObjectFlowRegistry(id: Int) : AppletOptionRegistry(id) {
         UiObjectMatches()
     }.withRefArgument<AccessibilityNodeInfo>(R.string.ui_object)
         .withResult<AccessibilityNodeInfo>(R.string.matched_ui_object)
+        .withResult<String>(R.string.ui_object_text)
+        .withResult<Int>(R.string.ui_object_center_coordinate, VariantArgType.INT_COORDINATE)
+        .withScopeRegistryId(BootstrapOptionRegistry.ID_UI_OBJECT_CRITERION_REGISTRY)
+        .hasCompositeTitle()
+
+    /*
+     * fusion 新增：父控件满足条件（ui_object_parent_matches 语义）。从引用控件的父链上
+     * 查找满足控件条件的祖先控件，命中时将该祖先控件暴露给下游规则引用。
+     */
+    @AppletOrdinal(2)
+    val uiObjectParentMatches = invertibleAppletOption(R.string.format_parent_ui_object_matches) {
+        UiObjectParentMatches()
+    }.withRefArgument<AccessibilityNodeInfo>(R.string.ui_object)
+        .withResult<AccessibilityNodeInfo>(R.string.matched_parent_ui_object)
         .withResult<String>(R.string.ui_object_text)
         .withResult<Int>(R.string.ui_object_center_coordinate, VariantArgType.INT_COORDINATE)
         .withScopeRegistryId(BootstrapOptionRegistry.ID_UI_OBJECT_CRITERION_REGISTRY)

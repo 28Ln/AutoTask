@@ -9,10 +9,12 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
+import android.net.Uri
 import android.view.View
 import android.view.WindowManager
 import androidx.activity.result.ActivityResultCallback
 import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.result.contract.ActivityResultContract
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
@@ -43,6 +45,8 @@ class TaskCreatorDialog : BaseBottomSheetDialog<DialogTaskCreatorBinding>(),
         const val QUICK_TASK_CREATOR_CLICK_AUTOMATION = 1
         const val QUICK_TASK_CREATOR_GESTURE_RECORDER = 2
         const val QUICK_TASK_CREATOR_AUTO_CLICK = 3
+
+        const val EXTRA_IMPORT_FROM_FOLDER = "import_from_folder"
     }
 
     private class InnerViewModel : ViewModel() {
@@ -55,6 +59,8 @@ class TaskCreatorDialog : BaseBottomSheetDialog<DialogTaskCreatorBinding>(),
     private val viewModel by viewModels<InnerViewModel>()
 
     private lateinit var selectTaskFromSAFLauncher: ActivityResultLauncher<String>
+
+    private lateinit var selectTaskFolderLauncher: ActivityResultLauncher<Uri?>
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -77,6 +83,17 @@ class TaskCreatorDialog : BaseBottomSheetDialog<DialogTaskCreatorBinding>(),
                 }
             }, this
         )
+        selectTaskFolderLauncher = registerForActivityResult(
+            ActivityResultContracts.OpenDocumentTree()
+        ) { uri ->
+            if (uri == null) {
+                toast(R.string.cancelled)
+            } else {
+                peekMainViewModel().requestImportTask.value =
+                    Intent(Intent.ACTION_VIEW).setData(uri)
+                        .putExtra(EXTRA_IMPORT_FROM_FOLDER, true)
+            }
+        }
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -98,6 +115,10 @@ class TaskCreatorDialog : BaseBottomSheetDialog<DialogTaskCreatorBinding>(),
         }
         binding.containerImportTasks.setNoDoubleClickListener {
             selectTaskFromSAFLauncher.launch("")
+        }
+        binding.containerImportTasks.setOnLongClickListener {
+            selectTaskFolderLauncher.launch(null)
+            true
         }
         binding.tvClickAutomation.setNoDoubleClickListener {
             REQUESTED_QUICK_TASK_CREATOR = QUICK_TASK_CREATOR_CLICK_AUTOMATION

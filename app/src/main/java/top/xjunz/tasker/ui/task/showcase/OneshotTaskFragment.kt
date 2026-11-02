@@ -33,7 +33,11 @@ class OneshotTaskFragment : BaseTaskShowcaseFragment() {
             if (it.metadata.taskType != XTask.TYPE_ONESHOT) return@observeTransient
             taskList.add(it)
             if (taskList.size == 1) togglePlaceholder(false)
-            adapter.notifyItemInserted(taskList.lastIndex)
+            rebuildEntries()
+            adapter.notifyItemInserted(entries.indexOfFirst { entry ->
+                entry is TaskListEntry.Task && entry.task === it
+            })
+            // 事件载荷保持为该任务在 taskList 中的序号，供悬浮助手（无分组扁平列表）使用
             EventCenter.sendEvent(EVENT_ONESHOT_TASK_ADDED, taskList.lastIndex)
             notifyBadgeNumberChanged()
         }

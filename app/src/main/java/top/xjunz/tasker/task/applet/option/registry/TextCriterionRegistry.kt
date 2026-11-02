@@ -66,4 +66,17 @@ class TextCriterionRegistry(id: Int) : AppletOptionRegistry(id) {
         .withValueArgument<String>(R.string.regex)
         .hasCompositeTitle()
 
+    /*
+     * fusion 新增：完全匹配（忽略大小写）。现有 equalsTo 为严格相等；
+     * 该条件在比较前统一转为小写，满足交易场景中大小写不敏感的精确匹配需求。
+     */
+    @AppletOrdinal(0x0005)
+    val equalsIgnoringCase = invertibleAppletOption(R.string.format_text_equals_ignore_case) {
+        textCriterion { s, s2 ->
+            s.equals(s2, ignoreCase = true)
+        }
+    }.withRefArgument<String>(R.string.text)
+        .withValueArgument<String>(R.string.content)
+        .hasCompositeTitle()
+
 }

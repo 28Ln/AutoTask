@@ -225,6 +225,8 @@ class AboutFragment : BaseFragment<FragmentAboutBinding>(), ScrollTarget,
 
             MainOption.LlmSettings -> showLlmSettingsDialog()
 
+            MainOption.SignalPlatform -> showSignalPlatformDialog()
+
             MainOption.ExportTasks -> {
                 toast(R.string.select_export_path)
                 saveToSAFLauncher.launch(
@@ -289,6 +291,57 @@ class AboutFragment : BaseFragment<FragmentAboutBinding>(), ScrollTarget,
                 top.xjunz.tasker.task.llm.SafetyPolicy.init(app, allow)
                 toast(if (allow) R.string.toggle_on else R.string.toggle_off)
             }
+            null
+        }.setAllowEmptyInput().setDropDownData(options, options).show(childFragmentManager)
+    }
+
+    /**
+     * 平台设置（fusion 新增）：信号中心 端口 → 令牌 → 开关 三连弹窗。
+     * 每项确认后弹下一项，开关项确认后立即拉起/停止 SignalHub。
+     */
+    private fun showSignalPlatformDialog() {
+        TextEditorDialog().init(
+            R.string.signal_port.str, Preferences.signalPort.toString()
+        ) { input ->
+            val port = input.toIntOrNull()
+            if (port == null || port !in 1..65535) {
+                R.string.error_empty_input.str
+            } else {
+                Preferences.signalPort = port
+                TextEditorDialog().init(
+                    R.string.signal_token.str, Preferences.signalToken
+                ) { token ->
+                    Preferences.signalToken = token.trim()
+                    showSignalEnabledDialog()
+                    null
+                }.setAllowEmptyInput()
+                    .setHint(R.string.signal_token.str)
+                    .show(childFragmentManager)
+                null
+            }
+        }.setAllowEmptyInput().setHint("8765").show(childFragmentManager)
+    }
+
+    /** 平台设置第二段：信号服务总开关（下拉二选一），确认后立即启停 SignalHub */
+    private fun showSignalEnabledDialog() {
+        val options = arrayOf(R.string.toggle_off.str, R.string.toggle_on.str)
+        val current = Preferences.signalEnabled
+        val title = R.string.signal_enabled.str + "（" +
+                (if (current) R.string.toggle_on else R.string.toggle_off).str + "）"
+        TextEditorDialog().init(title, options[if (current) 1 else 0]) { input ->
+            val enable = input == options[1]
+            if (enable != current) {
+                Preferences.signalEnabled = enable
+            }
+            // 无论是否变化都按当前配置重启，保证端口/令牌即时生效
+            top.xjunz.tasker.task.signal.SignalHub.restartIfEnabled(requireContext())
+            toast(
+                if (Preferences.signalEnabled) R.string.signal_hub_running.str
+                else R.string.signal_hub_stopped.str
+            )
+            adapter.notifyItemChanged(
+                MainOption.ALL_OPTIONS.indexOf(MainOption.SignalPlatform)
+            )
             null
         }.setAllowEmptyInput().setDropDownData(options, options).show(childFragmentManager)
     }

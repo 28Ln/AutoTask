@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022 xjunz. All rights reserved.
+ * Copyright (c) 2026 fusion. All rights reserved.
  */
 
 package top.xjunz.tasker.ui.task.showcase
@@ -13,12 +13,15 @@ import top.xjunz.tasker.task.runtime.LocalTaskManager.isEnabled
 import top.xjunz.tasker.task.storage.TaskStorage
 
 /**
- * @author xjunz 2022/12/20
+ * @author fusion 2026/03/10
  */
 class ResidentTaskFragment : BaseTaskShowcaseFragment() {
 
     private val taskComparator = Comparator<XTask> { o1, o2 ->
         var ret = o1.isEnabled.compareTo(o2.isEnabled)
+        if (ret == 0) {
+            ret = (o1.metadata.group ?: "").compareTo(o2.metadata.group ?: "")
+        }
         if (ret == 0) {
             ret = -o1.metadata.modificationTimestamp.compareTo(o2.metadata.modificationTimestamp)
         }
@@ -50,26 +53,41 @@ class ResidentTaskFragment : BaseTaskShowcaseFragment() {
     }
 
     private fun updateList(task: XTask) {
-        val oldList = ArrayList(taskList)
+        oldEntries.clear()
+        oldEntries.addAll(entries)
         taskList.sortWith(taskComparator)
+        rebuildEntries()
         val diffCallback = object : DiffUtil.Callback() {
             override fun getOldListSize(): Int {
-                return oldList.size
+                return oldEntries.size
             }
 
             override fun getNewListSize(): Int {
-                return taskList.size
+                return entries.size
             }
 
             override fun areItemsTheSame(oldItemPosition: Int, newItemPosition: Int): Boolean {
-                return oldList[oldItemPosition] === taskList[newItemPosition]
+                return sameEntry(oldEntries[oldItemPosition], entries[newItemPosition])
             }
 
             override fun areContentsTheSame(
                 oldItemPosition: Int,
                 newItemPosition: Int
             ): Boolean {
-                return oldList[oldItemPosition] !== task
+                val old = oldEntries[oldItemPosition]
+                val new = entries[newItemPosition]
+                if (old is TaskListEntry.Group && new is TaskListEntry.Group) {
+                    // 分组头的任务集合不变即视为内容相同；启用状态变化走 payload 刷新
+                    return old.tasks.size == new.tasks.size
+                            && old.tasks.all { o ->
+                        val n = new.tasks.firstOrNull { it === o } ?: return@all false
+                        o.isEnabled == n.isEnabled
+                    }
+                }
+                if (old is TaskListEntry.Task && new is TaskListEntry.Task) {
+                    return old.task === new.task && old.task.isEnabled == new.task.isEnabled
+                }
+                return false
             }
 
             override fun getChangePayload(oldItemPosition: Int, newItemPosition: Int): Any {
@@ -79,4 +97,14 @@ class ResidentTaskFragment : BaseTaskShowcaseFragment() {
         DiffUtil.calculateDiff(diffCallback, true).dispatchUpdatesTo(adapter)
     }
 
+    /**
+     * 判断两个条目是否代表同一实体（同任务或同分组）。
+     */
+    private fun sameEntry(a: TaskListEntry, b: TaskListEntry): Boolean {
+        if (a is TaskListEntry.Group && b is TaskListEntry.Group) return a.group == b.group
+        if (a is TaskListEntry.Task && b is TaskListEntry.Task) return a.task === b.task
+        return false
+    }
+
+    private val oldEntries = mutableListOf<TaskListEntry>()
 }

@@ -220,6 +220,17 @@ class UiObjectCriterionRegistry(id: Int) : AppletOptionRegistry(id) {
     }.withTitleModifier("Content Description")
         .withAnonymousSingleValueArgument<String>()
 
+    /*
+     * fusion 新增：文本完全匹配（忽略大小写）。现有 with_text 为严格相等；
+     * 该条件在比较前统一转为小写，用于按钮文字大小写不确定的场景。
+     */
+    @AppletOrdinal(0x01_07)
+    val textEqualsIgnoreCase = invertibleAppletOption(R.string.text_equals_ignore_case) {
+        nodeTextCriterion { t, v ->
+            t?.equals(v, ignoreCase = true)
+        }
+    }.withAnonymousSingleValueArgument<String>()
+
     // Properties
     @AppletOrdinal(0x02_00)
     val isClickable = invertibleAppletOption(R.string.is_clickable) {

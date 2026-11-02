@@ -31,6 +31,13 @@ class ResidentTaskScheduler(private val taskManager: TaskManager<*, *>) : EventD
 
     override val taskType: Int = XTask.TYPE_RESIDENT
 
+    /**
+     * 确认放行执行器（fusion：风控确认流程接线点）。
+     * 由 [top.xjunz.tasker.task.risk.SignalHub.executionLauncher] 在
+     * initEventDispatcher 时赋值指向 [launchConfirmedTask]。
+     */
+    var executionLauncher: ((task: XTask, events: Array<Event>) -> Unit)? = null
+
     override val coroutineContext: CoroutineContext =
         Dispatchers.Default + CoroutineName("ResidentTaskScope") + SupervisorJob()
 
@@ -47,10 +54,14 @@ class ResidentTaskScheduler(private val taskManager: TaskManager<*, *>) : EventD
     ) {
         if (isSuppressed) return
         val registry = ValueRegistry()
+        val signal = top.xjunz.tasker.task.risk.SignalHub.signalNameOf(arg)
         for (task in tasks) {
             check(task.metadata.taskType == taskType) {
                 "Unsupported task type!"
             }
+            // fusion：信号路由前的分组风控闸门（冷却/预算/确认），拒绝时内部已审计(risk_deny)并记录信号
+            val group = task.metadata.group ?: top.xjunz.tasker.task.risk.SignalHub.GROUP_DEFAULT
+            if (!top.xjunz.tasker.task.risk.SignalHub.admit(group, signal, task, arg)) continue
             if (!task.isExecuting || task.isSuspending) {
                 val argHash = arg.contentHashCode()
                 // Too hot, do not touch it now!
@@ -58,11 +69,28 @@ class ResidentTaskScheduler(private val taskManager: TaskManager<*, *>) : EventD
                 launch {
                     task.previousArgumentHash = argHash
                     task.setStateListener(listener)
+                    top.xjunz.tasker.task.risk.SignalHub.notifyExecuted(group)
                     task.launch(obtainTaskRuntime(task, registry, arg))
                 }
             } else {
                 task.getRuntime()?.onNewEvents(arg)
             }
+        }
+    }
+
+    /**
+     * 执行一条已通过用户确认放行的任务（fusion：风控确认流程出口）。
+     * 由 [top.xjunz.tasker.task.risk.SignalHub] 在用户点按确认通知后经
+     * [top.xjunz.tasker.task.risk.SignalHub.executionLauncher] 调用，不再重复风控检查
+     * （放行本身即用户授权），但仍执行冷却计数（notifyExecuted）以维持预算语义。
+     */
+    fun launchConfirmedTask(task: XTask, arg: Array<Event>) {
+        if (isSuppressed) return
+        val group = task.metadata.group ?: top.xjunz.tasker.task.risk.SignalHub.GROUP_DEFAULT
+        launch {
+            task.setStateListener(listener)
+            top.xjunz.tasker.task.risk.SignalHub.notifyExecuted(group)
+            task.launch(obtainTaskRuntime(task, ValueRegistry(), arg))
         }
     }
 

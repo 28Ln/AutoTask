@@ -53,6 +53,11 @@ class TaskShowcaseViewModel : ViewModel() {
 
     val onTaskPauseStateChanged = MutableLiveData<Long>()
 
+    /**
+     * 分组头开关批量切换后通知，值为该分组名（null 表示"未分组"桶）。
+     */
+    val onGroupToggled = MutableLiveData<String?>()
+
     fun listenTaskPauseStateChanges() {
         LocalTaskManager.setOnTaskPausedStateChangedListener {
             onTaskPauseStateChanged.postValue(it)
@@ -141,5 +146,23 @@ class TaskShowcaseViewModel : ViewModel() {
         }
         TaskStorage.toggleTaskFilename(task)
         onTaskToggled.value = task
+    }
+
+    /**
+     * 批量启用/禁用一个分组内的全部常驻任务（复用 [toggleTask] 逐一切换）。
+     * 若组内任务既有启用也有禁用，则以禁用为主（视为"该组未全部启用"），
+     * 即把所有启用的常驻任务关掉。
+     */
+    fun toggleGroup(group: TaskListEntry.Group) {
+        val residents = group.tasks.filter { it.isResident }
+        if (residents.isEmpty()) return
+        val allEnabled = residents.all { it.isEnabled }
+        residents.forEach { task ->
+            // allEnabled -> 全部禁用；否则把禁用的都启用
+            if (allEnabled == task.isEnabled) {
+                toggleTask(task)
+            }
+        }
+        onGroupToggled.value = group.group
     }
 }

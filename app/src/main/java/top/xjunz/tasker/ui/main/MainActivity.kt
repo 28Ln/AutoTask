@@ -7,7 +7,9 @@ package top.xjunz.tasker.ui.main
 import android.annotation.SuppressLint
 import android.content.DialogInterface
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
+import android.provider.DocumentsContract
 import android.view.*
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
@@ -386,6 +388,10 @@ class MainActivity : AppCompatActivity(), DialogStackManager.Callback {
     @OptIn(ExperimentalSerializationApi::class)
     private fun handleImportTask(result: Intent?) {
         if (result == null) return
+        if (result.getBooleanExtra(TaskCreatorDialog.EXTRA_IMPORT_FROM_FOLDER, false)) {
+            handleImportTaskFolder(result.data)
+            return
+        }
         // Collect Uris
         val uris = arrayListOf(result.data)
         val clipData = result.clipData
@@ -394,10 +400,22 @@ class MainActivity : AppCompatActivity(), DialogStackManager.Callback {
                 uris.add(clipData.getItemAt(i)?.uri)
             }
         }
+        val tasks = parseTaskUris(uris.filterNotNull())
+        if (tasks.isEmpty()) {
+            toast(R.string.error_unsupported_file)
+        } else {
+            TaskListDialog().setTaskList(tasks).setTitle(R.string.import_tasks.text)
+                .show(supportFragmentManager)
+        }
+    }
+
+    /**
+     * Parse task files (single .xtsk JSON or .xtsks zip archive) from the given uris.
+     */
+    @OptIn(ExperimentalSerializationApi::class)
+    private fun parseTaskUris(uris: Collection<Uri>): List<XTask> {
         val tasks = arrayListOf<XTask>()
-        // Collect data
         for (uri in uris) {
-            if (uri == null) continue
             try {
                 runCatching {
                     contentResolver.openInputStream(uri)?.use {
@@ -405,12 +423,14 @@ class MainActivity : AppCompatActivity(), DialogStackManager.Callback {
                         tasks.add(dto.toXTask(AppletOptionFactory, true))
                     }
                 }.onFailure {
-                    ZipInputStream(contentResolver.openInputStream(uri)).use {
-                        var entry: ZipEntry? = it.nextEntry
-                        while (entry != null) {
-                            val dto = Json.decodeFromStream<XTaskDTO>(it)
-                            tasks.add(dto.toXTask(AppletOptionFactory, true))
-                            entry = it.nextEntry
+                    contentResolver.openInputStream(uri)?.use { input ->
+                        ZipInputStream(input).use {
+                            var entry: ZipEntry? = it.nextEntry
+                            while (entry != null) {
+                                val dto = Json.decodeFromStream<XTaskDTO>(it)
+                                tasks.add(dto.toXTask(AppletOptionFactory, true))
+                                entry = it.nextEntry
+                            }
                         }
                     }
                 }
@@ -418,10 +438,48 @@ class MainActivity : AppCompatActivity(), DialogStackManager.Callback {
                 t.logcatStackTrace()
             }
         }
+        return tasks
+    }
+
+    /**
+     * Scan a user-picked directory (SAF tree uri) for task files and parse all of them.
+     * This lets users put task files in any folder (WeChat/QQ downloads included) and import
+     * them in one go, without fighting with per-file MIME/pathPattern matching.
+     */
+    @OptIn(ExperimentalSerializationApi::class)
+    private fun handleImportTaskFolder(treeUri: Uri?) {
+        if (treeUri == null) return
+        // The tree uri's document id is like "primary:Download"; query its children directly.
+        val rootDocId = DocumentsContract.getTreeDocumentId(treeUri)
+        val rootUri = DocumentsContract.buildDocumentUriUsingTree(treeUri, rootDocId)
+        val uris = arrayListOf<Uri>()
+        val children = contentResolver.query(
+            rootUri,
+            arrayOf(
+                DocumentsContract.Document.COLUMN_DOCUMENT_ID,
+                DocumentsContract.Document.COLUMN_MIME_TYPE
+            ),
+            null, null, null
+        )
+        children?.use { cursor ->
+            while (cursor.moveToNext()) {
+                val docId = cursor.getString(0) ?: continue
+                val mime = cursor.getString(1)
+                // Only visit flat files; do not descend into subfolders.
+                if (mime == DocumentsContract.Document.MIME_TYPE_DIR) continue
+                val fileName = docId.substringAfterLast('/')
+                if (fileName.endsWith(TaskStorage.X_TASK_FILE_SUFFIX, true)
+                    || fileName.endsWith(TaskStorage.X_TASK_FILE_ARCHIVE_SUFFIX, true)
+                ) {
+                    uris.add(DocumentsContract.buildDocumentUriUsingTree(treeUri, docId))
+                }
+            }
+        }
+        val tasks = parseTaskUris(uris)
         if (tasks.isEmpty()) {
             toast(R.string.error_unsupported_file)
         } else {
-            TaskListDialog().setTaskList(tasks).setTitle(R.string.import_tasks.text)
+            TaskListDialog().setTaskList(tasks).setTitle(R.string.import_from_folder.text)
                 .show(supportFragmentManager)
         }
     }

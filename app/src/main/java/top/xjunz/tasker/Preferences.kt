@@ -47,6 +47,18 @@ object Preferences {
 
     var flashlightOn by global.primitive("flashlight_on", false)
 
+    /** 平台信号中心总开关（fusion 新增）：关闭则不启动 HTTP 服务 */
+    var signalEnabled by global.primitive("signal_enabled", false)
+
+    /** 平台信号中心监听端口（fusion 新增） */
+    var signalPort by global.primitive("signal_port", 8765)
+
+    /**
+     * 平台信号中心访问令牌（fusion 新增）：为空时拒绝所有外部信号请求并告警，
+     * 避免未鉴权的任意应用触发本机任务。
+     */
+    var signalToken by global.string("signal_token", "")
+
     private fun SharedPreferences.string(
         name: String,
         defValue: String

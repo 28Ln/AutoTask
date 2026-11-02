@@ -29,6 +29,12 @@ class Event private constructor(
     private val extras by lazy { SparseArray<Any>() }
 
     companion object {
+        /** [EVENT_SIGNAL_RECEIVED] 事件的信号名 extra 键（fusion 新增）。 */
+        const val EXTRA_SIGNAL_NAME = 0
+
+        /** [EVENT_SIGNAL_RECEIVED] 事件的信号参数 JSON extra 键（fusion 新增）。 */
+        const val EXTRA_SIGNAL_PARAMS = 1
+
         /**
          * The undefined event. Does not match any event even itself.
          */
@@ -119,6 +125,12 @@ class Event private constructor(
          */
         const val EVENT_KEYGUARD_UNLOCKED = 23
 
+        /**
+         * 平台信号到达时（fusion 新增）。extra[EXTRA_SIGNAL_NAME] = 信号名，
+         * extra[EXTRA_SIGNAL_PARAMS] = 信号参数 JSON 字符串，由 SignalHub 分发。
+         */
+        const val EVENT_SIGNAL_RECEIVED = 24
+
         fun obtain(
             eventType: Int,
             pkgName: String? = null,
@@ -152,6 +164,7 @@ class Event private constructor(
             EVENT_PACKAGE_REMOVED -> "pkgRemoved"
             EVENT_KEYGUARD_LOCKED -> "keyguardLocked"
             EVENT_KEYGUARD_UNLOCKED -> "keyguardUnlocked"
+            EVENT_SIGNAL_RECEIVED -> "signalReceived"
             else -> "undefined"
         }
         return "Event(type=$typeName, compInfo=$componentInfo)"

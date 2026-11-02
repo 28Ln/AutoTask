@@ -361,6 +361,21 @@ class XTask : ValueRegistry() {
          * legacy task.
          */
         @SerialName("v") var version: Int = 0,
+
+        /**
+         * 任务分组名，null 表示未分组。老版本任务文件没有该字段，反序列化时自动取默认值
+         * null，天然向后兼容；序列化时（encodeDefaults = false）null 也不会写出。
+         * 注意：该字段不参与 checksum 计算（见 [top.xjunz.tasker.engine.dto.AppletChecksum]），
+         * 因此修改分组不会使已有任务文件的 checksum 失效。
+         */
+        @SerialName("g") var group: String? = null,
+
+        /**
+         * 订阅的信号名列表（fusion 新增）：null = 订阅所在分组的所有信号；
+         * 空列表 = 不订阅任何信号；非空 = 仅订阅列出的信号名。
+         * 同样不参与 checksum 计算，修改订阅不影响任务文件校验。
+         */
+        @SerialName("sig") var signals: List<String>? = null,
     ) : Parcelable {
 
         inline val identifier get() = checksum.toString().md5.substring(0, 7)
@@ -376,7 +391,8 @@ class XTask : ValueRegistry() {
             parcel.readLong(),
             parcel.readString(),
             parcel.readByte() != 0.toByte(),
-            parcel.readInt()
+            parcel.readInt(),
+            parcel.readString()
         )
 
         override fun writeToParcel(parcel: Parcel, flags: Int) {
@@ -389,6 +405,7 @@ class XTask : ValueRegistry() {
             parcel.writeString(author)
             parcel.writeByte(if (isPreload) 1 else 0)
             parcel.writeInt(version)
+            parcel.writeString(group)
         }
 
         override fun describeContents(): Int {

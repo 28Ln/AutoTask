@@ -270,7 +270,9 @@
     <string name="format_error_occurred">发生错误: %s</string>
     <string name="import_tasks">导入任务</string>
     <string name="_import">导入</string>
-    <string name="desc_import_tasks">从本地文件中导入任务，支持多选</string>
+    <string name="desc_import_tasks">从本地文件中导入任务，支持多选；长按可导入整个文件夹</string>
+    <string name="import_from_folder">从文件夹导入</string>
+    <string name="desc_import_from_folder">选择一个文件夹，自动导入其中全部任务文件</string>
     <string name="prompt_disable_task">你确定要停用该任务吗？</string>
     <string name="prompt_enable_task">你确定要启用该任务吗？</string>
     <string name="nothing_here">空空如也</string>
@@ -643,6 +645,32 @@
     <string name="llm_decide">LLM 看屏决策</string>
     <string name="llm_actions">LLM 智能决策</string>
     <string name="llm_settings">LLM 服务配置</string>
+    <string name="task_group">任务分组</string>
+    <string name="ungrouped">未分组</string>
+    <string name="enable_group">启用全组</string>
+    <string name="disable_group">禁用全组</string>
+    <string name="format_group_task_count">%1$s（%2$d）</string>
+    <!-- fusion 新增：分组控制页 -->
+    <string name="group_panel">分组控制台</string>
+    <string name="format_group_stats">任务 %1$d 个，已启用 %2$d 个</string>
+    <string name="risk_config">风控配置</string>
+    <string name="risk_cooldown">冷却窗口（秒，0=不限）</string>
+    <string name="risk_cooldown_helper">同组两次信号触发执行的最小间隔</string>
+    <string name="risk_budget">执行预算（次/小时，0=不限）</string>
+    <string name="risk_budget_helper">该分组每小时最大执行次数，超出后拒绝执行</string>
+    <string name="risk_confirm_required">执行前需通知确认</string>
+    <string name="risk_config_saved">风控配置已保存</string>
+    <string name="save_changes">保存</string>
+    <string name="recent_signals">最近信号</string>
+    <string name="no_recent_signals">暂无信号记录</string>
+    <string name="signal_hit">命中任务</string>
+    <string name="signal_miss">未命中</string>
+    <string name="default_group_name">默认分组</string>
+    <string name="risk_confirm_channel">风控执行确认</string>
+    <string name="risk_confirm_channel_desc">信号触发任务执行前的用户确认通知</string>
+    <string name="risk_confirm_title">任务执行确认</string>
+    <string name="format_risk_confirm_msg">分组「%1$s」的信号「%2$s」等待放行，点击放行该组待确认任务</string>
+    <string name="risk_allow_action">放行</string>
     <string name="llm_model">模型名称</string>
     <string name="llm_api_key">API Key</string>
     <string name="llm_prompt">提问内容（支持引用上游结果）</string>
@@ -663,4 +691,49 @@
     <string name="llm_sensitive_write_title">敏感界面允许写操作（当前：%s）</string>
     <string name="toggle_on">允许</string>
     <string name="toggle_off">禁止</string>
+
+    <!-- 平台信号（SignalHub，fusion 新增） -->
+    <string name="signal_hub">平台信号中心</string>
+    <string name="signal_platform_settings">平台设置</string>
+    <string name="desc_signal_platform">信号中心端口/令牌/开关</string>
+    <string name="signal_enabled">信号服务开关</string>
+    <string name="signal_port">监听端口</string>
+    <string name="signal_token">访问令牌（X-Token）</string>
+    <string name="signal_subscribed_signals">订阅信号（逗号分隔，留空=全部）</string>
+    <string name="signal_channel">平台信号</string>
+    <string name="signal_channel_desc">信号中心服务的启停通知</string>
+    <string name="signal_hub_running">信号中心运行中</string>
+    <string name="format_signal_hub_running">正在监听端口 %1$d，向 %2$s 推送 POST /signal 即可触发任务</string>
+    <string name="signal_hub_stopped">信号中心已停止</string>
+    <string name="signal_edit_signals">编辑订阅信号</string>
+    <string name="format_signal_dispatched">已路由到 %1$d 个任务</string>
+    <string name="signal_task_group_hint">信号按任务分组（任务元数据的分组字段）路由</string>
+
+    <!-- 信号规则（fusion 新增） -->
+    <string name="on_signal_received">收到信号时</string>
+    <string name="signal_name_expected">期望信号名（留空 = 任意）</string>
+    <string name="signal_params_json">信号参数 JSON</string>
+    <string name="tip_on_signal_received">常驻任务收到平台信号（SignalHub 推送）时命中，信号参数 JSON 可被下游引用</string>
+    <string name="latest_signal_params">最新信号参数</string>
+    <string name="tip_latest_signal_params">读取本任务分组最近一次收到信号的参数 JSON，可作为下游引用值</string>
+
+    <!-- fusion 新增：控件定位升级（任务C） -->
+    <string name="format_click_nth_child">点击第N个子控件</string>
+    <string name="format_parent_ui_object_matches">%s的父控件满足</string>
+    <string name="not_format_parent_ui_object_matches">%s的父控件不满足</string>
+    <string name="matched_parent_ui_object">满足条件的父控件</string>
+    <string name="is_window_visible">指定包名的窗口可见</string>
+    <string name="not_is_window_visible">指定包名的窗口不可见</string>
+    <string name="tip_is_window_visible">包名留空时以当前活动窗口的包名为准，如 com.tencent.mm</string>
+    <!-- fusion 新增：文本条件与文本操作升级 -->
+    <string name="format_text_equals_ignore_case">%s完全匹配（忽略大小写）</string>
+    <string name="not_format_text_equals_ignore_case">%s不完全匹配（忽略大小写）</string>
+    <string name="text_equals_ignore_case">文本完全匹配（忽略大小写）</string>
+    <string name="not_text_equals_ignore_case">文本不完全匹配（忽略大小写）</string>
+    <string name="format_replace_text">将%s中的指定文本替换</string>
+    <string name="text_to_replace">原文（被替换的文本）</string>
+    <string name="replaced_text">替换结果</string>
+    <string name="read_clipboard_text">读取剪贴板文字</string>
+    <string name="clipboard_text">剪贴板文字</string>
+    <string name="tip_read_clipboard">主动读取当前剪贴板的首项文字；如需在剪贴板变化瞬间捕获，请使用「剪切板文字改变时」事件</string>
 </resources>

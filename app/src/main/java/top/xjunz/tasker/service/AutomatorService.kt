@@ -69,6 +69,14 @@ interface AutomatorService {
         //eventDispatcher.registerEventDispatcher(ClipboardEventDispatcher())
         eventDispatcher.addCallback(residentTaskScheduler)
         eventDispatcher.addCallback(oneshotTaskScheduler)
+        // fusion：接线风控确认放行执行器——用户点按确认通知后由此执行挂起任务
+        residentTaskScheduler.executionLauncher = { task, events ->
+            residentTaskScheduler.launchConfirmedTask(task, events)
+        }
+        // fusion：风控闸门（task.risk.SignalHub）确认放行后经此真正执行挂起任务
+        top.xjunz.tasker.task.risk.SignalHub.executionLauncher = { task, events ->
+            residentTaskScheduler.launchConfirmedTask(task, events)
+        }
     }
 
     fun prepareWorkerMode(acquireWakeLock: Boolean) {

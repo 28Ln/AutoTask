@@ -22,6 +22,7 @@ import top.xjunz.tasker.service.currentService
 import top.xjunz.tasker.service.uiDevice
 import top.xjunz.tasker.task.applet.anno.AppletOrdinal
 import top.xjunz.tasker.task.applet.flow.ClickButtonWithText
+import top.xjunz.tasker.task.applet.flow.ClickNthChild
 import top.xjunz.tasker.task.applet.flow.ClickUiObjectIfExists
 import top.xjunz.tasker.task.applet.flow.ClickUiObjectWithText
 import top.xjunz.tasker.task.applet.flow.ForEachUiScrollable
@@ -106,6 +107,21 @@ class UiObjectActionRegistry(id: Int) : AppletOptionRegistry(id) {
     val setTextToFirstTextField = appletOption(R.string.format_input_text_to_first_text_field) {
         InputTextToFirstTextField()
     }.withUnaryArgument<String>(R.string.text)
+        .hasCompositeTitle()
+
+    /*
+     * fusion 新增：点击第 N 个子控件（索引定位）。按控件条件定位父控件后点击其第 N 个
+     * 子控件，序号为 1 起的正数，负数表示从末尾倒数（-1 即最后一个子控件）。
+     */
+    @AppletOrdinal(0x0005)
+    val clickNthChild = appletOption(R.string.format_click_nth_child) {
+        ClickNthChild()
+    }.withScopeRegistryId(BootstrapOptionRegistry.ID_UI_OBJECT_CRITERION_REGISTRY)
+        .withValueArgument<Int>(R.string.which_one)
+        .withSingleValueDescriber<Int> {
+            R.string.format_number.formatSpans(it.toString().foreColored())
+        }
+        .withUiObjectResults()
         .hasCompositeTitle()
 
     @AppletOrdinal(0x0101)
