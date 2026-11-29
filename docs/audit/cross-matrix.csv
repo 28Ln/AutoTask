@@ -1,0 +1,70 @@
+id,route,state,theme,density,screen,lifecycle,permission,service,auto,scenario,expect,covered
+AUTO-001,home,normal,light,standard,390,cold,granted,stopped,true,,home 冷启动可达且无崩溃（light）,NOT-RUN
+AUTO-002,home,normal,dark,standard,390,cold,granted,stopped,true,,home 冷启动可达且无崩溃（dark）,NOT-RUN
+AUTO-003,tasks,normal,light,standard,390,cold,granted,stopped,true,,tasks 冷启动可达且无崩溃（light）,NOT-RUN
+AUTO-004,tasks,normal,dark,standard,390,cold,granted,stopped,true,,tasks 冷启动可达且无崩溃（dark）,NOT-RUN
+AUTO-005,detail,normal,light,standard,390,cold,granted,stopped,true,,detail 冷启动可达且无崩溃（light）,NOT-RUN
+AUTO-006,detail,normal,dark,standard,390,cold,granted,stopped,true,,detail 冷启动可达且无崩溃（dark）,NOT-RUN
+AUTO-007,editor,normal,light,standard,390,cold,granted,stopped,true,,editor 冷启动可达且无崩溃（light）,NOT-RUN
+AUTO-008,editor,normal,dark,standard,390,cold,granted,stopped,true,,editor 冷启动可达且无崩溃（dark）,NOT-RUN
+AUTO-009,templates,normal,light,standard,390,cold,granted,stopped,true,,templates 冷启动可达且无崩溃（light）,NOT-RUN
+AUTO-010,templates,normal,dark,standard,390,cold,granted,stopped,true,,templates 冷启动可达且无崩溃（dark）,NOT-RUN
+AUTO-011,tools,normal,light,standard,390,cold,granted,stopped,true,,tools 冷启动可达且无崩溃（light）,NOT-RUN
+AUTO-012,tools,normal,dark,standard,390,cold,granted,stopped,true,,tools 冷启动可达且无崩溃（dark）,NOT-RUN
+AUTO-013,inbox,normal,light,standard,390,cold,granted,stopped,true,,inbox 冷启动可达且无崩溃（light）,NOT-RUN
+AUTO-014,inbox,normal,dark,standard,390,cold,granted,stopped,true,,inbox 冷启动可达且无崩溃（dark）,NOT-RUN
+AUTO-015,logs,normal,light,standard,390,cold,granted,stopped,true,,logs 冷启动可达且无崩溃（light）,NOT-RUN
+AUTO-016,logs,normal,dark,standard,390,cold,granted,stopped,true,,logs 冷启动可达且无崩溃（dark）,NOT-RUN
+AUTO-017,run,normal,light,standard,390,cold,granted,stopped,true,,run 冷启动可达且无崩溃（light）,NOT-RUN
+AUTO-018,run,normal,dark,standard,390,cold,granted,stopped,true,,run 冷启动可达且无崩溃（dark）,NOT-RUN
+AUTO-019,settings,normal,light,standard,390,cold,granted,stopped,true,,settings 冷启动可达且无崩溃（light）,NOT-RUN
+AUTO-020,settings,normal,dark,standard,390,cold,granted,stopped,true,,settings 冷启动可达且无崩溃（dark）,NOT-RUN
+AUTO-021,permissions,normal,light,standard,390,cold,granted,stopped,true,,permissions 冷启动可达且无崩溃（light）,NOT-RUN
+AUTO-022,permissions,normal,dark,standard,390,cold,granted,stopped,true,,permissions 冷启动可达且无崩溃（dark）,NOT-RUN
+AUTO-023,signal,normal,light,standard,390,cold,granted,stopped,true,,signal 冷启动可达且无崩溃（light）,NOT-RUN
+AUTO-024,signal,normal,dark,standard,390,cold,granted,stopped,true,,signal 冷启动可达且无崩溃（dark）,NOT-RUN
+AUTO-025,llm,normal,light,standard,390,cold,granted,stopped,true,,llm 冷启动可达且无崩溃（light）,NOT-RUN
+AUTO-026,llm,normal,dark,standard,390,cold,granted,stopped,true,,llm 冷启动可达且无崩溃（dark）,NOT-RUN
+AUTO-027,system,normal,light,standard,390,cold,granted,stopped,true,,system 冷启动可达且无崩溃（light）,NOT-RUN
+AUTO-028,system,normal,dark,standard,390,cold,granted,stopped,true,,system 冷启动可达且无崩溃（dark）,NOT-RUN
+AUTO-029,home,normal,light,standard,360,cold,granted,stopped,true,,home 在 360dp 无横向滚动/截断（light）,NOT-RUN
+AUTO-030,home,normal,dark,standard,360,cold,granted,stopped,true,,home 在 360dp 无横向滚动/截断（dark）,NOT-RUN
+AUTO-031,home,normal,light,standard,420,cold,granted,stopped,true,,home 在 420dp 无横向滚动/截断（light）,NOT-RUN
+AUTO-032,home,normal,dark,standard,420,cold,granted,stopped,true,,home 在 420dp 无横向滚动/截断（dark）,NOT-RUN
+AUTO-033,tasks,normal,light,standard,360,cold,granted,stopped,true,,tasks 在 360dp 无横向滚动/截断（light）,NOT-RUN
+AUTO-034,tasks,normal,dark,standard,360,cold,granted,stopped,true,,tasks 在 360dp 无横向滚动/截断（dark）,NOT-RUN
+AUTO-035,tasks,normal,light,standard,420,cold,granted,stopped,true,,tasks 在 420dp 无横向滚动/截断（light）,NOT-RUN
+AUTO-036,tasks,normal,dark,standard,420,cold,granted,stopped,true,,tasks 在 420dp 无横向滚动/截断（dark）,NOT-RUN
+AUTO-037,settings,normal,light,standard,360,cold,granted,stopped,true,,settings 在 360dp 无横向滚动/截断（light）,NOT-RUN
+AUTO-038,settings,normal,dark,standard,360,cold,granted,stopped,true,,settings 在 360dp 无横向滚动/截断（dark）,NOT-RUN
+AUTO-039,settings,normal,light,standard,420,cold,granted,stopped,true,,settings 在 420dp 无横向滚动/截断（light）,NOT-RUN
+AUTO-040,settings,normal,dark,standard,420,cold,granted,stopped,true,,settings 在 420dp 无横向滚动/截断（dark）,NOT-RUN
+AUTO-041,signal,normal,light,standard,360,cold,granted,stopped,true,,signal 在 360dp 无横向滚动/截断（light）,NOT-RUN
+AUTO-042,signal,normal,dark,standard,360,cold,granted,stopped,true,,signal 在 360dp 无横向滚动/截断（dark）,NOT-RUN
+AUTO-043,signal,normal,light,standard,420,cold,granted,stopped,true,,signal 在 420dp 无横向滚动/截断（light）,NOT-RUN
+AUTO-044,signal,normal,dark,standard,420,cold,granted,stopped,true,,signal 在 420dp 无横向滚动/截断（dark）,NOT-RUN
+MAN-045,home,normal,light,standard,390,interactive,granted,stopped,false,冷启动 → 工作台首屏（4 指标/正在执行/收件箱/最近运行/平台检查）,冷启动 App 落在工作台，七块齐全,NOT-RUN
+MAN-046,editor,normal,light,standard,390,interactive,granted,stopped,false,新建任务 → 编辑器保存往返,新任务落盘，详情更新时间变化,NOT-RUN
+MAN-047,editor,normal,light,standard,390,interactive,granted,stopped,false,编辑条件（节点编辑）→ 保存,节点值更新并回详情,NOT-RUN
+MAN-048,run,normal,light,standard,390,interactive,granted,stopped,false,运行一次任务 → 运行详情,运行记录出现，状态/耗时正确,NOT-RUN
+MAN-049,inbox,normal,light,standard,390,interactive,granted,stopped,false,收件箱确认（逐条）,确认后仅放行对应条目,NOT-RUN
+MAN-050,inbox,normal,light,standard,390,interactive,granted,stopped,false,5 秒撤销窗口,撤销后不执行,NOT-RUN
+MAN-051,templates,normal,light,standard,390,interactive,granted,stopped,false,模板导入 .xtsks（冲突保留两者）,任务数增加，冲突策略生效,NOT-RUN
+MAN-052,tasks,long,light,standard,390,interactive,granted,stopped,false,任务库长列表分页（220 条）,首屏 14，滚动按页追加,NOT-RUN
+MAN-053,logs,long,light,standard,390,interactive,granted,stopped,false,日志分页 / 2000 条边界,按页加载，头部固定,NOT-RUN
+MAN-054,permissions,permission-denied,light,standard,390,interactive,denied,stopped,false,权限被拒（通知/无障碍）,显示拒绝影响，不崩溃，可重试,NOT-RUN
+MAN-055,home,normal,light,standard,390,interactive,granted,stopped,false,服务被杀后恢复,前台恢复，Live Bar 反映服务态,NOT-RUN
+MAN-056,signal,normal,light,standard,390,interactive,granted,stopped,false,信号入口（SignalHub）测试信号,测试信号只入队不触发下单,NOT-RUN
+MAN-057,settings,normal,dark,standard,390,interactive,granted,stopped,false,主题即时切换（暗→亮→系统）,同一 ActivityRecord 不重建，立即生效,NOT-RUN
+MAN-058,settings,normal,light,standard,390,interactive,granted,stopped,false,密度切换（标准/紧凑）,列表行高变化，不重叠,NOT-RUN
+MAN-059,home,error,dark,standard,390,interactive,granted,stopped,false,工作台错误态,显示可行动错误文案 + 重试,NOT-RUN
+MAN-060,tasks,empty,light,standard,390,interactive,granted,stopped,false,任务库空态,空态文案 + 去创建,NOT-RUN
+MAN-061,editor,normal,dark,standard,390,interactive,granted,stopped,false,流程编辑器亮/暗,弹窗可读，节点编辑可用,NOT-RUN
+MAN-062,run,error,light,standard,390,interactive,granted,stopped,false,运行失败 → 失败步重试,从失败步重试生成新记录,NOT-RUN
+MAN-063,permissions,permission-denied,dark,standard,390,interactive,denied,stopped,false,权限拒绝 + 暗色,横幅单一待处理，不责备文案,NOT-RUN
+MAN-064,llm,normal,light,standard,390,interactive,granted,stopped,false,LLM 测试连接（无 key）,给出可行动提示，不崩溃,NOT-RUN
+MAN-065,signal,normal,dark,standard,390,interactive,granted,stopped,false,token 掩码 + 二次确认复制,需二次确认才复制,NOT-RUN
+MAN-066,system,normal,dark,standard,390,interactive,granted,stopped,false,设计规范六块 token,色/字/间距/圆角/状态/动效齐全,NOT-RUN
+MAN-067,tasks,normal,light,standard,390,rotation,granted,stopped,false,生命周期: rotation,状态不丢，无崩溃,NOT-RUN
+MAN-068,tasks,normal,light,standard,390,process-killed,granted,stopped,false,生命周期: process-killed,状态不丢，无崩溃,NOT-RUN
+MAN-069,tasks,normal,light,standard,390,low-memory,granted,stopped,false,生命周期: low-memory,状态不丢，无崩溃,NOT-RUN

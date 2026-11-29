@@ -1,0 +1,94 @@
+module,kind,entry,ui_spec,task_id,note
+app,Activity,app/src/main/AndroidManifest.xml:47 (.ui.EntryRouterActivity),§3.1,AT-UI-003,
+app,Activity,app/src/main/AndroidManifest.xml:105 (.ui.main.MainActivity),§3.1,AT-UI-003,
+app,Activity,app/src/main/AndroidManifest.xml:111 (.ui.platform.PlatformMainActivity),§3.1,AT-UI-003,
+app,Activity,app/src/main/AndroidManifest.xml:118 (.ui.platform.PlatformSubpageActivity),§3.1,AT-UI-003,
+app,Activity,app/src/main/AndroidManifest.xml:125 (.ui.outer.CrashReportActivity),§3.1,AT-UI-003,
+app,Service,app/src/main/AndroidManifest.xml:149 (.service.A11yAutomatorService),§6,AT-UI-009,
+app,Service,app/src/main/AndroidManifest.xml:154 (android.accessibilityservice.AccessibilityService),§6,AT-UI-009,
+app,Service,app/src/main/AndroidManifest.xml:170 (.service.StandbyForegroundService),§6,AT-UI-009,
+app,Receiver,app/src/main/AndroidManifest.xml:191 (.task.risk.RiskConfirmReceiver),§3.2,AT-UI-015,
+app,Provider,app/src/main/AndroidManifest.xml:131 (rikka.shizuku.ShizukuProvider),§10.5,AT-UI-025,
+app,Provider,app/src/main/AndroidManifest.xml:139 (androidx.core.content.FileProvider),§10.5,AT-UI-025,
+app,Permission,app/src/main/AndroidManifest.xml:5 (android.permission.RECEIVE_BOOT_COMPLETED),§4.11,AT-UI-014,
+app,Permission,app/src/main/AndroidManifest.xml:6 (android.permission.FOREGROUND_SERVICE),§4.11,AT-UI-014,
+app,Permission,app/src/main/AndroidManifest.xml:8 (android.permission.FOREGROUND_SERVICE_SPECIAL_USE),§4.11,AT-UI-014,
+app,Permission,app/src/main/AndroidManifest.xml:10 (android.permission.POST_NOTIFICATIONS),§4.11,AT-UI-014,
+app,Permission,app/src/main/AndroidManifest.xml:11 (android.permission.SYSTEM_ALERT_WINDOW),§4.11,AT-UI-014,
+app,Permission,app/src/main/AndroidManifest.xml:12 (android.permission.INTERNET),§4.11,AT-UI-014,
+app,Permission,app/src/main/AndroidManifest.xml:13 (android.permission.VIBRATE),§4.11,AT-UI-014,
+app,Permission,app/src/main/AndroidManifest.xml:14 (android.permission.WAKE_LOCK),§4.11,AT-UI-014,
+app,Permission,app/src/main/AndroidManifest.xml:15 (android.permission.ACCESS_NETWORK_STATE),§4.11,AT-UI-014,
+app,Permission,app/src/main/AndroidManifest.xml:16 (android.permission.ACCESS_WIFI_STATE),§4.11,AT-UI-014,
+app,Permission,app/src/main/AndroidManifest.xml:18 (android.permission.QUERY_ALL_PACKAGES),§4.11,AT-UI-014,
+app,Permission,app/src/main/AndroidManifest.xml:20 (android.permission.CAMERA),§4.11,AT-UI-014,
+ui/platform,Route,app/src/main/java/top/xjunz/tasker/ui/platform/navigation/PlatformRoute.kt:22 (home),§4.1,AT-UI-004,
+ui/platform,Route,app/src/main/java/top/xjunz/tasker/ui/platform/navigation/PlatformRoute.kt:23 (tasks),§4.2,AT-UI-005,
+ui/platform,Route,app/src/main/java/top/xjunz/tasker/ui/platform/navigation/PlatformRoute.kt:24 (detail),§4.3,AT-UI-006,
+ui/platform,Route,app/src/main/java/top/xjunz/tasker/ui/platform/navigation/PlatformRoute.kt:25 (editor),§4.4,AT-UI-007,
+ui/platform,Route,app/src/main/java/top/xjunz/tasker/ui/platform/navigation/PlatformRoute.kt:26 (templates),§4.5,AT-UI-008,
+ui/platform,Route,app/src/main/java/top/xjunz/tasker/ui/platform/navigation/PlatformRoute.kt:27 (tools),§4.6,AT-UI-009,
+ui/platform,Route,app/src/main/java/top/xjunz/tasker/ui/platform/navigation/PlatformRoute.kt:28 (inbox),§4.7,AT-UI-010,
+ui/platform,Route,app/src/main/java/top/xjunz/tasker/ui/platform/navigation/PlatformRoute.kt:29 (logs),§4.8,AT-UI-011,
+ui/platform,Route,app/src/main/java/top/xjunz/tasker/ui/platform/navigation/PlatformRoute.kt:30 (run),§4.9,AT-UI-012,
+ui/platform,Route,app/src/main/java/top/xjunz/tasker/ui/platform/navigation/PlatformRoute.kt:31 (settings),§4.10,AT-UI-013,
+ui/platform,Route,app/src/main/java/top/xjunz/tasker/ui/platform/navigation/PlatformRoute.kt:32 (permissions),§4.11,AT-UI-014,
+ui/platform,Route,app/src/main/java/top/xjunz/tasker/ui/platform/navigation/PlatformRoute.kt:33 (signal),§4.12,AT-UI-015,
+ui/platform,Route,app/src/main/java/top/xjunz/tasker/ui/platform/navigation/PlatformRoute.kt:34 (llm),§4.13,AT-UI-016,
+ui/platform,Route,app/src/main/java/top/xjunz/tasker/ui/platform/navigation/PlatformRoute.kt:35 (system),§4.14,AT-UI-017,
+ui/platform/pages,Page,app/src/main/java/top/xjunz/tasker/ui/platform/pages/InboxPage.kt:1,§4.7,AT-UI-010,InboxPage.kt
+ui/platform/pages,Page,app/src/main/java/top/xjunz/tasker/ui/platform/pages/LlmPage.kt:1,§4.13,AT-UI-016,LlmPage.kt
+ui/platform/pages,Page,app/src/main/java/top/xjunz/tasker/ui/platform/pages/LogsPage.kt:1,§4.8,AT-UI-011,LogsPage.kt
+ui/platform/pages,Page,app/src/main/java/top/xjunz/tasker/ui/platform/pages/PermissionsPage.kt:1,§4.11,AT-UI-014,PermissionsPage.kt
+ui/platform/pages,Page,app/src/main/java/top/xjunz/tasker/ui/platform/pages/RunPage.kt:1,§4.9,AT-UI-012,RunPage.kt
+ui/platform/pages,Page,app/src/main/java/top/xjunz/tasker/ui/platform/pages/SettingsPage.kt:1,§4.10,AT-UI-013,SettingsPage.kt
+ui/platform/pages,Page,app/src/main/java/top/xjunz/tasker/ui/platform/pages/SignalPage.kt:1,§4.12,AT-UI-015,SignalPage.kt
+ui/platform/pages,Page,app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt:1,§4.5,AT-UI-008,TemplatesPage.kt
+ui/platform/pages,Page,app/src/main/java/top/xjunz/tasker/ui/platform/pages/ToolsPage.kt:1,§4.6,AT-UI-009,ToolsPage.kt
+task/signal,Network,app/src/main/java/top/xjunz/tasker/task/signal/SignalHub.kt:29,§4.12,AT-UI-015,import java.net.ServerSocket
+task/signal,Network,app/src/main/java/top/xjunz/tasker/task/signal/SignalHub.kt:112,§4.12,AT-UI-015,private var serverSocket: ServerSocket? = null
+task/signal,Network,app/src/main/java/top/xjunz/tasker/task/signal/SignalHub.kt:152,§4.12,AT-UI-015,val port = Preferences.signalPort
+task/signal,Network,app/src/main/java/top/xjunz/tasker/task/signal/SignalHub.kt:154,§4.12,AT-UI-015,val socket = ServerSocket()
+task/signal,Network,app/src/main/java/top/xjunz/tasker/task/signal/SignalHub.kt:157,§4.12,AT-UI-015,socket.bind(java.net.InetSocketAddress(port))
+task/signal,Network,app/src/main/java/top/xjunz/tasker/task/signal/SignalHub.kt:198,§4.12,AT-UI-015,private fun acceptLoop(server: ServerSocket) {
+task/storage,Storage,app/src/main/java/top/xjunz/tasker/task/storage/TaskStorage.kt:100,§10.5,AT-UI-025,private suspend fun loadAssetTasks(
+task/storage,Storage,app/src/main/java/top/xjunz/tasker/task/storage/TaskStorage.kt:130,§10.5,AT-UI-025,suspend fun loadPresetTasks(factory: AppletFactory) {
+task/storage,Storage,app/src/main/java/top/xjunz/tasker/task/storage/TaskStorage.kt:135,§10.5,AT-UI-025,suspend fun loadExampleTasks(factory: AppletFactory) {
+task/storage,Storage,app/src/main/java/top/xjunz/tasker/task/storage/TaskStorage.kt:140,§10.5,AT-UI-025,"private suspend fun persistTask(dto: XTaskDTO, isEnabled: Bo"
+task/storage,Storage,app/src/main/java/top/xjunz/tasker/task/storage/TaskStorage.kt:161,§10.5,AT-UI-025,suspend fun persistTask(task: XTask) {
+task/storage,Storage,app/src/main/java/top/xjunz/tasker/task/storage/TaskStorage.kt:172,§10.5,AT-UI-025,suspend fun loadAllTasks() {
+Preferences,Setting,app/src/main/java/top/xjunz/tasker/Preferences.kt:25 (operatingMode),§4.10,AT-UI-013,
+Preferences,Setting,app/src/main/java/top/xjunz/tasker/Preferences.kt:36 (uiPlatformV2),§4.10,AT-UI-013,
+Preferences,Setting,app/src/main/java/top/xjunz/tasker/Preferences.kt:44 (uiDensityCompact),§4.10,AT-UI-013,
+Preferences,Setting,app/src/main/java/top/xjunz/tasker/Preferences.kt:47 (uiMotionEnabled),§4.10,AT-UI-013,
+Preferences,Setting,app/src/main/java/top/xjunz/tasker/Preferences.kt:50 (logRetentionDays),§4.10,AT-UI-013,
+Preferences,Setting,app/src/main/java/top/xjunz/tasker/Preferences.kt:52 (snapshotRetentionDays),§4.10,AT-UI-013,
+Preferences,Setting,app/src/main/java/top/xjunz/tasker/Preferences.kt:58 (llmBaseUrl),§4.10,AT-UI-013,
+Preferences,Setting,app/src/main/java/top/xjunz/tasker/Preferences.kt:60 (llmModel),§4.10,AT-UI-013,
+Preferences,Setting,app/src/main/java/top/xjunz/tasker/Preferences.kt:62 (llmApiKey),§4.10,AT-UI-013,
+Preferences,Setting,app/src/main/java/top/xjunz/tasker/Preferences.kt:64 (llmAllowSensitiveWrite),§4.10,AT-UI-013,
+Preferences,Setting,app/src/main/java/top/xjunz/tasker/Preferences.kt:69 (signalEnabled),§4.10,AT-UI-013,
+Preferences,Setting,app/src/main/java/top/xjunz/tasker/Preferences.kt:72 (signalPort),§4.10,AT-UI-013,
+Preferences,Setting,app/src/main/java/top/xjunz/tasker/Preferences.kt:78 (signalToken),§4.10,AT-UI-013,
+task/applet,AppletRegistry,app/src/main/java/top/xjunz/tasker/task/applet/option/registry/AppletOptionRegistry.kt:1,§4.4,AT-UI-007,AppletOptionRegistry.kt
+task/applet,AppletRegistry,app/src/main/java/top/xjunz/tasker/task/applet/option/registry/ApplicationActionRegistry.kt:1,§4.4,AT-UI-007,ApplicationActionRegistry.kt
+task/applet,AppletRegistry,app/src/main/java/top/xjunz/tasker/task/applet/option/registry/ApplicationCriterionRegistry.kt:1,§4.4,AT-UI-007,ApplicationCriterionRegistry.kt
+task/applet,AppletRegistry,app/src/main/java/top/xjunz/tasker/task/applet/option/registry/BootstrapOptionRegistry.kt:1,§4.4,AT-UI-007,BootstrapOptionRegistry.kt
+task/applet,AppletRegistry,app/src/main/java/top/xjunz/tasker/task/applet/option/registry/ControlActionRegistry.kt:1,§4.4,AT-UI-007,ControlActionRegistry.kt
+task/applet,AppletRegistry,app/src/main/java/top/xjunz/tasker/task/applet/option/registry/EventCriterionRegistry.kt:1,§4.4,AT-UI-007,EventCriterionRegistry.kt
+task/applet,AppletRegistry,app/src/main/java/top/xjunz/tasker/task/applet/option/registry/FileActionRegistry.kt:1,§4.4,AT-UI-007,FileActionRegistry.kt
+task/applet,AppletRegistry,app/src/main/java/top/xjunz/tasker/task/applet/option/registry/GestureActionRegistry.kt:1,§4.4,AT-UI-007,GestureActionRegistry.kt
+task/applet,AppletRegistry,app/src/main/java/top/xjunz/tasker/task/applet/option/registry/GlobalActionRegistry.kt:1,§4.4,AT-UI-007,GlobalActionRegistry.kt
+task/applet,AppletRegistry,app/src/main/java/top/xjunz/tasker/task/applet/option/registry/GlobalCriterionRegistry.kt:1,§4.4,AT-UI-007,GlobalCriterionRegistry.kt
+task/applet,AppletRegistry,app/src/main/java/top/xjunz/tasker/task/applet/option/registry/HardwareActionRegistry.kt:1,§4.4,AT-UI-007,HardwareActionRegistry.kt
+task/applet,AppletRegistry,app/src/main/java/top/xjunz/tasker/task/applet/option/registry/LLMActionRegistry.kt:1,§4.4,AT-UI-007,LLMActionRegistry.kt
+task/applet,AppletRegistry,app/src/main/java/top/xjunz/tasker/task/applet/option/registry/NetworkCriterionRegistry.kt:1,§4.4,AT-UI-007,NetworkCriterionRegistry.kt
+task/applet,AppletRegistry,app/src/main/java/top/xjunz/tasker/task/applet/option/registry/ShellCmdActionRegistry.kt:1,§4.4,AT-UI-007,ShellCmdActionRegistry.kt
+task/applet,AppletRegistry,app/src/main/java/top/xjunz/tasker/task/applet/option/registry/SignalCriterionRegistry.kt:1,§4.4,AT-UI-007,SignalCriterionRegistry.kt
+task/applet,AppletRegistry,app/src/main/java/top/xjunz/tasker/task/applet/option/registry/TextActionRegistry.kt:1,§4.4,AT-UI-007,TextActionRegistry.kt
+task/applet,AppletRegistry,app/src/main/java/top/xjunz/tasker/task/applet/option/registry/TextCriterionRegistry.kt:1,§4.4,AT-UI-007,TextCriterionRegistry.kt
+task/applet,AppletRegistry,app/src/main/java/top/xjunz/tasker/task/applet/option/registry/TimeCriterionRegistry.kt:1,§4.4,AT-UI-007,TimeCriterionRegistry.kt
+task/applet,AppletRegistry,app/src/main/java/top/xjunz/tasker/task/applet/option/registry/UiObjectActionRegistry.kt:1,§4.4,AT-UI-007,UiObjectActionRegistry.kt
+task/applet,AppletRegistry,app/src/main/java/top/xjunz/tasker/task/applet/option/registry/UiObjectCriterionRegistry.kt:1,§4.4,AT-UI-007,UiObjectCriterionRegistry.kt
+task/applet,AppletRegistry,app/src/main/java/top/xjunz/tasker/task/applet/option/registry/UiObjectFlowRegistry.kt:1,§4.4,AT-UI-007,UiObjectFlowRegistry.kt
+task/applet,AppletRegistry,app/src/main/java/top/xjunz/tasker/task/applet/option/registry/VibrationActionRegistry.kt:1,§4.4,AT-UI-007,VibrationActionRegistry.kt

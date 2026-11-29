@@ -1,0 +1,48 @@
+﻿{
+    "round":  2,
+    "timestamp":  "2026-11-30T01:11:05",
+    "durationSec":  186,
+    "overall5":  0,
+    "steps":  [
+                  {
+                      "Step":  "assembleDebug",
+                      "Status":  "PASS",
+                      "Exit":  0,
+                      "Seconds":  30,
+                      "Log":  "assembleDebug.log",
+                      "Required":  true
+                  },
+                  {
+                      "Step":  "test",
+                      "Status":  "PASS",
+                      "Exit":  0,
+                      "Seconds":  27,
+                      "Log":  "test.log",
+                      "Required":  true
+                  },
+                  {
+                      "Step":  "lint",
+                      "Status":  "PASS",
+                      "Exit":  0,
+                      "Seconds":  128,
+                      "Log":  "lint.log",
+                      "Required":  false
+                  },
+                  {
+                      "Step":  "connected",
+                      "Status":  "SKIP",
+                      "Exit":  0,
+                      "Seconds":  0,
+                      "Log":  "",
+                      "Required":  false
+                  },
+                  {
+                      "Step":  "scorecard",
+                      "Status":  "PASS",
+                      "Exit":  0,
+                      "Seconds":  0,
+                      "Log":  "scorecard.csv",
+                      "Required":  false
+                  }
+              ]
+}
