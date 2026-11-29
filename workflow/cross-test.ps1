@@ -11,7 +11,7 @@ param(
     [switch]$OnlyAuto
 )
 
-$ErrorActionPreference = 'Stop'
+$ErrorActionPreference = 'Continue'
 $repo = Split-Path -Parent $PSScriptRoot
 Set-Location $repo
 
@@ -23,7 +23,14 @@ $evDir = Join-Path $repo "docs\audit\evidence\cross-test\$stamp"
 New-Item -ItemType Directory -Force -Path $evDir | Out-Null
 $csvOut = Join-Path $repo 'docs\audit\cross-matrix.csv'
 
-$cases = Get-Content $Cases -Raw | ConvertFrom-Json
+try {
+    $caseList = Get-Content $Cases -Raw -Encoding UTF8 | ConvertFrom-Json
+} catch {
+    Write-Host "FATAL: cannot parse cases JSON ($Cases): $($_.Exception.Message)" -ForegroundColor Red
+    exit 3
+}
+if (-not $caseList -or $caseList.Count -eq 0) { Write-Host "FATAL: no cases in $Cases" -ForegroundColor Red; exit 3 }
+Write-Host "cases parsed = $($caseList.Count) from $Cases" -ForegroundColor DarkGray
 
 if (-not $Serial) {
     $m = (& adb devices) 2>&1 | Select-String -Pattern "^(\S+)\s+device$" | Select-Object -First 1
@@ -41,7 +48,19 @@ function AdbStart([string]$route, [string]$id) {
     if ($id) { $extra += @('-e', 'platform_route_id', $id) }
     $primary = @('home','tasks','templates','tools') -contains $route
     $comp = if ($primary) { $mainActivity } else { $subActivity }
-    & adb -s $Serial shell am start -S -n $comp @extra 2>&1 | Out-Null
+    # Warm launch (no -S): cold starts on this emulator take ~30s and screenshots would catch
+    # the launcher. -S is used only for the first/cold case to validate cold start.
+    & adb -s $Serial shell am start -n $comp @extra 2>&1 | Out-Null
+}
+
+function Wait-Foreground([int]$timeoutSec = 12) {
+    $deadline = (Get-Date).AddSeconds($timeoutSec)
+    while ((Get-Date) -lt $deadline) {
+        $top = (& adb -s $Serial shell dumpsys activity activities 2>&1) | Select-String -Pattern 'ResumedActivity.*top\.xjunz\.tasker' -Quiet
+        if ($top) { return $true }
+        Start-Sleep -Milliseconds 500
+    }
+    return $false
 }
 
 function Set-Theme([string]$theme) {
@@ -59,8 +78,9 @@ function Set-Size([string]$screen) {
 
 $rows = New-Object System.Collections.ArrayList
 $pass = 0; $fail = 0; $manual = 0; $skip = 0
+$seenFirst = $false
 
-foreach ($c in $cases) {
+foreach ($c in $caseList) {
     $auto = [bool]$c.auto
     $sid = $c.id
     if (-not $auto) {
@@ -77,14 +97,27 @@ foreach ($c in $cases) {
         if ($c.theme) { Set-Theme $c.theme }
         if ($c.screen) { Set-Size $c.screen }
         & adb -s $Serial logcat -c 2>&1 | Out-Null
-        AdbStart $c.route $c.id
-        Start-Sleep -Milliseconds 1800
+        # First auto case = cold start (-S). Subsequent = warm (fragment kept alive).
+        $cold = -not $seenFirst
+        $extra = @('-e', 'platform_route', $c.route)
+        if ($c.id) { $extra += @('-e', 'platform_route_id', $c.id) }
+        $primary = @('home','tasks','templates','tools') -contains $c.route
+        $comp = if ($primary) { $mainActivity } else { $subActivity }
+        if ($cold) { & adb -s $Serial shell am start -S -n $comp @extra 2>&1 | Out-Null; $seenFirst = $true }
+        else { AdbStart $c.route $c.id }
+        $fg = Wait-Foreground 12
+        Start-Sleep -Milliseconds 900
         $shot = Join-Path $evDir ("$sid.png")
-        & adb -s $Serial exec-out screencap -p > $shot 2>$null
+        # PowerShell '>' is text and corrupts binary PNG; redirect via cmd /c for binary safety.
+        $psi = "adb -s $Serial exec-out screencap -p > `"$shot`""
+        & cmd /c $psi 2>$null | Out-Null
         $lc = (& adb -s $Serial logcat -d -v brief 2>&1) -join "`n"
         $bad = $lc -match 'FATAL EXCEPTION|ANR in top\.xjunz\.tasker'
         $nonEmpty = (Test-Path $shot) -and ((Get-Item $shot).Length -gt 20000)
-        if ($bad) { $fail++; $res='FAIL' } elseif (-not $nonEmpty) { $skip++; $res='E2-SKIP' } else { $pass++; $res='PASS' }
+        if ($bad) { $fail++; $res='FAIL' }
+        elseif (-not $fg) { $skip++; $res='NOT-FOREGROUND' }
+        elseif (-not $nonEmpty) { $skip++; $res='E2-SKIP' }
+        else { $pass++; $res='PASS' }
         [void]$rows.Add([pscustomobject]@{ id=$sid; route=$c.route; state=$c.state; theme=$c.theme; density=$c.density; screen=$c.screen; lifecycle=$c.lifecycle; permission=$c.permission; service=$c.service; auto='yes'; result=$res; evidence=(Split-Path $shot -Leaf); notes=$c.expect })
     } catch {
         $skip++

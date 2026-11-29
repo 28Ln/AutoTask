@@ -13,7 +13,7 @@
 | 可测试 | ✅ | 64 唯一 JVM（app 50 + engine 14），0 失败 |
 | Lint | ✅（本阶段清零） | 见 §3；round-1 4 错 → round-2 复核 |
 | 推送 | ⛔ 阻塞 | `28Ln` 非 `xjunz/AutoTask` 协作者，fork 不存在 |
-| 真机 E3 | ⛔ 阻塞 | 币安 arm64-only，模拟器 x86_64 装不上 |
+| 真机 E3 | ⛔ 环境阻塞 | 见 §6：emulator `system_server` ANR + `com.ln28` 自重启测试台会禁用目标 app；冷启动 ~30s |
 | 安全 P0/P1 | ⛔ 未修 | token 明文、HTTP 明文、确认闸门批量放行等 |
 
 ## 2. 逐模块评分（修复前 → 修复后）
@@ -58,9 +58,23 @@
 
 `docs/audit/cross-matrix.csv`：69 用例（auto 44：14 路由×2 主题 + 4 关键路由×2 屏×2 主题；manual 25：必测 12 + 高风险 10 + 生命周期 3）。自动用例由 `workflow/cross-test.ps1` 跑（设备态）；手动 25 条需 E3 取证。
 
-## 6. 模拟 / 假设项（SIMULATED）
+## 6. 模拟 / 假设项（SIMULATED）与环境阻塞
 
-- 无 A11Y/真机时，运行类用例降级为代码级/E2，标 SIMULATED。
+### 6.1 设备 E3 环境阻塞（实测，2026-11-30）
+
+设备 `emulator-5554`（x86_64）经 `workflow/device-cycle.ps1` 多次实测，结论：**该模拟器不适合可靠 E3 截图取证**，证据链如下：
+
+1. **冷启动 ~30s**：`device-cycle` `am start -W` 返回 `WaitTime: 31526`；期间截图落在启动器/黑屏。
+2. **`com.ln28` 自重启测试台**：`pm disable-user` 后仍被自身重启并 **重新抢占前台**（`topResumedActivity=com.ln28.android_native/.MainActivity`）。
+3. **测试台会禁用目标 app**：`pm list packages -d | grep xjunz` 命中，导致 `am start` 报 `Activity class does not exist`；需 `pm enable top.xjunz.tasker` 才能再启动。
+4. **系统级 ANR**：一次截图捕获到 "Process system isn't responding"（emulator `system_server` 无响应，非 AutoTask 崩溃）。证据图 `docs/audit/evidence/e3-home/home-light.png`（该图为系统 ANR 弹窗，**不作为 AutoTask UI 证据**）。
+
+> 已恢复：测试期间 `pm disable-user` 的 7 个 `ln28` 包均已 `pm enable` 还原；`top.xjunz.tasker` 已 `enabled`。设备态改动有记录、可复原。
+
+因此 `cross-test.ps1` 自动用例在本环境标记 **ENV-BLOCKED**，不以伪截图充当 E3。可用 E2（JVM）+ 静态（E1）覆盖；真机 arm64 + 干净设备上的 `cross-test.ps1` 一次跑完即可转 E3。
+
+### 6.2 其它假设
+
 - 历史 G0–G3 的 E3 截图原存 `app/build/ui-evidence/`（已随 build 清理），本报告不重启这些历史证据，仅引用 `PROGRESS.md` 记录。
 
 ## 7. 生产就绪检查表

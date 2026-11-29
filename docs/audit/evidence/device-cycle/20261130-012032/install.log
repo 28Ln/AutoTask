@@ -1,0 +1,7 @@
+﻿adb.exe : adb.exe: device offline
+At C:\Users\Administrator\Desktop\automation\repos\autotask\workflow\device-cycle.ps1:75 char:1
++ & adb -s $Serial install -r $Apk 2>&1 | Tee-Object -FilePath (Join-Pa ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (adb.exe: device offline:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

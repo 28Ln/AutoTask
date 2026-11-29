@@ -9,10 +9,11 @@ param(
     [switch]$ColdBoot,
     [string]$AvdName = '',
     [string]$Apk = '',
-    [int]$CaptureSeconds = 20
+    [int]$CaptureSeconds = 20,
+    [switch]$RestartAdb
 )
 
-$ErrorActionPreference = 'Stop'
+$ErrorActionPreference = 'Continue'
 $repo = Split-Path -Parent $PSScriptRoot
 Set-Location $repo
 $env:JAVA_HOME = 'C:\Program Files\Zulu\zulu-17'
@@ -36,9 +37,13 @@ Info "serial = '$Serial'"
 Info 'gradle --stop'
 & .\gradlew.bat --stop | Out-Null
 
-Info 'adb kill-server/start-server'
-& adb kill-server 2>&1 | Out-Null
-& adb start-server 2>&1 | Out-Null
+# Optional adb server restart. Off by default: on a TCP emulator it drops the device to
+# 'offline' and takes a few seconds to re-attach. Use -RestartAdb only when needed.
+if ($RestartAdb) {
+    Info 'adb kill-server/start-server'
+    & adb kill-server 2>&1 | Out-Null
+    & adb start-server 2>&1 | Out-Null
+}
 
 if ($ColdBoot) {
     if (-not $AvdName) {
@@ -64,6 +69,18 @@ if ($ColdBoot) {
 }
 
 if (-not $Serial) { Fail 'no device serial' }
+
+# adb server restart can transiently drop a TCP emulator to 'offline'; poll until it re-attaches.
+# NOTE: do NOT call 'adb reconnect' here - on this emulator it cycles device->authorizing->offline.
+Info "waiting for $Serial to be online ..."
+$online = $false
+for ($i = 0; $i -lt 45; $i++) {
+    $row = (& adb devices 2>&1) | Select-String -Pattern "^$([regex]::Escape($Serial))\s+device$"
+    if ($row) { $online = $true; break }
+    Start-Sleep -Seconds 2
+}
+if (-not $online) { Fail "device $Serial not online after wait" }
+Info 'device online'
 
 if (-not $Apk) {
     $cand = Join-Path $repo 'app\build\outputs\apk\debug\app-debug.apk'

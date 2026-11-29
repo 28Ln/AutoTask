@@ -138,6 +138,7 @@
 - **本轮修复（4 个 lint error + 1 回归测试）**：`InboxConfirmController.kt:124` removeLast(API35)→removeAt；`themes_autotask.xml` windowLightNavigationBar→`values-v27`；manifest CAMERA 补 `uses-feature`；`QUERY_ALL_PACKAGES` 加 `tools:ignore`；新增 `settleRecordsCappedAtTwentyKeepingNewest`。
 - **审计产出**：`docs/audit/{REPORT.md,inventory.csv,cross-matrix.csv,scorecard.md,scorecard.csv,tech-debt.md,five-perspective.md,evidence/}`；`docs/{DEMO.md,RELEASE.md}`。
 - **未完成**：安全 P0×3（阻塞 arm64 真机）、P1×10；必测 12 条 E3；综合分 0.32 远低于 4.0 Gate。
+- **设备 E3 环境阻塞（实测）**：`emulator-5554` 冷启 ~30s、`com.ln28` 自重启测试台抢占前台并禁用 `top.xjunz.tasker`、系统 `system_server` ANR；`cross-test.ps1` 自动用例标 ENV-BLOCKED，不用伪截图充 E3；已还原测试期 `pm disable-user` 的 7 个 ln28 包与 `top.xjunz.tasker`。详见 `docs/audit/REPORT.md §6`。
 
 ## 风险 / 环境限制（任务 blocked = 0）
 
