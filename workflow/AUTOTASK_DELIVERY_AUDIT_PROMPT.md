@@ -11,6 +11,8 @@
 - 提交粒度：一个修复一个提交，消息写 `<type>(scope): 摘要` + 证据路径。
 - 禁止：`push --force`、改写已推送历史、`reset --hard`、`clean -fd` 丢工作区。
 - 每轮开始前 `git status` 必须干净；不干净先提交或说明。
+- **push 失败处理**：若 `403 / Permission denied`，先确认当前凭据账号是否有写权限；无权限时按顺序尝试：① 推到自己的 fork（`origin` 改为 fork，保留 `upstream` 指原仓库）；② 推到一个你有写权限的远端；③ 两者都不行，把提交留在本地并在报告写「push 阻塞 + 原因 + 待授权」。
+  **不得**因为 push 失败就停止审计与修复，也不得静默跳过。
 
 **构建与设备**
 - 可 `assembleDebug`、`adb install -r`、`am force-stop`、重启 App、`adb kill-server/start-server`、`adb reboot`、重启模拟器/AVD。
