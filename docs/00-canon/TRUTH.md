@@ -1,7 +1,7 @@
 # AutoTask Truth
 
 > 只写**已验证**的事实。推断、计划、评分、愿景一律不写在这里。
-> 最后验证：2026-11-29（本轮构建结果见 §4；未完成项明确标注）。
+> 最后验证：2026-11-30（封板后复跑：232 tasks up-to-date、63 唯一 JVM、四道门禁 PASS；未完成项明确标注）。
 
 ## 1. 仓库与版本
 
@@ -114,6 +114,7 @@
 | `AT-UI-015` SignalHub 页 | PASS（2026-11-29） | endpoint 复制/发送测试、token 掩码 + 二次确认复制、开关、最近 10 条、安全边界；测试信号只入队不触发下单；`g3-015-signal.png` |
 | `AT-UI-016` LLM 动作页 | PASS（2026-11-29） | Provider/Model/Endpoint/Key（掩码）、真实 `LlmClient.chat` 测试连接、保存校验、隐私边界、2 applet 用法；`g3-016-llm.png` |
 | G3 收口构建（2026-11-29） | PASS | `:app:testDebugUnitTest :tasker-engine:test :app:assembleDebug` BUILD SUCCESSFUL；63 个唯一 JVM（app 49 + engine 14），77 次执行，0 失败；APK 48,497,987 bytes；四道门禁 + workflow validator PASS；`git diff tasker-engine` 为空 |
+| 封板后复跑（2026-11-30） | PASS | `:app:testDebugUnitTest :tasker-engine:test` BUILD SUCCESSFUL（232 tasks up-to-date，代码未变）；`check_presets` / `check_repo` / `check_repo_hygiene`（TRACKED 996）/ workflow validator 全 PASS |
 | `.\gradlew.bat :app:testDebugUnitTest :tasker-engine:test`（G0） | PASS（2026-11-28，1m08s） | 42 个 JVM 用例（app 28 + engine 14），0 失败 |
 | `.\gradlew.bat :app:testDebugUnitTest`（027 数据契约） | PASS（2026-11-28，1m14s） | app 33 个用例，0 失败；新增 Repository 映射 / 运行快照 / TTL / 状态计数 / 模板可用性 |
 | `grep mock/fake`（`ui/platform`） | PASS | 仅命中注释“不引入 mock 行”，无 mock 数据源 |

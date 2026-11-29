@@ -2,14 +2,14 @@
 
 > 生成物：由 canon（`docs/00-canon/PROGRESS.md`）派生，不作为事实源，请勿手改。
 > 口径：AI-native，只按任务 / Gate / 证据计数；不写工时、不写日期排期。
-> 生成时间：2026-11-29（分支 `feature/ui-platform-v2`，基于 G2 PASS）
+> 生成时间：2026-11-29（分支 `main`，基于 G2 PASS；封板后为 `docs/exports/` 最新一份 UI 进度报告）
 
 ## 1. 结论
 
 - **任务：21/30 done，0 doing，9 todo，0 blocked（70.0%）。**
 - **Gate：4/6 PASS（G0 / G1 / G2 / G3）**；G4 READY，G5 未开始。
 - 本轮完成 G3 全部 9 个任务（`AT-UI-008`…`016`），每页都有真机证据或 JVM 覆盖。
-- 构建 / 49 app JVM（+12 新用例）/ 四道门禁 / workflow validator 全 PASS；`tasker-engine` diff 为空。
+- 构建 / **63 个唯一 JVM（app 49 + engine 14，共 77 次执行，0 失败）** / 四道门禁 / workflow validator 全 PASS；`tasker-engine` diff 为空。
 
 ## 2. Gate 状态
 

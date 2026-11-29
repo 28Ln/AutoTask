@@ -2,6 +2,7 @@
 
 > 唯一进度看板。只允许 orchestrator 更新。
 > 不写工时、不写日期排期；只写 Wave / Gate / 任务状态 / 阻塞。
+> 最后更新：2026-11-30（封板后卫生复核：工作区 0 未提交、TRACKED 996、四道门禁全 PASS）
 
 ## 目标与蓝图
 
@@ -165,9 +166,11 @@
 | 2026-11-29 | `AT-UI-006` 详情 + `AT-UI-007` 编辑器接线 | `renderDetail`/`renderEditor` 重写为真实页面；`FlowSteps` 从 `XTask.flow` 摊平；分享/运行确认/保存接线；真机首屏截图 `g2-006-detail-top.png`；65 JVM + 四道门禁 PASS |
 | 2026-11-29 | `AT-UI-004` 运行/空/IDLE/错误态 + `DebugStateFixtures` | debug-only fixture（不进 src/main，release 解析为 null）；running 计时 01:51→02:07；`g2-004-sim-*.png`（SIMULATED） |
 | 2026-11-29 | G2 补证与 004/006/007 收口 | 004 running 00:19→00:46、亮/暗错误态；006 亮/暗真实详情；007 节点编辑→保存→回详情（更新时间 11-29 05:27:58）；任务图 11 done / 1 doing / 18 todo；005 仍缺 Paging3 |
+| 2026-11-30 | 封板后卫生复核：归档 G2/HANDOVER 旧报告、exports README 收敛、文档日期与 JVM 口径统一 | `docs/archive/2026-11-ui-seal/`；TRACKED 996；门禁 PASS |
 | 2026-11-29 | 封板：main 分支 4 提交（44aef3d/bf6782e/8b399a4/8be57f8），工作区清零；基线 tag pre-seal-2026-11-29 | `git status` 空；PROGRESS 封板记录 |
 | 2026-11-29 | G3 收口（008–016）与 TRUTH 回填 | 12 张 `g3-*.png`；63 唯一 JVM；APK 48,497,987 bytes |
 | 2026-11-29 | `AT-UI-005` Paging3 落地，G2 PASS | `paging-runtime-ktx:3.2.1`；任务页固定头 + RecyclerView + `PagingSource`/`PagingDataAdapter`；220 条首屏 14、滚动按页追加（logcat page0→3）；12 done / 0 doing / 18 todo；51 JVM、四道门禁 PASS；APK 52,442,874 bytes |
+
 
 
 
