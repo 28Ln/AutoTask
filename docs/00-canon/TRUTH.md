@@ -1,7 +1,7 @@
 # AutoTask Truth
 
 > 只写**已验证**的事实。推断、计划、评分、愿景一律不写在这里。
-> 最后验证：2026-11-30（封板后复跑：232 tasks up-to-date、63 唯一 JVM、四道门禁 PASS；未完成项明确标注）。
+> 最后验证：2026-11-30（阶段 3 RSI round-2：build/lint PASS、64 唯一 JVM（app 50 + engine 14）0 失败、四道门禁 PASS；封板后复跑 232 tasks up-to-date；未完成项明确标注）。
 
 ## 1. 仓库与版本
 
@@ -64,7 +64,7 @@
 - 预置任务门禁：`node tools/check_presets.js app/src/main/assets/presets.xtsks`。
 - 仓库门禁：`node tools/check_repo.js`。
 - `tasker-engine` 当前是 **Android library**（`com.android.library`），依赖 `appcompat` 与 `:ui-automator`；它是“可在 JVM 跑测试的引擎核心”，不是纯 JVM 模块。
-- 历史审计记录：42 个 JVM 用例（app 28 + engine 14），0 失败；后续文档曾记录 47/48/49/50/51/65，但统计口径不一致；2026-11-29 G3 后实测为 **63 个唯一用例**（app 49 + engine 14，0 失败），共 **77 次执行**（engine debug/release 各 14 次）。历史计数不可复现，D08 仍为测试缺口债务。
+- 历史审计记录：42 个 JVM 用例（app 28 + engine 14），0 失败；后续文档曾记录 47/48/49/50/51/65，但统计口径不一致；2026-11-29 G3 后实测为 **63 个唯一用例**（app 49 + engine 14，0 失败），共 **77 次执行**（engine debug/release 各 14 次）。2026-11-30 阶段 3 round-2 实测新增 1 条收件箱上限回归后为 **64 个唯一用例（app 50 + engine 14）0 失败**，共 **78 次执行**。历史计数不可复现，D08 仍为测试缺口债务。
 - androidTest 仅 3 个旧用例，未跑。
 - `app/src/main/assets/presets.xtsks` 是生成产物；不要手改，改 `tools/build_presets.js` 后重生成。
 
@@ -115,6 +115,8 @@
 | `AT-UI-016` LLM 动作页 | PASS（2026-11-29） | Provider/Model/Endpoint/Key（掩码）、真实 `LlmClient.chat` 测试连接、保存校验、隐私边界、2 applet 用法；`g3-016-llm.png` |
 | G3 收口构建（2026-11-29） | PASS | `:app:testDebugUnitTest :tasker-engine:test :app:assembleDebug` BUILD SUCCESSFUL；63 个唯一 JVM（app 49 + engine 14），77 次执行，0 失败；APK 48,497,987 bytes；四道门禁 + workflow validator PASS；`git diff tasker-engine` 为空 |
 | 封板后复跑（2026-11-30） | PASS | `:app:testDebugUnitTest :tasker-engine:test` BUILD SUCCESSFUL（232 tasks up-to-date，代码未变）；`check_presets` / `check_repo` / `check_repo_hygiene`（TRACKED 996）/ workflow validator 全 PASS |
+| RSI round-1（2026-11-30） | build PASS / test PASS / lint FAIL | `workflow/rsi.ps1 -Round 1`：assembleDebug 6m9s、test 32s、lint 4 error（`InboxConfirmController:124` removeLast API35 等）、scorecard 0.00 |
+| RSI round-2（2026-11-30） | PASS | `workflow/rsi.ps1 -Round 2`：assembleDebug 30s、test 27s（app 50 用例含新增上限回归）、lint 0 error（128s）、四门禁 PASS、scorecard 0.32 |
 | `.\gradlew.bat :app:testDebugUnitTest :tasker-engine:test`（G0） | PASS（2026-11-28，1m08s） | 42 个 JVM 用例（app 28 + engine 14），0 失败 |
 | `.\gradlew.bat :app:testDebugUnitTest`（027 数据契约） | PASS（2026-11-28，1m14s） | app 33 个用例，0 失败；新增 Repository 映射 / 运行快照 / TTL / 状态计数 / 模板可用性 |
 | `grep mock/fake`（`ui/platform`） | PASS | 仅命中注释“不引入 mock 行”，无 mock 数据源 |

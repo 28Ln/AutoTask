@@ -128,6 +128,17 @@
 2. `AT-UI-019` 动效与 reduced motion
 3. `AT-UI-020` 大数据与长列表性能
 
+## 阶段 3 · 交付审计 + RSI（2026-11-30，进行中）
+
+- **起点**：`main` @ `f73aac6`（封板后卫生复核），工作区干净；UI 21/30 done、Gate 4/6 PASS。
+- **推送阻塞**：`28Ln` 非 `xjunz/AutoTask` 协作者（`git push` → `Permission denied`），fork 不存在；`origin` 已改 `ssh://git@ssh.github.com:443/xjunz/AutoTask.git`（SSH over 443 为唯一可用传输）。提交留本地，待写权限授权。
+- **已落地自动化**：`workflow/rsi.ps1` / `device-cycle.ps1` / `cross-test.ps1` / `gen-cross-matrix.js` / `gen-scorecard.js` / `gen-inventory.js` + `workflow/GOAL-20261130.md`。
+- **RSI round-1**（`rsi.ps1 -Round 1`）：build PASS / test PASS（63 唯一）/ **lint FAIL 4 error** / scorecard 0.00。
+- **RSI round-2**（`rsi.ps1 -Round 2`）：build PASS / test PASS（**64 唯一，app 50 + engine 14**）/ **lint 0 error** / 四门禁 PASS / scorecard **0.32**。
+- **本轮修复（4 个 lint error + 1 回归测试）**：`InboxConfirmController.kt:124` removeLast(API35)→removeAt；`themes_autotask.xml` windowLightNavigationBar→`values-v27`；manifest CAMERA 补 `uses-feature`；`QUERY_ALL_PACKAGES` 加 `tools:ignore`；新增 `settleRecordsCappedAtTwentyKeepingNewest`。
+- **审计产出**：`docs/audit/{REPORT.md,inventory.csv,cross-matrix.csv,scorecard.md,scorecard.csv,tech-debt.md,five-perspective.md,evidence/}`；`docs/{DEMO.md,RELEASE.md}`。
+- **未完成**：安全 P0×3（阻塞 arm64 真机）、P1×10；必测 12 条 E3；综合分 0.32 远低于 4.0 Gate。
+
 ## 风险 / 环境限制（任务 blocked = 0）
 
 - `emulator-5554` 上的 `cn.ln28.eventcontract` EventContract 测试台会反复安装、抢占前台、改 `wm size/density`，长时间连续截图不稳定；`pm disable-user` + 短窗口取证可完成关键截图。本轮已恢复原始 9 个任务文件，并删除临时 `5e726b60.xtsk`。
