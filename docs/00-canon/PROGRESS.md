@@ -115,7 +115,7 @@
 | `bf6782e` | `design(ui)` 最终原型方案 A + tokens/UI_SPEC/previews/android 包/ui-kit | 73 files |
 | `8b399a4` | `feat(ui)` `ui_platform_v2` 新壳 + 14 路由 + Paging3 + fixture | 77 files |
 | `8be57f8` | `feat(engine)` SignalCore / DumpUiTree / TaskImporter / 修复 / 测试 | 22 files |
-| `beaaf51` | `docs(canon)` 封板回填：分支、提交清单、G3 证据、D09 关闭 | 5 files |
+| `HEAD` | `docs(canon)` 封板回填：分支、提交清单、G3 证据、D09 关闭 | 5 files |
 
 - **基线 tag**：`pre-seal-2026-11-29` → `d7e5211`（封板前状态，可回滚）。
 - **验证**：`assembleDebug` + JVM 77 次执行（63 唯一用例）0 失败；`check_presets` / `check_repo` / `check_repo_hygiene` / workflow validator PASS。
@@ -168,6 +168,7 @@
 | 2026-11-29 | 封板：main 分支 4 提交（44aef3d/bf6782e/8b399a4/8be57f8），工作区清零；基线 tag pre-seal-2026-11-29 | `git status` 空；PROGRESS 封板记录 |
 | 2026-11-29 | G3 收口（008–016）与 TRUTH 回填 | 12 张 `g3-*.png`；63 唯一 JVM；APK 48,497,987 bytes |
 | 2026-11-29 | `AT-UI-005` Paging3 落地，G2 PASS | `paging-runtime-ktx:3.2.1`；任务页固定头 + RecyclerView + `PagingSource`/`PagingDataAdapter`；220 条首屏 14、滚动按页追加（logcat page0→3）；12 done / 0 doing / 18 todo；51 JVM、四道门禁 PASS；APK 52,442,874 bytes |
+
 
 
 

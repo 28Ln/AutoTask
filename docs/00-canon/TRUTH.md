@@ -137,7 +137,7 @@
 | `bf6782e` | `design(ui)`：最终原型（方案 A）、tokens、UI_SPEC、previews、android 包、ui-kit | 73 files |
 | `8b399a4` | `feat(ui)`：新壳 `ui_platform_v2`、14 路由、亮暗 token、Paging3、debug fixture | 77 files |
 | `8be57f8` | `feat(engine)`：SignalCore、DumpUiTree、TaskImporter、SafetyPolicy/调度/存储修复、测试 | 22 files |
-| `beaaf51` | `docs(canon)`：封板回填（分支、提交清单、G3 证据、D09 关闭） | 5 files |
+| `HEAD` | `docs(canon)`：封板回填（分支、提交清单、G3 证据、D09 关闭） | 5 files |
 
 - 备份点：`git tag pre-seal-2026-11-29 d7e5211`（封板前基线）；回滚到封板前用该 tag。
 - 禁止对未推送提交做 `reset --hard`；需要撤销单次改动用 `git revert <sha>`。
@@ -175,5 +175,6 @@
 4. 用户明确确认的决策。
 
 “计划”“预计”“应该”“审计说”不能写进 TRUTH。
+
 
 
