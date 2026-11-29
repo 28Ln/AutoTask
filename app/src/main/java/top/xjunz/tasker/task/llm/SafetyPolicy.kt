@@ -33,6 +33,13 @@ object SafetyPolicy {
         "com.google.android.apps.authenticator2",    // Google 验证器
         "com.microsoft.authenticator",               // Microsoft 验证器
         "com.bitwarden.authenticator",               // Bitwarden
+        // 审计 P1-4：币安主包。交易页含余额/持仓/订单/API 密钥，
+        // 截图外传给任意 base URL 等于泄露全部账户状态。
+        "com.binance.dev",
+        // 币安的其他发行渠道包名，一并屏蔽
+        "com.binance.dev.debug",
+        "com.binance.us",
+        "com.binance.p2p",
     )
 
     /** 界面全文关键词（lowercase 匹配） */

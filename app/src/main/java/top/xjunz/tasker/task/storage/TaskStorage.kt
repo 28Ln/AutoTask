@@ -9,6 +9,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.decodeFromStream
+import top.xjunz.shared.trace.logcat
 import top.xjunz.shared.trace.logcatStackTrace
 import top.xjunz.shared.utils.runtimeException
 import top.xjunz.tasker.BuildConfig
@@ -161,10 +162,18 @@ object TaskStorage {
         persistTask(task.toDTO(), task.isEnabled)
     }
 
+    /**
+     * 最近一次 [loadAllTasks] 中加载失败的文件（文件名 → 原因）。
+     * 供 UI 在启动后提示用户，而不是让任务无声消失（审计 P1-6）。
+     */
+    val loadFailures = java.util.concurrent.CopyOnWriteArrayList<Pair<String, String>>()
+
     @OptIn(ExperimentalSerializationApi::class)
     suspend fun loadAllTasks() {
         if (!storageDir.isDirectory) return
         if (!storageDir.exists()) return
+        loadFailures.clear()
+        val failedFiles = loadFailures
         val uppercaseSuffix = X_TASK_FILE_SUFFIX.uppercase()
         withContext(Dispatchers.IO) {
             storageDir.listFiles(
@@ -197,8 +206,17 @@ object TaskStorage {
                             LocalTaskManager.enableResidentTask(task)
                         }
                     }.onFailure {
-                        //file.renameTo(File(file.parentFile, file.name + ".brk"))
+                        // 审计 P1-6：以前只打一行 logcat，用户看到的是「任务凭空消失」。
+                        // 改为把损坏文件改名保留（.brk），并在通知栏给出可操作的提示——
+                        // 原文件不能删，否则用户连取证/恢复的机会都没有。
                         it.logcatStackTrace()
+                        runCatching {
+                            val broken = File(file.parentFile, file.name + ".brk")
+                            if (broken.exists()) broken.delete()
+                            file.renameTo(broken)
+                            logcat("task load failed, moved to ${broken.name}: ${it.message}")
+                        }
+                        failedFiles.add(file.name to (it.message ?: it.javaClass.simpleName))
                     }
                 }
             }

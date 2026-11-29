@@ -17,10 +17,11 @@ import io.ktor.http.HttpHeaders
 import io.ktor.http.contentType
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import top.xjunz.tasker.core.AppConfig
 
 /**
  * OpenAI 兼容的 LLM 客户端。支持任何实现了 /chat/completions 协议的服务端，
- * 包括云端（OpenAI、DeepSeek、通义等）与本地 Ollama (http://127.0.0.1:11434/v1)。
+ * 包括云端（OpenAI、DeepSeek、通义等）与本地 Ollama；默认端点由 AppConfig 提供。
  *
  * @author fusion 2026/11/1
  */
@@ -28,11 +29,11 @@ object LlmClient {
 
     @Serializable
     data class LlmConfig(
-        val baseUrl: String = "http://127.0.0.1:11434/v1",
-        val model: String = "qwen2.5vl:7b",
+        val baseUrl: String = AppConfig.Llm.DEFAULT_BASE_URL,
+        val model: String = AppConfig.Llm.DEFAULT_MODEL,
         val apiKey: String = "",
-        val temperature: Double = 0.2,
-        val maxTokens: Int = 1024,
+        val temperature: Double = AppConfig.Llm.DEFAULT_TEMPERATURE,
+        val maxTokens: Int = AppConfig.Llm.DEFAULT_MAX_TOKENS,
     )
 
     @Serializable

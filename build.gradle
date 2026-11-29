@@ -14,24 +14,16 @@ buildscript {
         serialization_version = '2.1.0'
         ktx_version = '1.13.1'
     }
-    def localProperties = new Properties()
-    localProperties.load(new FileInputStream(rootProject.file("local.properties")))
+    // local.properties 是可选的：开源用户克隆后可能没有该文件。
+    // 原实现无条件 load，文件缺失即构建失败；这里改为存在才读。
     repositories {
         google()
         mavenCentral()
-        maven {
-            url = uri("https://maven.pkg.github.com/open-obfuscator/dProtect")
-            credentials {
-                username = localProperties.getProperty("gpr.user")
-                password = localProperties.getProperty("gpr.token")
-            }
-        }
     }
     dependencies {
         classpath 'com.android.tools.build:gradle:8.13.2'
         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
         classpath "dev.rikka.tools.refine:gradle-plugin:$refine_version"
-        // classpath 're.obfuscator:dprotect-gradle:1.0.0'
         // NOTE: Do not place your application dependencies here; they belong
         // in the individual module build.gradle files
     }

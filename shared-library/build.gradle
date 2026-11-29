@@ -19,6 +19,12 @@ android {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
+        // debugLogcat() 以本模块的 BuildConfig.DEBUG 为开关。此前本模块只声明了 release，
+        // 导致 Debug 构建里引擎的执行轨迹（每个 applet 的 started/skipped/terminated）
+        // 全部被静默丢弃——排查任务不执行时看不到任何线索。
+        debug {
+            minifyEnabled false
+        }
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8

@@ -12,6 +12,7 @@ import android.content.Intent
 import android.os.Build
 import top.xjunz.tasker.R
 import top.xjunz.tasker.app
+import top.xjunz.tasker.core.AppConfig
 import top.xjunz.tasker.engine.runtime.Event
 import top.xjunz.tasker.engine.task.XTask
 import top.xjunz.tasker.ktx.format
@@ -60,6 +61,23 @@ object SignalHub {
     /** 风控判定结果：放行与否、HTTP 语义状态码（200 放行 / 429 拒绝）、拒绝原因 */
     class RiskDecision(val allowed: Boolean, val code: Int, val reason: String? = null)
 
+    /**
+     * [admit] 的判定结果。必须区分「拒绝」与「排队待确认」——
+     * 二者都不可立即执行，但对外语义完全不同（429 拒绝 vs 200 已受理待确认）。
+     * 审计 N4：此前统一返回 Boolean，HTTP 层只能报 `dispatched:0`，
+     * 用户会把「在等确认」误读成「没命中任务」。
+     */
+    enum class AdmitResult {
+        /** 放行，可立即执行 */
+        ALLOW,
+
+        /** 被冷却窗口 / 每小时预算拒绝 */
+        DENY,
+
+        /** 已进入待用户确认队列 */
+        QUEUED_CONFIRM,
+    }
+
     /** 等待用户确认的挂起执行 */
     data class PendingExecution(
         val group: String,
@@ -101,6 +119,40 @@ object SignalHub {
     @Synchronized
     fun recentSignals(group: String, limit: Int = 5): List<SignalRecord> {
         return records.filter { it.group == group }.takeLast(limit).reversed()
+    }
+
+    /**
+     * 只读快照：当前等待用户确认的挂起执行。
+     *
+     * 读取时顺手清掉超过 [AppConfig.Inbox.PENDING_TTL_MS] 的条目；这样 UI 的
+     * 收件箱 TTL 与真实队列一致，不会出现“页面显示已过期、后台仍可确认”的分裂。
+     */
+    @Synchronized
+    fun pendingConfirmations(now: Long = System.currentTimeMillis()): List<PendingExecution> {
+        val expiredGroups = mutableListOf<String>()
+        val ttl = AppConfig.Inbox.PENDING_TTL_MS
+        val iterator = pendingConfirm.iterator()
+        while (iterator.hasNext()) {
+            val entry = iterator.next()
+            val deque = entry.value
+            while (deque.isNotEmpty() && now - deque.first().ts >= ttl) {
+                deque.removeFirst()
+            }
+            if (deque.isEmpty()) {
+                expiredGroups.add(entry.key)
+                iterator.remove()
+            }
+        }
+        expiredGroups.forEach { cancelConfirmNotification(it) }
+        return pendingConfirm.values.flatMap { it.toList() }
+    }
+
+    /**
+     * 最近信号（跨分组，最新在前）。只读展示用，不触发执行、不改风控状态。
+     */
+    @Synchronized
+    fun recentRecords(limit: Int = 10): List<SignalRecord> {
+        return records.takeLast(limit).reversed()
     }
 
     /**
@@ -146,23 +198,25 @@ object SignalHub {
 
     /**
      * 信号路由前的总闸门（风控 + 确认 + 信号记录）。
-     * 返回 true 表示可以立即执行；false 表示被拒绝（冷却/超预算，已审计）或已进入待确认队列。
+     *
+     * 审计 N4：返回三态而非 Boolean。「拒绝」与「排队待确认」都不可立即执行，
+     * 但对调用方（HTTP 接口）的语义完全不同，必须能区分。
      */
-    fun admit(group: String, signal: String, task: XTask, events: Array<Event>): Boolean {
+    fun admit(group: String, signal: String, task: XTask, events: Array<Event>): AdmitResult {
         val config = GroupRiskConfig.load(group)
         val decision = checkRisk(group)
         if (!decision.allowed) {
             SafetyPolicy.audit("risk_deny", group, signal, "${decision.reason}(429)")
             record(signal, group, false, decision.reason)
-            return false
+            return AdmitResult.DENY
         }
         if (config.confirmRequired) {
             queueConfirm(group, signal, task, events)
             record(signal, group, false, "待用户确认")
-            return false
+            return AdmitResult.QUEUED_CONFIRM
         }
         record(signal, group, true, task.title)
-        return true
+        return AdmitResult.ALLOW
     }
 
     /** 将执行挂起进入待确认队列，并发出确认通知 */
@@ -250,38 +304,32 @@ object SignalHub {
     }
 
     /** 将事件数组转成短信号名（复用 Event.toString 的类型命名风格） */
+    /**
+     * 从事件数组推导信号名，用于风控记录与审计。
+     *
+     * 审计 N2：平台信号的类型是 [Event.EVENT_SIGNAL_RECEIVED](24)，而下面的 when
+     * 分支曾止于 [Event.EVENT_KEYGUARD_UNLOCKED](23)，导致信号名被记成 `event#24`，
+     * 分组面板「最近信号」与审计日志的 signal 字段全部失真。
+     *
+     * 平台信号还有第二个坑：真正有意义的名字在 extra 里（EXTRA_SIGNAL_NAME = "UP"/"DOWN"），
+     * 事件类型名只是 "signalReceived"。风控的冷却/预算按**信号名**记账，若用类型名，
+     * UP 与 DOWN 会共用同一个计数桶——两个方向互相吃掉对方的预算。故优先取 extra。
+     */
     fun signalNameOf(events: Array<Event>): String {
         if (events.isEmpty()) return "manual"
-        return events.joinToString("+") { eventTypeName(it.type) }
-    }
-
-    private fun eventTypeName(type: Int): String {
-        return when (type) {
-            Event.EVENT_ON_PACKAGE_ENTERED -> "pkgEntered"
-            Event.EVENT_ON_PACKAGE_EXITED -> "pkgExited"
-            Event.EVENT_ON_CONTENT_CHANGED -> "contentChanged"
-            Event.EVENT_ON_NOTIFICATION_RECEIVED -> "notificationReceived"
-            Event.EVENT_ON_NEW_WINDOW -> "newWindow"
-            Event.EVENT_ON_PRIMARY_CLIP_CHANGED -> "clipChanged"
-            Event.EVENT_ON_TICK -> "tick"
-            Event.EVENT_ON_TOAST_RECEIVED -> "toastReceived"
-            Event.EVENT_ON_FILE_CREATED -> "fileCreated"
-            Event.EVENT_ON_FILE_DELETED -> "fileDeleted"
-            Event.EVENT_ON_WIFI_CONNECTED -> "wifiConnected"
-            Event.EVENT_ON_WIFI_DISCONNECTED -> "wifiDisconnected"
-            Event.EVENT_ON_NETWORK_AVAILABLE -> "networkAvailable"
-            Event.EVENT_ON_NETWORK_UNAVAILABLE -> "networkUnavailable"
-            Event.EVENT_SCREEN_ON -> "screenOn"
-            Event.EVENT_SCREEN_OFF -> "screenOff"
-            Event.EVENT_POWER_CONNECTED -> "powerConnected"
-            Event.EVENT_POWER_DISCONNECTED -> "powerDisconnected"
-            Event.EVENT_BATTERY_CAPACITY_CHANGED -> "batteryChanged"
-            Event.EVENT_PACKAGE_ADDED -> "pkgAdded"
-            Event.EVENT_PACKAGE_REMOVED -> "pkgRemoved"
-            Event.EVENT_KEYGUARD_LOCKED -> "keyguardLocked"
-            Event.EVENT_KEYGUARD_UNLOCKED -> "keyguardUnlocked"
-            else -> "event#$type"
+        return events.joinToString("+") { event ->
+            if (event.type == Event.EVENT_SIGNAL_RECEIVED) {
+                val name = runCatching {
+                    event.getExtra<String>(Event.EXTRA_SIGNAL_NAME)
+                }.getOrNull()
+                if (!name.isNullOrBlank()) name else "signalReceived"
+            } else {
+                eventTypeName(event.type)
+            }
         }
     }
+
+    private fun eventTypeName(type: Int): String =
+        top.xjunz.tasker.task.signal.SignalEventNames.of(type)
 
 }

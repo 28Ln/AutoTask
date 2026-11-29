@@ -14,7 +14,6 @@ import top.xjunz.tasker.engine.runtime.TaskRuntime.Companion.obtainTaskRuntime
 import top.xjunz.tasker.engine.task.EventDispatcher
 import top.xjunz.tasker.engine.task.TaskScheduler
 import top.xjunz.tasker.engine.task.XTask
-import java.util.Collections
 import kotlin.coroutines.CoroutineContext
 
 /**
@@ -50,15 +49,22 @@ class OneshotTaskScheduler : TaskScheduler<Unit>(), EventDispatcher.Callback {
 
     fun scheduleTask(task: XTask, onCompletion: ITaskCompletionCallback) {
         if (currentActiveTask != null) return
-        scheduleTasks(
-            Collections.singletonList(task), Unit,
-            object : XTask.TaskStateListener {
+        if (isSuppressed) return
+        check(task.metadata.taskType == taskType) { "Unsupported task type!" }
+        launch {
+            task.setStateListener(object : XTask.TaskStateListener {
                 override fun onTaskFinished(runtime: TaskRuntime) {
                     super.onTaskFinished(runtime)
                     onCompletion.onTaskCompleted(runtime.isSuccessful)
                 }
+            })
+            currentActiveTask = task
+            try {
+                task.launch(obtainTaskRuntime(task))
+            } finally {
+                currentActiveTask = null
             }
-        )
+        }
     }
 
     override fun onEvents(events: Array<Event>) {

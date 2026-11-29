@@ -38,15 +38,24 @@ class HardwareActionRegistry(id: Int) : AppletOptionRegistry(id) {
     val toggleFlashlight = appletOption(R.string.toggle_flashlight) {
         emptyArgOptimisticAction {
             val cameraManager = app.getSystemService(Context.CAMERA_SERVICE) as CameraManager
-            // 不支持闪光灯的设备直接抛错，由上层按任务失败处理
-            val hasFlash = cameraManager.cameraIdList.any { id ->
-                cameraManager.getCameraCharacteristics(id)
-                    .get(CameraCharacteristics.FLASH_INFO_AVAILABLE) == true
+            // 审计 P1-11：API 30+ 的 getCameraIdList()/getCameraCharacteristics() 需要
+            // CAMERA 运行时权限，而 setTorchMode() 不需要。任务动作没有 Activity 可以弹权限框，
+            // 所以这里不能因为「查不到闪光灯」就整个失败——退化为直接用后置摄像头 id "0"。
+            val cameraIds = runCatching { cameraManager.cameraIdList.toList() }.getOrNull()
+            if (cameraIds != null) {
+                // 权限可用：正常探测是否有闪光灯，不支持则快速失败
+                val hasFlash = cameraIds.any { id ->
+                    runCatching {
+                        cameraManager.getCameraCharacteristics(id)
+                            .get(CameraCharacteristics.FLASH_INFO_AVAILABLE) == true
+                    }.getOrDefault(false)
+                }
+                require(hasFlash) { "No camera flash available" }
             }
-            require(hasFlash) { "No camera flash available" }
             // getTorchMode 需要 CAMERA 权限，这里直接取反保存的状态即可
             val target = !Preferences.flashlightOn
-            cameraManager.setTorchMode(cameraManager.cameraIdList.first(), target)
+            val torchId = cameraIds?.firstOrNull() ?: "0"
+            cameraManager.setTorchMode(torchId, target)
             Preferences.flashlightOn = target
         }
     }.withHelperText(R.string.tip_toggle_flashlight)

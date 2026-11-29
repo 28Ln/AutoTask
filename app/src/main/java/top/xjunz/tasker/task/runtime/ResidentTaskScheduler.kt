@@ -26,6 +26,7 @@ class ResidentTaskScheduler(private val taskManager: TaskManager<*, *>) : EventD
     TaskScheduler<Array<Event>>() {
 
     companion object {
+        private const val TAG = "ResidentTaskScheduler"
         const val MAX_ENABLED_RESIDENT_TASKS = Int.MAX_VALUE
     }
 
@@ -52,30 +53,101 @@ class ResidentTaskScheduler(private val taskManager: TaskManager<*, *>) : EventD
         arg: Array<Event>,
         listener: XTask.TaskStateListener?
     ) {
-        if (isSuppressed) return
+        dispatch(tasks, arg, listener)
+    }
+    /**
+     * 一次派发的完整结果。调用方（HTTP 接口）需要区分「真的执行了」与
+     * 「进了确认队列 / 被风控拒 / 因任务忙碌被丢弃」——四者都返回 200 但语义完全不同。
+     * 审计 N4：此前只返回一个 int，开启「执行前确认」时接口报 `dispatched:0`，
+     * 与「没命中任何任务」无法区分。
+     */
+    class DispatchResult(
+        /** 真正启动了运行时（或成功向 WaitFor 注入了事件）的任务数 */
+        val admitted: Int,
+        /** 进入待用户确认队列的任务数 */
+        val queuedForConfirm: Int,
+        /** 被冷却/预算拒绝的任务数 */
+        val denied: Int,
+        /** 因任务正在执行且无 WaitFor 可注入而被丢弃的任务数（审计 N1） */
+        val droppedBusy: Int,
+    ) {
+        val total get() = admitted + queuedForConfirm + denied + droppedBusy
+    }
+
+    /**
+     * 事件驱动的常驻任务派发。
+     *
+     * fusion：这是全系统唯一的任务执行入口。系统事件（[onEvents]）与平台信号
+     * （[top.xjunz.tasker.task.signal.SignalHub]）都必须经过这里，否则
+     * [top.xjunz.tasker.task.risk.SignalHub.admit] 的风控闸门（冷却/预算/人工确认）
+     * 会被旁路——这正是审计 P0-3 的成因。
+     */
+    fun dispatch(
+        tasks: List<XTask>,
+        arg: Array<Event>,
+        listener: XTask.TaskStateListener? = this.listener
+    ): DispatchResult {
+        if (isSuppressed) return DispatchResult(0, 0, 0, 0)
         val registry = ValueRegistry()
         val signal = top.xjunz.tasker.task.risk.SignalHub.signalNameOf(arg)
+        var admitted = 0
+        var queued = 0
+        var denied = 0
+        var droppedBusy = 0
         for (task in tasks) {
-            check(task.metadata.taskType == taskType) {
-                "Unsupported task type!"
+            // 跳过类型不符的任务，而不是抛异常中断整批派发：
+            // 一个混入的一次性任务不应让同批的常驻任务全部丢失（审计 P0-2）。
+            if (task.metadata.taskType != taskType) {
+                logcat("$TAG skip non-resident task ${task.title}")
+                continue
             }
-            // fusion：信号路由前的分组风控闸门（冷却/预算/确认），拒绝时内部已审计(risk_deny)并记录信号
             val group = task.metadata.group ?: top.xjunz.tasker.task.risk.SignalHub.GROUP_DEFAULT
-            if (!top.xjunz.tasker.task.risk.SignalHub.admit(group, signal, task, arg)) continue
-            if (!task.isExecuting || task.isSuspending) {
-                val argHash = arg.contentHashCode()
-                // Too hot, do not touch it now!
-                if (task.isOverheat(argHash)) continue
-                launch {
-                    task.previousArgumentHash = argHash
-                    task.setStateListener(listener)
-                    top.xjunz.tasker.task.risk.SignalHub.notifyExecuted(group)
-                    task.launch(obtainTaskRuntime(task, registry, arg))
+
+            // 忙碌判定必须**先于** admit：admit 会记录信号命中（hit=true）并可能
+            // 排队等待确认。若先 admit 再发现任务根本收不到事件，风控账本就会把
+            // 一次从未发生的执行记成「命中」，冷却与预算被白白消耗。（审计 N1）
+            if (task.isExecuting && !task.isSuspending) {
+                // 只有在 WaitFor 上挂起的运行时才能真正接收新事件；
+                // TaskRuntime.onNewEvents 在 waitingFor == null 时是空操作。
+                // BN 下单任务结构为 rootFlow[preload, when, do]，没有 WaitFor，
+                // 所以这里以前「调用 onNewEvents + admitted++」等于谎报成功。
+                if (task.getRuntime()?.waitingFor != null) {
+                    task.getRuntime()?.onNewEvents(arg)
+                    admitted++
+                } else {
+                    logcat("$TAG drop signal for busy task ${task.title} (no WaitFor pending)")
+                    droppedBusy++
                 }
-            } else {
-                task.getRuntime()?.onNewEvents(arg)
+                continue
+            }
+
+            // fusion：信号路由前的分组风控闸门（冷却/预算/确认），拒绝时内部已审计(risk_deny)并记录信号
+            when (top.xjunz.tasker.task.risk.SignalHub.admit(group, signal, task, arg)) {
+                top.xjunz.tasker.task.risk.SignalHub.AdmitResult.DENY -> {
+                    denied++
+                    continue
+                }
+                top.xjunz.tasker.task.risk.SignalHub.AdmitResult.QUEUED_CONFIRM -> {
+                    queued++
+                    continue
+                }
+                top.xjunz.tasker.task.risk.SignalHub.AdmitResult.ALLOW -> Unit
+            }
+            val argHash = arg.contentHashCode()
+            // Too hot, do not touch it now!
+            if (task.isOverheat(argHash)) {
+                logcat("$TAG skip overheated task ${task.title}")
+                continue
+            }
+            admitted++
+            launch {
+                task.previousArgumentHash = argHash
+                task.setStateListener(listener)
+                top.xjunz.tasker.task.risk.SignalHub.notifyExecuted(group)
+                task.launch(obtainTaskRuntime(task, registry, arg))
             }
         }
+        return DispatchResult(admitted, queued, denied, droppedBusy)
     }
 
     /**
@@ -83,13 +155,28 @@ class ResidentTaskScheduler(private val taskManager: TaskManager<*, *>) : EventD
      * 由 [top.xjunz.tasker.task.risk.SignalHub] 在用户点按确认通知后经
      * [top.xjunz.tasker.task.risk.SignalHub.executionLauncher] 调用，不再重复风控检查
      * （放行本身即用户授权），但仍执行冷却计数（notifyExecuted）以维持预算语义。
+     *
+     * 审计 P1-8：补上类型校验与执行态去重——确认队列可能积压多条，若任务已在执行，
+     * 直接注入事件而不是再起一个 runtime。
      */
     fun launchConfirmedTask(task: XTask, arg: Array<Event>) {
         if (isSuppressed) return
-        val group = task.metadata.group ?: top.xjunz.tasker.task.risk.SignalHub.GROUP_DEFAULT
+        if (task.metadata.taskType != taskType) {
+            logcat("$TAG skip confirmed non-resident task ${task.title}")
+            return
+        }
+        // notifyExecuted 已由 risk.SignalHub.onUserConfirmed 调用，此处不再重复计数
+        if (task.isExecuting && !task.isSuspending) {
+            // 与 dispatch 同理：只有 WaitFor 挂起中的运行时才能接收新事件（审计 N1）
+            if (task.getRuntime()?.waitingFor != null) {
+                task.getRuntime()?.onNewEvents(arg)
+            } else {
+                logcat("$TAG drop confirmed signal for busy task ${task.title} (no WaitFor pending)")
+            }
+            return
+        }
         launch {
             task.setStateListener(listener)
-            top.xjunz.tasker.task.risk.SignalHub.notifyExecuted(group)
             task.launch(obtainTaskRuntime(task, ValueRegistry(), arg))
         }
     }
@@ -99,7 +186,8 @@ class ResidentTaskScheduler(private val taskManager: TaskManager<*, *>) : EventD
     }
 
     override fun onEvents(events: Array<Event>) {
-        scheduleTasks(getResidentTasks(), events, listener)
+        // 系统事件的返回值无人消费，丢弃 DispatchResult 即可。
+        dispatch(getResidentTasks(), events, listener)
     }
 
     private val listener = object : XTask.TaskStateListener {

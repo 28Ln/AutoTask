@@ -8,12 +8,6 @@ import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
-import kotlinx.coroutines.CoroutineName
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.cancel
-import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
@@ -22,6 +16,7 @@ import top.xjunz.shared.trace.logcat
 import top.xjunz.tasker.Preferences
 import top.xjunz.tasker.R
 import top.xjunz.tasker.app
+import top.xjunz.tasker.core.AppConfig
 import top.xjunz.tasker.engine.runtime.Event
 import top.xjunz.tasker.ktx.format
 import top.xjunz.tasker.ktx.str
@@ -74,18 +69,40 @@ object SignalHub {
     private const val NOTIFICATION_ID = 2
 
     /** 单分组限流：60 秒窗口内最多 30 个信号（复用 SafetyPolicy 的滑动窗口思路） */
-    private const val RATE_WINDOW_MS = 60_000L
-    private const val RATE_LIMIT_PER_GROUP = 30
+    private const val RATE_WINDOW_MS = AppConfig.Signal.RATE_WINDOW_MS
+    private const val RATE_LIMIT_PER_GROUP = AppConfig.Signal.RATE_LIMIT_PER_GROUP
 
     /** /poll 的最大挂起时长（秒），防止连接被无限占用 */
-    private const val MAX_POLL_TIMEOUT_S = 60L
+    private const val MAX_POLL_TIMEOUT_S = AppConfig.Signal.MAX_POLL_TIMEOUT_SECONDS
 
     /** 轮询等待者：group -> 等待队列，信号到达时逐个唤醒 */
     private val pollWaiters = ConcurrentHashMap<String, MutableList<Waiter>>()
 
-    /** 各分组最近一次收到的完整信号 JSON（参数注入的最小实现） */
+    /** 各分组最近一次收到的完整信号 JSON（参数注入的最小实现，供「最新信号参数」判定读取） */
     val lastSignalByGroup: MutableMap<String, String> =
         Collections.synchronizedMap(HashMap())
+
+    /**
+     * /poll 的待消费信号队列：group -> FIFO。
+     * 与 [lastSignalByGroup] 分离：后者是「最近信号」的只读快照，前者是**消费式**投递。
+     *
+     * 审计 P0-4 修复时曾误用 `ConcurrentHashMap<String, String>`（每组单值覆盖写），
+     * 结果从「重复投递」变成了「静默丢单」——两次 POST 之间只要没有 /poll 取走，
+     * 前一条就永久消失（审计 N3）。交易场景下漏单与重复下单同样致命，故改为有界 FIFO。
+     *
+     * 实现已抽到 [PendingSignalQueue]（纯 Kotlin，可在 JVM 单测里跑）。
+     */
+    private val pendingSignals = PendingSignalQueue(MAX_PENDING_PER_GROUP)
+
+    private const val MAX_PENDING_PER_GROUP = AppConfig.Signal.MAX_PENDING_PER_GROUP
+
+    /**
+     * 幂等去重表（审计 P0-5）：外部系统网络重试同一条 POST 时，不拦就是重复下单。
+     * 实现已抽到 [IdempotencyCache]（纯 Kotlin，可在 JVM 单测里跑）。
+     */
+    private val idempotency = IdempotencyCache(IDEMPOTENCY_TTL_MS)
+
+    private const val IDEMPOTENCY_TTL_MS = AppConfig.Signal.IDEMPOTENCY_TTL_MS
 
     private val json = Json { encodeDefaults = false }
 
@@ -96,14 +113,16 @@ object SignalHub {
     private var acceptThread: Thread? = null
     private var workerPool: java.util.concurrent.ExecutorService? = null
 
-    /** 每次信号分发的协程域 */
-    private val scope = CoroutineScope(Dispatchers.Default + CoroutineName("SignalHub"))
-
     @Serializable
     data class IncomingSignal(
         val group: String,
         val signal: String,
-        val params: JsonObject? = null
+        val params: JsonObject? = null,
+        /**
+         * 幂等键（审计 P0-5）。外部系统重试同一笔信号时必须携带相同的 id，
+         * 服务端在 TTL 窗口内去重。缺省为 null 表示不参与去重（兼容旧客户端）。
+         */
+        val signal_id: String? = null
     )
 
     private class Waiter(val latch: CountDownLatch, @Volatile var delivered: String? = null)
@@ -252,7 +271,7 @@ object SignalHub {
         when {
             path == "/signal" && method == "POST" -> handlePostSignal(socket, token, body)
             path == "/poll" && method == "GET" -> handlePoll(socket, token, query)
-            path == "/healthz" && method == "GET" -> handleHealthz(socket)
+            path == "/healthz" && method == "GET" -> handleHealthz(socket, token)
             else -> respond(socket, 404, """{"ok":false,"error":"not found"}""")
         }
     }
@@ -314,6 +333,14 @@ object SignalHub {
             respond(socket, 400, """{"ok":false,"error":"group and signal are required"}""")
             return
         }
+        // 幂等去重（审计 P0-5）：同一 signal_id 在 TTL 窗口内只受理一次。
+        // 外部系统的网络重试会重复 POST，不拦就是重复下单。
+        if (!signal.signal_id.isNullOrBlank() && isDuplicate(signal.signal_id)) {
+            logcat("$TAG: duplicate signal_id=${signal.signal_id}, ignored")
+            SafetyPolicy.audit("signal_duplicate", pkg = signal.group, action = signal.signal)
+            respond(socket, 200, """{"ok":true,"duplicate":true,"dispatched":0}""")
+            return
+        }
         // 限流（每 group 60s/30 次）
         rateCheck(signal.group)?.let {
             respond(socket, 429, """{"ok":false,"error":"rate_limited: $it"}""")
@@ -322,6 +349,9 @@ object SignalHub {
         // fusion：分组风控闸门（冷却窗口/每小时预算，GraceMachine 最小移植）。
         // 拒绝时审计(risk_deny)+记录信号，响应 429；确认类闸门由 ResidentTaskScheduler
         // 路由层处理（常驻任务注入事件前逐任务判定）。
+        //
+        // 注意：这里只做「信号到达时」的预检。真正的闸门是 admit()（在 dispatch 内逐任务判定），
+        // 两处都会调 checkRisk。预检的价值是让明显会被拒的信号不必进入路由。
         val riskDecision =
             top.xjunz.tasker.task.risk.SignalHub.checkRisk(signal.group)
         if (!riskDecision.allowed) {
@@ -336,7 +366,24 @@ object SignalHub {
             return
         }
         val dispatched = onSignal(signal)
-        respond(socket, 200, """{"ok":true,"dispatched":$dispatched}""")
+        // 审计 N4：把「执行了 / 待确认 / 没命中」三态如实回报。
+        // 此前只报 dispatched 一个数字，开启「执行前确认」时是 0，
+        // 与「信号没命中任何任务」无法区分，运维会误判为配置错误并重发。
+        val status = when {
+            dispatched.admitted > 0 -> "executing"
+            dispatched.queuedForConfirm > 0 -> "pending_confirm"
+            dispatched.denied > 0 -> "denied"
+            dispatched.droppedBusy > 0 -> "dropped_busy"
+            else -> "no_task"
+        }
+        respond(
+            socket, 200,
+            """{"ok":true,"dispatched":${dispatched.admitted},""" +
+                """"status":"$status",""" +
+                """"queued":${dispatched.queuedForConfirm},""" +
+                """"denied":${dispatched.denied},""" +
+                """"dropped_busy":${dispatched.droppedBusy}}"""
+        )
     }
 
     private fun handlePoll(socket: Socket, token: String?, query: Map<String, String>) {
@@ -358,9 +405,21 @@ object SignalHub {
         )
     }
 
-    private fun handleHealthz(socket: Socket) {
-        val groups = knownGroups.joinToString(",") { '"' + it + '"' }
-        respond(socket, 200, """{"ok":true,"groups":[$groups]}""")
+    /**
+     * 健康检查。审计 P2：原先完全无鉴权，局域网内任何人都能枚举分组名。
+     * 现在只暴露最小信息：是否运行。分组列表需要带 token 才返回——
+     * 分组名本身就是业务信息（例如 "binance"），不应匿名可读。
+     */
+    private fun handleHealthz(socket: Socket, token: String?) {
+        val expected = Preferences.signalToken
+        val authorized = expected.isNotEmpty() && token == expected
+        val body = if (authorized) {
+            val groups = knownGroups.joinToString(",") { '"' + it + '"' }
+            """{"ok":true,"groups":[$groups]}"""
+        } else {
+            """{"ok":true}"""
+        }
+        respond(socket, 200, body)
     }
 
     // ------------------------------------------------------------------
@@ -370,7 +429,7 @@ object SignalHub {
     /**
      * 信号入口。返回路由到的任务数。/poll 挂起的等待者也会被唤醒。
      */
-    fun onSignal(signal: IncomingSignal): Int {
+    fun onSignal(signal: IncomingSignal): top.xjunz.tasker.task.runtime.ResidentTaskScheduler.DispatchResult {
         // 1) 参数注入最小实现：缓存整条信号 JSON 供「最新信号参数」规则读取
         val fullJson = buildString {
             append("""{"group":""").append(JsonPrimitive(signal.group).toString())
@@ -382,12 +441,16 @@ object SignalHub {
         }
         lastSignalByGroup[signal.group] = fullJson
 
-        // 2) 唤醒挂起的 /poll 等待者
+        // 2) 投递给 /poll：有挂起的等待者就直接唤醒，否则压入消费队列（有界 FIFO）
+        var deliveredToWaiter = false
         synchronized(pollWaiters) {
             pollWaiters[signal.group]?.let { list ->
                 synchronized(list) {
                     list.forEach { waiter ->
-                        if (waiter.delivered == null) waiter.delivered = fullJson
+                        if (waiter.delivered == null) {
+                            waiter.delivered = fullJson
+                            deliveredToWaiter = true
+                        }
                         waiter.latch.countDown()
                     }
                     list.clear()
@@ -395,40 +458,39 @@ object SignalHub {
                 pollWaiters.remove(signal.group)
             }
         }
+        if (!deliveredToWaiter) {
+            pendingSignals.offer(signal.group, fullJson)?.let {
+                logcat("$TAG: pending queue for ${signal.group} overflow, dropped oldest")
+            }
+        }
 
         // 3) 安全审计 + 路由
+        //    fusion：必须走 ResidentTaskScheduler.dispatch —— 它是全系统唯一带
+        //    风控闸门（admit：冷却/每小时预算/执行前人工确认）的执行入口。
+        //    审计 P0-3：这里原先自己派发，绕过了 admit()，导致「执行前确认」永不生效。
         SafetyPolicy.audit("signal", pkg = signal.group, action = signal.signal)
         val tasks = LocalTaskManager.getEnabledResidentTasks().filter { task ->
             task.metadata.group == signal.group && subscribes(task, signal.signal)
         }
-        var dispatched = 0
-        for (task in tasks) {
-            if (task.isExecuting) {
-                // 常驻任务在跑：注入 EVENT 信号，由 EventFilter/「收到信号时」命中
-                val event = Event.obtain(Event.EVENT_SIGNAL_RECEIVED)
-                event.putExtra(Event.EXTRA_SIGNAL_NAME, signal.signal)
-                event.putExtra(Event.EXTRA_SIGNAL_PARAMS, fullJson)
-                task.getRuntime()?.onNewEvents(arrayOf(event))
-            } else {
-                // 空闲：clone 副本走 oneshot 范式单次执行
-                scope.launch {
-                    runCatching {
-                        scheduleSignalOneshot(task, fullJson)
-                    }.onFailure { logcat("$TAG oneshot dispatch failed: $it") }
-                }
-            }
-            // fusion：信号记录 + 预算计数（该信号实际触发了此任务）
-            top.xjunz.tasker.task.risk.SignalHub.record(
-                signal.signal, signal.group, true, task.title
-            )
-            top.xjunz.tasker.task.risk.SignalHub.notifyExecuted(signal.group)
-            dispatched++
+        val event = Event.obtain(Event.EVENT_SIGNAL_RECEIVED)
+        event.putExtra(Event.EXTRA_SIGNAL_NAME, signal.signal)
+        event.putExtra(Event.EXTRA_SIGNAL_PARAMS, fullJson)
+        val events = arrayOf(event)
+
+        val dispatched = if (serviceController.isServiceRunning) {
+            currentService.residentTaskScheduler.dispatch(tasks, events)
+        } else {
+            logcat("$TAG: automator service not running, skip signal dispatch")
+            top.xjunz.tasker.task.runtime.ResidentTaskScheduler.DispatchResult(0, 0, 0, 0)
         }
-        if (dispatched == 0) {
-            top.xjunz.tasker.task.risk.SignalHub.record(
-                signal.signal, signal.group, false, "未命中任何任务"
-            )
+        if (dispatched.total == 0) {
             logcat("$TAG: signal ${signal.group}/${signal.signal} hit no task")
+        } else if (dispatched.droppedBusy > 0) {
+            // 这一条以前被记成 admitted，接口报成功但任务根本没收到（审计 N1）
+            logcat(
+                "$TAG: ${dispatched.droppedBusy} task(s) busy without WaitFor, " +
+                    "signal ${signal.group}/${signal.signal} dropped"
+            )
         }
         return dispatched
     }
@@ -439,42 +501,26 @@ object SignalHub {
         return subscribed.contains(signal)
     }
 
-    /**
-     * 以 oneshot 范式执行信号任务（参照 TaskAssistantOverlay 的用法）：
-     * 服务运行时 clone 任务副本经 scheduleOneshotTask 调度。
-     */
-    private fun scheduleSignalOneshot(task: top.xjunz.tasker.engine.task.XTask, signalJson: String) {
-        if (!serviceController.isServiceRunning) {
-            logcat("$TAG: automator service not running, skip oneshot dispatch")
-            return
-        }
-        // 信号执行前限流检查（与 HTTP 层每 group 限流独立，此处按任务粒度兜底）
-        val snapshot = task.clone(top.xjunz.tasker.task.applet.option.AppletOptionFactory)
-        snapshot.metadata.signals = task.metadata.signals
-        // 结果引用：把信号 JSON 暴露给下游（存任务级 ValueRegistry）
-        snapshot.getValue(KEY_SIGNAL_VALUE) { signalJson }
-        currentService.scheduleOneshotTask(snapshot, object :
-            top.xjunz.tasker.task.runtime.ITaskCompletionCallback.Stub() {
-            override fun onTaskCompleted(isSuccessful: Boolean) {
-                logcat("$TAG: signal oneshot task ${task.title} finished, success=$isSuccessful")
-            }
-        })
-    }
-
-    /** 任务级 ValueRegistry 中信号 JSON 的键 */
-    val KEY_SIGNAL_VALUE = Any()
-
     // ------------------------------------------------------------------
     // /poll
     // ------------------------------------------------------------------
 
     /**
+     * 幂等判定：首次见到该 id 返回 false 并登记；TTL 内再次见到返回 true。
+     */
+    private fun isDuplicate(id: String): Boolean = !idempotency.tryAccept(id)
+
+    /**
      * 拉取指定分组信号，至多挂起 [timeoutSec] 秒。
      * 返回完整信号 JSON，超时返回 null（协议上以 `{"signal":null}` 表达）。
+     *
+     * fusion：**消费式**读取。审计 P0-4——原先直接从 [lastSignalByGroup] 返回且永不
+     * 清除，只要该组收过一次信号，后续每次 /poll 都会立即拿到同一条历史信号，
+     * 轮询客户端据此会重复下单。现在积压信号被取出即删；无积压则挂起等新信号。
      */
     private fun poll(group: String, timeoutSec: Long): String? {
-        // 先看缓存：有积压信号直接返回
-        lastSignalByGroup[group]?.let { return it }
+        // 先看积压：取出即消费，保证一条信号只被一个 /poll 拿到一次
+        pendingSignals.poll(group)?.let { return it }
         val waiter = Waiter(java.util.concurrent.CountDownLatch(1))
         val list = pollWaiters.getOrPut(group) {
             synchronized(pollWaiters) { Collections.synchronizedList(mutableListOf()) }

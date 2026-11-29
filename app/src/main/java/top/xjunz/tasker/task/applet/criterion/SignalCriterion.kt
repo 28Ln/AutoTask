@@ -9,6 +9,7 @@ import top.xjunz.tasker.engine.applet.base.AppletResult
 import top.xjunz.tasker.engine.runtime.Event
 import top.xjunz.tasker.engine.runtime.TaskRuntime
 import top.xjunz.tasker.task.signal.SignalHub
+import top.xjunz.tasker.task.signal.SignalPayload
 
 /**
  * 「收到信号时」判定（fusion 新增）：
@@ -71,22 +72,12 @@ class LatestSignalCriterion(private val groupOf: (TaskRuntime) -> String?) : App
         val fullJson = SignalHub.lastSignalByGroup[group]
             ?: return AppletResult.EMPTY_FAILURE
 
+        // 审计 P1-3：原实现用贪婪正则提取 params，尾部有其它字段时会吞进去。
+        // 解析逻辑已抽到 SignalPayload（纯 Kotlin，可在 JVM 单测里覆盖）。
         val expected = singleValue as String?
-        if (!expected.isNullOrEmpty()) {
-            // 仅当最近信号名与期望一致时命中（从 JSON 中粗提取 signal 字段）
-            val name = extractSignalName(fullJson)
-            if (name != expected) return AppletResult.EMPTY_FAILURE
+        if (!expected.isNullOrEmpty() && SignalPayload.signalName(fullJson) != expected) {
+            return AppletResult.EMPTY_FAILURE
         }
-        return AppletResult.succeeded(extractParams(fullJson) ?: fullJson)
-    }
-
-    private fun extractSignalName(json: String): String? {
-        val match = Regex("\"signal\"\\s*:\\s*\"([^\"]*)\"").find(json) ?: return null
-        return match.groupValues[1]
-    }
-
-    private fun extractParams(json: String): String? {
-        val match = Regex("\"params\"\\s*:\\s*(\\{.*})").find(json) ?: return null
-        return match.groupValues[1]
+        return AppletResult.succeeded(SignalPayload.paramsOrWhole(fullJson) ?: fullJson)
     }
 }

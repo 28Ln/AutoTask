@@ -15,6 +15,7 @@ import top.xjunz.tasker.ktx.foreColored
 import top.xjunz.tasker.ktx.formatSpans
 import top.xjunz.tasker.ktx.str
 import top.xjunz.tasker.service.currentService
+import top.xjunz.tasker.task.applet.action.DumpUiTree
 import top.xjunz.tasker.task.applet.anno.AppletOrdinal
 import top.xjunz.tasker.task.applet.value.VariantArgType
 
@@ -120,4 +121,21 @@ class TextActionRegistry(id: Int) : AppletOptionRegistry(id) {
         }
     }.withResult<String>(R.string.clipboard_text)
         .withHelperText(R.string.tip_read_clipboard)
+
+    /*
+     * fusion 新增：把当前窗口的无障碍树导出到文件。
+     *
+     * 用途是「现场校准」而非日常自动化：第三方 App 的控件结构无法靠反编译确定
+     * （资源表只能证明字符串存在，不能证明它挂在哪个节点上），所以先导出一次真实
+     * 的树，再据此写 containsUiObject 的子条件。三个参数都可留空，默认写到
+     * 应用外部私有目录，adb pull 即可取回。
+     */
+    @AppletOrdinal(0x0006)
+    val dumpUiTree = appletOption(R.string.dump_ui_tree) {
+        DumpUiTree()
+    }.withValueArgument<String>(R.string.dump_ui_tree_path, VariantArgType.TEXT_FILE_PATH)
+        .withValueArgument<Int>(R.string.dump_ui_tree_max_depth, VariantArgType.INT_QUANTITY)
+        .withValueArgument<Int>(R.string.dump_ui_tree_max_nodes, VariantArgType.INT_QUANTITY)
+        .withResult<String>(R.string.dump_ui_tree_result)
+        .withHelperText(R.string.tip_dump_ui_tree)
 }

@@ -13,6 +13,7 @@ import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
+import top.xjunz.shared.trace.logcat
 import top.xjunz.tasker.R
 import top.xjunz.tasker.ktx.str
 
@@ -95,11 +96,19 @@ class StandbyForegroundService : Service() {
                 .build()
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            // FGS 类型 systemExempted 仅在 API 34+ 上可用，低版本按无类型前台服务启动
-            startForeground(
-                NOTIFICATION_ID, notification,
-                ServiceInfo.FOREGROUND_SERVICE_TYPE_SYSTEM_EXEMPTED
-            )
+            // 审计 P0-6：原为 SYSTEM_EXEMPTED（仅特权应用可用，普通应用必抛 SecurityException）。
+            // 现与 manifest 一致改为 SPECIAL_USE。仍加 runCatching 兜底：
+            // 部分 OEM ROM 对 specialUse 也有额外限制，宁可退化成无类型前台服务，
+            // 也不要让保活壳在开机自启时把进程崩掉。
+            runCatching {
+                startForeground(
+                    NOTIFICATION_ID, notification,
+                    ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
+                )
+            }.onFailure {
+                logcat("startForeground(specialUse) failed, fallback: ${it.message}")
+                startForeground(NOTIFICATION_ID, notification)
+            }
         } else {
             startForeground(NOTIFICATION_ID, notification)
         }

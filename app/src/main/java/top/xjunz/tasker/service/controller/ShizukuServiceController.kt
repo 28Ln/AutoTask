@@ -112,8 +112,22 @@ abstract class ShizukuServiceController<S : Any> : ServiceController<S>() {
 
     override fun unbindService() {
         removeStateListener()
+        // 与 bindService 对称：没有 Shizuku 时绑定根本不会成功，解绑也必须直接跳过。
+        // Shizuku.unbindUserService 内部先调 Shizuku.getVersion() → requireService()，
+        // 未连接时抛 IllegalStateException("binder haven't been received")；
+        // 而本方法从 MainActivity.onDestroy 调用，异常会直接变成「每次退出应用都崩溃」。
+        // 已实测复现：无 Shizuku 设备上 back 退出 → FATAL EXCEPTION。
+        if (!runCatching { Shizuku.pingBinder() }.getOrDefault(false)) {
+            serviceInterface = null
+            return
+        }
         serviceInterface?.asBinder()?.unlinkToDeath(deathRecipient, 0)
-        Shizuku.unbindUserService(userServiceStandaloneProcessArgs, userServiceConnection, false)
+        runCatching {
+            Shizuku.unbindUserService(userServiceStandaloneProcessArgs, userServiceConnection, false)
+        }.onFailure {
+            Log.w(tag, "unbindUserService failed", it)
+        }
+        serviceInterface = null
     }
 
     override val isServiceRunning: Boolean
