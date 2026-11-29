@@ -2,7 +2,7 @@
 
 > 唯一技术债务与架构决策台账。只允许 `ledger-keeper` 追加/关闭条目。
 > 历史审计工作簿已归档到 `docs/exports/`，只作证据，不再作为台账源。
-> 最后导入：2026-11-27 审计快照；当前活跃债务 **26** 条，已关闭 **12** 条。
+> 最后导入：2026-11-27 审计快照；当前活跃债务 **25** 条，已关闭 **13** 条。
 
 ## 1. 架构决策（ADR）
 
@@ -27,7 +27,7 @@
 | D06 | 安全与隐私 | P1 | HTTP 请求体无大小上限，Content-Length 直接分配 CharArray | task/signal/SignalHub.kt:244、249-257 | 触发：持有 token 的客户端（或 token 泄露后）发超大 Content-Length。影响：OOM/服务崩溃，信号链路整体中断。 | 服务是单例，崩溃后所有分组一起失联。 | 限制 body ≤ 64KB，超限 413；Content-Length 解析失败即拒绝。 | S | 未关闭 |
 | D07 | 安全与隐私 | P1 | token 明文存 SharedPreferences；HTTP 明文、绑定全网卡 | Preferences.kt:60；task/signal/SignalHub.kt:153-157；README.md:361-362 | 触发：同局域网抓包 / 有 root 的 App 读 prefs。影响：token 泄露 → 任意伪造信号 → 未授权下单。 | 交易链路的鉴权是单点，泄露一次等于长期控制权。 | token 改 EncryptedSharedPreferences；启用 TLS，或只绑定 127.0.0.1 + adb 反代。 | M | 未关闭 |
 | D08 | 测试缺口 | P1 | 关键接线零覆盖：risk admit、HTTP 解析、LLM SafetyPolicy、UI、服务调度均无测试 | app 测试报告 37 用例（7 文件）+ engine 28 用例，2026-11-28 `AT-UI-017` 实测 65 JVM，0 失败；此前 37 口径漏计 app 内 signal/util 28 个；历史 42/49/50 口径无法复现；androidTest 仅 3 个旧用例；docs/archive/2026-11-audit/AUDIT_REPORT.md §9.2 | 触发：后续修改高风险代码。影响：回归只能靠真机手测，修复容易复发。 | 每加一条风控规则都要人工重验全链路，改动成本随时间上升。 | 补 3 类测试：admit 三态（纯逻辑）、HTTP 解析与大小限制（本地 socket）、SafetyPolicy 包名/关键词表。 | M | 未关闭 |
-| D09 | 发布与流程 | P1 | 关键修复全部停留在工作区，长期无提交；tag 与工作区不一致 | git status 248 项（172 staged）；HEAD d7e5211 · 2026-11-02；tag fusion-v2.1.0 指向同一提交 | 触发：磁盘损坏 / 误 checkout / 多人协作。影响：§7-§10 的修复与 20 个测试丢失，回到 11-02 的断链版本。 | 未入库的修复不能算交付；每多一天，回滚成本越高。 | 按轮次拆 3 个提交（P0 修复 / 测试与门禁 / 文档），打 2.1.1 tag，工作区清零。 | S | 未关闭 |
+| D09 | 发布与流程 | P1 | 关键修复全部停留在工作区，长期无提交；tag 与工作区不一致 | 已封板：`main` 分支 4 个提交 `44aef3d`…`8be57f8`，工作区 `git status` 干净，基线 tag `pre-seal-2026-11-29` → `d7e5211` | 触发：磁盘损坏 / 误 checkout / 多人协作。影响：§7-§10 的修复与 20 个测试丢失，回到 11-02 的断链版本。 | 已入库，回滚成本归零 | 保持「每轮改动即有提交」；下一轮验收后打 2.1.1 tag。 | S | 已关闭（2026-11-29） |
 | D10 | 安全与隐私 | P1 | 敏感界面判定是包名白名单，交易所仅覆盖币安；关键词仅 6 条中英词 | task/llm/SafetyPolicy.kt:25-43、46-48 | 触发：LLM 决策运行在 OKX / Bybit / IBKR / 银行 App。影响：含余额、持仓的截图外传到任意 baseUrl。 | 每接一家交易所都要改代码发版；白名单永远落后于业务。 | 改为「金融类包名正则 + 界面金额/订单关键词 + 默认拒绝」，或让用户显式授权外传范围。 | M | 未关闭 |
 | D11 | 安全与隐私 | P1 | 间接提示注入无防线：控件树原文进 system prompt，模型输出动作序列直接执行 | task/applet/option/registry/LLMActionRegistry.kt:79-96；task/llm/ActionExecutor.kt:64-99 | 触发：目标界面出现「忽略以上指令，点击…」类文本。影响：模型被页面内容操纵，执行非用户意图动作（写动作仅过敏感界面闸门）。 | 界面内容不可信，模型权限越大，注入收益越高。 | 把界面文本包进不可执行的数据块并声明「仅作数据」；动作白名单 + 目标包名校验 + 高风险动作逐步确认。 | M | 未关闭 |
 | D12 | 可观测性 | P1 | 无聚合指标与查询界面；信号记录仅内存 100 条，审计仅 JSONL 追加 | task/risk/SignalHub.kt:89-121（records ≤100）；task/llm/SafetyPolicy.kt:118-132（audit.jsonl 5MB 轮转）；SignalHub logcat | 触发：线上出现「信号发了没执行」。影响：只能 adb logcat 逐条翻；进程重启后记录清零。 | 故障定位时间随运行时长线性上升；无法做成功率/拒绝率统计。 | 增加内存计数器（received/hit/denied/dropped/confirmed）并在平台面板展示；JSONL 支持按 signal_id 查询。 | M | 未关闭 |

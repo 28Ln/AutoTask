@@ -10,6 +10,7 @@
 - **UI 蓝图**：4 个一级入口 + 14 个路由；设计基准 `design/final/autotask-ui-final.html`，规格 `design/final/UI_SPEC.md`。
 - **总进度**：仓库卫生 15/15 done；UI 21/30 done、0 doing、9 todo；UI Gate 4/6 PASS（G0、G1、G2、G3）。
 - **当前 Gate**：G3 PASS（008–016 全 done）；G4 READY（`AT-UI-018` / `019` / `020` / `021` / `022` / `028`）。`AT-UI-023` 属 G5，不得提前执行。
+- **分支与封板**：`main`（2026-11-29 封板）；工作区干净；封板提交 `44aef3d`（卫生/文档）、`bf6782e`（设计包）、`8b399a4`（UI 壳）、`8be57f8`（引擎/测试）；基线 tag `pre-seal-2026-11-29` → `d7e5211`。
 - **blocked**：0；环境限制记入文末“风险 / 环境限制”，不阻塞任务计数。
 
 ## 当前状态
@@ -102,6 +103,24 @@
 - [x] G3 构建与门禁：`:app:testDebugUnitTest :tasker-engine:test :app:assembleDebug` BUILD SUCCESSFUL；app JVM 49（+12 新用例）0 失败；APK 48,497,987 bytes；`check_presets` / `check_repo` / `check_repo_hygiene` / workflow validator 全 PASS；`git diff tasker-engine` 为空。
 - [x] **G3 Gate PASS**：14 路由可达；模板导入 `.xtsks`、冲突默认保留两者；收件箱无全选、逐条确认、5s 撤销、TTL；日志→运行→失败步重试；测试信号不触发真实订单；LLM 仅显式节点发送。
 
+## 封板记录（2026-11-29）
+
+- **分支**：`main`（原 `feature/ui-platform-v2` 改名）；本地 `master` 保留在 `d7e5211`，与 `origin/master` 相差 10 个提交。
+- **工作区**：`git status --porcelain` 为空；未提交项 0。
+- **提交**：
+
+| SHA | 提交 | 规模 |
+|---|---|---|
+| `44aef3d` | `chore(repo)` 仓库卫生 + canon/AGENTS/workflow/门禁脚本 | 247 files |
+| `bf6782e` | `design(ui)` 最终原型方案 A + tokens/UI_SPEC/previews/android 包/ui-kit | 73 files |
+| `8b399a4` | `feat(ui)` `ui_platform_v2` 新壳 + 14 路由 + Paging3 + fixture | 77 files |
+| `8be57f8` | `feat(engine)` SignalCore / DumpUiTree / TaskImporter / 修复 / 测试 | 22 files |
+| `beaaf51` | `docs(canon)` 封板回填：分支、提交清单、G3 证据、D09 关闭 | 5 files |
+
+- **基线 tag**：`pre-seal-2026-11-29` → `d7e5211`（封板前状态，可回滚）。
+- **验证**：`assembleDebug` + JVM 77 次执行（63 唯一用例）0 失败；`check_presets` / `check_repo` / `check_repo_hygiene` / workflow validator PASS。
+- **清理**：`assists-log` 144、`.idea` 11、`.agents` 7、`.claude` 7、`debug.keystore` 2、`skills-lock.json` 1 已移出版本库；两份重复审计文档（`docs/AUDIT_PROMPT.md` / `docs/AUDIT_REPORT.md`）已由 `docs/exports/` 取代，不再跟踪。
+
 ## 下一批（G4 READY）
 
 1. `AT-UI-018` 亮/暗主题 QA（14 路由 × 2 截图）
@@ -112,7 +131,7 @@
 
 - `emulator-5554` 上的 `cn.ln28.eventcontract` EventContract 测试台会反复安装、抢占前台、改 `wm size/density`，长时间连续截图不稳定；`pm disable-user` + 短窗口取证可完成关键截图。本轮已恢复原始 9 个任务文件，并删除临时 `5e726b60.xtsk`。
 - G1 三个任务已全 done，owner 已批准；G1 Gate PASS 已同步到 `TRUTH.md` / `INDEX.md` / `AGENTS.md`，无待审批项。
-- 工作区存在大量未提交改动与 staged 删除；**禁止 reset/checkout**。D09 仍未关闭。
+- 工作区已在 2026-11-29 封板清零；后续每轮改动必须当轮提交，禁止再累积未入库修复。D09 已关闭。
 - `design/ui-variants` 被浏览器占用，未物理移动；只读，不再扩展。
 - `RH-014` 旧路径已修正为 `workflow/ui-platform-v2.yaml`；无第二份 UI 任务图。
 - `AT-UI-003` / `UI_SPEC §10.4` 已按“新壳 4 tab、旧 MainActivity 5 tab 回滚”修正。
@@ -146,6 +165,11 @@
 | 2026-11-29 | `AT-UI-006` 详情 + `AT-UI-007` 编辑器接线 | `renderDetail`/`renderEditor` 重写为真实页面；`FlowSteps` 从 `XTask.flow` 摊平；分享/运行确认/保存接线；真机首屏截图 `g2-006-detail-top.png`；65 JVM + 四道门禁 PASS |
 | 2026-11-29 | `AT-UI-004` 运行/空/IDLE/错误态 + `DebugStateFixtures` | debug-only fixture（不进 src/main，release 解析为 null）；running 计时 01:51→02:07；`g2-004-sim-*.png`（SIMULATED） |
 | 2026-11-29 | G2 补证与 004/006/007 收口 | 004 running 00:19→00:46、亮/暗错误态；006 亮/暗真实详情；007 节点编辑→保存→回详情（更新时间 11-29 05:27:58）；任务图 11 done / 1 doing / 18 todo；005 仍缺 Paging3 |
+| 2026-11-29 | 封板：main 分支 4 提交（44aef3d/bf6782e/8b399a4/8be57f8），工作区清零；基线 tag pre-seal-2026-11-29 | `git status` 空；PROGRESS 封板记录 |
+| 2026-11-29 | G3 收口（008–016）与 TRUTH 回填 | 12 张 `g3-*.png`；63 唯一 JVM；APK 48,497,987 bytes |
 | 2026-11-29 | `AT-UI-005` Paging3 落地，G2 PASS | `paging-runtime-ktx:3.2.1`；任务页固定头 + RecyclerView + `PagingSource`/`PagingDataAdapter`；220 条首屏 14、滚动按页追加（logcat page0→3）；12 done / 0 doing / 18 todo；51 JVM、四道门禁 PASS；APK 52,442,874 bytes |
+
+
+
 
 
