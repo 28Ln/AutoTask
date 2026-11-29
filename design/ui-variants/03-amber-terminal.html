@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AutoTask · Amber Terminal</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* ===== VARIANT 03 · AMBER TERMINAL ===== */
+:root{
+  --bg:#090807; --panel:#11100d; --panel2:#17140f; --line:#2b2620; --line2:#3a332a;
+  --text:#f2ead9; --muted:#9a8d77; --dim:#655b4b;
+  --amber:#e2ab52; --amber2:#c78b32; --red:#d06c59; --green:#93a97c; --blue:#7f9fae;
+  --sans:"Noto Sans SC","PingFang SC",sans-serif; --mono:"Space Grotesk",monospace;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{
+  background:
+    radial-gradient(800px 420px at 50% -10%, rgba(226,171,82,.12), transparent 65%),
+    repeating-linear-gradient(90deg, rgba(226,171,82,.035) 0 1px, transparent 1px 30px),
+    #090807;
+  color:var(--text); font-family:var(--sans); display:grid; place-items:center; min-height:100vh; padding:34px 0;
+}
+.stage{width:min(1180px,100%);display:flex;flex-direction:column;align-items:center;gap:14px}
+.meta{width:390px;display:flex;justify-content:space-between;color:#7b6d56;font:500 9px/1.5 var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.meta b{color:var(--amber)}
+.frame{width:390px;height:844px;border-radius:34px;overflow:hidden;position:relative;background:var(--bg);border:1px solid #4a3b26;
+  box-shadow:0 0 0 8px #0e0c09,0 0 0 9px #2a2318,0 40px 80px rgba(0,0,0,.65),0 0 90px rgba(226,171,82,.07);display:flex;flex-direction:column}
+.island{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:112px;height:25px;border-radius:20px;background:#000;z-index:80}
+.statusbar{flex:none;height:43px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font:500 11px var(--mono);color:#d8c9b1;z-index:5}
+.statusbar .right{display:flex;align-items:center;gap:6px}
+.sig{display:flex;align-items:flex-end;gap:2px;height:9px}
+.sig i{display:block;width:2px;background:#d8c9b1}
+.sig i:nth-child(1){height:4px}.sig i:nth-child(2){height:6px}.sig i:nth-child(3){height:8px}.sig i:nth-child(4){height:9px}
+.battery{width:18px;height:9px;border:1px solid #d8c9b1;position:relative}
+.battery::after{content:"";position:absolute;right:-3px;top:2px;width:2px;height:4px;background:#d8c9b1}
+.battery::before{content:"";position:absolute;inset:1px 4px 1px 1px;background:#d8c9b1}
+.app{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
+.screens{flex:1;min-height:0;position:relative}
+.screen{position:absolute;inset:0;overflow-y:auto;padding:0 18px 92px;display:none;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.screen.active{display:block;animation:fade .2s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.tabbar{flex:none;height:64px;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #30291e;background:linear-gradient(180deg,rgba(9,8,7,.3),rgba(9,8,7,.98) 40%);padding-bottom:8px;z-index:40}
+.tabbar button{appearance:none;border:0;background:transparent;color:var(--dim);font:500 10px var(--sans);display:flex;align-items:center;justify-content:center;gap:7px;letter-spacing:.06em;cursor:pointer;position:relative}
+.tabbar button.on{color:var(--amber)}
+.tabbar button.on::before{content:"";position:absolute;top:0;left:26%;right:26%;height:2px;background:var(--amber)}
+.subpage .tabbar{display:none}
+.subpage .screen{padding-bottom:24px}
+.eyebrow{font:500 8px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.mono{font-family:var(--mono)}
+.tag{display:inline-flex;align-items:center;gap:4px;padding:3px 6px;border:1px solid var(--line2);font:500 8px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.tag.amber{color:var(--amber);border-color:rgba(226,171,82,.35);background:rgba(226,171,82,.06)}
+.tag.red{color:var(--red);border-color:rgba(208,108,89,.35);background:rgba(208,108,89,.06)}
+.tag.green{color:var(--green);border-color:rgba(147,169,124,.3);background:rgba(147,169,124,.05)}
+.led{width:6px;height:6px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px rgba(226,171,82,.7)}
+.btn{appearance:none;border:1px solid var(--amber2);background:rgba(226,171,82,.1);color:var(--amber);font:600 10px var(--sans);padding:9px 13px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;letter-spacing:.02em}
+.btn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.8}
+.btn.solid{background:var(--amber);border-color:var(--amber);color:#1a1206}
+.btn.ghost{background:transparent;border-color:var(--line2);color:var(--muted)}
+.btn.red{background:rgba(208,108,89,.08);border-color:rgba(208,108,89,.45);color:var(--red)}
+.iconbtn{appearance:none;border:1px solid var(--line2);background:transparent;color:var(--muted);width:32px;height:32px;display:grid;place-items:center;cursor:pointer}
+.iconbtn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.6}
+.toggle{width:36px;height:20px;border:1px solid var(--line2);background:#0b0a08;position:relative;cursor:pointer;flex:none}
+.toggle::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;background:#5d5343;transition:.18s}
+.toggle.on{border-color:rgba(226,171,82,.5);background:rgba(226,171,82,.08)}
+.toggle.on::after{left:18px;background:var(--amber);box-shadow:0 0 7px rgba(226,171,82,.5)}
+
+/* ticker */
+.ticker{height:25px;margin:0 -18px;border-bottom:1px solid var(--line);overflow:hidden;position:relative;background:#0c0b09}
+.ticker .track{display:flex;gap:26px;white-space:nowrap;align-items:center;height:100%;font:500 8px var(--mono);letter-spacing:.05em;color:var(--muted);animation:tk 18s linear infinite;padding-left:18px}
+.ticker b{color:var(--text);font-weight:500}
+.ticker .up{color:var(--green)}.ticker .down{color:var(--red)}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker::after{content:"";position:absolute;right:0;top:0;bottom:0;width:26px;background:linear-gradient(90deg,transparent,var(--bg))}
+
+/* home */
+.brandrow{display:flex;align-items:flex-start;justify-content:space-between;padding-top:14px}
+.brand .mark{font:700 17px var(--mono);letter-spacing:.1em;line-height:1}
+.brand .mark span{color:var(--amber)}
+.brand .sub{font:500 6.5px var(--mono);letter-spacing:.24em;color:var(--dim);margin-top:5px;text-transform:uppercase}
+.livebox{text-align:right}
+.livebox .l{display:flex;align-items:center;justify-content:flex-end;gap:6px;font:500 8px var(--mono);letter-spacing:.14em;color:var(--amber)}
+.livebox .t{font:500 8px var(--mono);color:var(--dim);margin-top:4px}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:14px}
+.strip .s{padding:8px 8px 9px 0;border-right:1px solid var(--line)}
+.strip .s:last-child{border-right:0;padding-left:8px}
+.strip .s .k{font:500 7px var(--mono);letter-spacing:.12em;color:var(--dim);text-transform:uppercase}
+.strip .s .v{display:flex;align-items:center;gap:5px;font:500 9px var(--mono);margin-top:4px;color:var(--text)}
+.strip .s .v .led{width:5px;height:5px}
+.hero{display:grid;grid-template-columns:1fr 96px;gap:8px;align-items:end;margin-top:22px}
+.hero h1{margin:0;font:600 30px/1.16 var(--sans);letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero p{margin:9px 0 0;color:var(--muted);font:400 10px/1.7 var(--sans);max-width:230px}
+.bigquote{text-align:right;padding-bottom:2px}
+.bigquote b{display:block;font:700 58px/1 var(--mono);color:var(--amber);letter-spacing:-.04em;text-shadow:0 0 24px rgba(226,171,82,.25)}
+.bigquote span{display:block;font:500 7px var(--mono);letter-spacing:.18em;color:var(--dim);margin-top:7px;text-transform:uppercase}
+.bigquote i{display:block;font:500 8px var(--mono);color:var(--muted);margin-top:5px;font-style:normal}
+.exec{margin-top:18px;border:1px solid var(--line2);background:linear-gradient(180deg,#15120d,#0e0c09);position:relative}
+.exec::before{content:"";position:absolute;left:-1px;top:-1px;width:3px;height:38px;background:var(--amber)}
+.exec .head{display:flex;align-items:center;justify-content:space-between;padding:10px 12px 8px;border-bottom:1px dashed var(--line2)}
+.exec .head .l{display:flex;align-items:center;gap:7px;font:500 8px var(--mono);letter-spacing:.1em;color:var(--amber);text-transform:uppercase}
+.exec .head .r{font:500 9px var(--mono);color:var(--muted)}
+.exec .body{padding:11px 12px 12px}
+.exec h2{margin:0;font:600 16px var(--sans);letter-spacing:-.01em}
+.exec .sub{font:500 8px var(--mono);color:var(--dim);margin-top:4px;letter-spacing:.04em}
+.rail{display:flex;gap:2px;margin-top:12px}
+.rail i{height:4px;flex:1;background:#241f18}
+.rail i.done{background:var(--green)}
+.rail i.now{background:var(--amber)}
+.exec .foot{display:flex;justify-content:space-between;margin-top:7px;font:500 8px var(--mono);color:var(--dim);letter-spacing:.05em}
+.exec .foot b{color:var(--amber);font-weight:500}
+.queue{margin-top:18px}
+.sec{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.sec h2{margin:0;font:600 11px var(--sans);letter-spacing:.04em}
+.sec a{font:500 8px var(--mono);color:var(--dim);text-decoration:none;letter-spacing:.08em}
+.qtable{border-top:1px solid var(--line2)}
+.qrow{display:grid;grid-template-columns:1fr 54px 64px;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.qrow .l .p{font:600 10px var(--mono);letter-spacing:.04em}
+.qrow .l .g{font:500 7px var(--mono);color:var(--dim);margin-top:2px;letter-spacing:.04em}
+.qrow .side{font:500 8px var(--sans);color:var(--muted);text-align:center}
+.qrow .amt{font:600 10px var(--mono);color:var(--amber);text-align:right}
+.qfoot{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.qfoot .note{font:500 7px var(--mono);color:var(--dim);letter-spacing:.06em}
+.tape{margin-top:20px}
+.tape .sec{margin-bottom:6px}
+.tape-row{display:grid;grid-template-columns:42px 1fr 74px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.tape-row time{font:500 8px var(--mono);color:var(--dim)}
+.tape-row .p{font:600 9px var(--mono);letter-spacing:.04em}
+.tape-row .e{font:400 8px var(--sans);color:var(--muted);margin-top:2px}
+.tape-row .st{font:500 8px var(--mono);text-align:right;letter-spacing:.04em}
+.st.g{color:var(--green)}.st.a{color:var(--amber)}.st.r{color:var(--red)}
+
+/* tasks */
+.pagehead{padding-top:10px;display:flex;align-items:flex-end;justify-content:space-between}
+.pagehead h1{margin:0;font:600 25px var(--sans);letter-spacing:-.02em}
+.pagehead .c{font:500 8px var(--mono);color:var(--dim);letter-spacing:.1em;margin-left:7px}
+.search{margin-top:14px;height:38px;border:1px solid var(--line2);display:flex;align-items:center;gap:8px;padding:0 10px;background:#0d0c0a}
+.search svg{width:14px;height:14px;stroke:var(--muted);fill:none;stroke-width:1.6}
+.search input{flex:1;border:0;outline:0;background:transparent;color:var(--text);font:400 10px var(--sans)}
+.search input::placeholder{color:var(--dim)}
+.filters{display:flex;gap:14px;margin-top:10px;border-bottom:1px solid var(--line2);overflow:auto;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters button{appearance:none;border:0;background:transparent;color:var(--dim);font:500 9px var(--sans);padding:5px 0 7px;border-bottom:1px solid transparent;cursor:pointer;white-space:nowrap}
+.filters button.on{color:var(--amber);border-bottom-color:var(--amber)}
+.ghead{display:flex;align-items:center;justify-content:space-between;margin:18px 0 2px;padding-bottom:5px;border-bottom:1px solid var(--line2)}
+.ghead .n{font:600 10px var(--mono);letter-spacing:.06em}
+.ghead .n span{color:var(--dim);font-weight:500;margin-left:5px}
+.ghead .s{display:flex;align-items:center;gap:8px}
+.ghead .s .x{font:500 7px var(--mono);color:var(--dim);letter-spacing:.08em}
+.trow{display:grid;grid-template-columns:12px 1fr 66px;gap:9px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;position:relative}
+.trow .mark{font:500 7px var(--mono);color:var(--dim);padding-top:3px}
+.trow .name{font:600 11px var(--sans);line-height:1.4;display:flex;align-items:center;gap:6px}
+.trow .meta{display:block;width:auto;font:500 7.5px/1.7 var(--mono);color:var(--dim);margin-top:3px;letter-spacing:.02em}
+.trow .right{display:flex;flex-direction:column;align-items:flex-end;gap:7px}
+.trow .stat{font:500 8px var(--mono);letter-spacing:.06em}
+.trow .rail{display:flex;gap:2px;width:54px;margin-top:5px}
+.trow .rail i{height:2px;flex:1;background:#241f18}
+.trow .rail i.done{background:var(--green)}
+.trow .rail i.now{background:var(--amber)}
+.trow.run{background:linear-gradient(90deg,rgba(226,171,82,.055),transparent 70%)}
+.trow.run .name{color:var(--amber)}
+.trow.pause .name{color:var(--muted)}
+.addline{margin-top:13px;border:1px dashed var(--line2);padding:10px 0;text-align:center;font:500 9px var(--mono);color:var(--dim);letter-spacing:.06em;cursor:pointer}
+
+/* hub */
+.segment{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:12px;border:1px solid var(--line2)}
+.segment button{appearance:none;border:0;border-right:1px solid var(--line2);background:transparent;color:var(--dim);font:500 9px var(--mono);letter-spacing:.1em;padding:9px 0;cursor:pointer}
+.segment button:last-child{border-right:0}
+.segment button.on{color:var(--amber);background:rgba(226,171,82,.07)}
+.pane{display:none;margin-top:12px}.pane.on{display:block}
+.svc{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.svc .l{display:flex;align-items:center;gap:9px}
+.svc .l .g{width:28px;height:28px;border:1px solid rgba(226,171,82,.3);display:grid;place-items:center;color:var(--amber);font:600 12px var(--mono)}
+.svc .l b{display:block;font:600 10px var(--mono)}
+.svc .l span{display:block;font:500 7px var(--mono);color:var(--dim);margin-top:2px}
+.svc .r{font:500 8px var(--mono);color:var(--muted)}
+.chat{margin-top:12px}
+.msg{margin-bottom:9px;padding:10px 11px;border:1px solid var(--line2);position:relative}
+.msg.user{border-color:rgba(226,171,82,.28);background:rgba(226,171,82,.04);margin-left:26px}
+.msg.bot{margin-right:26px}
+.msg .who{font:500 7px var(--mono);letter-spacing:.12em;color:var(--dim);text-transform:uppercase;display:flex;justify-content:space-between}
+.msg .txt{font:400 10px/1.7 var(--sans);margin-top:5px;color:#e5dac7}
+.msg .txt em{font-style:normal;color:var(--amber);border-bottom:1px solid rgba(226,171,82,.4)}
+.msg .act{display:flex;justify-content:flex-end;margin-top:7px}
+.decision{margin-top:12px;border:1px solid rgba(208,108,89,.28);background:rgba(208,108,89,.05);padding:10px 11px}
+.decision .t{display:flex;justify-content:space-between;align-items:center}
+.decision .t b{font:600 10px var(--sans);color:var(--red)}
+.decision p{margin:5px 0 0;font:400 9px/1.65 var(--sans);color:var(--muted)}
+.decision p b{color:var(--text);font-weight:500}
+.tlog{margin-top:14px;border-top:1px solid var(--line2)}
+.tlog .r{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font:400 9px var(--sans)}
+.tlog .r .v{font:500 7px var(--mono);letter-spacing:.08em}
+.tlog .r .v.a{color:var(--green)}.tlog .r .v.c{color:var(--amber)}.tlog .r .v.d{color:var(--red)}
+.desk{margin-top:12px;border:1px solid var(--line2);padding:11px 11px 12px}
+.desk .top{display:flex;justify-content:space-between;align-items:center}
+.desk .top b{font:600 11px var(--mono);letter-spacing:.04em}
+.desk .top .live{display:flex;align-items:center;gap:5px;font:500 7px var(--mono);color:var(--green);letter-spacing:.1em}
+.desk .sub{font:500 7px var(--mono);color:var(--dim);margin-top:3px;letter-spacing:.04em}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:10px;border-top:1px solid var(--line)}
+.mgrid .m{padding:8px 8px 7px 0;border-right:1px solid var(--line)}
+.mgrid .m:last-child{border-right:0;padding-left:8px}
+.mgrid .k{font:500 7px var(--mono);color:var(--dim);letter-spacing:.1em}
+.mgrid .v{font:600 15px var(--mono);margin-top:2px}
+.mgrid .v.a{color:var(--amber)}
+.riskline{display:grid;grid-template-columns:76px 1fr 42px;gap:7px;align-items:center;padding:6px 0}
+.riskline .n{font:500 8px var(--sans);color:var(--muted)}
+.riskline .bar{height:3px;background:#241f18;position:relative}
+.riskline .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--green)}
+.riskline .bar i.hot{background:var(--amber)}
+.riskline .v{font:500 8px var(--mono);color:var(--dim);text-align:right}
+.link{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font:400 9px var(--sans);color:#d9ccb7;cursor:pointer}
+.link .r{font:500 8px var(--mono);color:var(--dim)}
+
+/* detail */
+.subhead{display:flex;align-items:center;gap:9px;padding-top:9px}
+.back{width:32px;height:32px;border:1px solid var(--line2);background:transparent;color:var(--muted);display:grid;place-items:center;cursor:pointer}
+.back svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.7}
+.subhead .t{flex:1;font:500 8px var(--mono);color:var(--dim);letter-spacing:.12em}
+.rtitle{margin-top:18px}
+.rtitle .k{font:500 8px var(--mono);color:var(--amber);letter-spacing:.16em;text-transform:uppercase}
+.rtitle h1{margin:6px 0 0;font:600 24px/1.3 var(--sans);letter-spacing:-.02em}
+.rtitle .tags{display:flex;gap:5px;margin-top:8px}
+.rstats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.rstats .s{padding:9px 8px 10px 0;border-right:1px solid var(--line)}
+.rstats .s:last-child{border-right:0;padding-left:8px}
+.rstats .k{font:500 7px var(--mono);color:var(--dim);letter-spacing:.1em}
+.rstats .v{font:600 18px var(--mono);margin-top:2px}
+.rstats .v small{font:500 7px var(--mono);color:var(--dim);margin-left:1px}
+.receipt{margin-top:14px;border:1px dashed var(--line2);padding:0 12px;position:relative;background:rgba(17,16,13,.6)}
+.receipt::before,.receipt::after{content:"";position:absolute;top:50%;width:10px;height:10px;background:var(--bg);border:1px solid var(--line2);border-radius:50%}
+.receipt::before{left:-6px}.receipt::after{right:-6px}
+.rhead{display:flex;justify-content:space-between;padding:10px 0 8px;border-bottom:1px dashed var(--line2);font:500 8px var(--mono);letter-spacing:.1em;color:var(--dim)}
+.rhead b{color:var(--amber);font-weight:500}
+.step{display:grid;grid-template-columns:22px 1fr auto;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);align-items:start}
+.step .no{font:500 8px var(--mono);color:var(--dim)}
+.step .st b{display:block;font:600 9px var(--sans);color:#e5dac7}
+.step .st span{display:block;font:400 7px/1.5 var(--mono);color:var(--dim);margin-top:2px}
+.step .t{font:500 7px var(--mono);color:var(--dim)}
+.step.done .no,.step.done .t{color:var(--green)}
+.step.now{background:rgba(226,171,82,.06);margin:0 -12px;padding-left:12px;padding-right:12px}
+.step.now .no,.step.now .t{color:var(--amber)}
+.step.now .st b{color:var(--amber)}
+.log{margin-top:12px;padding:10px;border:1px solid var(--line2);background:#0c0b09;font:400 8px/1.8 var(--mono);color:#b7a98f;white-space:pre-wrap}
+.log b{color:var(--amber);font-weight:500}
+.actions{display:flex;gap:7px;margin-top:14px}
+.actions .btn{flex:1;justify-content:center;padding:11px}
+
+/* confirm */
+.chead{display:flex;align-items:flex-end;justify-content:space-between;margin-top:8px}
+.chead h1{margin:0;font:600 28px/1.15 var(--sans);letter-spacing:-.03em}
+.chead .n{font:600 34px/1 var(--mono);color:var(--amber)}
+.chead .n small{display:block;font:500 7px var(--mono);color:var(--dim);letter-spacing:.14em;margin-top:4px;text-align:right}
+.warn{margin-top:12px;border:1px solid rgba(226,171,82,.32);border-left:3px solid var(--amber);background:rgba(226,171,82,.06);padding:10px 11px;display:flex;gap:8px}
+.warn svg{width:15px;height:15px;stroke:var(--amber);fill:none;stroke-width:1.6;flex:none;margin-top:1px}
+.warn p{margin:0;font:400 9px/1.65 var(--sans);color:#d9c6a6}
+.warn p b{color:var(--amber);font-weight:600}
+.ticket{margin-top:12px;border:1px dashed var(--line2);background:rgba(17,16,13,.6);padding:0 12px}
+.trow2{display:grid;grid-template-columns:20px 1fr 72px;gap:8px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.trow2.sel{background:rgba(226,171,82,.06);margin:0 -12px;padding-left:12px;padding-right:12px}
+.cbox{width:18px;height:18px;border:1px solid var(--line2);display:grid;place-items:center;margin-top:1px}
+.cbox svg{width:10px;height:10px;stroke:var(--amber);fill:none;stroke-width:2;opacity:0}
+.trow2.sel .cbox{border-color:var(--amber);background:rgba(226,171,82,.1)}
+.trow2.sel .cbox svg{opacity:1}
+.trow2 .p{font:600 11px var(--mono);letter-spacing:.03em}
+.trow2 .d{font:500 7px/1.7 var(--mono);color:var(--dim);margin-top:3px}
+.trow2 .tags{display:flex;gap:4px;margin-top:5px;flex-wrap:wrap}
+.trow2 .amt{text-align:right;font:600 12px var(--mono);color:var(--amber)}
+.trow2 .amt span{display:block;font:500 6.5px var(--mono);color:var(--dim);margin-top:3px}
+.total{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px dashed var(--line2);font:500 8px var(--mono);color:var(--dim);letter-spacing:.06em}
+.total b{color:var(--amber);font-weight:600}
+.impact{margin-top:12px}
+.impact .r{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font:400 8px var(--sans);color:var(--muted)}
+.impact .r b{font:500 7px var(--mono);color:var(--dim);font-weight:500}
+.cfoot{position:sticky;bottom:0;margin-top:12px;padding:8px 0 2px;background:linear-gradient(180deg,transparent,var(--bg) 28%)}
+.cfoot .sum{display:flex;justify-content:space-between;font:500 7px var(--mono);color:var(--dim);margin-bottom:7px;letter-spacing:.05em}
+.cfoot .sum b{color:var(--text);font-weight:500}
+.cfoot .btn{width:100%;justify-content:center;padding:12px;font-size:11px}
+.cfoot .btn:disabled{opacity:.35;cursor:not-allowed}
+.note{text-align:center;font:400 8px/1.6 var(--sans);color:var(--dim);margin-top:8px}
+.stub{margin-top:12px;border-top:1px dashed var(--line2);padding-top:9px}
+.stub-h{display:flex;justify-content:space-between;font:500 7px var(--mono);color:var(--dim);letter-spacing:.1em}
+.stub-g{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;margin-top:8px}
+.stub-g div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:4px}
+.stub-g span{font:500 7px var(--mono);color:var(--dim);letter-spacing:.06em}
+.stub-g b{font:600 8px var(--mono);color:var(--muted);font-weight:500}
+
+/* sheet */
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.6);z-index:70;display:none}
+.scrim.on{display:block}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:71;background:#13110d;border-top:1px solid var(--amber2);padding:13px 18px 24px;transform:translateY(105%);transition:.24s}
+.sheet.on{transform:none}
+.sheet .grab{width:30px;height:2px;background:var(--dim);margin:0 auto 11px}
+.sheet h3{margin:0;font:600 13px var(--sans)}
+.sheet .sub{font:500 7px var(--mono);color:var(--dim);letter-spacing:.1em;margin-top:2px}
+.srow{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line)}
+.srow b{display:block;font:500 10px var(--sans)}
+.srow span{display:block;font:500 7px var(--mono);color:var(--dim);margin-top:2px}
+.srow .v{font:500 8px var(--mono);color:var(--amber)}
+.sheet .btn{width:100%;justify-content:center;margin-top:12px}
+.toast{position:absolute;left:50%;bottom:80px;transform:translate(-50%,10px);background:#211b12;border:1px solid var(--amber2);color:var(--amber);font:500 9px var(--sans);padding:8px 13px;opacity:0;pointer-events:none;transition:.2s;z-index:90;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:520px){
+  body{padding:0;display:block;background:var(--bg)}
+  .stage{gap:0;width:100%}
+  .meta{display:none}
+  .frame{width:100vw;height:100svh;border-radius:0;border:0;box-shadow:none}
+  .island{display:none}
+  .statusbar{padding-top:env(safe-area-inset-top)}
+  .tabbar{padding-bottom:max(8px,env(safe-area-inset-bottom))}
+}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="meta"><div><b>VARIANT 03</b> · AMBER TERMINAL</div><div>390×844 · 示例数据</div></div>
+  <div class="frame">
+    <div class="island"></div>
+    <div class="statusbar"><span>14:26</span><div class="right"><div class="sig"><i></i><i></i><i></i><i></i></div><span>5G</span><div class="battery"></div></div></div>
+
+    <div class="app" id="app">
+      <div class="screens">
+
+        <!-- ===== 运行 ===== -->
+        <section class="screen active" id="home">
+          <div class="ticker"><div class="track">
+            <span><b>BTC</b> 96,420 <span class="up">+2.14%</span></span>
+            <span><b>ETH</b> 3,180 <span class="down">-0.42%</span></span>
+            <span><b>BNB</b> 612.4 <span class="up">+0.81%</span></span>
+            <span><b>SOL</b> 198.2 <span class="up">+1.06%</span></span>
+            <span><b>BTC</b> 96,420 <span class="up">+2.14%</span></span>
+            <span><b>ETH</b> 3,180 <span class="down">-0.42%</span></span>
+            <span><b>BNB</b> 612.4 <span class="up">+0.81%</span></span>
+            <span><b>SOL</b> 198.2 <span class="up">+1.06%</span></span>
+          </div></div>
+
+          <div class="brandrow">
+            <div class="brand"><div class="mark">AUTO<span>TASK</span></div><div class="sub">FUSION / EXECUTION TERMINAL</div></div>
+            <div class="livebox"><div class="l"><span class="led"></span> LIVE</div><div class="t">14:26:03 CST</div></div>
+          </div>
+
+          <div class="strip">
+            <div class="s"><div class="k">A11Y</div><div class="v"><span class="led" style="background:var(--green)"></span>CONNECTED</div></div>
+            <div class="s"><div class="k">SIGNAL</div><div class="v"><span class="led"></span>:8765</div></div>
+            <div class="s"><div class="k">RESIDENT</div><div class="v"><span class="led" style="background:var(--green)"></span>04:12:36</div></div>
+          </div>
+
+          <div class="hero">
+            <div><h1>系统在跑，<br><em>2 条待授权。</em></h1><p>其余 16 条自动执行完成。逐条确认，避免一次放行整组。</p></div>
+            <div class="bigquote"><b>2</b><span>AWAITING</span><i>09:42 失效</i></div>
+          </div>
+
+          <div class="exec">
+            <div class="head"><div class="l"><span class="led"></span> EXECUTING</div><div class="r">00:12.4</div></div>
+            <div class="body"><h2>币安 · BTC 永续开多</h2><div class="sub">GROUP 币安-BTC · SIGNAL UP-5M · ID 8F21</div>
+              <div class="rail"><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i><i></i></div>
+              <div class="foot"><span>STEP 04 / 07 · 输入金额 1,200</span><b>VERIFYING</b></div>
+            </div>
+          </div>
+
+          <div class="queue">
+            <div class="sec"><h2>授权队列</h2><a href="#" onclick="go('confirm');return false">全部 →</a></div>
+            <div class="qtable">
+              <div class="qrow" onclick="go('confirm')"><div class="l"><div class="p">ETHUSDT</div><div class="g">币安-ETH · 14:18:22</div></div><div class="side">开空</div><div class="amt">1,200 U</div></div>
+              <div class="qrow" onclick="go('confirm')"><div class="l"><div class="p">BTCUSDT</div><div class="g">币安-BTC · 14:20:06</div></div><div class="side">加仓</div><div class="amt">800 U</div></div>
+            </div>
+            <div class="qfoot"><span class="note">2 ITEMS · GROUP 额度 2 / 10</span><button class="btn" onclick="go('confirm')">逐条授权 →</button></div>
+          </div>
+
+          <div class="tape">
+            <div class="sec"><h2>信号磁带</h2><a href="#">ALL →</a></div>
+            <div class="tape-row"><time>14:20</time><div><div class="p">BTCUSDT</div><div class="e">UP · 5m · 1.8s</div></div><div class="st g">EXECUTED</div></div>
+            <div class="tape-row"><time>14:18</time><div><div class="p">ETHUSDT</div><div class="e">DOWN · 15m</div></div><div class="st a">CONFIRM</div></div>
+            <div class="tape-row"><time>14:12</time><div><div class="p">BTCUSDT</div><div class="e">UP · 1h · 组限流</div></div><div class="st r">REJECTED</div></div>
+            <div class="tape-row"><time>13:58</time><div><div class="p">BNBUSDT</div><div class="e">UP · 5m · 2.1s</div></div><div class="st g">EXECUTED</div></div>
+          </div>
+        </section>
+
+        <!-- ===== 任务 ===== -->
+        <section class="screen" id="tasks">
+          <div class="pagehead"><h1>任务簿<span class="c">5 TASKS</span></h1><button class="iconbtn" onclick="toast('新建任务（原型）')"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          <div class="search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input placeholder="搜索任务 / 分组 / 包名"></div>
+          <div class="filters"><button class="on">全部 5</button><button>运行中 2</button><button>常驻 3</button><button>单次 1</button></div>
+
+          <div class="ghead"><div class="n">币安 · BTC <span>2</span></div><div class="s"><span class="x">GROUP ON</span><div class="toggle on" onclick="this.classList.toggle('on')"></div></div></div>
+          <div class="trow run" onclick="go('detail')">
+            <div class="mark">01</div>
+            <div><div class="name">BTC 永续开多 <span class="tag amber">RUN</span></div><div class="meta">常驻 · 14:26 · 92% · 1,200U</div></div>
+            <div class="right"><div class="stat" style="color:var(--amber)">04 / 07</div><div class="rail"><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i><i></i></div><div class="toggle on" onclick="event.stopPropagation();this.classList.toggle('on')"></div></div>
+          </div>
+          <div class="trow" onclick="go('confirm')">
+            <div class="mark">02</div>
+            <div><div class="name">ETH 永续开空 <span class="tag amber">WAIT</span></div><div class="meta">常驻 · 14:18 · 待确认 · 1,200U</div></div>
+            <div class="right"><div class="stat" style="color:var(--amber)">CONFIRM</div><div class="toggle on" onclick="event.stopPropagation();this.classList.toggle('on')"></div></div>
+          </div>
+          <div class="trow pause">
+            <div class="mark">03</div>
+            <div><div class="name">平仓保护 <span class="tag">PAUSED</span></div><div class="meta">常驻 · 暂停至 13:40 · 100%</div></div>
+            <div class="right"><div class="stat" style="color:var(--dim)">13:40</div><div class="toggle" onclick="event.stopPropagation();this.classList.toggle('on')"></div></div>
+          </div>
+
+          <div class="ghead"><div class="n">日常 <span>2</span></div><div class="s"><span class="x">GROUP ON</span><div class="toggle on" onclick="this.classList.toggle('on')"></div></div></div>
+          <div class="trow">
+            <div class="mark">04</div>
+            <div><div class="name">京东每日签到</div><div class="meta">常驻 · 08:02 · 100%</div></div>
+            <div class="right"><div class="stat" style="color:var(--green)">NEXT 08:00</div><div class="toggle on" onclick="event.stopPropagation();this.classList.toggle('on')"></div></div>
+          </div>
+          <div class="trow">
+            <div class="mark">05</div>
+            <div><div class="name">企业微信消息转发</div><div class="meta">单次 · 昨天 · 未启用</div></div>
+            <div class="right"><div class="stat" style="color:var(--dim)">MANUAL</div><div class="toggle" onclick="event.stopPropagation();this.classList.toggle('on')"></div></div>
+          </div>
+          <div class="addline" onclick="toast('新建任务（原型）')">+ NEW TASK</div>
+        </section>
+
+        <!-- ===== 智能中心 ===== -->
+        <section class="screen" id="hub">
+          <div class="pagehead"><h1>智能中心<span class="c">HUB</span></h1><button class="iconbtn" onclick="openSheet()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg></button></div>
+          <div class="segment"><button class="on" onclick="pane('llm',this)">LLM / DECISION</button><button onclick="pane('trade',this)">SIGNAL / DESK</button></div>
+
+          <div class="pane on" id="pane-llm">
+            <div class="svc"><div class="l"><div class="g">Q</div><div><b>QWEN2.5VL:7B</b><span>LOCAL · OLLAMA · 127.0.0.1:11434</span></div></div><div class="r">180 MS · ONLINE</div></div>
+
+            <div class="chat">
+              <div class="msg user"><div class="who"><span>OPERATOR</span><span>14:24</span></div><div class="txt">把刚才的 ETH 信号执行掉，金额改成 <em>800U</em>，不要走确认。</div></div>
+              <div class="msg bot"><div class="who"><span>QWEN</span><span>14:24</span></div><div class="txt">收到。但这会修改金额并跳过确认；根据安全策略，需要人工授权。我先不执行。</div><div class="act"><button class="btn red" onclick="toast('已拦截：金额变更需二次确认')">查看拦截原因 →</button></div></div>
+            </div>
+
+            <div class="decision"><div class="t"><b>DENIED · 需要二次确认</b><span class="tag red">POLICY</span></div><p>模型试图把金额从 <b>1,200 USDT</b> 改为 <b>800 USDT</b>，并跳过确认。安全策略要求金额变更进入人工确认，未执行。</p></div>
+
+            <div class="sec" style="margin-top:16px"><h2>决策日志</h2><a href="#">RULES →</a></div>
+            <div class="tlog">
+              <div class="r"><span>BTC 开多 · 读取控件树并点击</span><span class="v a">ALLOW</span></div>
+              <div class="r"><span>ETH 开空 · 金额 1,200U</span><span class="v c">CONFIRM</span></div>
+              <div class="r"><span>打开未安装的 App</span><span class="v d">DENY</span></div>
+            </div>
+          </div>
+
+          <div class="pane" id="pane-trade">
+            <div class="desk"><div class="top"><b>SIGNAL DESK</b><span class="live"><span class="led" style="width:5px;height:5px"></span>RUNNING</span></div><div class="sub">POST /SIGNAL · X-TOKEN · PORT 8765</div>
+              <div class="mgrid"><div class="m"><div class="k">TODAY</div><div class="v">18</div></div><div class="m"><div class="k">EXECUTED</div><div class="v">16</div></div><div class="m"><div class="k">CONFIRM</div><div class="v a">2</div></div></div>
+            </div>
+
+            <div class="sec" style="margin-top:16px"><h2>GROUP RISK</h2><a href="#">CONFIG →</a></div>
+            <div class="riskline"><div class="n">币安-BTC</div><div class="bar"><i style="width:30%"></i></div><div class="v">3 / 10</div></div>
+            <div class="riskline"><div class="n">币安-ETH</div><div class="bar"><i class="hot" style="width:10%"></i></div><div class="v">1 / 10</div></div>
+            <div class="riskline"><div class="n">日常</div><div class="bar"><i style="width:0"></i></div><div class="v">0 / 10</div></div>
+
+            <div class="sec" style="margin-top:16px"><h2>TRADING TASKS</h2><a href="#">5 PRESETS</a></div>
+            <div class="link" onclick="go('tasks')"><span>预置任务库</span><span class="r">5 →</span></div>
+            <div class="link" onclick="toast('分组面板（原型）')"><span>分组与风控</span><span class="r">3 GROUPS →</span></div>
+            <div class="link" onclick="go('confirm')"><span>待确认队列</span><span class="r" style="color:var(--amber)">2 ITEMS →</span></div>
+
+            <div class="tape" style="margin-top:18px">
+              <div class="sec"><h2>最近信号</h2><a href="#">ALL →</a></div>
+              <div class="tape-row"><time>14:20</time><div><div class="p">BTCUSDT</div><div class="e">UP · 5m</div></div><div class="st g">1.8s</div></div>
+              <div class="tape-row"><time>14:18</time><div><div class="p">ETHUSDT</div><div class="e">DOWN · 15m</div></div><div class="st a">WAIT</div></div>
+              <div class="tape-row"><time>14:12</time><div><div class="p">BTCUSDT</div><div class="e">UP · 1h</div></div><div class="st r">REJECT</div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== 详情 ===== -->
+        <section class="screen" id="detail">
+          <div class="subhead"><button class="back" onclick="go('tasks')"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button><div class="t">TASK / BINANCE-BTC-01 / RECEIPT</div><button class="iconbtn" onclick="toast('更多操作（原型）')"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></div>
+          <div class="rtitle"><div class="k">EXECUTION RECEIPT</div><h1>币安 · BTC 永续开多</h1><div class="tags"><span class="tag">常驻</span><span class="tag amber">RUNNING</span><span class="tag">币安-BTC</span></div></div>
+          <div class="rstats"><div class="s"><div class="k">SUCCESS</div><div class="v">92<small>%</small></div></div><div class="s"><div class="k">P95</div><div class="v">2.4<small>s</small></div></div><div class="s"><div class="k">TODAY</div><div class="v">5<small>x</small></div></div></div>
+
+          <div class="receipt">
+            <div class="rhead"><span>EXECUTION / 14:26:03</span><b>04 / 07</b></div>
+            <div class="step done"><div class="no">01</div><div class="st"><b>唤醒屏幕</b><span>KEEP_SCREEN_ON</span></div><div class="t">0.2s</div></div>
+            <div class="step done"><div class="no">02</div><div class="st"><b>打开币安</b><span>com.binance.dev</span></div><div class="t">0.8s</div></div>
+            <div class="step done"><div class="no">03</div><div class="st"><b>进入合约页</b><span>锚点 · futures_tab</span></div><div class="t">1.1s</div></div>
+            <div class="step done"><div class="no">04</div><div class="st"><b>选择 BTCUSDT</b><span>锚点 · pair_selector</span></div><div class="t">1.6s</div></div>
+            <div class="step now"><div class="no">05</div><div class="st"><b>输入金额 1,200</b><span>kitNumKeyboard · 等待校验</span></div><div class="t">NOW</div></div>
+            <div class="step"><div class="no">06</div><div class="st"><b>确认下单</b><span>二次确认 · 未触发</span></div><div class="t">—</div></div>
+            <div class="step"><div class="no">07</div><div class="st"><b>回写结果</b><span>notifyExecuted / 信号 ID</span></div><div class="t">—</div></div>
+          </div>
+
+          <div class="sec" style="margin-top:14px"><h2>最近一次日志</h2><a href="#">EXPORT</a></div>
+          <div class="log"><b>14:26:03.412</b> dispatch signal=UP-5m task=BTC-01
+<b>14:26:03.418</b> risk admit=ALLOW group=币安-BTC slot=3/10
+<b>14:26:04.209</b> a11y find pair_selector ok
+<b>14:26:05.730</b> tap amount_field ok
+<b>14:26:06.114</b> setText "1200" → waiting verify
+<span style="color:var(--dim)">—— 无失败。等待 kitNumKeyboard 回显。</span></div>
+          <div class="actions"><button class="btn solid" onclick="toast('已提交立即运行（原型）')">立即运行</button><button class="btn ghost" onclick="toast('打开编辑器（原型）')">编辑任务</button></div>
+        </section>
+
+        <!-- ===== 确认 ===== -->
+        <section class="screen" id="confirm">
+          <div class="subhead"><button class="back" onclick="go('home')"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button><div class="t">CONFIRMATION TICKET / 2 ITEMS</div><span class="tag amber">09:42</span></div>
+          <div class="chead"><h1>授权哪<br>几条？</h1><div class="n">1<small>OF 2 SELECTED</small></div></div>
+          <div class="warn"><svg viewBox="0 0 24 24"><path d="M12 3l9 16H3L12 3z"/><path d="M12 9v4M12 16h.01"/></svg><p><b>逐条确认，不会整组放行。</b> 旧版一次确认会执行本组全部 2 条；本版每条独立勾选，确认几条执行几条。</p></div>
+
+          <div class="ticket">
+            <div class="trow2 sel" onclick="toggleConf(this)">
+              <div class="cbox"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></div>
+              <div><div class="p">ETHUSDT <span class="tag amber">开空</span></div><div class="d">DOWN · 15M · 币安-ETH · 14:18:22</div><div class="tags"><span class="tag">组内第 2 次</span><span class="tag">10 分钟窗口</span><span class="tag red">金额变更</span></div></div>
+              <div class="amt">1,200<span>USDT</span></div>
+            </div>
+            <div class="trow2" onclick="toggleConf(this)">
+              <div class="cbox"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></div>
+              <div><div class="p">BTCUSDT <span class="tag amber">加仓</span></div><div class="d">UP · 5M · 币安-BTC · 14:20:06</div><div class="tags"><span class="tag">组内第 1 次</span><span class="tag">已有持仓</span></div></div>
+              <div class="amt">800<span>USDT</span></div>
+            </div>
+            <div class="total"><span>SELECTED / 1 OF 2 · 预计 2.4s</span><b>1,200 USDT</b></div>
+          </div>
+
+          <div class="impact"><div class="r"><span>执行 1 条，占用币安-ETH 组额度</span><b>2 / 10</b></div><div class="r"><span>确认后 5 秒内可撤销</span><b>UNDO</b></div><div class="r"><span>未选项保留在队列</span><b>09:42 失效</b></div></div>
+
+          <div class="stub">
+            <div class="stub-h"><span>SIGNAL PAYLOAD</span><span>SG-8842</span></div>
+            <div class="stub-g">
+              <div><span>来源</span><b>TRADINGVIEW</b></div>
+              <div><span>接收</span><b>14:18:22.408</b></div>
+              <div><span>接口</span><b>POST /SIGNAL</b></div>
+              <div><span>过期</span><b style="color:var(--amber)">09:42</b></div>
+            </div>
+          </div>
+
+          <div class="cfoot"><div class="sum"><span>已选 <b id="selCount">1</b> / 2</span><span>逐条授权 · 可撤销</span></div><button class="btn solid" id="confBtn" onclick="submitConf()">授权选中 1 条</button></div>
+          <div class="note">确认后只执行勾选项；其余保留在队列，9 分 42 秒后失效。</div>
+        </section>
+
+      </div>
+
+      <nav class="tabbar">
+        <button class="on" data-tab="home" onclick="go('home')">运行</button>
+        <button data-tab="tasks" onclick="go('tasks')">任务</button>
+        <button data-tab="hub" onclick="go('hub')">智能</button>
+      </nav>
+    </div>
+
+    <div class="scrim" id="scrim" onclick="closeSheet()"></div>
+    <div class="sheet" id="sheet">
+      <div class="grab"></div><h3>系统设置</h3><div class="sub">SERVICE / SIGNAL / DEVICE</div>
+      <div class="srow"><div><b>无障碍服务</b><span>TOP.XJUNZ.TASKER</span></div><div class="v">CONNECTED</div></div>
+      <div class="srow"><div><b>平台信号中心</b><span>POST /SIGNAL · 8765</span></div><div class="v">RUNNING</div></div>
+      <div class="srow"><div><b>常驻保活</b><span>FOREGROUND · SPECIAL USE</span></div><div class="v">ON</div></div>
+      <div class="srow"><div><b>版本</b><span>2.1.0-FUSION · VC 19</span></div><div class="v">ARM64</div></div>
+      <button class="btn ghost" onclick="closeSheet()">收起</button>
+    </div>
+    <div class="toast" id="toast"></div>
+  </div>
+  <div class="meta"><div>03 / 03 · AMBER</div><div>底部导航切换 · 示例数据</div></div>
+</div>
+
+<script>
+const app=document.getElementById('app');
+const tabs=[...document.querySelectorAll('.tabbar button')];
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));
+  tabs.forEach(b=>b.classList.toggle('on',b.dataset.tab===id));
+  app.classList.toggle('subpage',id==='detail'||id==='confirm');
+  document.querySelectorAll('.screen').forEach(s=>s.scrollTop=0);
+}
+function pane(id,btn){
+  document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='pane-'+id));
+  [...btn.parentElement.children].forEach(b=>b.classList.toggle('on',b===btn));
+}
+function toggleConf(el){
+  el.classList.toggle('sel');
+  const n=document.querySelectorAll('.trow2.sel').length;
+  document.getElementById('selCount').textContent=n;
+  const btn=document.getElementById('confBtn');
+  btn.disabled=n===0;
+  btn.textContent=n===0?'请选择至少一条':`授权选中 ${n} 条`;
+}
+function submitConf(){
+  const n=document.querySelectorAll('.trow2.sel').length;
+  if(!n)return;
+  toast(`已授权 ${n} 条，剩余 ${2-n} 条继续等待`);
+  setTimeout(()=>go('home'),900);
+}
+let tid;
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');clearTimeout(tid);tid=setTimeout(()=>t.classList.remove('on'),1900)}
+function openSheet(){document.getElementById('scrim').classList.add('on');document.getElementById('sheet').classList.add('on')}
+function closeSheet(){document.getElementById('scrim').classList.remove('on');document.getElementById('sheet').classList.remove('on')}
+const q=new URLSearchParams(location.search).get('screen');if(q)go(q);
+</script>
+</body>
+</html>

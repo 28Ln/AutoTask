@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Starter shell: 4-tab AutoTask platform. Copy to app/src/main/res/layout/. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/autotask_bg"
+    android:fitsSystemWindows="true">
+
+    <View
+        android:id="@+id/autotask_status_spacer"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/autotask_status_bar"
+        android:background="@color/autotask_bg" />
+
+    <include layout="@layout/view_autotask_livebar" />
+
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/autotask_pager"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@color/autotask_bg" />
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/autotask_bottom_nav"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/autotask_bottom_nav"
+        android:background="@color/autotask_surface"
+        app:menu="@menu/menu_autotask_bottom"
+        app:itemIconTint="@color/autotask_nav_item"
+        app:itemTextColor="@color/autotask_nav_item"
+        app:labelVisibilityMode="labeled" />
+</LinearLayout>

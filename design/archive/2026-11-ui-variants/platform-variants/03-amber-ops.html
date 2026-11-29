@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AutoTask · Amber Ops</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap">
+<style>
+:root{
+  --bg:#080706;--panel:#100e0b;--panel2:#15120d;--line:#2a241a;--line2:#3a3124;
+  --text:#efe1c8;--muted:#9a8a70;--dim:#645845;
+  --amber:#e2ab52;--amber2:#f5c46e;--red:#d06c59;--green:#93a97c;--cream:#d8c9b1;
+  --mono:'Space Grotesk','Noto Sans SC',monospace;--sans:'Noto Sans SC',system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);overflow-x:hidden}
+button{font:inherit;color:inherit}
+.stage{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:30px 16px;position:relative;
+  background:
+    radial-gradient(circle at 18% 8%,rgba(226,171,82,.08),transparent 34%),
+    radial-gradient(circle at 86% 84%,rgba(208,108,89,.05),transparent 30%),
+    linear-gradient(180deg,#060504,#090806 52%,#050403);
+}
+.stage::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;
+  background-image:linear-gradient(rgba(226,171,82,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(226,171,82,.12) 1px,transparent 1px);
+  background-size:38px 38px;mask-image:radial-gradient(ellipse at 50% 42%,#000 18%,transparent 78%);
+}
+.meta{width:390px;display:flex;justify-content:space-between;align-items:center;font:500 9px var(--mono);letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
+.meta b{color:var(--amber);font-weight:500}
+.frame{width:390px;height:844px;border-radius:3px;border:1px solid #463923;background:var(--bg);position:relative;overflow:hidden;
+  box-shadow:0 40px 90px rgba(0,0,0,.68),0 0 0 1px rgba(255,255,255,.03) inset,0 0 70px rgba(226,171,82,.06)
+}
+.frame::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.025)}
+.statusbar{height:42px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;position:relative;z-index:3;color:var(--cream);font:600 11px var(--mono);background:#080706}
+.statusbar .notch{position:absolute;left:50%;top:8px;transform:translateX(-50%);width:96px;height:24px;border-radius:14px;background:#010101}
+.statusbar .right{display:flex;align-items:center;gap:6px;font-size:9px}
+.signal{display:flex;align-items:flex-end;gap:2px}.signal i{display:block;width:3px;background:var(--cream)}.signal i:nth-child(1){height:5px}.signal i:nth-child(2){height:8px}.signal i:nth-child(3){height:11px}.signal i:nth-child(4){height:14px;opacity:.5}
+.battery{width:20px;height:9px;border:1px solid var(--cream);border-radius:2px;position:relative}.battery::after{content:"";position:absolute;right:-3px;top:2px;width:2px;height:4px;background:var(--cream)}.battery::before{content:"";position:absolute;inset:1px 3px 1px 1px;background:var(--cream)}
+.app{position:absolute;inset:42px 0 0;display:flex;flex-direction:column;overflow:hidden;z-index:2}
+.ticker{flex:none;height:25px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:0;overflow:hidden;background:#0a0907}
+.ticker span{flex:none;padding:0 9px;border-right:1px solid var(--line);font:500 6.5px var(--mono);letter-spacing:.08em;color:var(--muted);white-space:nowrap}
+.ticker b{color:var(--amber);font-weight:500}
+.ticker .ok{color:var(--green)}.ticker .warn{color:var(--amber)}
+.brandrow{flex:none;height:47px;display:flex;align-items:center;justify-content:space-between;padding:0 13px 0 15px;border-bottom:1px solid var(--line2);background:rgba(8,7,6,.9)}
+.opsbrand{display:flex;align-items:baseline;gap:7px}
+.opsbrand b{font:700 14px var(--mono);letter-spacing:.16em}
+.opsbrand i{font:500 6px var(--mono);font-style:normal;color:var(--dim);letter-spacing:.16em}
+.opsright{display:flex;align-items:center;gap:6px}
+.engine{font:500 6.5px var(--mono);letter-spacing:.08em;color:var(--green);border:1px solid rgba(147,169,124,.25);padding:3px 5px}
+.iconbtn{width:28px;height:28px;border:1px solid var(--line2);background:#0d0b08;display:grid;place-items:center;position:relative;cursor:pointer;color:var(--muted)}
+.iconbtn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.7}
+.iconbtn .badge{position:absolute;right:-5px;top:-5px;min-width:12px;height:12px;padding:0 3px;background:var(--amber);color:#1c1205;font:600 6.5px var(--mono);display:grid;place-items:center;border:1px solid var(--bg)}
+.screens{flex:1;min-height:0;position:relative}
+.screen{display:none;height:100%;min-height:0;flex-direction:column}
+.screen.active{display:flex}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;padding:14px 14px 20px;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.tabbar{height:58px;flex:none;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line2);background:#0a0907;padding:4px 6px 5px;z-index:6}
+.tabbar button{appearance:none;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--dim);cursor:pointer;position:relative}
+.tabbar button b{font:500 7px var(--mono);letter-spacing:.08em}
+.tabbar button span{font:400 7px var(--sans);color:var(--dim)}
+.tabbar button.on{color:var(--amber)}
+.tabbar button.on b{color:var(--amber)}
+.tabbar button.on span{color:var(--muted)}
+.tabbar button.on::before{content:"";position:absolute;top:-4px;left:26%;right:26%;height:1px;background:var(--amber);box-shadow:0 0 7px rgba(226,171,82,.6)}
+.app.subpage .ticker,.app.subpage .brandrow,.app.subpage .tabbar{display:none}
+.app.subpage .scroll{padding-top:0}
+
+/* shared */
+.kicker{font:500 7px var(--mono);letter-spacing:.16em;color:var(--dim);text-transform:uppercase;display:flex;align-items:center;gap:7px}
+.kicker::before{content:"";width:14px;height:1px;background:var(--amber);opacity:.7}
+.pill{display:inline-flex;align-items:center;border:1px solid var(--line2);padding:2px 5px;font:500 6px var(--mono);letter-spacing:.06em;color:var(--muted);white-space:nowrap}
+.pill.amber{color:var(--amber);border-color:rgba(226,171,82,.35)}
+.pill.red{color:var(--red);border-color:rgba(208,108,89,.35)}
+.pill.green{color:var(--green);border-color:rgba(147,169,124,.3)}
+.section{display:flex;align-items:center;justify-content:space-between;margin:11px 0 5px}
+.section h2{margin:0;font:600 9px var(--mono);letter-spacing:.08em;color:var(--cream)}
+.section button{appearance:none;border:0;background:transparent;font:500 6.5px var(--mono);color:var(--dim);letter-spacing:.08em;cursor:pointer}
+.rule{height:1px;background:var(--line2);border:0;margin:10px 0}
+.btn{appearance:none;border:1px solid var(--line2);background:#100e0b;color:var(--muted);padding:6px 8px;font:500 7px var(--mono);letter-spacing:.04em;display:inline-flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap}
+.btn svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:1.7}
+.btn.amber{border-color:rgba(226,171,82,.45);background:rgba(226,171,82,.09);color:var(--amber)}
+.btn.red{border-color:rgba(208,108,89,.45);background:rgba(208,108,89,.08);color:var(--red)}
+.toggle{width:32px;height:17px;border:1px solid var(--line2);background:#0a0907;position:relative;cursor:pointer;flex:none}
+.toggle::after{content:"";position:absolute;left:2px;top:2px;width:11px;height:11px;background:#4a4030;transition:.18s}
+.toggle.on{border-color:rgba(226,171,82,.45);background:rgba(226,171,82,.07)}
+.toggle.on::after{left:17px;background:var(--amber);box-shadow:0 0 7px rgba(226,171,82,.5)}
+
+/* workbench */
+.opshead{padding:2px 0 2px}
+.opshead h1{margin:7px 0 0;font:600 27px/1.14 var(--mono);letter-spacing:-.055em}
+.opshead h1 span{color:var(--amber)}
+.opshead p{margin:7px 0 0;font:400 7.5px/1.7 var(--sans);color:var(--muted)}
+.matrix{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);margin-top:12px}
+.mcell{padding:8px 7px 7px;border-right:1px solid var(--line);min-width:0}
+.mcell:last-child{border-right:0}
+.mcell .k{font:500 5.5px var(--mono);color:var(--dim);letter-spacing:.1em}
+.mcell .v{font:600 16px/1 var(--mono);margin-top:5px;color:var(--cream)}
+.mcell .v small{font:500 6px var(--mono);color:var(--dim);margin-left:2px}
+.mcell.amber .v{color:var(--amber)}
+.active{border:1px solid rgba(226,171,82,.28);background:linear-gradient(90deg,rgba(226,171,82,.07),var(--panel) 60%);padding:10px 11px;position:relative}
+.active::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--amber)}
+.active .top{display:flex;align-items:flex-start;justify-content:space-between;gap:7px}
+.active .name{font:600 11px var(--sans)}
+.active .name span{font:500 6px var(--mono);color:var(--amber);border:1px solid rgba(226,171,82,.35);padding:2px 4px;margin-left:4px}
+.active .sub{font:400 6.5px/1.5 var(--sans);color:var(--dim);margin-top:4px}
+.active .t{font:500 7px var(--mono);color:var(--amber);white-space:nowrap}
+.progress{display:flex;gap:2px;margin-top:8px}
+.progress i{height:2px;flex:1;background:#2a241a}
+.progress i.done{background:rgba(226,171,82,.45)}.progress i.now{background:var(--amber)}
+.active .foot{display:flex;justify-content:space-between;margin-top:6px;font:500 6px var(--mono);color:var(--dim);letter-spacing:.06em}
+.cmds{border-top:1px solid var(--line2);margin-top:10px}
+.cmd{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:7px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.cmd .no{font:500 6px var(--mono);color:var(--amber)}
+.cmd b{font:500 8.5px var(--sans)}
+.cmd span{display:block;font:400 6px var(--sans);color:var(--dim);margin-top:2px}
+.cmd .arr{font:500 6.5px var(--mono);color:var(--dim)}
+.events{border-left:1px solid var(--line2);padding-left:9px;margin-top:3px}
+.ev{display:grid;grid-template-columns:39px minmax(0,1fr) auto;gap:6px;padding:4px 0;border-bottom:1px solid var(--line);font:400 6.5px var(--sans)}
+.ev .t{font:500 5.5px var(--mono);color:var(--dim)}
+.ev .s{font:500 5.5px var(--mono);white-space:nowrap}
+.s.ok{color:var(--green)}.s.fail{color:var(--red)}.s.wait{color:var(--amber)}
+.inboxbar{display:flex;align-items:center;justify-content:space-between;border:1px solid rgba(226,171,82,.28);border-left:2px solid var(--amber);padding:8px 9px;margin-top:10px;cursor:pointer;background:rgba(226,171,82,.04)}
+.inboxbar .l{display:flex;align-items:center;gap:8px}
+.inboxbar .n{font:600 17px var(--mono);color:var(--amber);line-height:1}
+.inboxbar b{display:block;font:500 7.5px var(--sans)}.inboxbar span{display:block;font:400 5.5px var(--sans);color:var(--dim);margin-top:2px}
+.inboxbar .go{font:500 6px var(--mono);color:var(--amber);letter-spacing:.08em}
+
+/* tasks */
+.thead{display:flex;align-items:flex-end;justify-content:space-between;padding:2px 0 7px}
+.thead h1{margin:0;font:600 22px/1.1 var(--mono);letter-spacing:-.04em}
+.thead .c{font:500 6px var(--mono);color:var(--dim);letter-spacing:.08em;display:block;margin-top:4px}
+.newbtn{border:1px solid rgba(226,171,82,.35);background:rgba(226,171,82,.06);color:var(--amber);font:500 6.5px var(--mono);padding:6px 7px;cursor:pointer}
+.search{height:31px;border-bottom:1px solid var(--line2);display:flex;align-items:center;gap:7px}
+.search svg{width:12px;height:12px;stroke:var(--dim);fill:none;stroke-width:1.7}
+.search input{flex:1;border:0;outline:0;background:transparent;color:var(--text);font:400 7.5px var(--sans)}
+.search input::placeholder{color:var(--dim)}
+.filters{display:flex;gap:11px;margin-top:6px;overflow:auto;scrollbar-width:none;font:500 6px var(--mono);color:var(--dim);letter-spacing:.05em}
+.filters::-webkit-scrollbar{display:none}.filters button{appearance:none;border:0;background:transparent;color:var(--dim);font:inherit;letter-spacing:inherit;padding:0 0 4px;border-bottom:1px solid transparent;cursor:pointer;white-space:nowrap}
+.filters button.on{color:var(--amber);border-bottom-color:var(--amber)}
+.ghead{display:flex;align-items:center;justify-content:space-between;margin:14px 0 1px;padding-bottom:4px;border-bottom:1px solid var(--line2)}
+.ghead .l{font:600 7px var(--mono);color:var(--amber);letter-spacing:.12em}
+.ghead .l span{color:var(--dim);margin-left:4px;font-weight:500}
+.ghead .r{display:flex;align-items:center;gap:6px;font:500 5.5px var(--mono);color:var(--dim);letter-spacing:.08em}
+.trow{display:grid;grid-template-columns:20px minmax(0,1fr) 47px 32px;gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.trow .id{font:500 6px var(--mono);color:var(--dim)}
+.trow h3{margin:0;font:600 8.5px/1.35 var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trow p{margin:3px 0 0;font:400 6px/1.5 var(--sans);color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trow .st{font:500 5.5px var(--mono);letter-spacing:.04em;text-align:right;white-space:nowrap}
+.trow .st.ok{color:var(--green)}.trow .st.fail{color:var(--red)}.trow .st.wait{color:var(--amber)}
+.trow.off{opacity:.45}
+.tagset{display:flex;gap:3px;margin-top:3px}
+.mini{font:500 5px var(--mono);color:var(--dim);border:1px solid var(--line);padding:1px 2px}
+.mini.amber{color:var(--amber);border-color:rgba(226,171,82,.3)}
+.note{font:400 6.5px/1.7 var(--sans);color:var(--dim);border-left:1px solid var(--line2);padding-left:8px;margin-top:10px}
+
+/* packs */
+.packshead{padding:2px 0 4px}
+.packshead h1{margin:0;font:600 22px/1.1 var(--mono);letter-spacing:-.04em}
+.packshead p{margin:6px 0 0;font:400 7px/1.65 var(--sans);color:var(--muted)}
+.manifest{border:1px solid var(--line2);background:var(--panel);padding:9px 10px;margin-top:8px;cursor:pointer}
+.manifest .top{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;align-items:start}
+.manifest .code{font:600 12px/1 var(--mono);color:var(--dim);letter-spacing:-.04em}
+.manifest h3{margin:0;font:600 10px var(--sans)}
+.manifest .sub{font:400 6px/1.55 var(--sans);color:var(--dim);margin-top:3px}
+.manifest .num{font:500 5.5px var(--mono);color:var(--amber);border:1px solid rgba(226,171,82,.3);padding:2px 3px;white-space:nowrap}
+.manifest .tags{display:flex;gap:3px;flex-wrap:wrap;margin-top:6px}
+.manifest .foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:7px;border-top:1px solid var(--line)}
+.manifest .foot span{font:400 5.5px var(--mono);color:var(--dim);letter-spacing:.04em}
+.manifest.trade{border-color:rgba(208,108,89,.3);background:linear-gradient(135deg,rgba(208,108,89,.05),var(--panel) 62%)}
+.manifest.trade .code{color:var(--red)}
+.manifest.trade .num{color:var(--red);border-color:rgba(208,108,89,.35)}
+.importbox{border:1px dashed var(--line2);padding:9px;margin-top:9px;text-align:center;cursor:pointer}
+.importbox b{font:600 7.5px var(--mono);color:var(--muted);letter-spacing:.06em}
+
+/* tools */
+.toolshead{padding:2px 0 4px}
+.toolshead h1{margin:0;font:600 22px/1.1 var(--mono);letter-spacing:-.04em}
+.svc{border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);margin-top:9px}
+.svcrow{display:grid;grid-template-columns:1fr auto;gap:7px;padding:6px 0;border-bottom:1px solid var(--line)}
+.svcrow:last-child{border-bottom:0}
+.svcrow .k{font:500 6px var(--mono);color:var(--dim);letter-spacing:.08em}
+.svcrow .v{display:flex;align-items:center;gap:4px;font:600 6.5px var(--sans)}
+.dot{width:4px;height:4px;border-radius:50%;background:var(--green)}.dot.amber{background:var(--amber)}.dot.red{background:var(--red)}
+.toolrow{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:7px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.toolrow .no{font:500 5.5px var(--mono);color:var(--amber)}
+.toolrow b{font:500 8px var(--sans)}
+.toolrow span{display:block;font:400 5.5px var(--sans);color:var(--dim);margin-top:2px}
+.toolrow .arr{font:500 6px var(--mono);color:var(--dim)}
+.signalbox{border:1px solid rgba(226,171,82,.22);background:rgba(226,171,82,.045);padding:8px 9px;margin-top:9px}
+.signalbox .t{display:flex;justify-content:space-between;font:600 6.5px var(--mono);color:var(--amber);letter-spacing:.07em}
+.signalbox p{margin:4px 0 0;font:400 6.5px/1.7 var(--sans);color:var(--muted)}
+.setrow{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.setrow b{font:500 7.5px var(--sans)}.setrow span{font:400 5.5px var(--sans);color:var(--dim);display:block;margin-top:2px}
+.setrow .r{font:500 5.5px var(--mono);color:var(--dim)}
+
+/* detail */
+.subhead{height:46px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 13px;border-bottom:1px solid var(--line2);background:#080706;position:sticky;top:0;z-index:4}
+.subhead .back{width:29px;height:29px;border:1px solid var(--line2);background:transparent;display:grid;place-items:center;color:var(--muted);cursor:pointer}
+.subhead .back svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.7}
+.subhead .ttl{text-align:center;font:600 8px var(--mono);letter-spacing:.1em}
+.subhead .ttl small{display:block;font:500 5px var(--mono);color:var(--dim);letter-spacing:.12em;margin-top:2px}
+.subhead .sp{width:29px}
+.dhead{padding:9px 0 3px}
+.dhead h1{margin:0;font:600 18px/1.3 var(--sans);letter-spacing:-.02em}
+.dhead .by{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.dhead p{margin:7px 0 0;font:400 7px/1.65 var(--sans);color:var(--muted)}
+.mtable{border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);margin-top:9px}
+.mrow{display:grid;grid-template-columns:64px 1fr;gap:7px;padding:5px 0;border-bottom:1px solid var(--line)}
+.mrow:last-child{border-bottom:0}
+.mrow .k{font:500 5.5px var(--mono);color:var(--dim);letter-spacing:.08em}
+.mrow .v{font:500 7px var(--sans)}
+.flowtable{margin-top:2px;border-top:1px solid var(--line2)}
+.frow{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:7px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.frow .no{font:500 5.5px var(--mono);color:var(--amber)}
+.frow b{font:500 7.5px var(--sans)}
+.frow span{display:block;font:400 5.5px var(--sans);color:var(--dim);margin-top:2px}
+.frow .tag{font:500 5px var(--mono);color:var(--dim);border:1px solid var(--line);padding:1px 2px}
+.runs{margin-top:3px}
+.rrow{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:6px;padding:5px 0;border-bottom:1px solid var(--line);font:400 6px var(--sans)}
+.rrow .t{font:500 5.5px var(--mono);color:var(--dim)}.rrow .s{font:500 5.5px var(--mono)}
+.dactions{display:flex;gap:5px;padding:8px 0 2px;position:sticky;bottom:0;background:linear-gradient(180deg,transparent,var(--bg) 28%)}
+.dactions .btn{flex:1;justify-content:center;padding:8px}
+
+/* editor */
+.etitle{padding:8px 0 3px}
+.etitle h1{margin:0;font:600 16px/1.3 var(--sans)}
+.etitle p{margin:4px 0 0;font:400 6px var(--mono);color:var(--dim)}
+.check{display:inline-flex;align-items:center;gap:4px;border:1px solid rgba(147,169,124,.35);color:var(--green);padding:3px 5px;font:500 5.5px var(--mono);margin-top:6px}
+.tree{margin-top:9px;border:1px solid var(--line2);background:var(--panel);padding:8px 9px}
+.tnode{display:grid;grid-template-columns:16px minmax(0,1fr) 38px;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.tnode:last-child{border-bottom:0}
+.tnode .no{font:500 5.5px var(--mono);color:var(--amber)}
+.tnode b{font:500 7.5px var(--sans)}
+.tnode span{display:block;font:400 5.5px var(--sans);color:var(--dim);margin-top:2px}
+.tnode .tag{font:500 5px var(--mono);color:var(--dim);border:1px solid var(--line);padding:1px 2px;text-align:center}
+.addapplet{width:100%;justify-content:center;margin-top:7px;border-style:dashed;padding:7px;background:transparent;color:var(--muted);border-color:var(--line2)}
+.palette{display:flex;gap:3px;flex-wrap:wrap;margin-top:7px}
+.palette span{font:500 5px var(--mono);color:var(--dim);border:1px solid var(--line);padding:2px 3px}
+.note2{font:400 6px/1.7 var(--sans);color:var(--dim);border-left:1px solid var(--line2);padding-left:7px;margin-top:8px}
+
+/* inbox */
+.ilede{font:400 6.5px/1.7 var(--sans);color:var(--muted);margin:8px 0 7px}
+.warn{border:1px solid rgba(226,171,82,.28);border-left:2px solid var(--amber);background:rgba(226,171,82,.05);padding:7px 8px;margin-bottom:7px}
+.warn b{font:500 6.5px var(--sans);color:var(--amber)}
+.warn p{margin:3px 0 0;font:400 5.5px/1.6 var(--sans);color:var(--muted)}
+.ticket{border:1px solid var(--line2);background:var(--panel);padding:8px 9px;margin-bottom:6px;display:grid;grid-template-columns:17px minmax(0,1fr) auto;gap:7px;cursor:pointer}
+.ticket.sel{border-color:rgba(226,171,82,.4);background:rgba(226,171,82,.06)}
+.cbox{width:15px;height:15px;border:1px solid var(--line2);display:grid;place-items:center;margin-top:1px}
+.cbox svg{width:8px;height:8px;stroke:var(--amber);fill:none;stroke-width:2;opacity:0}
+.ticket.sel .cbox{border-color:var(--amber);background:rgba(226,171,82,.1)}.ticket.sel .cbox svg{opacity:1}
+.ticket .p{font:600 8px var(--mono);letter-spacing:.02em}
+.ticket .d{font:400 5.5px/1.55 var(--sans);color:var(--dim);margin-top:2px}
+.ticket .tag{font:500 5px var(--mono);color:var(--amber);border:1px solid rgba(226,171,82,.28);padding:1px 2px;margin-left:3px}
+.ticket .amt{font:600 8px var(--mono);color:var(--amber);white-space:nowrap;text-align:right}
+.impact{border-top:1px solid var(--line2);margin-top:7px}
+.impact .r{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--line);font:400 6px var(--sans);color:var(--muted)}
+.impact .r b{font:500 5.5px var(--mono);color:var(--dim)}
+.ifoot{position:sticky;bottom:0;padding:7px 0 2px;background:linear-gradient(180deg,transparent,var(--bg) 28%)}
+.ifoot .sum{display:flex;justify-content:space-between;font:500 5.5px var(--mono);color:var(--dim);margin-bottom:5px}
+.ifoot .sum b{color:var(--cream);font-weight:500}
+.ifoot .btn{width:100%;justify-content:center;padding:9px}
+.recent{margin-top:16px;border-top:1px solid var(--line2);padding-top:8px}
+.recent .h{display:flex;justify-content:space-between;font:600 6.5px var(--mono);letter-spacing:.1em;color:var(--dim);margin-bottom:2px}
+.recent .h b{color:var(--amber);font-weight:500}
+.rr{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:6px;padding:6px 0;border-bottom:1px solid var(--line);font:400 6px var(--sans);color:var(--muted)}
+.rr .t{font:500 5.5px var(--mono);color:var(--dim)}.rr .v{font:500 5.5px var(--mono);color:var(--green);white-space:nowrap}
+
+/* sheet + toast */
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.72);opacity:0;pointer-events:none;transition:.2s;z-index:20}
+.scrim.show{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#100e0b;border-top:1px solid var(--line2);padding:9px 14px 17px;transform:translateY(102%);transition:.24s cubic-bezier(.2,.8,.2,1);z-index:21;max-height:82%;overflow:auto}
+.sheet.show{transform:translateY(0)}
+.sheet .grab{width:32px;height:2px;background:#4a4030;margin:0 auto 10px}
+.sheet h3{margin:0;font:600 10px var(--mono);letter-spacing:.06em}
+.sheet .sub{font:500 5.5px var(--mono);color:var(--dim);letter-spacing:.1em;margin-top:4px}
+.srow{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.srow .l b{display:block;font:500 7.5px var(--sans)}.srow .l span{display:block;font:400 5.5px var(--sans);color:var(--dim);margin-top:2px}
+.srow .r{font:500 5.5px var(--mono);color:var(--dim)}.srow .r.on{color:var(--green)}
+.toast{position:absolute;left:50%;bottom:72px;transform:translateX(-50%) translateY(8px);background:#1b160f;border:1px solid var(--line2);color:var(--cream);padding:7px 9px;font:500 6.5px var(--mono);opacity:0;pointer-events:none;transition:.2s;z-index:30;white-space:nowrap;max-width:84%}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:520px){.stage{padding:0;gap:0}.meta{display:none}.frame{width:100vw;height:100vh;border:0;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="meta"><span><b>VARIANT C</b> · AMBER OPS</span><span>390×844 · 示例数据</span></div>
+  <div class="frame">
+    <div class="statusbar"><span>09:41</span><div class="notch"></div><div class="right"><div class="signal"><i></i><i></i><i></i><i></i></div><span>5G</span><div class="battery"></div></div></div>
+    <div class="app" id="app">
+      <div class="ticker">
+        <span><b>A11Y</b> <i class="ok">CONNECTED</i></span><span>SIGNAL <b>8765</b></span><span>ENGINE <b>04:12:36</b></span><span>QUEUE <b>2</b></span><span>APPLETS <b>183</b></span>
+      </div>
+      <div class="brandrow">
+        <div class="opsbrand"><b>AUTOTASK</b><i>// OPS · PLATFORM 2.1.0</i></div>
+        <div class="opsright"><span class="engine">● LIVE</span><button class="iconbtn" onclick="go('inbox')" aria-label="收件箱"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 10-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></svg><span class="badge">2</span></button><button class="iconbtn" onclick="openSettings()" aria-label="设置"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button></div>
+      </div>
+      <div class="screens">
+        <!-- ===== 工作台 ===== -->
+        <section class="screen active" id="home">
+          <div class="scroll">
+            <div class="opshead">
+              <div class="kicker">OPERATIONS · 2026.11.28</div>
+              <h1><span>12</span> TASKS.<br>3 IN FLIGHT.</h1>
+              <p>平台负责执行，人只处理例外。事件合约是其中一个场景包，不是系统首页。</p>
+            </div>
+            <div class="matrix">
+              <div class="mcell"><div class="k">RUNS</div><div class="v">18<small>/24h</small></div></div>
+              <div class="mcell"><div class="k">SUCCESS</div><div class="v">94<small>%</small></div></div>
+              <div class="mcell amber"><div class="k">INBOX</div><div class="v">2<small>ITEMS</small></div></div>
+              <div class="mcell"><div class="k">RESIDENT</div><div class="v">5<small>ON</small></div></div>
+            </div>
+            <div class="section"><h2>ACTIVE / 01</h2><button onclick="go('detail')">OPEN →</button></div>
+            <div class="active">
+              <div class="top"><div><div class="name">企业微信消息转发 <span>RUNNING</span></div><div class="sub">DAILY · NOTIFY KEYWORD「客户」· RESIDENT</div></div><div class="t">00:12.4</div></div>
+              <div class="progress"><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i><i></i></div>
+              <div class="foot"><span>STEP 03 / 06 · TAP CUSTOMER CHAT</span><span>VERIFYING</span></div>
+            </div>
+            <div class="section"><h2>QUICK COMMANDS</h2><span class="pill amber">183 APPLETS</span></div>
+            <div class="cmds">
+              <div class="cmd" onclick="openCreate()"><span class="no">[01]</span><div><b>CREATE TASK</b><span>resident / oneshot / import</span></div><span class="arr">→</span></div>
+              <div class="cmd" onclick="toast('打开手势录制（原型）')"><span class="no">[02]</span><div><b>RECORD GESTURE</b><span>tap / swipe / long press</span></div><span class="arr">→</span></div>
+              <div class="cmd" onclick="toast('打开点击自动化（原型）')"><span class="no">[03]</span><div><b>PICK CLICK TARGET</b><span>select a node, generate flow</span></div><span class="arr">→</span></div>
+              <div class="cmd" onclick="toast('导入任务包（原型）')"><span class="no">[04]</span><div><b>IMPORT PACK</b><span>.xtsk / .xtsks / folder</span></div><span class="arr">→</span></div>
+            </div>
+            <div class="section"><h2>EVENT LOG</h2><span class="pill">LAST 24H</span></div>
+            <div class="events">
+              <div class="ev"><span class="t">08:02</span><span>京东每日签到 · DAILY</span><span class="s ok">SUCCESS</span></div>
+              <div class="ev"><span class="t">07:58</span><span>企业微信消息转发 · DAILY</span><span class="s ok">SUCCESS · 1.8s</span></div>
+              <div class="ev"><span class="t">07:41</span><span>微信朋友圈点赞 · CONTENT</span><span class="s fail">FAILED · TIMEOUT</span></div>
+            </div>
+            <div class="inboxbar" onclick="go('inbox')"><div class="l"><span class="n">2</span><div><b>INBOX / AUTHORIZATION</b><span>trade pack 1 · custom task 1</span></div></div><span class="go">REVIEW →</span></div>
+          </div>
+          <nav class="tabbar">
+            <button class="on" data-tab="home" onclick="go('home')"><b>WORKBENCH</b><span>工作台</span></button>
+            <button data-tab="tasks" onclick="go('tasks')"><b>TASKS</b><span>任务</span></button>
+            <button data-tab="templates" onclick="go('templates')"><b>PACKS</b><span>模板</span></button>
+            <button data-tab="tools" onclick="go('tools')"><b>TOOLS</b><span>工具</span></button>
+          </nav>
+        </section>
+
+        <!-- ===== 任务 ===== -->
+        <section class="screen" id="tasks">
+          <div class="scroll">
+            <div class="thead"><div><h1>TASKS</h1><span class="c">12 ENTRIES · 3 GROUPS · 2 OFF</span></div><button class="newbtn" onclick="openCreate()">+ NEW</button></div>
+            <div class="search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input placeholder="search task / group / trigger"></div>
+            <div class="filters"><button class="on">ALL 12</button><button>RESIDENT 7</button><button>ONESHOT 5</button><button>FAILED 1</button><button>DISABLED 2</button></div>
+
+            <div class="ghead"><div class="l">[DAILY] <span>4</span></div><div class="r">GROUP ON <div class="toggle on" onclick="event.stopPropagation();this.classList.toggle('on')"></div></div></div>
+            <div class="trow" onclick="go('detail')"><span class="id">01</span><div><h3>京东每日签到</h3><p>每天 08:00 · 上次 08:02 · 100%</p><div class="tagset"><span class="mini">TIME</span><span class="mini">NO-SHIZUKU</span></div></div><span class="st ok">ON</span><div class="toggle on" onclick="event.stopPropagation();this.classList.toggle('on')"></div></div>
+            <div class="trow" onclick="go('detail')"><span class="id">02</span><div><h3>企业微信消息转发</h3><p>通知「客户」· 运行中 · 96%</p><div class="tagset"><span class="mini">NOTIFY</span><span class="mini">A11Y</span></div></div><span class="st ok">RUN</span><div class="toggle on" onclick="event.stopPropagation();this.classList.toggle('on')"></div></div>
+            <div class="trow" onclick="go('detail')"><span class="id">03</span><div><h3>剪贴板收藏到笔记</h3><p>剪贴板变化 · 上次 09:12 · 100%</p><div class="tagset"><span class="mini">CLIP</span><span class="mini">TEXT</span></div></div><span class="st ok">ON</span><div class="toggle on" onclick="event.stopPropagation();this.classList.toggle('on')"></div></div>
+            <div class="trow off" onclick="go('detail')"><span class="id">04</span><div><h3>夜间自动静音</h3><p>每天 23:00 · 已停用</p><div class="tagset"><span class="mini">TIME</span><span class="mini">HW</span></div></div><span class="st">OFF</span><div class="toggle" onclick="event.stopPropagation();this.classList.toggle('on')"></div></div>
+
+            <div class="ghead"><div class="l">[CONTENT] <span>2</span></div><div class="r">GROUP ON <div class="toggle on" onclick="event.stopPropagation();this.classList.toggle('on')"></div></div></div>
+            <div class="trow" onclick="go('detail')"><span class="id">05</span><div><h3>微信朋友圈点赞</h3><p>进入朋友圈 · 上次 07:41 失败 · 92%</p><div class="tagset"><span class="mini amber">FAILED</span><span class="mini">UI</span></div></div><span class="st fail">FAIL</span><div class="toggle on" onclick="event.stopPropagation();this.classList.toggle('on')"></div></div>
+            <div class="trow" onclick="go('editor')"><span class="id">06</span><div><h3>导出当前界面控件树</h3><p>手动 · 一次性 · 调试工具</p><div class="tagset"><span class="mini">DEV</span><span class="mini">UIDUMP</span></div></div><span class="st">READY</span><div class="toggle" onclick="event.stopPropagation();this.classList.toggle('on')"></div></div>
+
+            <div class="ghead"><div class="l">[TRADE PACK] <span>2</span></div><div class="r">SCENARIO <div class="toggle on" onclick="event.stopPropagation();this.classList.toggle('on')"></div></div></div>
+            <div class="trow" onclick="go('inbox')"><span class="id">07</span><div><h3>币安 · 事件合约 UP</h3><p>UP signal · 待确认 2 条</p><div class="tagset"><span class="mini amber">PACK</span><span class="mini amber">CONFIRM</span></div></div><span class="st wait">WAIT</span><div class="toggle on" onclick="event.stopPropagation();this.classList.toggle('on')"></div></div>
+            <div class="trow" onclick="go('inbox')"><span class="id">08</span><div><h3>币安 · 事件合约 DOWN</h3><p>DOWN signal · 等待确认</p><div class="tagset"><span class="mini amber">PACK</span><span class="mini">SIGNAL</span></div></div><span class="st wait">WAIT</span><div class="toggle on" onclick="event.stopPropagation();this.classList.toggle('on')"></div></div>
+
+            <div class="ghead"><div class="l">[UNFILED] <span>4</span></div><div class="r">MISC</div></div>
+            <div class="trow" onclick="go('detail')"><span class="id">09</span><div><h3>新机初始化检查</h3><p>手动 · 一次性 · 未运行</p><div class="tagset"><span class="mini">ONESHOT</span></div></div><span class="st">READY</span><div class="toggle" onclick="event.stopPropagation();this.classList.toggle('on')"></div></div>
+            <div class="trow" onclick="go('detail')"><span class="id">10</span><div><h3>分享当前任务包</h3><p>手动 · 一次性 · 导出 .xtsk</p><div class="tagset"><span class="mini">EXPORT</span></div></div><span class="st">READY</span><div class="toggle" onclick="event.stopPropagation();this.classList.toggle('on')"></div></div>
+            <div class="note">任务按 group + type 组织，不按生命周期拆页。点行看 trigger / flow / snapshots。</div>
+          </div>
+          <nav class="tabbar">
+            <button data-tab="home" onclick="go('home')"><b>WORKBENCH</b><span>工作台</span></button>
+            <button class="on" data-tab="tasks" onclick="go('tasks')"><b>TASKS</b><span>任务</span></button>
+            <button data-tab="templates" onclick="go('templates')"><b>PACKS</b><span>模板</span></button>
+            <button data-tab="tools" onclick="go('tools')"><b>TOOLS</b><span>工具</span></button>
+          </nav>
+        </section>
+
+        <!-- ===== 模板 ===== -->
+        <section class="screen" id="templates">
+          <div class="scroll">
+            <div class="packshead"><div class="kicker">PACKS · MANIFEST</div><h1>3 PACKS<br>15 TASKS.</h1><p>模板是任务包，不是平台身份。事件合约只是其中一个场景包，安装后进入 TASKS。</p></div>
+            <div class="manifest" onclick="toast('预览「日常效率」模板包（原型）')">
+              <div class="top"><span class="code">PK-01</span><div><h3>日常效率</h3><div class="sub">签到 · 通知转发 · 剪贴板收藏 · 夜间静音</div></div><span class="num">6 TASKS</span></div>
+              <div class="tags"><span class="pill green">STARTER</span><span class="pill">TIME</span><span class="pill">NOTIFY</span><span class="pill">NO-SHIZUKU</span></div>
+              <div class="foot"><span>RECOMMENDED · 2 MIN</span><button class="btn amber" onclick="event.stopPropagation();toast('导入 6 个任务（原型）')">IMPORT →</button></div>
+            </div>
+            <div class="manifest" onclick="toast('预览「微信自动化」模板包（原型）')">
+              <div class="top"><span class="code">PK-02</span><div><h3>微信自动化</h3><div class="sub">朋友圈 · 拦截微信 · 进出提示 · 自定义手势</div></div><span class="num">4 TASKS</span></div>
+              <div class="tags"><span class="pill green">EXAMPLE</span><span class="pill">UI EVENTS</span><span class="pill">A11Y</span></div>
+              <div class="foot"><span>FROM examples.xtsks</span><button class="btn" onclick="event.stopPropagation();toast('导入 4 个示例任务（原型）')">IMPORT →</button></div>
+            </div>
+            <div class="manifest trade" onclick="go('inbox')">
+              <div class="top"><span class="code">PK-03</span><div><h3>事件合约</h3><div class="sub">导航 · 页面临测 · 控件树 · UP / DOWN 下单</div></div><span class="num">5 TASKS</span></div>
+              <div class="tags"><span class="pill red">SCENARIO</span><span class="pill red">HIGH RISK</span><span class="pill">A11Y</span><span class="pill amber">CONFIRM</span></div>
+              <div class="foot"><span>P0 未过不接真实资金</span><button class="btn red" onclick="event.stopPropagation();go('inbox')">INBOX →</button></div>
+            </div>
+            <div class="importbox" onclick="toast('从文件导入 .xtsks / 文件夹（原型）')"><b>＋ IMPORT FROM FILE</b><br><span style="font:400 5.5px var(--sans);color:var(--dim)">.xtsk / .xtsks / folder</span></div>
+            <div class="note">4 个示例任务 + 5 个事件合约预置任务；PACKS 只负责发现与安装。</div>
+          </div>
+          <nav class="tabbar">
+            <button data-tab="home" onclick="go('home')"><b>WORKBENCH</b><span>工作台</span></button>
+            <button data-tab="tasks" onclick="go('tasks')"><b>TASKS</b><span>任务</span></button>
+            <button class="on" data-tab="templates" onclick="go('templates')"><b>PACKS</b><span>模板</span></button>
+            <button data-tab="tools" onclick="go('tools')"><b>TOOLS</b><span>工具</span></button>
+          </nav>
+        </section>
+
+        <!-- ===== 工具 ===== -->
+        <section class="screen" id="tools">
+          <div class="scroll">
+            <div class="toolshead"><div class="kicker">TOOLS · DEBUG</div><h1>PLATFORM<br>CONTROLS.</h1></div>
+            <div class="svc">
+              <div class="svcrow"><span class="k">ACCESSIBILITY</span><span class="v"><i class="dot"></i>CONNECTED</span></div>
+              <div class="svcrow"><span class="k">SHIZUKU</span><span class="v"><i class="dot amber"></i>OFF · OPTIONAL</span></div>
+              <div class="svcrow"><span class="k">ENGINE</span><span class="v"><i class="dot"></i>RUNNING · 5 ON</span></div>
+              <div class="svcrow"><span class="k">SIGNAL HUB</span><span class="v"><i class="dot"></i>8765</span></div>
+            </div>
+            <div class="section"><h2>COMMANDS</h2><span class="pill amber">8 TOOLS</span></div>
+            <div class="toolrow" onclick="toast('打开悬浮检视器（原型）')"><span class="no">[01]</span><div><b>INSPECTOR</b><span>node bounds / hierarchy / text</span></div><span class="arr">→</span></div>
+            <div class="toolrow" onclick="toast('导出控件树（原型）')"><span class="no">[02]</span><div><b>NODE TREE DUMP</b><span>ui-tree.txt · selector calibration</span></div><span class="arr">→</span></div>
+            <div class="toolrow" onclick="toast('打开手势录制（原型）')"><span class="no">[03]</span><div><b>GESTURE RECORDER</b><span>tap / swipe / long press</span></div><span class="arr">→</span></div>
+            <div class="toolrow" onclick="toast('打开点击自动化（原型）')"><span class="no">[04]</span><div><b>CLICK PICKER</b><span>pick node · generate flow</span></div><span class="arr">→</span></div>
+            <div class="toolrow" onclick="toast('打开日志与快照（原型）')"><span class="no">[05]</span><div><b>LOGS / SNAPSHOTS</b><span>replay failed steps</span></div><span class="arr">→</span></div>
+            <div class="toolrow" onclick="go('editor')"><span class="no">[06]</span><div><b>FLOW EDITOR</b><span>183 applets · static check</span></div><span class="arr">→</span></div>
+            <div class="toolrow" onclick="toast('配置 LLM 动作（原型）')"><span class="no">[07]</span><div><b>LLM ACTION</b><span>decision node inside tasks</span></div><span class="arr">→</span></div>
+            <div class="toolrow" onclick="toast('权限与自启动（原型）')"><span class="no">[08]</span><div><b>PERMISSIONS / BOOT</b><span>A11y / notify / wake / restore</span></div><span class="arr">→</span></div>
+            <div class="signalbox"><div class="t"><span>SIGNALHUB / POST /SIGNAL</span><span>8765</span></div><p>Any HTTP client can push events. The trade pack is one producer, not the platform. Token, idempotency and group queues live here.</p></div>
+            <div class="section"><h2>PLATFORM</h2><span class="pill">DEVICE</span></div>
+            <div class="setrow" onclick="toast('导出全部任务（原型）')"><div><b>EXPORT ALL TASKS</b><span>package as .xtsks</span></div><span class="r">EXPORT</span></div>
+            <div class="setrow" onclick="toast('导入任务文件夹（原型）')"><div><b>IMPORT FOLDER</b><span>batch import .xtsk</span></div><span class="r">IMPORT</span></div>
+            <div class="setrow" onclick="toast('版本信息（原型）')"><div><b>ABOUT</b><span>2.1.0-fusion · VC 19 · arm64</span></div><span class="r">→</span></div>
+          </div>
+          <nav class="tabbar">
+            <button data-tab="home" onclick="go('home')"><b>WORKBENCH</b><span>工作台</span></button>
+            <button data-tab="tasks" onclick="go('tasks')"><b>TASKS</b><span>任务</span></button>
+            <button data-tab="templates" onclick="go('templates')"><b>PACKS</b><span>模板</span></button>
+            <button class="on" data-tab="tools" onclick="go('tools')"><b>TOOLS</b><span>工具</span></button>
+          </nav>
+        </section>
+
+        <!-- ===== 详情 ===== -->
+        <section class="screen" id="detail">
+          <div class="subhead"><button class="back" onclick="go('tasks')"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button><div class="ttl">TASK / 02<small>RESIDENT · DAILY</small></div><button class="back" onclick="toast('更多操作（原型）')"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></div>
+          <div class="scroll">
+            <div class="dhead"><div class="kicker">ENTRY 02 · DAILY</div><h1>企业微信消息转发</h1><div class="by"><span class="pill green">RESIDENT</span><span class="pill">ENABLED</span><span class="pill">v19</span></div><p>通知关键词「客户」触发；打开企业微信，进入会话，发送模板消息。可分享、可导出、可快照回放。</p></div>
+            <div class="mtable">
+              <div class="mrow"><span class="k">TRIGGER</span><span class="v">通知监听 · com.tencent.wework</span></div>
+              <div class="mrow"><span class="k">KEYWORD</span><span class="v">「客户」</span></div>
+              <div class="mrow"><span class="k">SUCCESS</span><span class="v">96% · last 7 runs</span></div>
+              <div class="mrow"><span class="k">LAST RUN</span><span class="v">07:58 · 1.8s</span></div>
+            </div>
+            <div class="section"><h2>FLOW / 06</h2><button onclick="go('editor')">EDIT →</button></div>
+            <div class="flowtable">
+              <div class="frow"><span class="no">01</span><div><b>WHEN notification received</b><span>pkg = com.tencent.wework; text contains「客户」</span></div><span class="tag">EVENT</span></div>
+              <div class="frow"><span class="no">02</span><div><b>IF content contains「客户」</b><span>else stop</span></div><span class="tag">IF</span></div>
+              <div class="frow"><span class="no">03</span><div><b>LAUNCH 企业微信</b><span>wait for foreground</span></div><span class="tag">APP</span></div>
+              <div class="frow"><span class="no">04</span><div><b>TAP customer chat</b><span>text contains customer name</span></div><span class="tag">UI</span></div>
+              <div class="frow"><span class="no">05</span><div><b>SET TEXT template</b><span>{{customer}} / {{time}}</span></div><span class="tag">TEXT</span></div>
+              <div class="frow"><span class="no">06</span><div><b>TAP send</b><span>text == 发送 && clickable</span></div><span class="tag">UI</span></div>
+            </div>
+            <div class="section"><h2>RECENT RUNS</h2><span class="pill">7 RUNS</span></div>
+            <div class="runs">
+              <div class="rrow"><span class="t">07:58</span><span>client A replied</span><span class="s ok">SUCCESS · 1.8s</span></div>
+              <div class="rrow"><span class="t">18:20</span><span>client B inquiry</span><span class="s ok">SUCCESS · 2.1s</span></div>
+              <div class="rrow"><span class="t">12:02</span><span>client C contract</span><span class="s fail">FAILED · timeout</span></div>
+            </div>
+            <div class="dactions"><button class="btn amber" onclick="toast('立即运行一次（原型）')">RUN NOW</button><button class="btn" onclick="go('editor')">EDIT FLOW</button><button class="btn" onclick="toast('分享 / 导出 .xtsk（原型）')">SHARE</button></div>
+          </div>
+        </section>
+
+        <!-- ===== 编辑器 ===== -->
+        <section class="screen" id="editor">
+          <div class="subhead"><button class="back" onclick="go('detail')"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button><div class="ttl">FLOW EDITOR<small>06 STEPS · ROOT</small></div><button class="back" onclick="toast('保存流程（原型）')"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></button></div>
+          <div class="scroll">
+            <div class="etitle"><h1>企业微信消息转发</h1><p>root flow · 6 applets · modified 11.27 18:42</p><span class="check">✓ STATIC CHECK PASSED · 0 UNBOUND</span></div>
+            <div class="tree">
+              <div class="tnode"><span class="no">01</span><div><b>WHEN notification received</b><span>event · com.tencent.wework</span></div><span class="tag">EVENT</span></div>
+              <div class="tnode"><span class="no">02</span><div><b>IF text contains「客户」</b><span>else stop</span></div><span class="tag">IF</span></div>
+              <div class="tnode"><span class="no">03</span><div><b>LAUNCH 企业微信</b><span>app action · wait foreground</span></div><span class="tag">APP</span></div>
+              <div class="tnode"><span class="no">04</span><div><b>TAP customer chat</b><span>rfc[0] current window</span></div><span class="tag">UI</span></div>
+              <div class="tnode"><span class="no">05</span><div><b>SET TEXT template</b><span>text action · editable node</span></div><span class="tag">TEXT</span></div>
+              <div class="tnode"><span class="no">06</span><div><b>TAP send</b><span>text == 发送 && clickable</span></div><span class="tag">UI</span></div>
+            </div>
+            <button class="btn addapplet" onclick="toast('打开 Applet 选择器（原型）')">＋ ADD APPLET · 183 AVAILABLE</button>
+            <div class="palette"><span>C 25</span><span>A 17</span><span>F 33</span><span>E 23</span><span>T 10</span><span>SH 2</span><span>LLM 2</span></div>
+            <div class="note2">平台的核心不是“跑一个信号”，而是把任务拆成可编辑、可检查、可复用的 applet 树。</div>
+          </div>
+        </section>
+
+        <!-- ===== 收件箱 ===== -->
+        <section class="screen" id="inbox">
+          <div class="subhead"><button class="back" onclick="go('home')"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button><div class="ttl">INBOX / AUTH<small>2 ITEMS · 09:42</small></div><span class="pill amber">TTL</span></div>
+          <div class="scroll">
+            <p class="ilede">All human-in-the-loop actions land here: trade confirmation, sensitive actions, retry. It is an inbox, not a top-level business.</p>
+            <div class="warn"><div><b>逐条确认，不会整组放行。</b><p>每条独立勾选；确认几条执行几条，未选项保留在队列。</p></div></div>
+            <div class="ticket sel" onclick="toggleConf(this)"><div class="cbox"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></div><div><div class="p">事件合约 · ETHUSDT <span class="tag">开空</span></div><div class="d">SignalHub / binance · 1,200 USDT · 09:42 失效</div></div><div class="amt">1,200</div></div>
+            <div class="ticket" onclick="toggleConf(this)"><div class="cbox"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></div><div><div class="p">企业微信消息转发 <span class="tag">敏感</span></div><div class="d">send to「client A」· template · undo 5s</div></div><div class="amt">1 条</div></div>
+            <div class="impact"><div class="r"><span>执行 1 条 · 占用交易组额度</span><b>2 / 10</b></div><div class="r"><span>确认后 5 秒内可撤销</span><b>UNDO</b></div><div class="r"><span>未选项保留在队列</span><b>09:42 失效</b></div></div>
+            <div class="ifoot"><div class="sum"><span>已选 <b id="selCount">1</b> / 2</span><span>逐条授权 · 可撤销</span></div><button class="btn amber" id="confBtn" style="width:100%;justify-content:center" onclick="submitConf()">CONFIRM 1 ITEM</button></div>
+            <div class="note" style="text-align:center">确认后只执行勾选项；其余保留在队列，9 分 42 秒后失效。</div>
+            <div class="recent"><div class="h"><span>RECENT / CLOSED</span><b>LAST 24H</b></div>
+              <div class="rr"><span class="t">09:31</span><span>事件合约 · BTCUSDT · 800</span><span class="v">CONFIRMED</span></div>
+              <div class="rr"><span class="t">09:28</span><span>微信朋友圈点赞 · retry 1</span><span class="v">SUCCESS</span></div>
+              <div class="rr"><span class="t">09:16</span><span>剪贴板收藏到笔记</span><span class="v">CONFIRMED</span></div>
+              <div class="rr"><span class="t">09:02</span><span>企业微信消息转发 · client B</span><span class="v">SUCCESS</span></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div class="scrim" id="scrim" onclick="closeSheet()"></div>
+    <div class="sheet" id="sheet"><div class="grab"></div><h3 id="sheetTitle">PLATFORM SETTINGS</h3><div class="sub" id="sheetSub">SERVICE / SIGNAL / DEVICE</div><div id="sheetBody"></div></div>
+    <div class="toast" id="toast"></div>
+  </div>
+  <div class="meta"><span>03 / 03 · AMBER OPS</span><span>底部导航切换 · 示例数据</span></div>
+</div>
+<script>
+const app=document.getElementById('app');
+const screens=[...document.querySelectorAll('.screen')];
+const tabs=[...document.querySelectorAll('.tabbar button')];
+const subpages=['detail','editor','inbox'];
+function go(id){
+  screens.forEach(s=>s.classList.toggle('active',s.id===id));
+  tabs.forEach(b=>b.classList.toggle('on',b.dataset.tab===id));
+  app.classList.toggle('subpage',subpages.includes(id));
+  const sc=document.querySelector('#'+id+' .scroll');if(sc)sc.scrollTop=0;
+}
+document.querySelectorAll('.tabbar button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.tab)));
+function toggleConf(el){el.classList.toggle('sel');const n=document.querySelectorAll('.ticket.sel').length;document.getElementById('selCount').textContent=n;const btn=document.getElementById('confBtn');btn.textContent='CONFIRM '+n+' ITEM'+(n===1?'':'S');btn.disabled=n===0}
+function submitConf(){const n=document.querySelectorAll('.ticket.sel').length;if(!n)return;toast('已确认 '+n+' 条（原型）');setTimeout(()=>go('home'),900)}
+function openSettings(){document.getElementById('sheetTitle').textContent='PLATFORM SETTINGS';document.getElementById('sheetSub').textContent='SERVICE / SIGNAL / DEVICE';document.getElementById('sheetBody').innerHTML=`
+  <div class="srow"><div class="l"><b>ACCESSIBILITY</b><span>TOP.XJUNZ.TASKER</span></div><div class="r on">CONNECTED</div></div>
+  <div class="srow"><div class="l"><b>SHIZUKU</b><span>shell / file events</span></div><div class="r">OFF</div></div>
+  <div class="srow"><div class="l"><b>SIGNAL HUB</b><span>POST /signal · 8765</span></div><div class="r on">RUNNING</div></div>
+  <div class="srow"><div class="l"><b>LLM ACTION</b><span>qwen2.5vl:7b · local</span></div><div class="r on">READY</div></div>
+  <div class="srow"><div class="l"><b>BOOT RESTORE</b><span>resume resident tasks</span></div><div class="r on">ON</div></div>
+  <div class="srow"><div class="l"><b>VERSION</b><span>2.1.0-FUSION · VC 19</span></div><div class="r">ARM64</div></div>`;showSheet()}
+function openCreate(){document.getElementById('sheetTitle').textContent='CREATE TASK';document.getElementById('sheetSub').textContent='CHOOSE A STARTING POINT';document.getElementById('sheetBody').innerHTML=`
+  <div class="srow" onclick="closeSheet();toast('新建常驻任务（原型）')"><div class="l"><b>RESIDENT TASK</b><span>triggered by system event / signal</span></div><div class="r">→</div></div>
+  <div class="srow" onclick="closeSheet();toast('新建一次性任务（原型）')"><div class="l"><b>ONESHOT TASK</b><span>manual run, temporary flow</span></div><div class="r">→</div></div>
+  <div class="srow" onclick="closeSheet();toast('打开手势录制（原型）')"><div class="l"><b>RECORD GESTURE</b><span>tap / swipe / long press</span></div><div class="r">→</div></div>
+  <div class="srow" onclick="closeSheet();toast('打开点击自动化（原型）')"><div class="l"><b>PICK CLICK TARGET</b><span>select node, generate flow</span></div><div class="r">→</div></div>
+  <div class="srow" onclick="closeSheet();toast('导入任务包（原型）')"><div class="l"><b>IMPORT PACK</b><span>.xtsk / .xtsks / folder</span></div><div class="r">→</div></div>`;showSheet()}
+function showSheet(){document.getElementById('scrim').classList.add('show');document.getElementById('sheet').classList.add('show')}
+function closeSheet(){document.getElementById('scrim').classList.remove('show');document.getElementById('sheet').classList.remove('show')}
+let tt;function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1800)}
+const initial=new URLSearchParams(location.search).get('screen')||'home';go(initial);
+</script>
+</body>
+</html>

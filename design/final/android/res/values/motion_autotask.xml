@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AutoTask motion tokens. Copy to app/src/main/res/values/. -->
+<resources>
+    <integer name="autotask_motion_press">120</integer>
+    <integer name="autotask_motion_fast">220</integer>
+    <integer name="autotask_motion_page">300</integer>
+    <integer name="autotask_motion_sheet">340</integer>
+    <integer name="autotask_motion_slow">600</integer>
+    <integer name="autotask_motion_stagger">30</integer>
+    <integer name="autotask_motion_stagger_max_items">8</integer>
+    <integer name="autotask_motion_pulse">1800</integer>
+</resources>

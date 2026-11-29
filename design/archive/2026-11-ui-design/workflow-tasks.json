@@ -1,0 +1,474 @@
+{
+  "meta": {
+    "project": "AutoTask UI Platform Redesign",
+    "version": "1.0.0",
+    "date": "2026-11-28",
+    "sourceDesign": "design/final/autotask-ui-final.html",
+    "spec": "design/final/UI_SPEC.md",
+    "workflow": "design/final/WORKFLOW.md",
+    "platform": "Android / Material3 Views / DataBinding / ViewPager2 / Fragment",
+    "totalTasks": 24
+  },
+  "statusValues": ["todo", "doing", "done", "blocked"],
+  "tasks": [
+    {
+      "id": "AT-UI-001",
+      "phase": "P0",
+      "priority": "P0",
+      "title": "冻结 IA、路由与术语",
+      "owner": "product+design",
+      "depends_on": [],
+      "parallel_group": "foundation",
+      "estimate": "0.5d",
+      "status": "todo",
+      "files": ["design/final/UI_SPEC.md", "design/final/WORKFLOW.md", "app/src/main/java/top/xjunz/tasker/ui/main/MainActivity.kt"],
+      "acceptance": [
+        "4 个一级入口（工作台/任务/模板/工具）写死；旧 5 tab 映射表完成",
+        "14 个路由、返回栈、深链规则写入 UI_SPEC",
+        "事件合约只作为模板第 3 包；首页与一级导航不出现行情/交易主叙事",
+        "术语表统一：任务、模板包、applet、运行、快照、收件箱"
+      ],
+      "verify": ["评审 UI_SPEC §2 与 §10.4", "旧 tab 与新路由逐项对照"]
+    },
+    {
+      "id": "AT-UI-002",
+      "phase": "P0",
+      "priority": "P0",
+      "title": "Token、双主题与字体资源",
+      "owner": "design+android",
+      "depends_on": ["AT-UI-001"],
+      "parallel_group": "foundation",
+      "estimate": "1d",
+      "status": "todo",
+      "files": ["design/final/tokens.json", "design/final/android/res/values/colors_autotask.xml", "design/final/android/res/values-night/colors_autotask.xml", "design/final/android/res/values/dimens_autotask.xml", "design/final/android/res/values/styles_autotask.xml", "design/final/android/res/values/strings_autotask.xml"],
+      "acceptance": [
+        "亮/暗语义色全部映射到 Android color 资源，页面不硬编码 hex",
+        "字号：正文 ≥12sp；装饰性 mono ≥10sp；触控 ≥48dp",
+        "主题默认跟随系统；亮/暗切换不重启",
+        "字体 fallback：sans-serif / sans-serif-medium / monospace 可用"
+      ],
+      "verify": [".\\gradlew.bat :app:assembleDebug", "亮/暗截图对比 tokens.json"]
+    },
+    {
+      "id": "AT-UI-003",
+      "phase": "P0",
+      "priority": "P0",
+      "title": "全局壳、Live Bar 与 4 项底部导航",
+      "owner": "android",
+      "depends_on": ["AT-UI-002"],
+      "parallel_group": "foundation",
+      "estimate": "1.5d",
+      "status": "todo",
+      "files": ["app/src/main/java/top/xjunz/tasker/ui/main/MainActivity.kt", "app/src/main/res/layout/activity_main.xml", "app/src/main/res/menu/menu_autotask_bottom.xml", "design/final/android/res/layout/activity_autotask_shell.xml", "design/final/android/res/layout/view_autotask_livebar.xml"],
+      "acceptance": [
+        "MainActivity 从 5 tab 改为 4 tab；ViewPager2 adapter 为 4 个 Fragment",
+        "状态条 A11Y/ENGINE/SIGNAL/QUEUE 可点进对应页面",
+        "子页隐藏底部导航，子页头返回正确",
+        "状态栏图标随亮/暗切换；导航栏颜色与背景一致"
+      ],
+      "verify": ["4 tab 手工点按", "亮/暗各截图 1 张", "返回栈检查"]
+    },
+    {
+      "id": "AT-UI-004",
+      "phase": "P1",
+      "priority": "P1",
+      "title": "工作台",
+      "owner": "android",
+      "depends_on": ["AT-UI-003"],
+      "parallel_group": "core",
+      "estimate": "2d",
+      "status": "todo",
+      "files": ["app/src/main/java/top/xjunz/tasker/ui/home/", "app/src/main/res/layout/fragment_workbench.xml", "app/src/main/res/layout/item_recent_run.xml"],
+      "acceptance": [
+        "Hero、4 指标、正在执行、快速开始、收件箱提示、最近运行、平台检查齐全",
+        "当前执行卡有计时、步骤 x/y、离开页面继续运行提示",
+        "无任务/引擎未运行有替代卡，不显示假进度",
+        "指标可点进日志/收件箱/任务筛选"
+      ],
+      "verify": ["?screen=home&theme=dark|light", "空状态/错误态截图", "计时 10s 不跳变"]
+    },
+    {
+      "id": "AT-UI-005",
+      "phase": "P1",
+      "priority": "P1",
+      "title": "任务库：分组、搜索、分页、批量",
+      "owner": "android",
+      "depends_on": ["AT-UI-003"],
+      "parallel_group": "core",
+      "estimate": "2.5d",
+      "status": "todo",
+      "files": ["app/src/main/java/top/xjunz/tasker/ui/tasks/", "app/src/main/res/layout/fragment_task_list.xml", "app/src/main/res/layout/item_task_row.xml", "app/src/main/res/layout/item_group_header.xml"],
+      "acceptance": [
+        "48 条示例按 6 分组显示；首屏 8–14 行；加载更多可用",
+        "搜索 200ms 防抖；筛选计数随搜索变化；无结果空状态",
+        "分组开关二次确认；任务快启开关即时生效",
+        "批量启用/停用/删除可用；删除二次确认；退出管理模式清空选择",
+        ">200 条任务启用 Paging3，滚动不整表刷新"
+      ],
+      "verify": ["48 条滚动 30s 无卡顿", "搜索/筛选/批量截图", "开关变更日志"]
+    },
+    {
+      "id": "AT-UI-006",
+      "phase": "P1",
+      "priority": "P1",
+      "title": "任务详情",
+      "owner": "android",
+      "depends_on": ["AT-UI-003", "AT-UI-005"],
+      "parallel_group": "core",
+      "estimate": "1.5d",
+      "status": "todo",
+      "files": ["app/src/main/java/top/xjunz/tasker/ui/taskdetail/", "app/src/main/res/layout/fragment_task_detail.xml"],
+      "acceptance": [
+        "运行状态卡、元数据表、触发方式、6 步流程、最近运行、快照回放、底部操作齐全",
+        "任务名/描述/版本/分组/触发器从数据层读取，不写死",
+        "立即运行有影响范围确认；分享导出 .xtsk",
+        "失败快照可点进 run 详情"
+      ],
+      "verify": ["从一个任务行进入详情", "亮/暗截图", "返回任务库位置保持"]
+    },
+    {
+      "id": "AT-UI-007",
+      "phase": "P1",
+      "priority": "P1",
+      "title": "流程编辑器",
+      "owner": "android",
+      "depends_on": ["AT-UI-003", "AT-UI-006"],
+      "parallel_group": "editor",
+      "estimate": "2.5d",
+      "status": "todo",
+      "files": ["app/src/main/java/top/xjunz/tasker/ui/editor/", "app/src/main/res/layout/fragment_flow_editor.xml", "app/src/main/res/layout/item_flow_node.xml", "app/src/main/java/top/xjunz/tasker/ui/FlowEditorDialog.kt"],
+      "acceptance": [
+        "6 节点流程树可拖拽排序、点击编辑、长按删除确认",
+        "183 applet 选择器有搜索/分类/最近使用",
+        "静态检查通过/失败横幅；未绑定引用可跳转",
+        "试运行不写正式日志；未保存离开有确认",
+        "引用与检查卡（依赖、被引用、快照、最近保存）"
+      ],
+      "verify": ["拖拽排序 10 次不崩", "静态检查失败态", "编辑/保存/离开流程"]
+    },
+    {
+      "id": "AT-UI-008",
+      "phase": "P1",
+      "priority": "P1",
+      "title": "模板包与导入",
+      "owner": "android",
+      "depends_on": ["AT-UI-003"],
+      "parallel_group": "content",
+      "estimate": "1.5d",
+      "status": "todo",
+      "files": ["app/src/main/java/top/xjunz/tasker/ui/templates/", "app/src/main/res/layout/fragment_templates.xml", "app/src/main/res/layout/item_template_pack.xml", "app/src/main/java/top/xjunz/tasker/ui/TaskStorage.kt"],
+      "acceptance": [
+        "PK-01/PK-02/PK-03 三包；事件合约排第 3 且红色高风险",
+        "包详情 sheet 含任务列表、风险、导入按钮",
+        "导入冲突：保留两者/覆盖/跳过；默认保留两者",
+        "从文件导入 .xtsk/.xtsks/文件夹；错误有可读原因"
+      ],
+      "verify": ["导入 examples.xtsks", "导入冲突截图", "高风险包不自动运行"]
+    },
+    {
+      "id": "AT-UI-009",
+      "phase": "P1",
+      "priority": "P1",
+      "title": "工具与服务卡",
+      "owner": "android",
+      "depends_on": ["AT-UI-003"],
+      "parallel_group": "service",
+      "estimate": "1d",
+      "status": "todo",
+      "files": ["app/src/main/java/top/xjunz/tasker/ui/tools/", "app/src/main/res/layout/fragment_tools.xml", "app/src/main/res/layout/card_service_status.xml"],
+      "acceptance": [
+        "服务卡显示 UPTIME/QUEUE/TODAY 与 RUNNING/DEGRADED/STOPPED",
+        "6 个调试工具与 4 个平台服务入口可达",
+        "重启服务确认说明“运行中任务会排队，不丢失”",
+        "异常态给修复入口与最近错误摘要"
+      ],
+      "verify": ["三态服务卡截图", "所有入口点按", "重启确认文案"]
+    },
+    {
+      "id": "AT-UI-010",
+      "phase": "P1",
+      "priority": "P1",
+      "title": "收件箱：逐条确认与撤销",
+      "owner": "android",
+      "depends_on": ["AT-UI-003", "AT-UI-009"],
+      "parallel_group": "risk",
+      "estimate": "2d",
+      "status": "todo",
+      "files": ["app/src/main/java/top/xjunz/tasker/ui/inbox/", "app/src/main/res/layout/fragment_inbox.xml", "app/src/main/res/layout/item_confirm_ticket.xml"],
+      "acceptance": [
+        "HIGH RISK / SENSITIVE 分组；逐条 checkbox；无全选",
+        "已选 n 更新影响摘要与主按钮文案",
+        "确认后 5 秒撤销；未选项保留并显示 TTL",
+        "高风险金额显示“不是模拟金额”",
+        "空状态说明队列为空"
+      ],
+      "verify": ["勾选 1/2 条", "确认+撤销", "空状态截图", "TalkBack 朗读金额"]
+    },
+    {
+      "id": "AT-UI-011",
+      "phase": "P1",
+      "priority": "P1",
+      "title": "运行日志",
+      "owner": "android",
+      "depends_on": ["AT-UI-003", "AT-UI-009"],
+      "parallel_group": "service",
+      "estimate": "1.5d",
+      "status": "todo",
+      "files": ["app/src/main/java/top/xjunz/tasker/ui/logs/", "app/src/main/res/layout/fragment_run_logs.xml", "app/src/main/res/layout/item_log_row.xml"],
+      "acceptance": [
+        "48 条日志首屏 ≤14 行；筛选全部/失败/常驻/一次性/慢运行",
+        "点击日志进 run 详情；加载更多更新数量",
+        "保留说明 7 天/2,000 条；清理不删任务",
+        "空/错误状态有主动作"
+      ],
+      "verify": ["筛选切换", "加载更多", "空/错误截图"]
+    },
+    {
+      "id": "AT-UI-012",
+      "phase": "P1",
+      "priority": "P1",
+      "title": "运行详情与快照回放",
+      "owner": "android",
+      "depends_on": ["AT-UI-003", "AT-UI-011"],
+      "parallel_group": "service",
+      "estimate": "2d",
+      "status": "todo",
+      "files": ["app/src/main/java/top/xjunz/tasker/ui/run/", "app/src/main/res/layout/fragment_run_detail.xml", "app/src/main/res/layout/item_trace_step.xml"],
+      "acceptance": [
+        "时间线 6 步、耗时、失败步高亮；原始日志折叠",
+        "2 张快照缩略图可看大图；Trace ID 可复制",
+        "从失败步重试创建新运行，不覆盖旧记录",
+        "失败原因用户可读；技术详情不铺首屏"
+      ],
+      "verify": ["成功/失败两条 run", "快照打开", "重试生成新记录"]
+    },
+    {
+      "id": "AT-UI-013",
+      "phase": "P1",
+      "priority": "P1",
+      "title": "平台设置",
+      "owner": "android",
+      "depends_on": ["AT-UI-003"],
+      "parallel_group": "settings",
+      "estimate": "1d",
+      "status": "todo",
+      "files": ["app/src/main/java/top/xjunz/tasker/ui/settings/", "app/src/main/res/layout/fragment_settings.xml"],
+      "acceptance": [
+        "主题三态、密度舒适/紧凑、动效开关即时生效",
+        "运行与服务、数据与记录、关于分组完整",
+        "日志/快照保留可调整；导入/导出用 SAF",
+        "设置项一行一个决策，不堆开关"
+      ],
+      "verify": ["主题切换不重启", "密度切换行高变化", "导入/导出流程"]
+    },
+    {
+      "id": "AT-UI-014",
+      "phase": "P1",
+      "priority": "P1",
+      "title": "权限与自启动",
+      "owner": "android",
+      "depends_on": ["AT-UI-003", "AT-UI-013"],
+      "parallel_group": "settings",
+      "estimate": "1.5d",
+      "status": "todo",
+      "files": ["app/src/main/java/top/xjunz/tasker/ui/permissions/", "app/src/main/res/layout/fragment_permissions.xml"],
+      "acceptance": [
+        "4 项权限：无障碍/通知/电池/Shizuku；每项用途、拒绝影响、操作",
+        "顶部只显示 1 个最影响当前使用的待处理项",
+        "重新检测有进度与结果 toast",
+        "拒绝后不阻断普通任务；文案不责备"
+      ],
+      "verify": ["逐项跳系统设置", "拒绝通知权限后的首页提示", "TalkBack"]
+    },
+    {
+      "id": "AT-UI-015",
+      "phase": "P1",
+      "priority": "P1",
+      "title": "SignalHub",
+      "owner": "android",
+      "depends_on": ["AT-UI-003", "AT-UI-009"],
+      "parallel_group": "service",
+      "estimate": "1d",
+      "status": "todo",
+      "files": ["app/src/main/java/top/xjunz/tasker/ui/signal/", "app/src/main/res/layout/fragment_signal.xml"],
+      "acceptance": [
+        "Endpoint、Token 掩码、复制、测试信号",
+        "最近 10 条信号 ACCEPTED/QUEUED/REJECTED",
+        "安全边界：默认回环；局域网显式开启 + token",
+        "测试信号不触发真实下单"
+      ],
+      "verify": ["复制 endpoint", "发送测试信号", "关闭服务后的错误态"]
+    },
+    {
+      "id": "AT-UI-016",
+      "phase": "P1",
+      "priority": "P1",
+      "title": "LLM 动作配置",
+      "owner": "android",
+      "depends_on": ["AT-UI-003", "AT-UI-009"],
+      "parallel_group": "service",
+      "estimate": "1d",
+      "status": "todo",
+      "files": ["app/src/main/java/top/xjunz/tasker/ui/llm/", "app/src/main/res/layout/fragment_llm.xml", "app/src/main/java/top/xjunz/tasker/ui/HubPanelFragment.kt"],
+      "acceptance": [
+        "Provider/Model/Endpoint/API Key；Key 掩码；测试连接",
+        "隐私边界：仅显式 LLM 节点发送截图/控件树",
+        "敏感界面拦截说明；2 个 applet 链接到编辑器",
+        "保存校验 endpoint 可达，失败给可读原因"
+      ],
+      "verify": ["测试连接成功/失败", "Key 不明文显示", "从 HubPanel 迁移后旧入口移除"]
+    },
+    {
+      "id": "AT-UI-017",
+      "phase": "P1",
+      "priority": "P1",
+      "title": "设计规范页",
+      "owner": "design",
+      "depends_on": ["AT-UI-002", "AT-UI-003"],
+      "parallel_group": "design",
+      "estimate": "0.5d",
+      "status": "todo",
+      "files": ["app/src/main/java/top/xjunz/tasker/ui/design/", "app/src/main/res/layout/fragment_design_system.xml"],
+      "acceptance": [
+        "色板/字体/间距/圆角/组件状态/动效六块齐全",
+        "每个 token 标注 Android 资源名与 sp/dp",
+        "空/错误/加载示例可交互",
+        "从设置可进入，返回设置"
+      ],
+      "verify": ["与 tokens.json 对照", "亮/暗截图", "设计评审"]
+    },
+    {
+      "id": "AT-UI-018",
+      "phase": "P2",
+      "priority": "P1",
+      "title": "亮/暗主题 QA",
+      "owner": "qa+design",
+      "depends_on": ["AT-UI-004", "AT-UI-005", "AT-UI-006", "AT-UI-007", "AT-UI-008", "AT-UI-009", "AT-UI-010", "AT-UI-011", "AT-UI-012", "AT-UI-013", "AT-UI-014", "AT-UI-015", "AT-UI-016", "AT-UI-017"],
+      "parallel_group": "qa",
+      "estimate": "1.5d",
+      "status": "todo",
+      "files": ["design/final/previews/", "app/src/main/res/values/colors_autotask.xml", "app/src/main/res/values-night/colors_autotask.xml"],
+      "acceptance": [
+        "14 路由亮/暗各 1 张截图，无不可读文本",
+        "正文对比 ≥4.5:1，大标题 ≥3:1",
+        "无硬编码 hex；主题切换不闪白、不重启",
+        "状态栏/导航栏图标正确"
+      ],
+      "verify": ["截图 28 张", "对比度工具抽查 10 组", "grep 硬编码颜色"]
+    },
+    {
+      "id": "AT-UI-019",
+      "phase": "P2",
+      "priority": "P1",
+      "title": "动效系统与 reduced motion",
+      "owner": "android",
+      "depends_on": ["AT-UI-003", "AT-UI-004", "AT-UI-005", "AT-UI-006", "AT-UI-007", "AT-UI-008", "AT-UI-009", "AT-UI-010", "AT-UI-011", "AT-UI-012", "AT-UI-013", "AT-UI-014", "AT-UI-015", "AT-UI-016", "AT-UI-017"],
+      "parallel_group": "motion",
+      "estimate": "2d",
+      "status": "todo",
+      "files": ["app/src/main/java/top/xjunz/tasker/ui/motion/", "design/final/android/res/values/motion_autotask.xml"],
+      "acceptance": [
+        "页面 300ms / sheet 340ms / press 120ms / pulse 1.8s",
+        "任务行→详情用 Container Transform；一级页 Shared Axis X",
+        "列表 stagger 最多 8 项，滚动不重播",
+        "系统 animator_duration_scale=0 时全部关闭"
+      ],
+      "verify": ["开发者选项动画 0.0x", "低端机 60fps 抽查", "列表快速滚动"]
+    },
+    {
+      "id": "AT-UI-020",
+      "phase": "P2",
+      "priority": "P1",
+      "title": "大数据与长列表性能",
+      "owner": "android",
+      "depends_on": ["AT-UI-005", "AT-UI-011"],
+      "parallel_group": "performance",
+      "estimate": "2d",
+      "status": "todo",
+      "files": ["app/src/main/java/top/xjunz/tasker/ui/tasks/", "app/src/main/java/top/xjunz/tasker/ui/logs/", "app/build.gradle"],
+      "acceptance": [
+        "48 任务首屏 ≤16 行；>200 任务启用 Paging3",
+        "2,000 日志滚动不卡；加载更多稳定",
+        "搜索/筛选 200ms 防抖，不重建整表",
+        "开关变更 payload 更新；无整表闪烁"
+      ],
+      "verify": ["Macrobenchmark/手工 30s 滚动", "内存峰值对比", "搜索 20 次"]
+    },
+    {
+      "id": "AT-UI-021",
+      "phase": "P2",
+      "priority": "P1",
+      "title": "长期运行、通知与崩溃恢复",
+      "owner": "android",
+      "depends_on": ["AT-UI-003", "AT-UI-009", "AT-UI-011", "AT-UI-014"],
+      "parallel_group": "reliability",
+      "estimate": "2d",
+      "status": "todo",
+      "files": ["app/src/main/java/top/xjunz/tasker/service/", "app/src/main/java/top/xjunz/tasker/ui/home/", "app/src/main/res/layout/fragment_workbench.xml"],
+      "acceptance": [
+        "前台服务通知显示运行中/常驻数/队列；点击进工作台",
+        "服务卡 UPTIME/QUEUE/TODAY 正确；异常有重启",
+        "崩溃后未完成运行有“继续/标记失败”，不静默",
+        "通知权限缺失只提示一次 + 设置入口"
+      ],
+      "verify": ["杀进程后恢复", "断无障碍服务", "通知权限关闭/开启"]
+    },
+    {
+      "id": "AT-UI-022",
+      "phase": "P2",
+      "priority": "P1",
+      "title": "可访问性与文案",
+      "owner": "qa+a11y",
+      "depends_on": ["AT-UI-004", "AT-UI-005", "AT-UI-006", "AT-UI-007", "AT-UI-008", "AT-UI-009", "AT-UI-010", "AT-UI-011", "AT-UI-012", "AT-UI-013", "AT-UI-014", "AT-UI-015", "AT-UI-016", "AT-UI-017"],
+      "parallel_group": "qa",
+      "estimate": "1.5d",
+      "status": "todo",
+      "files": ["design/final/UI_SPEC.md", "app/src/main/res/values/strings_autotask.xml", "app/src/main/java/top/xjunz/tasker/ui/"],
+      "acceptance": [
+        "正文 ≥12sp；装饰性 mono ≥10sp；触控 ≥48dp",
+        "TalkBack 能读标题/状态/开关/主操作；焦点顺序正确",
+        "高风险不只靠红色；金额/范围/TTL 文案完整",
+        "失败/空/权限文案按模板：发生了什么+影响+下一步"
+      ],
+      "verify": ["TalkBack 全流程", "字体放大 1.3×", "文案走查 14 页"]
+    },
+    {
+      "id": "AT-UI-023",
+      "phase": "P3",
+      "priority": "P0",
+      "title": "Android 组件与资源落地",
+      "owner": "android",
+      "depends_on": ["AT-UI-002", "AT-UI-003"],
+      "parallel_group": "android",
+      "estimate": "2d",
+      "status": "todo",
+      "files": ["design/final/android/res/", "app/src/main/res/values/themes.xml", "app/src/main/res/values-night/themes.xml", "app/src/main/res/layout/item_task_row.xml"],
+      "acceptance": [
+        "colors/dimens/styles/strings/motion/布局/菜单资源可复制编译",
+        "Material3 组件：MaterialCardView、MaterialButton、MaterialSwitch、BottomSheetDialogFragment",
+        "不覆盖现有 app 源码；独立 starter 目录",
+        "4 个 nav icon 与 icon-map 一致"
+      ],
+      "verify": [".\\gradlew.bat :app:assembleDebug", "复制 starter 到测试 module 编译", "资源名冲突检查"]
+    },
+    {
+      "id": "AT-UI-024",
+      "phase": "P3",
+      "priority": "P0",
+      "title": "回归、验收与发布",
+      "owner": "qa+release",
+      "depends_on": ["AT-UI-018", "AT-UI-019", "AT-UI-020", "AT-UI-021", "AT-UI-022", "AT-UI-023"],
+      "parallel_group": "release",
+      "estimate": "1.5d",
+      "status": "todo",
+      "files": ["docs/", "app/src/androidTest/", "scripts/"],
+      "acceptance": [
+        "42 个 JVM 用例 0 失败；check_presets.js / check_repo.js 全过",
+        "androidTest 至少新增 4 tab/任务开关/收件箱 3 个用例",
+        "ui_platform_v2 开关可回滚旧 5 tab",
+        "发布说明含 IA 变更、风险与回滚步骤"
+      ],
+      "verify": [".\\gradlew.bat :app:testDebugUnitTest", "node .\\scripts\\check_presets.js", "node .\\scripts\\check_repo.js", "灰度 1 天崩溃率"]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Live status bar: 4 items only at 390dp. Copy to app/src/main/res/layout/. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/autotask_live_bar"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingStart="@dimen/autotask_page_gutter"
+    android:paddingEnd="@dimen/autotask_page_gutter"
+    android:background="@color/autotask_surface"
+    android:baselineAligned="false">
+
+    <TextView
+        android:id="@+id/live_a11y"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:drawableStart="@drawable/bg_autotask_dot"
+        android:drawablePadding="4dp"
+        android:fontFamily="monospace"
+        android:text="@string/autotask_status_a11y_ok"
+        android:textColor="@color/autotask_text_3"
+        android:textSize="@dimen/autotask_text_micro" />
+
+    <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+
+    <TextView
+        android:id="@+id/live_engine"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:drawableStart="@drawable/bg_autotask_dot"
+        android:drawablePadding="4dp"
+        android:fontFamily="monospace"
+        android:text="@string/autotask_status_engine_running"
+        android:textColor="@color/autotask_text_3"
+        android:textSize="@dimen/autotask_text_micro" />
+
+    <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+
+    <TextView
+        android:id="@+id/live_signal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:drawableStart="@drawable/bg_autotask_dot"
+        android:drawablePadding="4dp"
+        android:fontFamily="monospace"
+        android:text="@string/autotask_status_signal"
+        android:textColor="@color/autotask_text_3"
+        android:textSize="@dimen/autotask_text_micro" />
+
+    <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+
+    <TextView
+        android:id="@+id/live_queue"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:drawableStart="@drawable/bg_autotask_dot"
+        android:drawablePadding="4dp"
+        android:fontFamily="monospace"
+        android:text="QUEUE 2"
+        android:textColor="@color/autotask_text_3"
+        android:textSize="@dimen/autotask_text_micro" />
+</LinearLayout>

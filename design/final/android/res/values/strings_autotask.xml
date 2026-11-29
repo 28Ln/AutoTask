@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AutoTask sample strings. Copy to app/src/main/res/values/ and merge, do not overwrite existing app_name. -->
+<resources>
+    <string name="autotask_home">工作台</string>
+    <string name="autotask_tasks">任务</string>
+    <string name="autotask_templates">模板</string>
+    <string name="autotask_tools">工具</string>
+
+    <string name="autotask_status_a11y_ok">A11Y 已连接</string>
+    <string name="autotask_status_a11y_off">A11Y 未开启</string>
+    <string name="autotask_status_engine_running">ENGINE 运行中</string>
+    <string name="autotask_status_engine_stopped">ENGINE 已停止</string>
+    <string name="autotask_status_signal">SIGNAL 8765</string>
+    <string name="autotask_status_queue">QUEUE %1$d</string>
+
+    <string name="autotask_action_run">立即运行</string>
+    <string name="autotask_action_edit_flow">编辑流程</string>
+    <string name="autotask_action_share">分享</string>
+    <string name="autotask_action_import">导入任务</string>
+    <string name="autotask_action_new_task">新建任务</string>
+    <string name="autotask_action_load_more">加载更多</string>
+    <string name="autotask_action_confirm">确认</string>
+    <string name="autotask_action_cancel">取消</string>
+    <string name="autotask_action_retry">重试</string>
+    <string name="autotask_action_undo">撤销</string>
+
+    <string name="autotask_empty_tasks">这里还没有任务。从一个模板开始，或手动创建一个。</string>
+    <string name="autotask_empty_search">没有匹配的任务。换个关键词，或清除筛选。任务不会因为搜索而消失。</string>
+    <string name="autotask_empty_logs">还没有运行记录。任务第一次运行后会出现在这里。</string>
+    <string name="autotask_empty_inbox">队列是空的。需要确认的高风险或敏感动作会出现在这里，并保留 5 分钟。</string>
+
+    <string name="autotask_notice_notification_off">通知权限未开启。后台任务完成、失败或等待确认时，系统不会提醒你。</string>
+    <string name="autotask_high_risk_amount">1,200 USDT（不是模拟金额）</string>
+    <string name="autotask_confirm_scope">确认后只执行勾选项；其余保留在队列，%1$s 后失效。</string>
+    <string name="autotask_permission_a11y">执行点击、读取控件树、监听界面事件。关闭后所有 UI 任务停止。</string>
+    <string name="autotask_permission_notify">任务完成/失败、待确认、服务恢复的通知。不会读取你的通知内容。</string>
+    <string name="autotask_permission_battery">避免长任务被系统冻结。已加入忽略名单，重启后仍建议复查。</string>
+    <string name="autotask_permission_shizuku">需要 shell 级动作时使用；普通点击任务不需要。</string>
+    <string name="autotask_long_run_hint">离开页面会继续运行；结果写入运行日志。</string>
+    <string name="autotask_service_restart_hint">重启服务会把正在运行的任务排队，不会丢失。</string>
+</resources>
