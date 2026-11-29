@@ -1,19 +1,41 @@
+# ---- Android / Gradle ----
 *.iml
-.gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
-/build
+.gradle/
+/build/
+/**/build/
+.kotlin/
 /captures
 .externalNativeBuild
 .cxx
+local.properties
+
+# ---- IDE ----
+.idea/
+.idea/caches/
+.idea/libraries/
+.idea/modules.xml
+.idea/workspace.xml
+.idea/navEditor.xml
+.idea/assetWizardSettings.xml
+.vscode/
+
+# ---- 签名与凭据 ----
+*.jks
+*.keystore
 sign.properties
+
+# ---- 构建产物与日志 ----
 build_*.log
 screen*.png
-.kotlin/
+*.hprof
+
+# ---- OS ----
+.DS_Store
+Thumbs.db
+
+# ---- AI 助手（本地工具配置，不进仓库） ----
 agents/
+.agents/
+.claude/
+skills-lock.json
+.idea/androidTestResultsUserPreferences.xml

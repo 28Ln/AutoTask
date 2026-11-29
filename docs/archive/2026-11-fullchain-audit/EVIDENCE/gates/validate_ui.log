@@ -1,0 +1,11 @@
+﻿TASKS: 30
+DUPLICATES: 0
+MISSING_DEPENDENCIES: 0
+CYCLES: False
+READY:
+  AT-UI-018  亮/暗主题 QA  [P2]
+  AT-UI-019  动效系统与 reduced motion  [P2]
+  AT-UI-020  大数据与长列表性能  [P2]
+  AT-UI-021  长期运行、通知与崩溃恢复  [P2]
+  AT-UI-022  可访问性与文案  [P2]
+  AT-UI-023  Android 组件与资源落地  [P3]

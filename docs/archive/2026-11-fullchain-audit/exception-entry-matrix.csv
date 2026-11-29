@@ -1,0 +1,10 @@
+入口/进程,是否安装全局 handler,崩溃文件路径,是否可导出,重启恢复,证据
+EntryRouterActivity,否,无,无,否,ui/EntryRouterActivity.kt 无 GlobalCrashHandler
+PlatformMainActivity（新壳默认）,否,cacheDir/crash（若被旧壳装过则不适用）,否,否,ui/platform/PlatformMainActivity.kt 无 init
+PlatformSubpageActivity（10 子页）,否,同上,否,否,PlatformSubpageActivity.kt 无 init
+MainActivity（旧壳）,是,cacheDir/crash/<date>.txt,否（CrashReportActivity 仅展示）,否,ui/main/MainActivity.kt:144
+A11yAutomatorService,否,无,无,否,service/A11yAutomatorService.kt 无 install
+StandbyForegroundService,否,无,无,START_STICKY 可被系统重启,"StandbyForegroundService.kt:67,119-120"
+SignalHub HTTP accept/worker 线程,否,线程内异常被 runCatching 吞成 logcat,无,否,task/signal/SignalHub.kt:198-213
+业务协程（lifecycleScope/Dispatchers）,否（随进程）,无,无,否,无 CoroutineExceptionHandler
+DebugStateOverride fixture,不适用,不适用,不适用,不适用,src/debug 仅 debug 包，release 解析 null（已核）

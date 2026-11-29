@@ -1,0 +1,16 @@
+页面ID,路由,入口,出口,主行动,数据源,已实现状态,未实现/未验证状态,主要文件,判决
+HOME,HOME,4tab/任务详情→,FAB/指标卡/快速开始,启动服务,PlatformUiState+tasks+runs,4指标/正在执行/快速开始/收件箱/最近运行/平台检查,真实running未验(E2仅有STOPPED),ui/home/PlatformWorkbenchSection.kt,可用
+TASKS,TASKS,4tab/工作台卡,整卡→DETAIL/行内3钮,进详情,PlatformUiState.tasks+Paging3,13任务2分组/搜索/筛选/分页/批量,分组折叠跨重建保留未验,ui/platform/tasks/PlatformTaskListSection.kt,可用
+TEMPLATES,TEMPLATES,4tab/工作台空态,包详情/IMPORT,导入模板,TemplateRepository,3包9任务/PK-03第3红色P0,PK-02 0 tasks（无内置包）,ui/platform/pages/TemplatesPage.kt,有条件可用
+TOOLS,TOOLS,4tab,子页/导入导出/回滚,启停服务,PlatformUiState.service+权限,服务卡/平台服务/设计/数据,6工具中4个是壳;恢复横幅为假,ui/platform/pages/ToolsPage.kt,有条件可用
+DETAIL,DETAIL,任务卡/最近运行,EDITOR/RUN/返回,运行/编辑,PlatformUiState+TaskStorage,状态/元数据/步骤/底部操作,截图只E2曾取过（本轮未复验）,PlatformSubpageActivity.renderDetail,静态可用
+EDITOR,EDITOR,DETAIL/工具,保存回DETAIL,保存,FlowEditorDialog+TaskStorage,183 applet弹窗;失败有save_failed分支,保存往返本身未本轮复验,PlatformSubpageActivity+FlowEditorDialog,静态有条件
+INBOX,INBOX,LiveBar QB/通知/设置,确认/撤销,逐条确认,InboxRepository(risk.pendingConfirmations),分组/TTL/逐条/5s撤销UI,确认不执行不记账（假执行）,ui/platform/pages/InboxPage.kt,不可用（语义）
+LOGS,LOGS,工具/设置,行→RUN,加载更多,PlatformUiState.runs,首屏14/筛选计数/空态,保留说明与清理行为不符;显示RunItem非日志,ui/platform/pages/LogsPage.kt,有条件
+RUN,RUN,LOGS行/工具快照,复制trace/重试,重试,PlatformUiState.runs,结果卡/时间线/trace复制,失败步重试为假,ui/platform/pages/RunPage.kt,不可用（语义）
+SETTINGS,SETTINGS,工具/子页,子页,改主题,Preferences+PlatformUiState,主题三态/密度/动效即时;导入导出,日志/快照保留与前台开关写了不读,ui/platform/pages/SettingsPage.kt,有条件
+PERMISSIONS,PERMISSIONS,LiveBar A11Y/工具,系统设置,去设置,A11y/Notify/Battery/Shizuku,4项真实检测/横幅/重检,逐项深链行为未验,ui/platform/pages/PermissionsPage.kt,可用
+SIGNAL,SIGNAL,LiveBar/工具/设置,复制/开关,启停,Preferences.signalToken+SignalState,掩码+二次确认复制/测试信号只入队,endpoint文案与0.0.0.0冲突,ui/platform/pages/SignalPage.kt,有条件
+LLM,LLM,工具/设置/编辑器,测试/保存,保存配置,LlmConfigStore+Preferences,Provider/Model/Key掩码/测试连接,Key明文存储,ui/platform/pages/LlmPage.kt,可用
+SYSTEM,SYSTEM,工具/设置,返回SETTINGS,浏览token,资源@color/@dimen/@integer,六块齐全,与tokens.json逐值未复验,PlatformSubpageActivity.renderSystem,可用
+OLDSHELL,5tab,EntryRouter(flag=false),子页,FAB,旧数据,getItemCount=5+menu5项,未实机smoke,ui/main/MainActivity.kt,E0

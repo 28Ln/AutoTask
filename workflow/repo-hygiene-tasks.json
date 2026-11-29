@@ -1,0 +1,178 @@
+{
+  "meta": {
+    "name": "repo-hygiene",
+    "version": "1.0.0",
+    "objective": "Clean repository structure, unify the four canonical docs, remove generated/agent/IDE clutter, establish config/logging/error foundations, and unlock UI work only after H4.",
+    "baseRef": "d7e5211",
+    "branch": "feature/repo-hygiene",
+    "policy": "AI-native; no effort estimates; gate + evidence only."
+  },
+  "tasks": [
+    {
+      "id": "RH-000",
+      "phase": "H0",
+      "title": "建立唯一事实源四件套与 AGENTS.md",
+      "owner": "docs",
+      "depends_on": [],
+      "status": "done",
+      "files": ["docs/00-canon/INDEX.md", "docs/00-canon/BLUEPRINT.md", "docs/00-canon/TRUTH.md", "docs/00-canon/LEDGER.md", "docs/00-canon/PROGRESS.md", "AGENTS.md"],
+      "acceptance": ["四份 canon 文档存在且职责不重叠", "AGENTS.md 是仓库根唯一 AI 规则", "INDEX.md 定义权威顺序与非权威材料"],
+      "verify": ["four files exist", "no duplicate canonical names outside docs/00-canon"]
+    },
+    {
+      "id": "RH-001",
+      "phase": "H0",
+      "title": "仓库清单、模块映射与目录收敛规则",
+      "owner": "docs",
+      "depends_on": ["RH-000"],
+      "status": "done",
+      "files": ["docs/00-canon/BLUEPRINT.md", "docs/00-canon/TRUTH.md"],
+      "acceptance": ["列出 10 个 Gradle 模块与职责", "给出目标目录与物理迁移规则", "明确 UI 在设计包、工作流在 workflow/"],
+      "verify": ["README tree vs BLUEPRINT", "settings.gradle modules"]
+    },
+    {
+      "id": "RH-002",
+      "phase": "H0",
+      "title": ".gitignore 与跟踪清理",
+      "owner": "foundation",
+      "depends_on": ["RH-000"],
+      "status": "done",
+      "files": [".gitignore"],
+      "acceptance": [".idea/ 整目录忽略", "build/.gradle/.kotlin/local.properties/keystore 忽略", ".agents/.claude/skills-lock 忽略", "现有 .idea 索引已移除且本地文件保留"],
+      "verify": ["git check-ignore", "git ls-files | grep .idea"]
+    },
+    {
+      "id": "RH-003",
+      "phase": "H0",
+      "title": "仓库卫生门禁 check_repo_hygiene.js",
+      "owner": "qa",
+      "depends_on": ["RH-000", "RH-001"],
+      "status": "done",
+      "files": ["tools/check_repo_hygiene.js"],
+      "acceptance": ["检测被跟踪生成物/IDE/代理配置", "检测 canon 缺失与重复", "检测硬编码端点并给 warning", "失败退出码非 0"],
+      "verify": ["node tools/check_repo_hygiene.js"]
+    },
+    {
+      "id": "RH-004",
+      "phase": "H0",
+      "title": "归档历史审计与导出迁移",
+      "owner": "docs",
+      "depends_on": ["RH-000"],
+      "status": "done",
+      "files": ["docs/archive/2026-11-audit/", "docs/exports/"],
+      "acceptance": ["AUDIT_REPORT/AUDIT_PROMPT 移入 archive", "债务 xlsx 移入 exports", "根目录不再保留旧审计/台账文件"],
+      "verify": ["Get-ChildItem docs"]
+    },
+    {
+      "id": "RH-005",
+      "phase": "H1",
+      "title": "AI 规则收敛：单一 AGENTS.md",
+      "owner": "docs",
+      "depends_on": ["RH-000"],
+      "status": "done",
+      "files": ["AGENTS.md", ".gitignore"],
+      "acceptance": ["根目录只有 AGENTS.md 一个 AI 规则入口", ".claude/.agents/skills-lock 不进入版本库", "规则引用 canon 而非复制结论"],
+      "verify": ["git ls-files | grep -E 'AGENTS|CLAUDE|agent.md'", "git check-ignore .claude"]
+    },
+    {
+      "id": "RH-006",
+      "phase": "H2",
+      "title": "配置基础：AppConfig 与默认值收敛",
+      "owner": "platform",
+      "depends_on": ["RH-001", "RH-004"],
+      "status": "done",
+      "files": ["app/src/main/java/top/xjunz/tasker/core/AppConfig.kt", "Preferences.kt", "task/llm/LlmClient.kt", "task/signal/SignalHub.kt", "ui/panels/LlmPanelFragment.kt", "ui/main/AboutFragment.kt"],
+      "acceptance": ["LLM baseUrl/model/temperature/maxTokens 默认值来自 AppConfig", "Signal 端口/限流/队列/TTL 默认值来自 AppConfig", "UI hint 不再写死 127.0.0.1", "构建通过"],
+      "verify": [".\\gradlew.bat :app:assembleDebug"]
+    },
+    {
+      "id": "RH-007",
+      "phase": "H2",
+      "title": "日志基础：AppLogger 与 trace id",
+      "owner": "platform",
+      "depends_on": ["RH-006"],
+      "status": "done",
+      "files": ["app/src/main/java/top/xjunz/tasker/core/logging/AppLogger.kt"],
+      "acceptance": ["统一 d/i/w/e 与 scoped logger", "保留 shared-library logcat 兼容", "不引入第二套日志后端"],
+      "verify": ["build", "manual import check"]
+    },
+    {
+      "id": "RH-008",
+      "phase": "H2",
+      "title": "异常基础：AppError 与 ErrorReporter",
+      "owner": "platform",
+      "depends_on": ["RH-007"],
+      "status": "done",
+      "files": ["app/src/main/java/top/xjunz/tasker/core/error/AppError.kt"],
+      "acceptance": ["domain/code/userMessage/recoverable/cause 统一", "runAppCatching 记录并归类", "不空吞 Throwable"],
+      "verify": ["build", "unit test if added"]
+    },
+    {
+      "id": "RH-009",
+      "phase": "H3",
+      "title": "模块边界审计：依赖方向与 Android 泄漏",
+      "owner": "architect",
+      "depends_on": ["RH-001", "RH-005"],
+      "status": "done",
+      "files": ["docs/00-canon/BLUEPRINT.md", "docs/00-canon/LEDGER.md", "tools/check_repo.js"],
+      "acceptance": ["记录 tasker-engine 当前是 Android library，允许 Android framework", "确认 engine 无 app Activity/Service/UI import", "记录 appcompat + :ui-automator 为待收敛依赖", "偏差写入 LEDGER/BLUEPRINT"],
+      "verify": ["node tools/check_repo.js", "grep '^import top.xjunz.tasker.(app|service|ui)' tasker-engine/src"]
+    },
+    {
+      "id": "RH-010",
+      "phase": "H3",
+      "title": "目录收敛：设计资产归档与 workflow 唯一入口",
+      "owner": "architect",
+      "depends_on": ["RH-009"],
+      "status": "done",
+      "files": ["docs/", "workflow/", "tools/", "design/README.md"],
+      "acceptance": ["活跃 workflow 只在 workflow/", "design 包不再复制任务图", "旧设计变体归档或明确只读；被浏览器占用的目录保留原位并标记只读", "Gradle 模块目录不整体搬家"],
+      "verify": ["git status", "check_repo_hygiene"]
+    },
+    {
+      "id": "RH-011",
+      "phase": "H3",
+      "title": "生成物与本地配置清理",
+      "owner": "foundation",
+      "depends_on": ["RH-002", "RH-004"],
+      "status": "done",
+      "files": ["build/", ".gradle/", ".kotlin/", "app/debug.keystore", "debug.keystore"],
+      "acceptance": ["工作区 build 目录可清理且可重建", "本地 keystore 不进入版本库", "清理后 assembleDebug 通过", "不删除 source/design/docs"],
+      "verify": [".\\gradlew.bat clean", ".\\gradlew.bat :app:assembleDebug"]
+    },
+    {
+      "id": "RH-012",
+      "phase": "H4",
+      "title": "基线构建、测试与门禁回填",
+      "owner": "qa",
+      "depends_on": ["RH-000"],
+      "status": "done",
+      "files": ["docs/00-canon/TRUTH.md"],
+      "acceptance": ["assembleDebug 通过", "app+engine JVM 测试通过", "check_presets/check_repo 通过", "结果写回 TRUTH.md"],
+      "verify": [".\\gradlew.bat :app:assembleDebug :app:testDebugUnitTest :tasker-engine:test", "node tools/check_presets.js app/src/main/assets/presets.xtsks", "node tools/check_repo.js"]
+    },
+    {
+      "id": "RH-013",
+      "phase": "H4",
+      "title": "仓库卫生总门禁",
+      "owner": "qa",
+      "depends_on": ["RH-003", "RH-006", "RH-007", "RH-008", "RH-010", "RH-011", "RH-012"],
+      "status": "done",
+      "files": ["tools/check_repo_hygiene.js", "docs/00-canon/PROGRESS.md"],
+      "acceptance": ["check_repo_hygiene 0 fail", "无重复 canon", "无跟踪生成物/IDE/代理配置", "构建/测试仍通过"],
+      "verify": ["node tools/check_repo_hygiene.js", ".\\gradlew.bat :app:assembleDebug"]
+    },
+    {
+      "id": "RH-014",
+      "phase": "H4",
+      "title": "UI 解锁 Gate",
+      "owner": "orchestrator",
+      "depends_on": ["RH-013"],
+      "status": "done",
+      "reason": "2026-11-28 用户确认开始 UI 全量重构；G0 壳与 feature flag 已落地，旧 5 tab 回滚路径保留",
+      "files": ["docs/00-canon/PROGRESS.md", "docs/00-canon/TRUTH.md"],
+      "acceptance": ["PROGRESS 将 UI 标记为 READY", "UI workflow 指向 workflow/ui-platform-v2.yaml", "旧 5 tab 回滚路径仍在", "无 H0-H3 阻塞"],
+      "verify": ["manifest/flag check", "PROGRESS review"]
+    }
+  ]
+}

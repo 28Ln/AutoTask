@@ -1,0 +1,17 @@
+ID,描述,判定,证据,严重度,建议
+HYG-01,docs/00-canon、AGENTS、design、workflow 全部未跟踪仍然 PASS,FAIL,E1 P1,"git ls-files docs=2；status ?? 40；hygiene 用 existsSync",入库；门禁改 tracked 断言
+HYG-02,TRUTH 引用的截图只在 build/（gitignored）,FAIL,E1 P2,无 ui-evidence 入库,证据入 docs/archive
+HYG-03,任务图 30/30 含 estimate,FAIL,E1 P1,node 计数,删+validator
+HYG-04,G4 Gate 引用不存在的脚本,FAIL,E1 P1,ls 不存在,改 workflow/ui/
+HYG-05,任务 files 路径过期（AT-UI-008 4/4）,FAIL,E1 P2,ls 不存在,更新
+HYG-06,设备 13 个 .xtsk 含 4 个新文件,PARTIAL,E2 P2,adb ls,记录设备状态
+HYG-07,check_repo_hygiene 以 fs.existsSync 判 canon,PARTIAL,E1 P1,源码 29-35,改 tracked
+HYG-08,tracked 产物：app/screenshots/*.png、assets/*.xtsks,注意,E1 P3,git ls-files,png 可视情况保留；xtsks 是生成物（TRUTH §3 已声明 presets 生成）
+HYG-09,.claude/.agents/skills-lock/debug.keystore 已 staged 删除（符合规则）,PASS,E1 —,status,保持
+HYG-10,check_repo_hygiene 自报 TRACKED 792,真实,E1 —,输出,—
+HYG-11,根目录无残留日志/临时产物,PASS,E1 —,check_repo 输出,—
+HYG-12,README 引用 4 文件存在,PASS,E1 —,check_repo 输出,—
+HYG-13,AGENTS.md 未跟踪但 README 引用,PARTIAL,E1 P2,git ls-files AGENTS.md 为空,入库
+HYG-14,docs/archive/2026-11-audit 仍是 docs 内唯一被引用的“旧报告”，且被 D01/D03 当证据,PARTIAL,E0 P3,只读口径正确,保留
+HYG-15,ktor/paging 依赖：paging 3.2.1 已加；gradle deprecated 仍在,PARTIAL,E1 P2,D23,清理
+HYG-16,ABI 仅 arm64-v8a，而验证设备 x86_64（APK 侧载运行，非构建产物适配）,注意,E2 —,build.gradle:53；设备可跑,记录：设备验证不代表 arm64 行为

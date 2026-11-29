@@ -1,1 +1,0 @@
-com.ven.assists.log

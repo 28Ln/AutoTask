@@ -1,0 +1,45 @@
+# Starter CI for AutoTask UI platform v2.
+# Copy to .github/workflows/ui-platform.yml when the repository is ready.
+name: ui-platform-v2
+
+on:
+  pull_request:
+    branches: [feature/ui-platform-v2]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build debug
+        run: ./gradlew :app:assembleDebug
+      - name: JVM tests
+        run: ./gradlew :app:testDebugUnitTest
+      - name: Preset check
+        run: node tools/check_presets.js app/src/main/assets/presets.xtsks
+      - name: Repo check
+        run: node tools/check_repo.js
+      - name: Workflow graph
+        run: pwsh workflow/validate-workflow.ps1 -TasksFile workflow/ui-platform-v2-tasks.json
+
+  lint-and-spec:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate JSON
+        run: |
+          node -e "JSON.parse(require('fs').readFileSync('design/final/tokens.json','utf8')); JSON.parse(require('fs').readFileSync('workflow/ui-platform-v2-tasks.json','utf8'))"
+      - name: Validate workflow YAML
+        run: |
+          python - <<'PY'
+          import yaml
+          with open('workflow/ui-platform-v2.yaml', encoding='utf-8') as f:
+              yaml.safe_load(f)
+          print('YAML OK')
+          PY

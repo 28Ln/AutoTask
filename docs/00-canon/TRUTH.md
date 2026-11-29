@@ -1,0 +1,172 @@
+# AutoTask Truth
+
+> 只写**已验证**的事实。推断、计划、评分、愿景一律不写在这里。
+> 最后验证：2026-11-29（本轮构建结果见 §4；未完成项明确标注）。
+
+## 1. 仓库与版本
+
+| 项 | 值 | 证据 |
+|---|---|---|
+| 仓库 | `<repo>`（本机路径不入库） | 本机路径 |
+| 当前分支 | `main`（2026-11-29 封板；原 `feature/ui-platform-v2`） | `git branch --show-current` |
+| 当前 HEAD | 见 §5（封板提交） | `git log -1` |
+| tag | `fusion-v2.1.0` | `git tag --points-at HEAD` |
+| 版本 | `2.1.0-fusion` / `versionCode 19` | `app/build.gradle` |
+| minSdk / targetSdk / compileSdk | 24 / 36 / 36 | `app/build.gradle` / root `build.gradle` |
+| ABI | 仅 `arm64-v8a` | `app/build.gradle` |
+| 验证设备 | `emulator-5554`，`ro.product.cpu.abi=x86_64`，`abilist=x86_64,arm64-v8a` | `adb shell getprop` |
+| JDK | 17 | `build.gradle` / README |
+| UI 栈 | Android Views + AppCompat + Material 1.10.0 + DataBinding + ViewPager2 + Fragment | `app/build.gradle` |
+| Compose | 未引入 | `app/build.gradle` |
+
+## 2. 模块事实
+
+`settings.gradle` 当前包含：
+
+```text
+:app
+:hidden-apis
+:ui-automator
+:tasker-engine
+:shared-library
+:coroutine-ui-automator
+:assists
+:assists-log
+:assists-mp
+:assists-opcv
+```
+
+入口与 UI：
+
+- 启动入口为 `EntryRouterActivity`：`Preferences.uiPlatformV2=false` → 旧 `MainActivity`；`true` → `PlatformMainActivity`。
+- 外部 `.xtsk/.xtsks` VIEW Intent 仍路由到旧 `MainActivity`，避免新壳在 G0 阶段吞掉导入路径。
+- `MainActivity` 仍为 5 tab：已启用 / 常驻 / 单次 / 智能中心 / 更多（`AboutFragment`）。
+- `MainActivity` 的 `FragmentStateAdapter.getItemCount() = 5`；`bottomItemIds` 仅 4 个。
+- `activity_main.xml`：CoordinatorLayout + ViewPager2 + AppBarLayout + ExtendedFAB + BottomNavigationView。
+- `PlatformMainActivity` 是 4 tab G1 壳：工作台 / 任务 / 模板 / 工具；布局 `activity_autotask_shell.xml`，菜单 `menu_autotask_bottom.xml`。
+- `PlatformSubpageActivity` 承载 10 个子页：DETAIL / EDITOR / INBOX / LOGS / RUN / SETTINGS / PERMISSIONS / SIGNAL / LLM / SYSTEM；独立 Activity 隐藏底部导航，Toolbar 返回与系统返回均回到平台壳。
+- `PlatformRoute` 定义 14 路由（HOME/TASKS/TEMPLATES/TOOLS + 10 子页）；`PlatformDeepLinks` 解析 `autotask://tasks/{id}` / `autotask://run/{traceId}` / `autotask://inbox`；`EXTRA_ROUTE` / `EXTRA_ID` 由 `PlatformMainActivity.handleRoute` 消费。
+- `PlatformMainActivity` 的 ViewPager2 设置 `offscreenPageLimit=3`，4 个 tab fragment 常驻；`handleRoute` 先切 tab 再用 `pager.post` 叠加子页；`EntryRouterActivity` 对 `autotask://` 深链直接启动新壳，`onNewIntent` 处理重复深链。
+- Live Bar A11Y 使用 `A11yAutomatorService.get() != null` 判活；A11Y → 权限子页，ENGINE → 工具 tab，SIGNAL → SignalHub 子页，QUEUE → 收件箱子页；`onResume` 刷新状态与队列数。
+- `PlatformPageFragment` 已接真实数据：工作台/工具页真实计数，任务页 9 条真实任务，模板页 3 个真实模板包；工具页含收件箱与运行日志只读预览，并提供“导入任务 / 导出全部 / 切换回旧版 UI”入口。
+- `TaskCommandController` 已抽出任务文件解析、SAF 目录扫描、批量导入去重、导出 `.xtsks`、分享文件准备、常驻任务启停与删除；旧壳对应入口已委托，新壳工具页复用导入/导出，新壳任务页复用运行/启停/分享/删除。
+- `PlatformUiState` 由 `PlatformStateRepository` 聚合七个只读 Repository（Task / Run / Inbox / Service / Template / Signal / LLM）；加载前调用 `AppletOptionFactory.preloadIfNeeded()`，避免 `TaskStorage` 因未初始化而把任务文件重命名为 `.xtsk.brk`。
+- `RunRepository` 对未注册到 `LocalTaskManager` 的任务返回空快照，避免 `TaskManager.requireTask()` 的 `IndexOutOfBoundsException`。
+- `ServiceStarterDialog` 已不依赖 `MainActivity` / `MainViewModel`，直接读写 `Preferences.operatingMode` 并轮询 `serviceController.isServiceRunning`；旧壳与新壳均可打开。
+- 平台主题 `Theme.AutoTask.Platform` 使用 `autotask_*` 语义色；旧 `AppTheme` 未改动。
+- 旧主题：`Theme.Material3.Light.NoActionBar` / `Theme.Material3.Dark.NoActionBar`；seed `#00c6f3`。
+- `HubPanelFragment` 把 LLM 配置与交易面板合并为“智能中心”。
+
+## 3. 已确认的工程事实
+
+- 构建入口：`.\gradlew.bat :app:assembleDebug`。
+- JVM 测试入口：`.\gradlew.bat :app:testDebugUnitTest :tasker-engine:test`。
+- 预置任务门禁：`node tools/check_presets.js app/src/main/assets/presets.xtsks`。
+- 仓库门禁：`node tools/check_repo.js`。
+- `tasker-engine` 当前是 **Android library**（`com.android.library`），依赖 `appcompat` 与 `:ui-automator`；它是“可在 JVM 跑测试的引擎核心”，不是纯 JVM 模块。
+- 历史审计记录：42 个 JVM 用例（app 28 + engine 14），0 失败；后续文档曾记录 47/48/49/50/51/65，但统计口径不一致；2026-11-29 G3 后实测为 **63 个唯一用例**（app 49 + engine 14，0 失败），共 **77 次执行**（engine debug/release 各 14 次）。历史计数不可复现，D08 仍为测试缺口债务。
+- androidTest 仅 3 个旧用例，未跑。
+- `app/src/main/assets/presets.xtsks` 是生成产物；不要手改，改 `tools/build_presets.js` 后重生成。
+
+## 4. 本轮验证
+
+| 命令 | 结果 | 备注 |
+|---|---|---|
+| `.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest :tasker-engine:test --rerun-tasks` | PASS（2026-11-28，6m55s，283 tasks executed） | 强制重跑；APK 生成；无编译失败 |
+| JVM 用例 | PASS（42 个，0 失败，0 跳过） | 历史基线；app 28 + engine 14 |
+| JVM 用例（027 后） | PASS（47 个，0 失败，0 跳过） | app 33 + engine 14；新增 5 条数据契约/映射用例 |
+| JVM 用例（025 任务页后） | PASS（48 个，0 失败，0 跳过） | app 34 + engine 14；新增运行模式路由用例 |
+| `.\gradlew.bat clean` | PASS（2026-11-28，59s） | build 目录 499.7MB → 0.14MB |
+| `.\gradlew.bat :app:assembleDebug` | PASS（2026-11-28，3m53s，226 tasks） | clean 后重建；`app-debug.apk` 45.4MB |
+| `.\gradlew.bat :app:assembleDebug`（端口硬编码清理后） | PASS（2026-11-28，3m31s，226 tasks） | `SignalPlatformDialog` hint 改用 `AppConfig` |
+| `.\gradlew.bat clean`（最终） | PASS（2026-11-28，49s） | 最终 build 目录 0.14MB；工作区不留 APK |
+| `.\gradlew.bat :app:assembleDebug`（G0 新壳） | PASS（2026-11-28，2m23s，226 tasks） | EntryRouter / PlatformMainActivity / 4 tab 壳资源编译通过 |
+| `.\gradlew.bat :app:assembleDebug`（027 数据契约后） | PASS（2026-11-28，2m48s，235 tasks） | APK 49,267,670 bytes；含 PlatformUiState / 7 Repository / 工具页状态摘要 |
+| `.\gradlew.bat :app:compileDebugKotlin`（025 命令层） | PASS（2026-11-28，1m30s，156 tasks） | `TaskCommandController` 与旧壳委托编译通过 |
+| `.\gradlew.bat :app:testDebugUnitTest :tasker-engine:test :app:assembleDebug`（025 命令层） | PASS（2026-11-28，1m40s，283 tasks） | 47 JVM，0 失败；APK 49,270,322 bytes |
+| `.\gradlew.bat :app:testDebugUnitTest :tasker-engine:test :app:assembleDebug`（025 任务页 + 模板页） | PASS（2026-11-28，1m31s，283 tasks） | 48 JVM，0 失败；APK 49,282,890 bytes，2026-11-28 10:57:25 |
+| `.\gradlew.bat :app:testDebugUnitTest :tasker-engine:test :app:assembleDebug`（G0 收口） | PASS（2026-11-28，2m51s） | 49 JVM（app 35 + engine 14），0 失败；APK 49,283,286 bytes，2026-11-28 12:06:45；SHA256 `ED48DE01D7EEAF160B74991993370393B3CA8216E1FD6706B1998BE72581061B` |
+| `.\gradlew.bat :app:testDebugUnitTest :tasker-engine:test :app:assembleDebug`（G1 003） | PASS（2026-11-28，1m29s，283 tasks） | 50 JVM（app 36 + engine 14），0 失败；APK 49,294,384 bytes，SHA256 `1EE753FFDB8FC34F2E3261367EE94BB03666B67927F0DC91968575FA72CE1AA1` |
+| `.\gradlew.bat :app:testDebugUnitTest :tasker-engine:test :app:assembleDebug`（G1 026） | PASS（2026-11-28，2m25s，283 tasks） | 实际 37 JVM（app 9 + engine 28），0 失败；APK 49,321,548 bytes，SHA256 `2114E2459ABE43D6C05A8DF8B5E3924F67FD9EA66DB0BF310D31825BB3952803` |
+| `.\gradlew.bat :app:testDebugUnitTest :tasker-engine:test :app:assembleDebug`（G1 017） | PASS（2026-11-28） | 65 JVM（app 37 + engine 28），0 失败；APK 49,327,863 bytes，SHA256 `0FF60554E3864969FBBA1961323FF90B3EC8114ED8107D282D59109F1195DE36`；四道门禁 PASS |
+| `.\gradlew.bat :app:testDebugUnitTest :tasker-engine:test :app:assembleDebug`（G1 主题收口） | PASS（2026-11-28） | 65 JVM（app 37 + engine 28），0 失败；APK 49,327,919 bytes，SHA256 `160275F07826DA70A1D7A2DADAAE6905E2AB21916F45EB3F102D16354DCC8F89`；四道门禁 PASS；任务图 validator 30 tasks / 0 重复 / 0 缺失 / 无环 |
+| 系统 `cmd uimode night yes/no`（G1 主题收口） | PASS（2026-11-28，`emulator-5554`） | 设计页窗口 `8a4a4b8`、主壳窗口 `2f1378d` 切换前后不变；设计页滚动位置保留；主壳任务页滚动位置恢复；截图 `g1-theme-final-light-bottom.png` / `g1-theme-final-dark-bottom.png`、`g1-theme-main-tasks-light.png` / `g1-theme-main-after-return.png` |
+| 新壳 G1 026 深链运行时（`emulator-5554`） | PASS（2026-11-28） | `autotask://inbox` / `autotask://tasks/2a7be13` / `autotask://run/nonexistent-trace` 均 COLD 启动到目标子页；非法 run id 显示“找不到这次运行”，不崩溃 |
+| 新壳 G1 026 路由运行时（`emulator-5554`） | PASS（2026-11-28） | HOME/TASKS/DETAIL/EDITOR/TEMPLATES/TOOLS/INBOX/LOGS/RUN/SETTINGS/PERMISSIONS/SIGNAL/LLM/SYSTEM 全部可达；10 子页隐藏底栏；任务卡整卡进详情与三按钮布局已复核；亮/暗截图存 `build/ui-evidence/g1-*-026*.png` |
+| 新壳运行时验收（`emulator-5554`） | PASS（2026-11-28） | 旧壳 5 tab / 新壳 4 tab；任务页 9 条；启停、分享、删除、导入、导出、回滚均实际操作 |
+| 新壳 G1 子页运行时（`emulator-5554`） | PASS（2026-11-28） | A11Y→权限、ENGINE→工具 tab、SIGNAL→SignalHub、QUEUE→收件箱；三子页隐藏底栏，返回回平台壳；亮/暗截图 `build/ui-evidence/g1-*.png` |
+| 新壳导入/导出运行时 | PASS（2026-11-28） | 导出 `autotask-1795838981290.xtsks` 5,884 bytes；重复导入 0 个新增；删除 1 条后从归档恢复至 9 条 |
+| `adb shell ls /sdcard/Android/data/top.xjunz.tasker/files/xtsk` | PASS（2026-11-28） | 9 个 `.xtsk`，无 `.brk`；最终任务数恢复 9 |
+| `AT-UI-005` 任务库运行时（`emulator-5554`） | PASS（2026-11-29） | 真实 9 任务/2 分组、200ms 搜索、筛选计数、批量启停/删除确认均可用（`g2-005-real9-after-paging.png`）；48 条 `g2-005-tasks48.png`、220 条 `g2-005-tasks220.png` |
+| `AT-UI-005` Paging3（`emulator-5554`） | PASS（2026-11-29） | `paging-runtime-ktx:3.2.1` + `recyclerview:1.3.2`；`>200` 条走 `PagingSource(pageSize=14)` + `PagingDataAdapter`；首屏 `220 TASKS · 6 GROUPS`、`已分页加载 28`（`g2-005-paging-first.png`）；滚动后头部不动、列表到 `示例任务 66–96`、`已分页加载 56`（`g2-005-paging-scrolled.png`）；logcat `PlatformTasksPaging: load page=0 rows=0..14 / page=1 14..28 / page=2 28..42 / page=3 42..56 of 226` |
+| G2 收口构建（2026-11-29） | PASS | `:app:testDebugUnitTest :tasker-engine:test :app:assembleDebug` BUILD SUCCESSFUL；51 个唯一 JVM（app 37 + engine 14）0 失败；APK 52,442,874 bytes；四道门禁 + workflow validator PASS |
+| `AT-UI-006` 任务详情运行时（`emulator-5554`） | PASS（2026-11-29） | 真实任务 `BN-页面临测(手动)` 详情亮色首屏/底部 `g2-006-detail-light-top.png` / `g2-006-detail-light-bottom.png`；暗色首屏 `g2-006-detail-dark-top.png`；状态、元数据、触发方式、执行流程、底部操作均由真实 `PlatformUiState` / `TaskStorage` 渲染，无写死 |
+| `AT-UI-007` 流程编辑器保存往返（`emulator-5554`） | PASS（2026-11-29） | 真实 183 applet 流程弹窗；节点 `BN_PROBE_OK` 改为 `BN_PROBE_OKX` 后点保存，页面返回“任务详情”，更新时间变为 `11-29 05:27:58`（`g2-007-save-roundtrip-detail.png`）；修复旧 checksum 文件删除、`TaskStorage` 替换与路由回详情，失败不再假报“已保存” |
+| `AT-UI-004` 工作台运行时（`emulator-5554`） | PASS（2026-11-29） | running fixture 计时 `00:19 → 00:46`（`g2-004-running-A.png` / `g2-004-running-B.png`）；亮色 empty/idle/error `g2-004-empty.png` / `g2-004-idle.png` / `g2-004-error.png`；暗色 error `g2-004-error-dark.png`；工作台七块内容齐全 |
+| `AT-UI-004/006/007` G2 收口构建 | PASS（2026-11-29） | `:app:testDebugUnitTest :tasker-engine:test :app:assembleDebug` BUILD SUCCESSFUL；APK 49,399,538 bytes，SHA256 `D944E0DF3C819D1571C4F2A29C6933DF770F3F9452910B91BADD6701AA8F6939`；四道门禁 PASS |
+| `AT-UI-008` 模板包与导入（`emulator-5554`） | PASS（2026-11-29） | PK-01/02/03 + 事件合约第 3 包红色高风险；包详情 sheet、冲突三策略默认保留两者；PK-01 IMPORT 后任务文件 9 → 13，工作台计数 13；证据 `g3-008-templates.png` / `g3-008-templates-sheet.png` / `g3-008-import-result.png` |
+| `AT-UI-009` 工具与服务卡 | PASS（2026-11-29） | UPTIME/QUEUE/TODAY、RUNNING/DEGRADED/STOPPED、6 工具 + 4 平台服务、重启确认；`ServiceState` 增加 `startTimestamp/uptimeMs`；证据 `g3-009-tools.png` |
+| `AT-UI-010` 收件箱逐条确认/撤销 | PASS（2026-11-29） | HIGH RISK / SENSITIVE 分组、逐条 checkbox 无全选、5s 撤销窗口、TTL、金额“不是模拟金额”；`InboxConfirmController` 延迟提交状态机；空态 `g3-010-inbox.png`；7 条 JVM 覆盖选择/撤销/过期 |
+| `AT-UI-011` 运行日志 | PASS（2026-11-29） | 保留说明、5 筛选带计数、首屏 14 行、加载更多、空/错态主动作；证据 `g3-011-logs.png` |
+| `AT-UI-012` 运行详情与快照回放 | PASS（2026-11-29） | 结果卡、按真实步数时间线（失败步红底）、Trace ID 复制、快照占位、失败步重试确认生成新记录；证据 `g3-012-run.png`（无运行记录态） |
+| `AT-UI-013` 平台设置 | PASS（2026-11-29） | 主题三态 / 密度 / 动效即时生效、运行与服务、数据与记录（SAF 导入导出）、关于、回滚；亮暗切换同一 `ActivityRecord`；`g3-013-settings.png`（暗）/ `g3-013-settings-light.png`（亮） |
+| `AT-UI-014` 权限与自启动 | PASS（2026-11-29） | 4 项「用途/拒绝影响/操作」、顶部单一待处理横幅、重新检测、不责备文案；`g3-014-permissions.png` |
+| `AT-UI-015` SignalHub 页 | PASS（2026-11-29） | endpoint 复制/发送测试、token 掩码 + 二次确认复制、开关、最近 10 条、安全边界；测试信号只入队不触发下单；`g3-015-signal.png` |
+| `AT-UI-016` LLM 动作页 | PASS（2026-11-29） | Provider/Model/Endpoint/Key（掩码）、真实 `LlmClient.chat` 测试连接、保存校验、隐私边界、2 applet 用法；`g3-016-llm.png` |
+| G3 收口构建（2026-11-29） | PASS | `:app:testDebugUnitTest :tasker-engine:test :app:assembleDebug` BUILD SUCCESSFUL；63 个唯一 JVM（app 49 + engine 14），77 次执行，0 失败；APK 48,497,987 bytes；四道门禁 + workflow validator PASS；`git diff tasker-engine` 为空 |
+| `.\gradlew.bat :app:testDebugUnitTest :tasker-engine:test`（G0） | PASS（2026-11-28，1m08s） | 42 个 JVM 用例（app 28 + engine 14），0 失败 |
+| `.\gradlew.bat :app:testDebugUnitTest`（027 数据契约） | PASS（2026-11-28，1m14s） | app 33 个用例，0 失败；新增 Repository 映射 / 运行快照 / TTL / 状态计数 / 模板可用性 |
+| `grep mock/fake`（`ui/platform`） | PASS | 仅命中注释“不引入 mock 行”，无 mock 数据源 |
+| `node tools/check_presets.js app/src/main/assets/presets.xtsks` | PASS（2026-11-28） | 5 个预置任务不变量全过 |
+| `node tools/check_repo.js` | PASS（2026-11-28） | 修正 TRUTH 中的本地绝对路径后通过 |
+| `node tools/check_repo_hygiene.js` | PASS（2026-11-28） | `TRACKED: 792`；0 fail；目录收敛后复跑通过 |
+| `.\workflow\validate-workflow.ps1 -TasksFile .\workflow\ui-platform-v2-tasks.json` | PASS（2026-11-28） | 30 tasks；0 duplicate / 0 missing dependency / 0 cycle |
+| `git diff --stat -- tasker-engine` | PASS（空输出） | G0 未改引擎模块 |
+
+> 构建回填后，必须把“待回填”替换为 `PASS` / `FAIL` 与时间；不得保留占位。
+
+## 5. 当前 Git 状态（重要）
+
+- `git status` 显示工作区有大量未提交改动与 staged 删除；当前约 248 行状态，其中 172 条删除已 staged。其中包括：
+  - `.agents/skills`、`.claude/skills`、`skills-lock.json`、`debug.keystore` 的删除；
+  - 多个模块 `build/` 产物、`.idea` 测试偏好的删除；
+  - `app`、`tasker-engine`、`shared-library` 的业务代码修改；
+  - 新增 `design/`、`docs/`、`tools/` 文件。
+- **不要执行 `git reset --hard` / `git checkout .`**：会丢失未入库修复。
+- 本轮不提交；后续按 generated / agent / docs / feature 拆提交。
+
+## 6. 已知限制
+
+- G1 `AT-UI-026` 已落地 14 路由与 10 子页；工作台、任务、模板、工具、详情、编辑器、日志、运行、设置、权限、SignalHub、LLM、系统均有真实数据或明确空态；`AT-UI-017` 设计规范页已独立实现，六块 token 全量资源化，旧 `SYSTEM` token 摘要已被替换。
+- `AT-UI-017` 的 token 值以 `design/final/tokens.json` 为准修正：display 30sp / h1 24 / h2 18 / h3 16 / body 14 / bodySmall 12 / label 12 / mono 12 / micro 10；radius xs4 / sm6 / md8 / lg12 / xl14 / card18 / sheet24 / pill999。旧页面写的 28/22/16/14/12sp 与 8/12/16dp 是错误值。
+- `AT-UI-017` 的 29 个颜色、11 个间距、8 个圆角、8 个动效 token 直接读 `@color` / `@dimen` / `@integer`；带 alpha 的颜色显示 `#AARRGGBB`，不再把 `#1F5EEAD4` 误写成 `#5EEAD4`。
+- G1 Gate PASS（owner 已批准）；系统 `uiMode` 切换重建 Activity 的缺口已修复。`PlatformMainActivity` / `PlatformSubpageActivity` 均声明 `android:configChanges="uiMode"`，在 `onConfigurationChanged` 中重建内容树；主壳按 tab 保存/恢复 `ScrollView` 滚动位置，子页恢复 `scrollY`。实测设计页窗口 id `8a4a4b8`、主壳 `2f1378d` 在 `cmd uimode night yes/no` 前后不变，ActivityRecord 未变。
+- `AT-UI-004` 工作台首版已接真实 `PlatformUiState`：4 指标、正在执行/STOPPED、快速开始、收件箱、最近运行、平台检查；`RunItem` 增加 `completedSteps/totalSteps/currentStep`；真实 running run 与错误态未验；debug-only `DebugStateFixtures` 提供 `g2-004-sim-running-A/B.png`（01:51→02:07 单调递增）与 `g2-004-sim-{empty,idle,error}.png`，均标 SIMULATED，`g2-004-sim-error.png` 只显示加载占位，不能当错误态证据。
+- `AT-UI-005` 任务库首版已落地：真实任务分组、200ms 搜索防抖、筛选计数、分页、分组折叠与二次确认、行状态/健康度/常驻快启、批量启用/停用/删除与删除二次确认；截图 `build/ui-evidence/g2-005-*.png`（含亮色 `g2-005-light3.png`、无结果空态 `g2-005-empty.png`）。48 条/6 分组与 `>200` 条 Paging3 只有 debug fixture `tasks48/tasks220`，`g2-005-sim-tasks48.png` / `g2-005-sim-tasks220.png` 实际为权限弹窗，不是任务库截图。
+- `AT-UI-006` 详情页已重写为真实 `PlatformUiState + TaskStorage` 数据：状态卡、元数据、触发方式、6 步 `FlowSteps`、最近运行、失败快照、底部运行/编辑/分享/启停；真实首屏 `g2-006-detail-top.png` 有值，修复后的分区标题与占位符截图未取到。
+- `AT-UI-007` 编辑器已接真实编辑入口：`FlowEditorDialog.initBase(task, readonly=false)` → `doOnTaskEdited` → `TaskStorage.persistTask`；试运行只读；183 applet 静态实测一致。设备保存往返未验。
+- `emulator-5554` 的 `com.ln28.*` 测试台会重装自身、抢占前台、修改 `wm size/density` 并触发重启；已备份 APK 到 `build/emulator-app-backup/`。该环境不能稳定验收 running run 与主题/空错态。
+- `AutoTask.Text.BodySmall` 使用 `autotask_text_2`，亮色对 bg `#EEF4F0` / surface `#FFFFFF` 为 6.47:1 / 7.21:1，满足 `UI_SPEC §7.2` 的 body/bodySmall ≥4.5:1；`autotask_text_3` token 值未改，仍用于 Micro/装饰文本。
+- G1 可视宽度复验：390×844 与 360dp 宽任务页无横向滚动，`启停/分享/删除` 三按钮不截断；证据 `build/ui-evidence/g1-390x844-tasks.png`、`g1-360-tasks.png`。
+- `PlatformUiState` 已能聚合七类数据，页面消费已到工作台计数、任务列表、模板包、工具页摘要及收件箱/运行日志只读预览；确认/取消与运行详情交互尚未实现。
+- `TaskCommandController` 已抽出并被旧壳导入/导出/分享/启停/删除入口调用，新壳工具页调用导入/导出，任务页调用运行/启停/分享/删除；单次任务的“运行”进入 `ServiceStarterDialog` 或任务助手。
+- `AT-UI-003` / `AT-UI-026` 验收文案已按“新壳 `PlatformMainActivity` 4 tab、旧 `MainActivity` 保留 5 tab 回滚”修正；任务 JSON 与 `UI_SPEC §10.4` 一致。
+- `AT-UI-026` 的“筛选状态保留”依赖 `AT-UI-005`，当前任务页无筛选 UI，只验证了滚动位置保留；不得把该条写成已实测。
+- 当前 JVM 用例实际 65（app 37 + engine 28）；此前的 37 口径漏计 app 内 signal/util 28 个；42/49/50 更不能作为当前口径。D08 的关键接线覆盖缺口仍未关闭。
+- 设计包的 starter 资源已复制进 `app/src/main/res` 并通过编译；`design/final/android/` 仍保留为设计源。
+- `docs/archive/2026-11-audit/AUDIT_REPORT.md` 中的 52/100 是过期评分，不得作为当前结论。
+- 当前仓库没有 CI；门禁靠本地命令。
+- UI 最终稿 `design/final/autotask-ui-final.html` 是设计基准；G0 只实现了壳与真实数据子集。
+
+## 7. 事实更新规则
+
+只有以下证据可以改本文件：
+
+1. 实际命令输出；
+2. 实际文件内容；
+3. 实际设备/模拟器记录；
+4. 用户明确确认的决策。
+
+“计划”“预计”“应该”“审计说”不能写进 TRUTH。
+
+

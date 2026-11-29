@@ -1,0 +1,33 @@
+ID,文档:行,原文（截断）,类型,验证方法,判定,证据,建议修订
+DOC-02a,TRUTH.md:67,实测为 51 个唯一用例（app 37 + engine 14 0 失败）,事实,重算 XML,假,app 49 + engine 14 = 63 唯一；77 执行,改为 63/77
+DOC-02b,TRUTH.md:145,当前 JVM 用例实际 65（app 37 + engine 28）,事实,重算 XML,假+冲突,同上；与 §3 自相矛盾,删除该行
+DOC-02c,TRUTH.md:102,51 个唯一 JVM（app 37 + engine 14）0 失败,事实,重算,假,同上,改为 63
+DOC-02d,LEDGER.md:29 D08,app 测试报告 37 用例 + engine 28 用例 … 65,事实,重算,假,同上,改为 63/77
+DOC-03a,TRUTH.md:100,真实 9 任务/2 分组,事实,设备 dump,假,设备 13 TASKS · 2 GROUPS,改 13
+DOC-03b,AGENTS.md §7,005 任务库（9 任务真实页…）,事实,设备 dump,假,同上,改 13
+DOC-07a,INDEX.md:76,G3 READY（008/009/013）,规则,对照 PROGRESS,冲突,PROGRESS G3 PASS 9/9、G4 READY,改 PASS/G4
+DOC-07b,AGENTS.md §7,G3 READY（AT-UI-008/009/013）,规则,对照 PROGRESS,冲突,同上,改
+DOC-04,ui-platform-v2-tasks.json 30/30,estimate: 1.5d 等,规则,node 计数,冲突,AGENTS §4 禁工时估算；PROGRESS:130 记 0 estimate,删字段+validator
+DOC-05,ui-platform-v2.yaml G4,design/final/workflow/screenshot-regression.ps1,规则,ls,假,文件在 workflow/ui/,改路径
+DOC-06,PROGRESS.md:103,日志→运行→失败步重试… PASS,事实,读 RunPage,假,retry 只 openSubpage(DETAIL),降级/实现
+DOC-07c,AGENTS.md §7,G3 READY；G2 005（9 任务真实页 + Paging3）,规则,代码,冲突,代码 13 任务；Gate 已 PASS,更新
+DOC-08,ui-platform-v2-tasks.json AT-UI-008.files,ui/templates/、fragment_templates.xml、ui/TaskStorage.kt,规则,ls,假,4/4 不存在（真实落在 AT-UI-026/027）,更新 files
+DOC-09,TRUTH §4 全表,build/ui-evidence/*.png,事实,git,无法复验,gitignored 仓库外,证据入 archive
+DOC-10,TRUTH.md:120,约 248 行状态 172 条删除 staged,事实,git,过期,实测 255 / staged 186,回填
+DOC-11,INDEX.md:75,build 499.7MB → 0.14MB,事实,du,无法判断,当前 build 有 APK 未测体积,标注快照态
+DOC-12,PROGRESS.md:13,UI Gate 4/6 PASS,规则,workflow,真,G0–G3 PASS；G4/G5 未过,保留
+DOC-13,strings_autotask.xml:482,超出后自动清理最旧记录,规则,grep 消费者,假,无日志文件、无清理任务,删或实现
+DOC-14,ToolsPage 横幅,服务被杀后自动恢复并写入运行记录,规则,读服务,假,START_STICKY + 无记录写入,改文案
+DOC-15,SignalPage endpoint 文案,http://127.0.0.1:8765/signal,事实,读 bind,假/冲突,实际 0.0.0.0,绑本机或改文案
+DOC-16,LEDGER D06,限制 body ≤64KB,规则,grep,假,MAX_BODY_BYTES 0 消费者,追加证据
+DOC-17,AT-UI-010 acceptance,逐条确认/5s 撤销,事实,读 InboxPage,假,commitNow 不执行,降级
+DOC-18,INDEX.md 1-14,代码与命令验证 > TRUTH,规则,遵守,真,本次即按此执行,保留
+DOC-19,BLUEPRINT §7,不做全量 Compose,规则,代码,真,未引入 Compose,保留
+DOC-20,BLUEPRINT §4,事件合约不占首页/排第3,规则,截图,真,PK-03 第3、P0 红,保留
+DOC-21,ADR-004/AGENTS,UI 任务不改 tasker-engine,规则,git,真,本轮 diff 空（历史轮）,保留
+DOC-22,TRUTH.md:44,MainActivity getItemCount=5；bottomItemIds 仅 4,事实,代码,真,menu 5 项、itemCount 5,保留
+DOC-23,PROGRESS.md:11,21/30 done、9 todo,事实,json 计数,真,21 done / 9 todo,保留
+DOC-24,Docs 声称 14 路由可达,14 路由可达,规则,截图,部分,4 一级 E2；10 子页 E0 未实机,标 E0
+DOC-25,DEBUG seam,release 解析为 null,规则,代码,真,fixture 在 src/debug，Class.forName 失败→null,保留
+DOC-26,AT-UI-017 token 页,六块 token 与 tokens.json 一致,事实,未复验,无法判断,E0 未逐值核对,补核
+DOC-27,PROGRESS.md:113,恢复原始 9 个任务文件,事实,设备,过期,设备 13 个 .xtsk,回填

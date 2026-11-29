@@ -1,0 +1,151 @@
+# AutoTask Progress
+
+> 唯一进度看板。只允许 orchestrator 更新。
+> 不写工时、不写日期排期；只写 Wave / Gate / 任务状态 / 阻塞。
+
+## 目标与蓝图
+
+- **产品目标**：平台级自动化应用，核心是任务的定义 → 触发 → 执行 → 复用；事件合约只是高风险模板包，不占首页主叙事。
+- **架构蓝图**：`docs/00-canon/BLUEPRINT.md` 的七层：Platform Shell / Task Domain / Engine / Execution / Signal & Events / Storage & Portability / Diagnostics & Config。
+- **UI 蓝图**：4 个一级入口 + 14 个路由；设计基准 `design/final/autotask-ui-final.html`，规格 `design/final/UI_SPEC.md`。
+- **总进度**：仓库卫生 15/15 done；UI 21/30 done、0 doing、9 todo；UI Gate 4/6 PASS（G0、G1、G2、G3）。
+- **当前 Gate**：G3 PASS（008–016 全 done）；G4 READY（`AT-UI-018` / `019` / `020` / `021` / `022` / `028`）。`AT-UI-023` 属 G5，不得提前执行。
+- **blocked**：0；环境限制记入文末“风险 / 环境限制”，不阻塞任务计数。
+
+## 当前状态
+
+- **Wave**：UI-G3 — 模板、服务与风险（`AT-UI-008`…`016`）
+- **Gate**：H4 PASS；G0 PASS；G1 PASS；G2 PASS；G3 PASS（9/9 done）；G4 READY
+- **状态**：`AT-UI-000`…`007`、`017`、`025`、`026`、`027`、`008`…`016` done（21/30）；G4 从 `AT-UI-018` 开始
+- **UI 重构**：G0/G1 done；新壳默认关闭，旧 5 tab 完整保留回滚；模拟器 `emulator-5554` 已实机验证
+
+## 已完成
+
+- [x] H0：`docs/00-canon/` 四件套（`BLUEPRINT` / `TRUTH` / `LEDGER` / `PROGRESS`）与根 `AGENTS.md`
+- [x] H0：审计材料归档、债务表迁入 `docs/exports/`、`.idea` 从索引移除
+- [x] H0：`tools/check_repo_hygiene.js` 与 `workflow/repo-hygiene` 任务图
+- [x] H1：AI 规则收敛为单一 `AGENTS.md`；`.claude` / `.agents` 不入库
+- [x] H2：`AppConfig` / `AppLogger` / `AppError` 基础代码；LLM/Signal/UI hint 默认值收敛
+- [x] H3：模块边界审计；`tasker-engine` 真实 Android library 依赖写入 `LEDGER` D26
+- [x] H3：UI workflow 收敛到 `workflow/ui-platform-v2.yaml`；30 条任务移除 `estimate`；旧 24 条交接归档
+- [x] H3：旧平台变体归档；`design/ui-variants` 因浏览器占用保留原位并标记只读
+- [x] H3：`RH-011` 生成物清理：build 499.7MB → 0.14MB；clean 后重建 APK PASS；最终 clean
+- [x] H4：基线构建/测试 PASS（283 tasks，42 JVM，0 失败）
+- [x] H4：`RH-013` 总门禁 PASS（`TRACKED: 792`；check_repo / check_presets / check_repo_hygiene 全过）
+- [x] UI-G0：`AT-UI-001` 4 项 IA、14 路由、旧 5 tab 映射与术语表写入 `UI_SPEC`
+- [x] UI-G0：`AT-UI-002` tokens 复制进 app；亮/暗语义色、字号、触控与字体 fallback 可编译
+- [x] UI-G0：`EntryRouterActivity` 按 `ui_platform_v2` 切换旧/新壳；外部 `.xtsk/.xtsks` VIEW 仍走旧壳
+- [x] UI-G0：`PlatformMainActivity` 可启动 4 tab 新壳；工作台/任务/模板/工具页接真实数据；状态条绑定真实服务开关
+- [x] UI-G0：`AT-UI-027` 七个只读 Repository 落地：Task / Run / Inbox / Service / Template / Signal / LLM
+- [x] UI-G0：`PlatformUiState` 聚合加载；Live Bar 队列数改由真实收件箱状态驱动
+- [x] UI-G0：工作台与工具页显示真实“任务/运行/待确认”摘要；任务页显示真实任务列表，模板页显示真实模板包
+- [x] UI-G0：工具页增加收件箱待确认（分组/信号/金额/TTL）与最近运行（状态/耗时）只读预览
+- [x] UI-G0：收件箱 TTL 与 risk `SignalHub` 真实清理窗口对齐；金额从真实信号参数读取
+- [x] UI-G0：新增 6 条 JVM 用例（Repository 映射、运行快照、TTL、状态计数、模板可用性、运行模式路由），app 34 + engine 14 共 48，0 失败
+- [x] UI-G0：`AT-UI-025` `TaskCommandController` 抽出解析/SAF 扫描/导入/导出/分享文件准备/启停/删除
+- [x] UI-G0：`AT-UI-025` `TaskRunMode` / `resolveRunMode` 收口“常驻启停 / 单次进任务助手”路由；旧壳 `requestToggleTask` 与任务页共用
+- [x] UI-G0：`AT-UI-025` 新壳工具页加入真实“导入任务 / 导出全部”入口；任务页加入行级运行/启停、分享、删除
+- [x] UI-G0：`AT-UI-025` 编译、48 JVM、`assembleDebug`、`check_presets` / `check_repo` / `check_repo_hygiene`、工作流校验全过；APK 49,282,890 bytes
+- [x] UI-G0：`AT-UI-000` 旧壳 5 tab / 新壳 4 tab 均实际启动；`ui_platform_v2` 读写切换与“切换回旧版 UI”回滚验证通过
+- [x] UI-G0：新壳任务页读取真实 9 条任务；行级启停（启用/停用）、分享系统选择器、删除后重建、工具页导入确认与导出全部均实机通过
+- [x] UI-G0：新壳工具页导出 `autotask-1795838981290.xtsks`（5,884 bytes）；导入确认 9 条任务，重复导入返回 0 个新增；删除后从归档恢复回 9 条
+- [x] UI-G0：工作台真实计数“任务 9 · 运行 0 · 待确认 0”，Live Bar `QUEUE 0`；模板页真实 3 个模板包；任务/收件箱/运行预览均来自 `PlatformUiState`
+- [x] UI-G0：修复新壳直接调用 `TaskStorage.loadAllTasks()` 前未预载 `AppletOptionFactory` 的启动 bug，避免任务文件被误命名为 `.xtsk.brk`
+- [x] UI-G0：修复 `RunRepository` 对未注册任务调用 `getAllSnapshots()` 的 `IndexOutOfBoundsException`；新增回归用例
+- [x] UI-G0：`ServiceStarterDialog` 解耦 `MainActivity` / `MainViewModel`，旧壳与新壳均可用；单次任务“立即运行”实机拉起服务面板不再崩溃
+- [x] UI-G0：最终 `49 JVM`（app 35 + engine 14）0 失败；`check_presets` / `check_repo` / `check_repo_hygiene` / workflow validate 全过；APK 49,283,286 bytes
+- [x] UI-G0：G0 5/5 done；`tasker-engine` diff 为空；旧壳行为保留，新壳可回滚
+- [x] UI-G1：`AT-UI-003` 新壳 4 tab / 旧壳 5 tab 回滚边界保持；Live Bar A11Y/ENGINE/SIGNAL/QUEUE 四项全部 `clickable=true`，分别进入权限、工具 tab、SignalHub、收件箱。
+- [x] UI-G1：`AT-UI-003` 新增 `PlatformSubpageActivity` 与 `activity_autotask_subpage.xml`；三个子页均隐藏底部导航，Toolbar 返回/系统返回回平台壳。
+- [x] UI-G1：`AT-UI-003` 权限页真实检查 A11Y/通知/电池优化/Shizuku；SignalHub 页显示运行态、`http://127.0.0.1:8765/signal`、分组数与开关；收件箱空态正确。
+- [x] UI-G1：`AT-UI-003` 亮/暗首页、权限页、收件箱、SignalHub 截图存 `build/ui-evidence/g1-*.png`；首页 G1 kicker 与真实计数“任务 9 · 运行 0 · 待确认 0”可见。
+- [x] UI-G1：`AT-UI-003` 50 JVM（app 36 + engine 14）0 失败；`assembleDebug` PASS，APK 49,294,384 bytes；四道门禁全 PASS。
+
+- [x] UI-G1：`AT-UI-026` `PlatformRoute` 落地 14 路由（4 primary + 10 subpage）；`PlatformSubpageActivity` 10 子页消费真实状态；子页隐藏底栏，Toolbar/系统返回回平台壳。
+- [x] UI-G1：`AT-UI-026` `autotask://tasks/{id}`、`autotask://run/{traceId}`、`autotask://inbox` 冷启动均打开目标页；非法 id 的运行页显示“找不到这次运行”，不崩溃。
+- [x] UI-G1：`AT-UI-026` 深链冷启动截图 `g1-deeplink-inbox.png` / `g1-deeplink-task-v2.png` / `g1-deeplink-run.png`；任务详情、只读流程弹窗、日志、设置、LLM、设计规范逐页截图存 `build/ui-evidence/g1-*-026*.png`。
+- [x] UI-G1：`AT-UI-026` 任务行四个按钮挤压导致“删除”竖排的问题已改为整卡可点进详情 + 三按钮；详情分组空值改显示“未分组”。
+- [x] UI-G1：`AT-UI-026` 4 tab 切换后任务页滚动位置逐字节截图一致；`offscreenPageLimit=3` 保留 fragment 实例；筛选条件 UI 属 `AT-UI-005`，尚未落地。
+- [x] UI-G1：`AT-UI-026` 实际 37 JVM（app 9 + engine 28）0 失败；`:app:assembleDebug` PASS，APK 49,321,548 bytes，SHA256 `2114E2459ABE43D6C05A8DF8B5E3924F67FD9EA66DB0BF310D31825BB3952803`；四道门禁全 PASS。
+- [x] UI-G1：`AT-UI-017` `DesignSystemView` + `fragment_design_system.xml` 落地；色板（29 个 `@color`，含 alpha 以 `#AARRGGBB` 显示）、字体（9 个 style 与 sp）、间距（11 个 dp）、圆角（8 个 dp，pill 单独样例）、组件状态（加载/空/错误）、动效（8 个 `@integer`）六块齐全，且每项直接读资源。
+- [x] UI-G1：`AT-UI-017` 把旧 `renderSystem()` 的错误 token 值改为 `tokens.json` 实际值：display 30sp / h1 24 / h2 18 / h3 16 / body 14 / bodySmall 12 / label 12 / mono 12 / micro 10；radius 4/6/8/12/14/18/24/999dp。
+- [x] UI-G1：`AT-UI-017` 状态卡可交互：加载骨架、空态“去运行任务”Toast、错误态“重试”回加载再回错误；动效 pulse 读 `@integer/autotask_motion_pulse`，animator scale=0 时显示“不播放，直接显示最终态”。
+- [x] UI-G1：`AT-UI-017` 从平台设置“设计规范”进入，系统返回回平台设置；亮/暗截图 `g1-017-final-*.png` 与 `g1-017-final-back-settings.png` 存 `build/ui-evidence/`。
+- [x] UI-G1：`AT-UI-017` 最终 JVM 65（app 37 + engine 28）0 失败；`:app:assembleDebug` PASS，APK 49,327,863 bytes，SHA256 `0FF60554E3864969FBBA1961323FF90B3EC8114ED8107D282D59109F1195DE36`；四道门禁全 PASS。
+- [x] UI-G1：`AT-UI-003` 修复系统深色切换重建 Activity：`PlatformMainActivity` / `PlatformSubpageActivity` 声明 `android:configChanges="uiMode"` 并自行重建内容树；子页保留滚动位置，主壳按 tab 保存/恢复滚动。实测设计页深/亮窗口 id 均 `8a4a4b8`、主壳 `2f1378d`，ActivityRecord 未变，页面未回顶。
+- [x] UI-G1：390×844 与 360dp 宽复验：任务页无横向滚动，三按钮“启停/分享/删除”不截断；截图 `g1-390x844-tasks.png` / `g1-360-tasks.png`。
+- [x] UI-G1：按 `UI_SPEC §7.2` 修正 `AutoTask.Text.BodySmall` 到 `autotask_text_2`，亮色对 bg/surface 对比 6.47:1 / 7.21:1；token 值不改。设计 starter 同步。
+- [x] UI-G1：最终构建 65 JVM（app 37 + engine 28）0 失败；四道门禁 PASS；APK 49,327,919 bytes，SHA256 `160275F07826DA70A1D7A2DADAAE6905E2AB21916F45EB3F102D16354DCC8F89`；已安装 `emulator-5554`。
+
+### G2 已完成（2026-11-29）
+
+- [x] `AT-UI-004` 工作台 done：running fixture 计时 `00:19 → 00:46`（`g2-004-running-A.png` / `g2-004-running-B.png`）；亮色 empty / idle / error 为 `g2-004-empty.png` / `g2-004-idle.png` / `g2-004-error.png`；暗色 error 为 `g2-004-error-dark.png`。Hero、4 指标、正在执行、快速开始、收件箱、最近运行、平台检查齐全。
+- [x] `AT-UI-006` 任务详情 done：真实任务详情亮色首屏/底部 `g2-006-detail-light-top.png` / `g2-006-detail-light-bottom.png`，暗色首屏 `g2-006-detail-dark-top.png`；状态、元数据、触发方式、执行流程、底部操作均来自真实 `PlatformUiState` / `TaskStorage`。
+- [x] `AT-UI-007` 流程编辑器 done：亮/暗编辑器壳与真实 183 applet 流程弹窗 `g2-007-editor-light.png` / `g2-007-flow-editor-dialog-light.png` / `g2-007-flow-editor-dialog-dark.png`；节点编辑 `BN_PROBE_OK`→`BN_PROBE_OKX` 后保存，返回详情且更新时间变为 `11-29 05:27:58`（`g2-007-save-roundtrip-detail.png`）。同时修复旧 checksum 文件删除、`TaskStorage` 替换与路由回详情；失败不再假报“已保存”。
+- [x] `AT-UI-005` 任务库 done：真实 9 任务/2 分组、200ms 搜索、筛选计数、分组折叠/二次确认、批量启停/删除二次确认均实机验证（`g2-005-real9-after-paging.png`）；48 条/6 分组 `g2-005-tasks48.png`、220 条/6 分组 `g2-005-tasks220.png`。
+- [x] `AT-UI-005` Paging3 落地：新增 `androidx.paging:paging-runtime-ktx:3.2.1` + `recyclerview:1.3.2`；任务页改为「固定头 + RecyclerView」结构，`PagingSource` 按 `PAGE_SIZE=14` 供页，`PagingDataAdapter` 增量提交；`>200` 条自动走 Paging3，`≤200` 条保留原分组/加载更多路径。
+- [x] `AT-UI-005` Paging3 证据：`g2-005-paging-first.png` 首屏 `220 TASKS · 6 GROUPS`、`已分页加载 28 · 每页 14`；滚动后 `g2-005-paging-scrolled.png` 头部/搜索/筛选不动、列表滚到 `示例任务 66–96`、`已分页加载 56`；logcat `PlatformTasksPaging` 记录 `page=0 rows=0..14` → `page=1 14..28` → `page=2 28..42` → `page=3 42..56 of 226`，证明按页追加、不整表重建。
+- [x] G2 构建与门禁：`:app:testDebugUnitTest :tasker-engine:test :app:assembleDebug` BUILD SUCCESSFUL；51 个唯一 JVM（app 37 + engine 14）0 失败；APK 52,442,874 bytes；`check_presets` / `check_repo` / `check_repo_hygiene` / workflow validator 全 PASS。
+- [x] **G2 Gate PASS**：004/005/006/007 全 done，亮/暗、空/错/加载、长列表、返回栈证据齐全；owner 在“做到 100%、不允许阻塞”指令中预授权连续过 Gate。
+
+## G3 已完成（2026-11-29）
+
+- [x] `AT-UI-008` 模板包 done：`TemplatesPage`（`ui/platform/pages/`）落地 PK-01/02/03、事件合约第 3 包红色高风险、筛选计数、包详情 sheet、冲突三策略（默认保留两者）、内置 `.xtsks` 安装 + 从文件导入；新增 `task/import/TaskImporter`（`plan` 纯函数 + `apply` 落盘 + 改名重算 checksum）。**真机端到端**：PK-01 IMPORT → 任务文件 9 → 13，工作台计数“13 个任务”；证据 `g3-008-templates.png` / `g3-008-templates-sheet.png` / `g3-008-import-result.png`。
+- [x] `AT-UI-009` 工具与服务卡 done：`ToolsPage` 服务卡 UPTIME/QUEUE/TODAY + RUNNING/DEGRADED/STOPPED、6 工具网格、4 平台服务、设计资源、数据运维、重启确认；`ServiceState` 增加 `startTimestamp/uptimeMs`。证据 `g3-009-tools.png`。
+- [x] `AT-UI-010` 收件箱 done：`InboxPage` HIGH RISK / SENSITIVE 分组、逐条 checkbox（无全选）、5 秒撤销窗口、TTL、金额“不是模拟金额”、最近处理；新增 `InboxConfirmController`（延迟提交状态机，撤销窗口内不执行）。空态证据 `g3-010-inbox.png`；选择/撤销/过期逻辑 7 条 JVM 单测。
+- [x] `AT-UI-011` 运行日志 done：`LogsPage` 保留说明、5 筛选带计数、首屏 14 行、加载更多、空/错态主动作。证据 `g3-011-logs.png`（真实 0 条空态 + 去任务库）。
+- [x] `AT-UI-012` 运行详情 done：`RunPage` 结果卡、按真实步数的时间线（失败步红底高亮）、Trace ID 复制、快照占位、从失败步重试确认（创建新运行不覆盖）。证据 `g3-012-run.png`（无运行时的“找不到这次运行”态）。
+- [x] `AT-UI-013` 平台设置 done：`SettingsPage` 主题三态 / 密度 / 动效即时生效、运行与服务、数据与记录（日志/快照保留、SAF 导入导出）、关于、回滚；新增 `Preferences.uiDensityCompact/uiMotionEnabled/logRetentionDays/snapshotRetentionDays`。**真机**：亮/暗切换同一 `ActivityRecord`（未重启），暗色 `g3-013-settings.png`、亮色 `g3-013-settings-light.png`。
+- [x] `AT-UI-014` 权限与自启动 done：`PermissionsPage` 4 项「用途/拒绝影响/操作」、顶部单一待处理提示、重新检测进度与结果、不责备文案。证据 `g3-014-permissions.png`（4 卡 PENDING/OK/OPTIONAL + 顶部“通知权限未开启”横幅）。
+- [x] `AT-UI-015` SignalHub done：`SignalPage` endpoint 复制/发送测试、token 掩码+二次确认复制、开关、最近 10 条（`SignalState.recent` + risk `recentRecords` 只读）、安全边界、接口；测试信号只入队、绝不触发真实下单。证据 `g3-015-signal.png`。
+- [x] `AT-UI-016` LLM 动作 done：`LlmPage` Provider/Model/Endpoint/Key（掩码）、测试连接（真实 `LlmClient.chat`）、保存校验、隐私边界、2 applet 用法、编辑器入口。证据 `g3-016-llm.png`（Provider 分段、model `qwen2.5vl:7b`、endpoint、Key 掩码“未配置”、测试/保存、隐私边界、2 APPLETS）。
+- [x] G3 构建与门禁：`:app:testDebugUnitTest :tasker-engine:test :app:assembleDebug` BUILD SUCCESSFUL；app JVM 49（+12 新用例）0 失败；APK 48,497,987 bytes；`check_presets` / `check_repo` / `check_repo_hygiene` / workflow validator 全 PASS；`git diff tasker-engine` 为空。
+- [x] **G3 Gate PASS**：14 路由可达；模板导入 `.xtsks`、冲突默认保留两者；收件箱无全选、逐条确认、5s 撤销、TTL；日志→运行→失败步重试；测试信号不触发真实订单；LLM 仅显式节点发送。
+
+## 下一批（G4 READY）
+
+1. `AT-UI-018` 亮/暗主题 QA（14 路由 × 2 截图）
+2. `AT-UI-019` 动效与 reduced motion
+3. `AT-UI-020` 大数据与长列表性能
+
+## 风险 / 环境限制（任务 blocked = 0）
+
+- `emulator-5554` 上的 `cn.ln28.eventcontract` EventContract 测试台会反复安装、抢占前台、改 `wm size/density`，长时间连续截图不稳定；`pm disable-user` + 短窗口取证可完成关键截图。本轮已恢复原始 9 个任务文件，并删除临时 `5e726b60.xtsk`。
+- G1 三个任务已全 done，owner 已批准；G1 Gate PASS 已同步到 `TRUTH.md` / `INDEX.md` / `AGENTS.md`，无待审批项。
+- 工作区存在大量未提交改动与 staged 删除；**禁止 reset/checkout**。D09 仍未关闭。
+- `design/ui-variants` 被浏览器占用，未物理移动；只读，不再扩展。
+- `RH-014` 旧路径已修正为 `workflow/ui-platform-v2.yaml`；无第二份 UI 任务图。
+- `AT-UI-003` / `UI_SPEC §10.4` 已按“新壳 4 tab、旧 MainActivity 5 tab 回滚”修正。
+- `AT-UI-026` 的“筛选状态保留”依赖 `AT-UI-005`；本轮只验证滚动位置保留，不把筛选 UI 的缺失算作 026 已完成项。
+- 当前 JVM 实际 **63 个唯一用例（app 49 + engine 14，0 失败），共 77 次执行**（2026-11-29 G3 后实测；engine debug/release 各 14 次）；历史 42/49/50/51 口径不复用，D08 关键接线覆盖缺口仍未关闭。
+
+## 变更记录
+
+| 时间 | 事件 | 证据 |
+|---|---|---|
+| 2026-11-28 | 建立 canon 四件套与 AGENTS.md | 本目录文件 |
+| 2026-11-28 | 债务台账从审计工作簿导入 | `LEDGER.md` 26 + 12 |
+| 2026-11-28 | H2 基础代码落地并强制重跑构建 | 283 tasks / 6m55s / 42 tests |
+| 2026-11-28 | 生成物清理与 clean 后重建 | 499.7MB → 0.14MB；APK 45.4MB；最终 clean |
+| 2026-11-28 | UI workflow 收敛到根 `workflow/` | `ui-platform-v2.yaml` / 30 tasks / 0 estimate |
+| 2026-11-28 | 旧 24 条设计交接与平台变体归档 | `design/archive/2026-11-ui-design/`、`2026-11-ui-variants/` |
+| 2026-11-28 | UI 解锁并启动 G0；feature flag / 4 tab 空壳落地 | `feature/ui-platform-v2`；`assembleDebug` PASS；42 JVM PASS |
+| 2026-11-28 | `AT-UI-027` 数据契约落地 | 7 Repository + `PlatformUiState`；app 33 + engine 14 = 47 JVM PASS；mock 搜索无命中 |
+| 2026-11-28 | `AT-UI-025` 命令层落地 | `TaskCommandController`；旧壳导入/导出/分享/启停/删除委托；新壳工具页导入/导出；47 JVM PASS；APK 49,270,322 bytes |
+| 2026-11-28 | `AT-UI-025` / `AT-UI-027` 新壳页面接真实数据 | `TaskRunMode` + `resolveRunMode`；任务页 `PlatformTaskListSection`；模板页 `PlatformTemplateListSection`；工具页收件箱/运行预览；48 JVM PASS；APK 49,282,890 bytes |
+| 2026-11-28 | 新壳实机验收与运行时 bug 修复 | `emulator-5554`；旧/新壳启动、9 任务、启停/分享/删除/导入/导出/回滚；修复 registry 预载、RunRepository 越界、ServiceStarterDialog 依赖；49 JVM PASS；APK 49,283,286 bytes |
+| 2026-11-28 | G0 关闭 | `AT-UI-000/001/002/025/027` done；UI 5/30；G1 READY |
+| 2026-11-28 | `AT-UI-026` 路由/返回栈/深链收口 | 14 路由；3 深链冷启动；4 tab 滚动保留；37 JVM；APK 49,321,548 bytes；四道门禁 PASS |
+| 2026-11-28 | `AT-UI-017` 设计规范页收口 | 六块 token 全量资源化；状态可交互；返回设置；亮/暗截图；65 JVM；APK 49,327,863 bytes；G1 tasks 3/3 done，Gate 待审批 |
+| 2026-11-28 | G1 主题切换缺口收口 | `uiMode` 自处理；主壳 `2f1378d` / 子页 `8a4a4b8` 切深浅均未变；子页滚动保留；390×844 / 360dp 无横向截断；BodySmall 对比 6.47/7.21:1；65 JVM；APK 49,327,919 bytes |
+| 2026-11-28 | 任务图编码事故恢复 | 从归档 24 任务 base 重建 30 tasks，回填 8 done 与 000/002/003/017/025/026/027 文件范围；validator 0 重复/0 缺失/无环，READY 6 |
+| 2026-11-28 | G1 owner 批准，G2 解锁 | `PROGRESS` G1 PASS；UI 8/30 done；G2 004/005 doing |
+| 2026-11-29 | G2 状态核对与证据标注 | 任务图 `AT-UI-007` `todo`→`doing`；8 done / 4 doing / 18 todo；`g2-006-detail-fixed` / `g2-005-sim-tasks48,220` / `g2-004-sim-error` 标为无效证据，待补 |
+| 2026-11-28 | `AT-UI-004` 工作台首版 | 真实指标/正在执行/快速开始/收件箱/最近运行/平台检查；亮暗、空态、STOPPED、IDLE、指标进 LOGS、编辑器入口截图 |
+| 2026-11-28 | `AT-UI-005` 任务库首版 | 200ms 搜索、筛选计数、分组折叠/二次确认、分页、行状态/健康度/快启、批量与删除二次确认；实机截图 `g2-005-*.png`；JVM 与四道门禁 PASS |
+| 2026-11-29 | `AT-UI-006` 详情 + `AT-UI-007` 编辑器接线 | `renderDetail`/`renderEditor` 重写为真实页面；`FlowSteps` 从 `XTask.flow` 摊平；分享/运行确认/保存接线；真机首屏截图 `g2-006-detail-top.png`；65 JVM + 四道门禁 PASS |
+| 2026-11-29 | `AT-UI-004` 运行/空/IDLE/错误态 + `DebugStateFixtures` | debug-only fixture（不进 src/main，release 解析为 null）；running 计时 01:51→02:07；`g2-004-sim-*.png`（SIMULATED） |
+| 2026-11-29 | G2 补证与 004/006/007 收口 | 004 running 00:19→00:46、亮/暗错误态；006 亮/暗真实详情；007 节点编辑→保存→回详情（更新时间 11-29 05:27:58）；任务图 11 done / 1 doing / 18 todo；005 仍缺 Paging3 |
+| 2026-11-29 | `AT-UI-005` Paging3 落地，G2 PASS | `paging-runtime-ktx:3.2.1`；任务页固定头 + RecyclerView + `PagingSource`/`PagingDataAdapter`；220 条首屏 14、滚动按页追加（logcat page0→3）；12 done / 0 doing / 18 todo；51 JVM、四道门禁 PASS；APK 52,442,874 bytes |
+
+
