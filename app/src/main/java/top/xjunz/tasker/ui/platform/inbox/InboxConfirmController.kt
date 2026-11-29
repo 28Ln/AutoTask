@@ -121,7 +121,7 @@ class InboxConfirmController(
         }
         settled.addAll(0, created)
         created.forEach { settledUndoable.add(it.id) }
-        while (settled.size > 20) settled.removeLast()
+        while (settled.size > 20) settled.removeAt(settled.lastIndex)
         return created
     }
 

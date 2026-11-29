@@ -15,11 +15,16 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <!-- fusion 新增：targetSdk 30+ 查询所有已安装应用（应用装卸事件需要解析包名并加载应用信息） -->
-    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+    <!-- 自动化平台需按任意应用包名解析任务目标，<queries> 无法枚举动态目标，保留 QUERY_ALL_PACKAGES -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
     <!-- setTorchMode 本身不需要 CAMERA 运行时权限，但 CameraManager 的部分状态查询需要 CAMERA 权限声明 -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature
         android:name="android.hardware.camera.flash"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.camera"
         android:required="false" />
 
     <queries>

@@ -22,6 +22,5 @@
         <item name="android:statusBarColor">@color/autotask_bg</item>
         <item name="android:navigationBarColor">@color/autotask_bg</item>
         <item name="android:windowLightStatusBar">@bool/lightTheme</item>
-        <item name="android:windowLightNavigationBar">@bool/lightTheme</item>
     </style>
 </resources>

@@ -102,4 +102,14 @@ class InboxConfirmControllerTest {
         c.markSettled(listOf(item("b")), at = 1L)
         assertEquals(listOf("b", "a"), c.settledRecords.map { it.id })
     }
+
+    @Test
+    fun settleRecordsCappedAtTwentyKeepingNewest() {
+        val c = InboxConfirmController(now = { 0L })
+        // 连续处理 25 批，每批 1 条；记录上限 20，保留最新 20 条（id 25..6）。
+        for (i in 1..25) c.markSettled(listOf(item("i$i")), at = i.toLong())
+        assertEquals(20, c.settledRecords.size)
+        assertEquals("i25", c.settledRecords.first().id)
+        assertEquals("i6", c.settledRecords.last().id)
+    }
 }

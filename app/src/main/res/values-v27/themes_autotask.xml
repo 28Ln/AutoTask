@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- API 27+ 才有 windowLightNavigationBar；单独放 values-v27，避免 minSdk 24 触发 NewApi lint。 -->
+    <style name="Theme.AutoTask.Platform" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowLightNavigationBar">@bool/lightTheme</item>
+    </style>
+</resources>
