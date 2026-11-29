@@ -98,6 +98,7 @@ node tools/check_repo_hygiene.js
 - **H3 仓库卫生 / 唯一事实源**：done；`RH-010` / `RH-011` / `RH-013` 已通过。
 - **H4 基线**：PASS；构建、`check_*` 全过。JVM 实际 **63 个唯一用例（app 49 + engine 14，0 失败），共 77 次执行**（`:tasker-engine:test` 同时跑 debug/release）；历史 42/49/50/51 口径不复用，D08 仍开放。
 - **分支**：`main`（2026-11-29 封板，基线 tag `pre-seal-2026-11-29` → `d7e5211`）。每轮改动当轮提交，禁止再累积未入库修复。
+- **阶段 3（交付审计）**：执行 `workflow/AUTOTASK_DELIVERY_AUDIT_PROMPT.md`；该任务内已授权自主 commit / push / 重启设备，边界见其 §0。
 - **UI 全量重构**：STARTED；G0 / G1 / G2 / G3 均 PASS；G3 的 `AT-UI-008`…`016` 全 done；G4 READY（`AT-UI-018` / `019` / `020` / `021` / `022` / `028`）；`AT-UI-023` 属 G5 不得提前；`ui_platform_v2=false` 时旧 5 tab 完整回滚。
 - 当前 G1 状态：`AT-UI-003` / `AT-UI-017` / `AT-UI-026` done（14 路由、3 深链、返回栈、任务卡详情、设计规范六块 token、亮暗截图、`uiMode` 不重建 Activity、BodySmall ≥4.5:1、四道门禁全过）；G0 的 `000/001/002/025/027` 均 done；G1 Gate PASS。
 - G2 已 PASS：004 工作台（running `00:19→00:46`、亮/暗错误态）；005 任务库（9 任务真实页 + Paging3：220 条首屏 14、滚动按页追加，`paging-runtime-ktx:3.2.1`）；006 详情（亮/暗真实详情）；007 编辑器（节点编辑→保存→回详情，更新时间 `11-29 05:27:58`）。
