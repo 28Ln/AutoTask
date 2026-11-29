@@ -138,7 +138,14 @@ class ArgumentsEditorDialog : BaseDialogFragment<DialogArgumentsEditorBinding>()
                     updateValue(listOf(start, end))
                 }.setLimits(limits).show(fragmentManager)
             } else {
-                TODO()
+                // 标量整数（如 INT_HOUR_OF_DAY / INT_PERCENT / INT_QUANTITY）用单值编辑器：
+                // 旧实现是 TODO()，编辑这些参数即抛 NotImplementedError 崩溃（TD-P2-19）。
+                // 复用 RangeEditorDialog 的单值（unary）模式：完成时 max 自动取 min，写回单个 Int。
+                RangeEditorDialog().asUnary().setType(Applet.ARG_TYPE_INT).setTitle(title)
+                    .setRange(value as? Number, null, defStart, defStop)
+                    .setLimits(limits).doOnCompletion { start, _ ->
+                        updateValue(start?.toInt())
+                    }.show(fragmentManager)
             }
         }
 

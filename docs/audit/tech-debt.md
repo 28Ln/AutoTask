@@ -33,7 +33,7 @@
 见 `LEDGER.md` D15–D26（SignalHub 同名、LlmConfigStore 职责、checkRisk 双跑、引擎过热阈值、参数编辑器 TODO() 崩溃、Hub 底栏触顶、版本文档不一致、无 CI、Gradle 9 兼容、lastSignalByGroup 不持久、待机恢复队列缺失、engine 非纯 JVM）。
 
 高风险 P0 候选（本阶段新发现，需代码复核确认）：
-- `TD-P2-19`（= D19）参数编辑器非集合分支 `TODO()` → `NotImplementedError` 崩溃：`ui/task/selector/argument/ArgumentsEditorDialog.kt:141,223-229`。若可达则升 P1/P0。
+- `TD-P2-19`（= D19）参数编辑器非集合分支 `TODO()` → `NotImplementedError` 崩溃：`ui/task/selector/argument/ArgumentsEditorDialog.kt:141,223-229`。若可达则升 P1/P0。**已修复（2026-11-30）**：标量整数分支改用 `RangeEditorDialog().asUnary()` 单值编辑器写回单个 Int；`TODO()` 清除。验证：`:app:compileDebugKotlin` BUILD SUCCESSFUL（无 TODO 告警）、`rsi.ps1 -Round 3` build/test/lint 全 PASS。证据：`docs/audit/evidence/round-3/`。
 
 ## 状态汇总
 
