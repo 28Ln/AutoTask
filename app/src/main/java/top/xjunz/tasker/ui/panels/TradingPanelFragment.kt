@@ -16,6 +16,7 @@ import top.xjunz.tasker.ktx.str
 import top.xjunz.tasker.task.risk.SignalHub
 import top.xjunz.tasker.task.signal.SignalHub as HttpSignalHub
 import top.xjunz.tasker.ui.base.BaseFragment
+import top.xjunz.tasker.ui.common.showSignalPlatformDialog
 import top.xjunz.tasker.ui.main.MainOption
 import top.xjunz.tasker.ui.main.ScrollTarget
 import top.xjunz.tasker.ui.task.showcase.TaskCollectionSelectorDialog
@@ -89,27 +90,8 @@ class TradingPanelFragment : BaseFragment<FragmentTradingPanelBinding>(), Scroll
     }
 
     private fun showSignalPlatformDialog() {
-        // 与 About 页一致的链式配置: 端口 → 令牌 → 启停
-        top.xjunz.tasker.ui.common.TextEditorDialog().init(
-            R.string.signal_port.str, Preferences.signalPort.toString()
-        ) { input ->
-            val port = input.toIntOrNull()
-            if (port == null || port !in 1..65535) {
-                R.string.error_empty_input.str
-            } else {
-                Preferences.signalPort = port
-                top.xjunz.tasker.ui.common.TextEditorDialog().init(
-                    R.string.signal_token.str, Preferences.signalToken
-                ) { token ->
-                    Preferences.signalToken = token.trim()
-                    HttpSignalHub.restartIfEnabled(requireContext())
-                    refreshSignalStatus()
-                    null
-                }.setAllowEmptyInput()
-                    .setHint(R.string.signal_token.str)
-                    .show(childFragmentManager)
-                null
-            }
-        }.setAllowEmptyInput().setHint("8765").show(childFragmentManager)
+        // 审计 P2：原先此处有一份复制自 AboutFragment 的实现，且缺了「总开关」那一段。
+        // 统一走 ui/common/SignalPlatformDialog.kt 的唯一实现。
+        showSignalPlatformDialog { refreshSignalStatus() }
     }
 }

@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="@string/autotask_subpage_system_color"
+        android:textAppearance="@style/AutoTask.Text.H3" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="语义色随亮/暗主题切换；标注 @color 资源名与当前值。"
+        android:textAppearance="@style/AutoTask.Text.BodySmall" />
+
+    <LinearLayout
+        android:id="@+id/design_color_list"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingTop="4dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="@string/autotask_subpage_system_type"
+        android:textAppearance="@style/AutoTask.Text.H3" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="正文最小 12sp；每个字号标注 Android style 与 sp。"
+        android:textAppearance="@style/AutoTask.Text.BodySmall" />
+
+    <LinearLayout
+        android:id="@+id/design_type_list"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingTop="4dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="@string/autotask_subpage_system_space"
+        android:textAppearance="@style/AutoTask.Text.H3" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="间距统一 2/4/6/8/10/12/16/20/24/28/32dp；标注 @dimen 资源名。"
+        android:textAppearance="@style/AutoTask.Text.BodySmall" />
+
+    <LinearLayout
+        android:id="@+id/design_space_list"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingTop="4dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="@string/autotask_subpage_system_radius"
+        android:textAppearance="@style/AutoTask.Text.H3" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="圆角 token 与 Android dimen 一一对应；卡片使用 18dp。"
+        android:textAppearance="@style/AutoTask.Text.BodySmall" />
+
+    <LinearLayout
+        android:id="@+id/design_radius_list"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingTop="4dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="@string/autotask_subpage_system_state"
+        android:textAppearance="@style/AutoTask.Text.H3" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="点击“加载 / 空 / 错误”切换真实状态卡；动作按钮可再次触发。"
+        android:textAppearance="@style/AutoTask.Text.BodySmall" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/design_state_card"
+        style="@style/AutoTask.Card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/autotask_card_padding">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="STATE PREVIEW"
+                android:textAppearance="@style/AutoTask.Text.Micro" />
+
+            <TextView
+                android:id="@+id/design_state_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/autotask_design_state_loading_title"
+                android:textAppearance="@style/AutoTask.Text.H3" />
+
+            <LinearLayout
+                android:id="@+id/design_state_skeleton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="vertical">
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="10dp"
+                    android:layout_marginEnd="120dp"
+                    android:background="@color/autotask_surface_3" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="10dp"
+                    android:layout_marginTop="6dp"
+                    android:layout_marginEnd="72dp"
+                    android:background="@color/autotask_surface_3" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="10dp"
+                    android:layout_marginTop="6dp"
+                    android:layout_marginEnd="156dp"
+                    android:background="@color/autotask_surface_3" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/design_state_body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/autotask_design_state_loading_body"
+                android:textAppearance="@style/AutoTask.Text.BodySmall" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/design_state_action"
+                style="@style/AutoTask.Button.Secondary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/autotask_design_state_error_action"
+                android:visibility="gone" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <LinearLayout
+        android:id="@+id/design_state_switch"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/design_state_loading"
+            style="@style/AutoTask.Button.Secondary"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="4dp"
+            android:layout_weight="1"
+            android:text="@string/autotask_design_state_loading" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/design_state_empty"
+            style="@style/AutoTask.Button.Secondary"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:layout_weight="1"
+            android:text="@string/autotask_design_state_empty" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/design_state_error"
+            style="@style/AutoTask.Button.Secondary"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_weight="1"
+            android:text="@string/autotask_design_state_error" />
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="@string/autotask_subpage_system_motion"
+        android:textAppearance="@style/AutoTask.Text.H3" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="常用动效 token 与 @integer 资源；播放按钮验证 pulse 和 reduced motion。"
+        android:textAppearance="@style/AutoTask.Text.BodySmall" />
+
+    <LinearLayout
+        android:id="@+id/design_motion_list"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingTop="4dp" />
+
+    <TextView
+        android:id="@+id/design_motion_value"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/autotask_design_motion_ready"
+        android:textAppearance="@style/AutoTask.Text.BodySmall" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <View
+            android:id="@+id/design_motion_dot"
+            android:layout_width="12dp"
+            android:layout_height="12dp"
+            android:background="@color/autotask_accent" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/design_motion_play"
+            style="@style/AutoTask.Button.Secondary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:text="@string/autotask_design_motion_play" />
+    </LinearLayout>
+</merge>

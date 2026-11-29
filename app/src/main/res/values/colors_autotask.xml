@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AutoTask Platform UI / LIGHT semantic colors. Copy to app/src/main/res/values/. -->
+<resources>
+    <color name="autotask_bg">#EEF4F0</color>
+    <color name="autotask_surface">#FFFFFF</color>
+    <color name="autotask_surface_2">#E8F1EC</color>
+    <color name="autotask_surface_3">#DDEAE4</color>
+    <color name="autotask_line">#CBDCD3</color>
+    <color name="autotask_line_strong">#A9C6BA</color>
+    <color name="autotask_text">#0B1F1C</color>
+    <color name="autotask_text_2">#3F5D56</color>
+    <color name="autotask_text_3">#6F8D84</color>
+    <color name="autotask_accent">#0E7C72</color>
+    <color name="autotask_accent_soft">#DDF1EA</color>
+    <color name="autotask_accent_line">#9BCFC4</color>
+    <color name="autotask_accent_on">#FFFFFF</color>
+    <color name="autotask_amber">#B45309</color>
+    <color name="autotask_amber_soft">#FBEBD7</color>
+    <color name="autotask_amber_line">#E7C9A8</color>
+    <color name="autotask_amber_on">#FFFFFF</color>
+    <color name="autotask_red">#B3261E</color>
+    <color name="autotask_red_soft">#F8DFDA</color>
+    <color name="autotask_red_line">#E7BDB7</color>
+    <color name="autotask_red_on">#FFFFFF</color>
+    <color name="autotask_green">#16734A</color>
+    <color name="autotask_green_soft">#DDF0E5</color>
+    <color name="autotask_green_line">#A9D4BF</color>
+    <color name="autotask_green_on">#FFFFFF</color>
+    <color name="autotask_violet">#4956B6</color>
+    <color name="autotask_violet_soft">#E6E8FB</color>
+    <color name="autotask_scrim">#B3000000</color>
+    <color name="autotask_shadow">#1F0B1F1C</color>
+</resources>

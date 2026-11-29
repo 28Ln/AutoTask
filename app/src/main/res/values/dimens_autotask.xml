@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AutoTask spacing, radius, sizes. Copy to app/src/main/res/values/. -->
+<resources>
+    <dimen name="autotask_space_2">2dp</dimen>
+    <dimen name="autotask_space_4">4dp</dimen>
+    <dimen name="autotask_space_6">6dp</dimen>
+    <dimen name="autotask_space_8">8dp</dimen>
+    <dimen name="autotask_space_10">10dp</dimen>
+    <dimen name="autotask_space_12">12dp</dimen>
+    <dimen name="autotask_space_16">16dp</dimen>
+    <dimen name="autotask_space_20">20dp</dimen>
+    <dimen name="autotask_space_24">24dp</dimen>
+    <dimen name="autotask_space_28">28dp</dimen>
+    <dimen name="autotask_space_32">32dp</dimen>
+
+    <dimen name="autotask_page_gutter">16dp</dimen>
+    <dimen name="autotask_card_padding">14dp</dimen>
+    <dimen name="autotask_card_gap">8dp</dimen>
+    <dimen name="autotask_section_gap">12dp</dimen>
+
+    <dimen name="autotask_radius_xs">4dp</dimen>
+    <dimen name="autotask_radius_sm">6dp</dimen>
+    <dimen name="autotask_radius_md">8dp</dimen>
+    <dimen name="autotask_radius_lg">12dp</dimen>
+    <dimen name="autotask_radius_xl">14dp</dimen>
+    <dimen name="autotask_radius_card">18dp</dimen>
+    <dimen name="autotask_radius_sheet">24dp</dimen>
+    <dimen name="autotask_radius_pill">999dp</dimen>
+
+    <dimen name="autotask_touch_min">48dp</dimen>
+    <dimen name="autotask_icon_sm">16dp</dimen>
+    <dimen name="autotask_icon_md">20dp</dimen>
+    <dimen name="autotask_icon_lg">24dp</dimen>
+    <dimen name="autotask_status_bar">28dp</dimen>
+    <dimen name="autotask_live_bar">28dp</dimen>
+    <dimen name="autotask_bottom_nav">64dp</dimen>
+    <dimen name="autotask_top_bar">56dp</dimen>
+    <dimen name="autotask_task_row_comfortable">64dp</dimen>
+    <dimen name="autotask_task_row_compact">52dp</dimen>
+    <dimen name="autotask_progress_bar">3dp</dimen>
+    <dimen name="autotask_sheet_handle">32dp</dimen>
+
+    <dimen name="autotask_text_display">30sp</dimen>
+    <dimen name="autotask_text_h1">24sp</dimen>
+    <dimen name="autotask_text_h2">18sp</dimen>
+    <dimen name="autotask_text_h3">16sp</dimen>
+    <dimen name="autotask_text_body">14sp</dimen>
+    <dimen name="autotask_text_body_small">12sp</dimen>
+    <dimen name="autotask_text_label">12sp</dimen>
+    <dimen name="autotask_text_micro">10sp</dimen>
+    <dimen name="autotask_text_mono">12sp</dimen>
+    <dimen name="autotask_line_height_display">36sp</dimen>
+    <dimen name="autotask_line_height_body">20sp</dimen>
+    <dimen name="autotask_line_height_small">18sp</dimen>
+</resources>

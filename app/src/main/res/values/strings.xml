@@ -473,6 +473,8 @@
     <string name="format_retry_in">%d秒后重试</string>
     <string name="cancelled">已取消</string>
     <string name="error_unsupported_file">不支持的文件类型</string>
+    <string name="error_checksum_mismatch">%1$d 个任务校验失败，已跳过（文件可能被修改或版本不兼容）</string>
+    <string name="error_task_load_failed">%1$d 个任务文件无法加载，已重命名为 .brk 保留</string>
     <string name="imported">已导入</string>
     <string name="follow_system">跟随系统</string>
     <string name="turn_on">开启</string>
@@ -760,4 +762,11 @@
     <string name="read_clipboard_text">读取剪贴板文字</string>
     <string name="clipboard_text">剪贴板文字</string>
     <string name="tip_read_clipboard">主动读取当前剪贴板的首项文字；如需在剪贴板变化瞬间捕获，请使用「剪切板文字改变时」事件</string>
+
+    <string name="dump_ui_tree">导出无障碍树到文件</string>
+    <string name="dump_ui_tree_path">保存路径</string>
+    <string name="dump_ui_tree_max_depth">最大深度</string>
+    <string name="dump_ui_tree_max_nodes">最大节点数</string>
+    <string name="dump_ui_tree_result">导出文件路径</string>
+    <string name="tip_dump_ui_tree">把当前窗口的完整控件树写入文本文件，含文本、类名、contentDescription、viewId、可点击态与屏幕坐标。用于校准第三方 App 的任务锚点——反编译只能证明字符串存在于资源表，无法证明它挂在哪个控件上。三个参数均可留空；默认写入应用外部私有目录，可用 adb pull 取回。</string>
 </resources>

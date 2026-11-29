@@ -21,6 +21,7 @@ import top.xjunz.tasker.ktx.toastUnexpectedError
 import top.xjunz.tasker.task.runtime.LocalTaskManager
 import top.xjunz.tasker.task.runtime.LocalTaskManager.isEnabled
 import top.xjunz.tasker.task.storage.TaskStorage
+import top.xjunz.tasker.ui.platform.TaskCommandController
 
 /**
  * @author xjunz 2022/12/20
@@ -72,8 +73,7 @@ class TaskShowcaseViewModel : ViewModel() {
     fun deleteRequestedTask() {
         val task = requestDeleteTask.require()
         runCatching {
-            TaskStorage.removeTask(task)
-            LocalTaskManager.removeTask(task)
+            TaskCommandController.deleteTask(task)
             onTaskDeleted.value = task
             toast(R.string.format_task_removed.format(task.metadata.title))
         }.onFailure {
@@ -84,24 +84,18 @@ class TaskShowcaseViewModel : ViewModel() {
     fun addRequestedTasks() {
         viewModelScope.async {
             val tasks = requestAddNewTasks.require()
-            val duplicated = mutableListOf<XTask>()
-            val succeeded = mutableListOf<XTask>()
-            tasks.forEach {
-                if (TaskStorage.getAllTasks().contains(it)) {
-                    duplicated.add(it)
-                } else {
-                    TaskStorage.persistTask(it)
-                    TaskStorage.addTask(it)
-                    onNewTaskAdded.value = it
-                    succeeded.add(it)
-                }
-            }
-            if (duplicated.size == 1 && succeeded.size == 0) {
+            val result = TaskCommandController.importTasks(tasks)
+            result.succeeded.forEach { onNewTaskAdded.value = it }
+            if (result.duplicated.size == 1 && result.succeeded.isEmpty()) {
                 toast(R.string.prompt_repeated_task)
-            } else if (duplicated.size == 0) {
-                toast(R.string.format_import_tasks_succeeded.format(succeeded.size))
+            } else if (result.duplicated.isEmpty()) {
+                toast(R.string.format_import_tasks_succeeded.format(result.succeeded.size))
             } else {
-                toast(R.string.format_import_tasks_failed.format(duplicated.size, succeeded.size))
+                toast(
+                    R.string.format_import_tasks_failed.format(
+                        result.duplicated.size, result.succeeded.size
+                    )
+                )
             }
         }.invokeOnError {
             it.logcatStackTrace()
@@ -139,12 +133,7 @@ class TaskShowcaseViewModel : ViewModel() {
     }
 
     fun toggleTask(task: XTask) {
-        if (task.isEnabled) {
-            LocalTaskManager.removeTask(task)
-        } else {
-            LocalTaskManager.enableResidentTask(task)
-        }
-        TaskStorage.toggleTaskFilename(task)
+        TaskCommandController.toggleTask(task)
         onTaskToggled.value = task
     }
 

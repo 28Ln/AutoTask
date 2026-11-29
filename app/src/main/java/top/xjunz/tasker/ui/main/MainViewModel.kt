@@ -6,10 +6,11 @@ package top.xjunz.tasker.ui.main
 
 import android.content.Intent
 import android.net.Uri
-import androidx.activity.viewModels
+import androidx.activity.ComponentActivity
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.launch
 import top.xjunz.shared.ktx.casted
@@ -38,7 +39,7 @@ class MainViewModel : ViewModel(), ServiceController.ServiceStateListener {
     companion object {
 
         fun LifecycleOwner.peekMainViewModel(): MainViewModel {
-            return (peekActivity() as MainActivity).viewModels<MainViewModel>().value
+            return ViewModelProvider(peekActivity() as ComponentActivity)[MainViewModel::class.java]
         }
     }
 
@@ -70,6 +71,13 @@ class MainViewModel : ViewModel(), ServiceController.ServiceStateListener {
 
     val requestImportTask = MutableLiveData<Intent>()
 
+    /**
+     * 启动时加载失败的任务文件（审计 P1-6）。
+     * 非空表示有任务因为 checksum 不符/文件损坏被移到 `.brk`，
+     * UI 需要提示用户，否则表现为「任务凭空消失」。
+     */
+    val loadFailures = MutableLiveData<List<Pair<String, String>>>()
+
     init {
         AppletOptionFactory.preloadIfNeeded()
         if (TaskStorage.storageTaskLoaded) {
@@ -77,6 +85,9 @@ class MainViewModel : ViewModel(), ServiceController.ServiceStateListener {
         } else viewModelScope.launch {
             TaskStorage.loadAllTasks()
             allTaskLoaded.value = true
+            TaskStorage.loadFailures.toList().takeIf { it.isNotEmpty() }?.let {
+                loadFailures.value = it
+            }
         }
     }
 

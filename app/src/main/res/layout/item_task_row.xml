@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Starter task row: 64dp comfortable. Copy to app/src/main/res/layout/. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_autotask_task_row">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/autotask_task_row_comfortable"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="@dimen/autotask_page_gutter"
+        android:paddingEnd="@dimen/autotask_page_gutter"
+        android:foreground="?attr/selectableItemBackground"
+        android:clickable="true"
+        android:focusable="true">
+
+        <ImageView
+            android:id="@+id/task_icon"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@color/autotask_surface_2"
+            android:padding="8dp"
+            android:src="@drawable/ic_autotask_tasks"
+            app:tint="@color/autotask_accent"
+            android:contentDescription="@null" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="@dimen/autotask_space_10"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/task_title"
+                style="@style/AutoTask.Text.H3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:text="企业微信消息转发" />
+
+            <TextView
+                android:id="@+id/task_meta"
+                style="@style/AutoTask.Text.BodySmall"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:text="通知「客户」 · 日常 · 常驻" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/task_health"
+            style="@style/AutoTask.Text.Mono"
+            android:layout_width="44dp"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:maxLines="1"
+            android:text="96%"
+            android:textColor="@color/autotask_text_3" />
+
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/task_switch"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/autotask_space_8"
+            android:contentDescription="启用或停用任务"
+            android:checked="true" />
+    </LinearLayout>
+</LinearLayout>

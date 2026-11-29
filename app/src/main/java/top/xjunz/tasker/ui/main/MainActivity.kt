@@ -4,12 +4,14 @@
 
 package top.xjunz.tasker.ui.main
 
+import android.Manifest
 import android.annotation.SuppressLint
 import android.content.DialogInterface
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
-import android.provider.DocumentsContract
 import android.view.*
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
@@ -17,6 +19,7 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.coordinatorlayout.widget.CoordinatorLayout
+import androidx.core.content.ContextCompat
 import androidx.core.view.*
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
@@ -27,26 +30,23 @@ import com.google.android.material.behavior.HideBottomViewOnScrollBehavior
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.shape.MaterialShapeDrawable
 import kotlinx.coroutines.launch
-import kotlinx.serialization.ExperimentalSerializationApi
-import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.decodeFromStream
-import top.xjunz.shared.trace.logcatStackTrace
+import top.xjunz.shared.trace.logcat
 import top.xjunz.shared.utils.illegalArgument
 import top.xjunz.tasker.*
 import top.xjunz.tasker.databinding.ActivityMainBinding
 import top.xjunz.tasker.engine.applet.util.hierarchy
-import top.xjunz.tasker.engine.dto.XTaskDTO
 import top.xjunz.tasker.engine.task.XTask
 import top.xjunz.tasker.ktx.*
 import top.xjunz.tasker.service.floatingInspector
 import top.xjunz.tasker.service.serviceController
-import top.xjunz.tasker.task.applet.option.AppletOptionFactory
 import top.xjunz.tasker.task.inspector.InspectorMode
 import top.xjunz.tasker.task.runtime.LocalTaskManager
 import top.xjunz.tasker.task.runtime.LocalTaskManager.isEnabled
 import top.xjunz.tasker.task.storage.TaskStorage
 import top.xjunz.tasker.ui.base.DialogStackMixin
 import top.xjunz.tasker.ui.outer.GlobalCrashHandler
+import top.xjunz.tasker.ui.platform.TaskCommandController
+import top.xjunz.tasker.ui.platform.TaskRunMode
 import top.xjunz.tasker.ui.service.ServiceStarterDialog
 import top.xjunz.tasker.ui.task.editor.FlowEditorDialog
 import top.xjunz.tasker.ui.task.inspector.FloatingInspectorDialog
@@ -58,8 +58,6 @@ import top.xjunz.tasker.util.ShizukuUtil
 import java.io.File
 import java.util.*
 import java.util.concurrent.TimeoutException
-import java.util.zip.ZipEntry
-import java.util.zip.ZipInputStream
 
 /**
  * @author xjunz 2021/6/20 21:05
@@ -144,6 +142,23 @@ class MainActivity : AppCompatActivity(), DialogStackManager.Callback {
             mainViewModel.requestImportTask.value = intent
         }
         GlobalCrashHandler.init()
+        requestNotificationPermissionIfNeeded()
+    }
+
+    /**
+     * 审计 P1-10：Android 13+ 未授予 POST_NOTIFICATIONS 时，前台服务通知、
+     * 风控确认通知、信号通知全部静默不显示——用户会以为「信号没来」。
+     * 只请求一次（系统会记住拒绝），不阻塞任何流程。
+     */
+    private fun requestNotificationPermissionIfNeeded() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+        val granted = ContextCompat.checkSelfPermission(
+            this, Manifest.permission.POST_NOTIFICATIONS
+        ) == PackageManager.PERMISSION_GRANTED
+        if (granted) return
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
+            logcat("POST_NOTIFICATIONS granted=$ok")
+        }.launch(Manifest.permission.POST_NOTIFICATIONS)
     }
 
     private var isExited = false
@@ -184,8 +199,8 @@ class MainActivity : AppCompatActivity(), DialogStackManager.Callback {
             FlowEditorDialog().initBase(it, true).setTrackMode().show(supportFragmentManager)
         }
         observeTransient(viewModel.requestToggleTask) { task ->
-            when (task.metadata.taskType) {
-                XTask.TYPE_RESIDENT -> {
+            when (TaskCommandController.resolveRunMode(task)) {
+                TaskRunMode.TOGGLE_RESIDENT -> {
                     val title = if (task.isEnabled) R.string.prompt_disable_task.text
                     else R.string.prompt_enable_task.text
                     makeSimplePromptDialog(msg = title) {
@@ -205,7 +220,7 @@ class MainActivity : AppCompatActivity(), DialogStackManager.Callback {
                     }
                 }
 
-                XTask.TYPE_ONESHOT -> {
+                TaskRunMode.ONESHOT_ASSISTANT -> {
                     if (!serviceController.isServiceRunning) {
                         ServiceStarterDialog().show(supportFragmentManager)
                     } else {
@@ -215,6 +230,8 @@ class MainActivity : AppCompatActivity(), DialogStackManager.Callback {
                             }.show(supportFragmentManager)
                     }
                 }
+
+                TaskRunMode.UNSUPPORTED -> Unit
             }
         }
         observeDangerousConfirmation(
@@ -249,6 +266,15 @@ class MainActivity : AppCompatActivity(), DialogStackManager.Callback {
                 binding.btnServiceControl.setText(R.string.start_service)
                 binding.btnServiceControl.setIconResource(R.drawable.ic_baseline_play_arrow_24)
             }
+        }
+        observeDialog(mainViewModel.loadFailures) { failures ->
+            // 审计 P1-6：任务文件损坏/校验失败时必须让用户知道，
+            // 否则表现为「我明明有 3 个任务，怎么只剩 2 个」。
+            val detail = failures.joinToString("\n") { (name, reason) -> "$name\n  $reason" }
+            makeSimplePromptDialog(
+                title = R.string.error_occurred.str,
+                msg = getString(R.string.error_task_load_failed, failures.size) + "\n\n" + detail
+            ).show()
         }
         observeDialog(mainViewModel.serviceBindingError) {
             if (it is TimeoutException) {
@@ -390,7 +416,6 @@ class MainActivity : AppCompatActivity(), DialogStackManager.Callback {
         ColorScheme.release()
     }
 
-    @OptIn(ExperimentalSerializationApi::class)
     private fun handleImportTask(result: Intent?) {
         if (result == null) return
         if (result.getBooleanExtra(TaskCreatorDialog.EXTRA_IMPORT_FROM_FOLDER, false)) {
@@ -405,86 +430,34 @@ class MainActivity : AppCompatActivity(), DialogStackManager.Callback {
                 uris.add(clipData.getItemAt(i)?.uri)
             }
         }
-        val tasks = parseTaskUris(uris.filterNotNull())
-        if (tasks.isEmpty()) {
+        val imported = TaskCommandController.parseTaskUris(
+            contentResolver, uris.filterNotNull()
+        )
+        if (imported.rejected > 0) {
+            toast(getString(R.string.error_checksum_mismatch, imported.rejected))
+        }
+        if (imported.tasks.isEmpty()) {
             toast(R.string.error_unsupported_file)
         } else {
-            TaskListDialog().setTaskList(tasks).setTitle(R.string.import_tasks.text)
+            TaskListDialog().setTaskList(imported.tasks).setTitle(R.string.import_tasks.text)
                 .show(supportFragmentManager)
         }
     }
 
     /**
-     * Parse task files (single .xtsk JSON or .xtsks zip archive) from the given uris.
+     * SAF 目录导入：扫描与解析交给 [TaskCommandController]，这里只保留选择后的 UI。
      */
-    @OptIn(ExperimentalSerializationApi::class)
-    private fun parseTaskUris(uris: Collection<Uri>): List<XTask> {
-        val tasks = arrayListOf<XTask>()
-        for (uri in uris) {
-            try {
-                runCatching {
-                    contentResolver.openInputStream(uri)?.use {
-                        val dto = Json.decodeFromStream<XTaskDTO>(it)
-                        tasks.add(dto.toXTask(AppletOptionFactory, true))
-                    }
-                }.onFailure {
-                    contentResolver.openInputStream(uri)?.use { input ->
-                        ZipInputStream(input).use {
-                            var entry: ZipEntry? = it.nextEntry
-                            while (entry != null) {
-                                val dto = Json.decodeFromStream<XTaskDTO>(it)
-                                tasks.add(dto.toXTask(AppletOptionFactory, true))
-                                entry = it.nextEntry
-                            }
-                        }
-                    }
-                }
-            } catch (t: Throwable) {
-                t.logcatStackTrace()
-            }
-        }
-        return tasks
-    }
-
-    /**
-     * Scan a user-picked directory (SAF tree uri) for task files and parse all of them.
-     * This lets users put task files in any folder (WeChat/QQ downloads included) and import
-     * them in one go, without fighting with per-file MIME/pathPattern matching.
-     */
-    @OptIn(ExperimentalSerializationApi::class)
     private fun handleImportTaskFolder(treeUri: Uri?) {
         if (treeUri == null) return
-        // The tree uri's document id is like "primary:Download"; query its children directly.
-        val rootDocId = DocumentsContract.getTreeDocumentId(treeUri)
-        val rootUri = DocumentsContract.buildDocumentUriUsingTree(treeUri, rootDocId)
-        val uris = arrayListOf<Uri>()
-        val children = contentResolver.query(
-            rootUri,
-            arrayOf(
-                DocumentsContract.Document.COLUMN_DOCUMENT_ID,
-                DocumentsContract.Document.COLUMN_MIME_TYPE
-            ),
-            null, null, null
-        )
-        children?.use { cursor ->
-            while (cursor.moveToNext()) {
-                val docId = cursor.getString(0) ?: continue
-                val mime = cursor.getString(1)
-                // Only visit flat files; do not descend into subfolders.
-                if (mime == DocumentsContract.Document.MIME_TYPE_DIR) continue
-                val fileName = docId.substringAfterLast('/')
-                if (fileName.endsWith(TaskStorage.X_TASK_FILE_SUFFIX, true)
-                    || fileName.endsWith(TaskStorage.X_TASK_FILE_ARCHIVE_SUFFIX, true)
-                ) {
-                    uris.add(DocumentsContract.buildDocumentUriUsingTree(treeUri, docId))
-                }
-            }
+        val uris = TaskCommandController.collectTaskUris(contentResolver, treeUri)
+        val imported = TaskCommandController.parseTaskUris(contentResolver, uris)
+        if (imported.rejected > 0) {
+            toast(getString(R.string.error_checksum_mismatch, imported.rejected))
         }
-        val tasks = parseTaskUris(uris)
-        if (tasks.isEmpty()) {
+        if (imported.tasks.isEmpty()) {
             toast(R.string.error_unsupported_file)
         } else {
-            TaskListDialog().setTaskList(tasks).setTitle(R.string.import_from_folder.text)
+            TaskListDialog().setTaskList(imported.tasks).setTitle(R.string.import_from_folder.text)
                 .show(supportFragmentManager)
         }
     }

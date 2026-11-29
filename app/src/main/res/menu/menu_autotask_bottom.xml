@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/nav_home" android:icon="@drawable/ic_autotask_home" android:title="@string/autotask_home" />
+    <item android:id="@+id/nav_tasks" android:icon="@drawable/ic_autotask_tasks" android:title="@string/autotask_tasks" />
+    <item android:id="@+id/nav_templates" android:icon="@drawable/ic_autotask_templates" android:title="@string/autotask_templates" />
+    <item android:id="@+id/nav_tools" android:icon="@drawable/ic_autotask_tools" android:title="@string/autotask_tools" />
+</menu>

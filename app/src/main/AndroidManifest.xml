@@ -4,7 +4,10 @@
 
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SYSTEM_EXEMPTED" />
+    <!-- 审计 P0-6：随 systemExempted → specialUse 同步替换 -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <!-- 审计 P1-10：Android 13+ 未申请该权限时，风控确认通知与信号通知不会显示 -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.VIBRATE" />
@@ -41,7 +44,7 @@
         android:usesCleartextTraffic="true"
         tools:targetApi="tiramisu">
         <activity
-            android:name=".ui.main.MainActivity"
+            android:name=".ui.EntryRouterActivity"
             android:exported="true"
             android:launchMode="singleTask"
             android:theme="@style/Base">
@@ -55,6 +58,16 @@
 
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:scheme="autotask" android:host="tasks" />
+                <data android:scheme="autotask" android:host="run" />
+                <data android:scheme="autotask" android:host="inbox" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
@@ -87,6 +100,26 @@
                 <data android:pathPattern="/.*..*..*..*..*.xtsks" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".ui.main.MainActivity"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:theme="@style/Base" />
+
+        <activity
+            android:name=".ui.platform.PlatformMainActivity"
+            android:configChanges="uiMode"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:theme="@style/Theme.AutoTask.Platform" />
+
+        <activity
+            android:name=".ui.platform.PlatformSubpageActivity"
+            android:configChanges="uiMode"
+            android:exported="false"
+            android:launchMode="standard"
+            android:theme="@style/Theme.AutoTask.Platform" />
 
         <activity
             android:name=".ui.outer.CrashReportActivity"
@@ -126,11 +159,22 @@
         </service>
 
         <!-- 待机保活壳服务：设备重启后以低优先级前台服务存在，为无障碍服务的恢复提供进程锚点 -->
+        <!--
+            审计 P0-6：原先声明 foregroundServiceType="systemExempted"。
+            该类型只授予系统/特权应用，普通应用 startForeground 会抛 SecurityException，
+            在 API 34+ 上表现为「开机自启必崩」。改用 specialUse：
+            普通应用可用，语义上也确实吻合（不是 dataSync/mediaPlayback 之类的具体类型）。
+            specialUse 必须在 service 内声明 subtype 属性，否则同样会抛异常。
+        -->
         <service
             android:name=".service.StandbyForegroundService"
             android:directBootAware="true"
             android:exported="false"
-            android:foregroundServiceType="systemExempted" />
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="automation_engine_process_anchor" />
+        </service>
 
         <receiver
             android:name=".autostart.AutoStarter"

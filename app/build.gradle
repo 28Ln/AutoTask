@@ -7,16 +7,33 @@ plugins {
     id 'org.jetbrains.kotlin.android'
 }
 
+/**
+ * 读取 local.properties（若存在）。
+ *
+ * 开源要求：克隆下来**没有** local.properties 也必须能 `./gradlew assembleDebug`。
+ * 原实现无条件 load，文件不存在直接抛 FileNotFoundException，新贡献者第一步就卡住。
+ */
+def loadLocalProperties = {
+    def props = new Properties()
+    def f = rootProject.file("local.properties")
+    if (f.exists()) {
+        f.withInputStream { props.load(it) }
+    }
+    return props
+}
+
 android {
     signingConfigs {
+        // 仅当 local.properties 里确实配置了完整签名信息时才创建该 signingConfig；
+        // 否则 release 构建会因 storeFile 为 null 而失败。
         xjunz {
-            def localProperties = new Properties()
-            localProperties.load(new FileInputStream(rootProject.file("local.properties")))
-            if (localProperties != null) {
-                storeFile file(localProperties['storeFile'])
-                storePassword localProperties['storePassword']
-                keyAlias localProperties['keyAlias']
-                keyPassword localProperties['keyPassword']
+            def props = loadLocalProperties()
+            if (props['storeFile'] && props['storePassword']
+                    && props['keyAlias'] && props['keyPassword']) {
+                storeFile rootProject.file(props['storeFile'])
+                storePassword props['storePassword']
+                keyAlias props['keyAlias']
+                keyPassword props['keyPassword']
             }
         }
     }
@@ -42,12 +59,15 @@ android {
             shrinkResources true
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            signingConfig signingConfigs.xjunz
+            // 未配置签名时退回 debug 签名，保证克隆后 `assembleRelease` 也能出包
+            signingConfig signingConfigs.xjunz.storeFile != null
+                    ? signingConfigs.xjunz : signingConfigs.debug
         }
         debug {
             debuggable true
             minifyEnabled false
-            signingConfig signingConfigs.xjunz
+            signingConfig signingConfigs.xjunz.storeFile != null
+                    ? signingConfigs.xjunz : signingConfigs.debug
         }
     }
     buildFeatures {
@@ -90,6 +110,9 @@ dependencies {
     // design
     implementation "androidx.appcompat:appcompat:$appcompat_version"
     implementation 'com.google.android.material:material:1.10.0'
+    // paging3：>200 条任务列表分页，滚动不整表重建
+    implementation 'androidx.paging:paging-runtime-ktx:3.2.1'
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
     // coroutine
     implementation "org.jetbrains.kotlinx:kotlinx-coroutines-core:$coroutine_version"
     implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:$coroutine_version"

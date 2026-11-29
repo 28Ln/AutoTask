@@ -13,6 +13,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import top.xjunz.tasker.Preferences
 import top.xjunz.tasker.R
+import top.xjunz.tasker.core.AppConfig
 import top.xjunz.tasker.databinding.FragmentLlmPanelBinding
 import top.xjunz.tasker.ktx.format
 import top.xjunz.tasker.ktx.show
@@ -46,7 +47,7 @@ class LlmPanelFragment : BaseFragment<FragmentLlmPanelBinding>(), ScrollTarget {
                 Preferences.llmBaseUrl = input
                 refreshSummary()
                 null
-            }.setAllowEmptyInput().setHint("http://127.0.0.1:11434/v1")
+            }.setAllowEmptyInput().setHint(AppConfig.Llm.DEFAULT_BASE_URL)
                 .show(childFragmentManager)
         }
         binding.tvModel.setNoDoubleClickListener {

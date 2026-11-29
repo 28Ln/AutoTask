@@ -25,18 +25,17 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.recyclerview.widget.RecyclerView
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
-import kotlinx.coroutines.withContext
 import top.xjunz.shared.utils.illegalArgument
 import top.xjunz.tasker.Preferences
 import top.xjunz.tasker.R
+import top.xjunz.tasker.core.AppConfig
 import top.xjunz.tasker.ui.common.TextEditorDialog
+import top.xjunz.tasker.ui.common.showSignalPlatformDialog
 import top.xjunz.tasker.app
 import top.xjunz.tasker.autostart.AutoStartUtil
 import top.xjunz.tasker.databinding.FragmentAboutBinding
 import top.xjunz.tasker.databinding.ItemMainOptionBinding
-import top.xjunz.tasker.ktx.compress
 import top.xjunz.tasker.ktx.format
 import top.xjunz.tasker.ktx.observe
 import top.xjunz.tasker.ktx.observeError
@@ -48,17 +47,15 @@ import top.xjunz.tasker.service.currentService
 import top.xjunz.tasker.service.floatingInspector
 import top.xjunz.tasker.service.isFloatingInspectorShown
 import top.xjunz.tasker.service.serviceController
-import top.xjunz.tasker.task.storage.TaskStorage
 import top.xjunz.tasker.task.storage.TaskStorage.X_TASK_FILE_ARCHIVE_SUFFIX
-import top.xjunz.tasker.task.storage.TaskStorage.fileOnStorage
-import top.xjunz.tasker.task.storage.TaskStorage.getFileName
+import top.xjunz.tasker.ui.EntryRouterActivity
 import top.xjunz.tasker.ui.base.BaseFragment
 import top.xjunz.tasker.ui.base.inlineAdapter
 import top.xjunz.tasker.ui.main.MainViewModel.Companion.peekMainViewModel
+import top.xjunz.tasker.ui.platform.TaskCommandController
 import top.xjunz.tasker.util.ClickListenerUtil.setNoDoubleClickListener
 import top.xjunz.tasker.util.Feedbacks
 import top.xjunz.tasker.util.formatCurrentTime
-import java.util.zip.ZipOutputStream
 
 /**
  * @author xjunz 2023/03/01
@@ -72,15 +69,7 @@ class AboutFragment : BaseFragment<FragmentAboutBinding>(), ScrollTarget,
 
         fun saveTasksArchiveToStorage(contentResolver: ContentResolver, uri: Uri) {
             viewModelScope.async {
-                withContext(Dispatchers.IO) {
-                    contentResolver.openOutputStream(uri)?.use {
-                        ZipOutputStream(it).use { zip ->
-                            TaskStorage.getAllTasks().forEach { task ->
-                                zip.compress(task.fileOnStorage, task.getFileName(false))
-                            }
-                        }
-                    }
-                }
+                TaskCommandController.exportArchive(contentResolver, uri)
                 toast(R.string.saved_to_storage)
             }.invokeOnCompletion {
                 if (it != null && it !is CancellationException) {
@@ -98,6 +87,14 @@ class AboutFragment : BaseFragment<FragmentAboutBinding>(), ScrollTarget,
         inlineAdapter(MainOption.ALL_OPTIONS, ItemMainOptionBinding::class.java, {
             binding.root.setNoDoubleClickListener {
                 onOptionClicked(it, MainOption.ALL_OPTIONS[adapterPosition])
+            }
+            binding.root.setOnLongClickListener {
+                if (MainOption.ALL_OPTIONS[adapterPosition] == MainOption.VersionInfo) {
+                    togglePlatformUi()
+                    true
+                } else {
+                    false
+                }
             }
         }) { binding, _, option ->
             binding.tvTitle.text = option.title.text
@@ -148,6 +145,22 @@ class AboutFragment : BaseFragment<FragmentAboutBinding>(), ScrollTarget,
             binding.rvOption.updatePadding(bottom = it)
         }
         observeError(viewModel.onSaveToStorageError)
+    }
+
+    private fun togglePlatformUi() {
+        Preferences.uiPlatformV2 = !Preferences.uiPlatformV2
+        toast(
+            if (Preferences.uiPlatformV2) {
+                R.string.autotask_shell_switch_on
+            } else {
+                R.string.autotask_shell_switch_off
+            }
+        )
+        startActivity(
+            Intent(requireContext(), EntryRouterActivity::class.java)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+        )
+        requireActivity().finish()
     }
 
     private fun onOptionClicked(view: View, option: MainOption) {
@@ -269,7 +282,7 @@ class AboutFragment : BaseFragment<FragmentAboutBinding>(), ScrollTarget,
                 null
             }.setAllowEmptyInput().show(childFragmentManager)
             null
-        }.setAllowEmptyInput().setHint("http://127.0.0.1:11434/v1").show(childFragmentManager)
+        }.setAllowEmptyInput().setHint(AppConfig.Llm.DEFAULT_BASE_URL).show(childFragmentManager)
     }
 
     /**
@@ -297,52 +310,14 @@ class AboutFragment : BaseFragment<FragmentAboutBinding>(), ScrollTarget,
 
     /**
      * 平台设置（fusion 新增）：信号中心 端口 → 令牌 → 开关 三连弹窗。
-     * 每项确认后弹下一项，开关项确认后立即拉起/停止 SignalHub。
+     * 审计 P2：实现已抽到 [top.xjunz.tasker.ui.common.SignalPlatformDialog]，
+     * 此处只负责刷新列表项。
      */
     private fun showSignalPlatformDialog() {
-        TextEditorDialog().init(
-            R.string.signal_port.str, Preferences.signalPort.toString()
-        ) { input ->
-            val port = input.toIntOrNull()
-            if (port == null || port !in 1..65535) {
-                R.string.error_empty_input.str
-            } else {
-                Preferences.signalPort = port
-                TextEditorDialog().init(
-                    R.string.signal_token.str, Preferences.signalToken
-                ) { token ->
-                    Preferences.signalToken = token.trim()
-                    showSignalEnabledDialog()
-                    null
-                }.setAllowEmptyInput()
-                    .setHint(R.string.signal_token.str)
-                    .show(childFragmentManager)
-                null
-            }
-        }.setAllowEmptyInput().setHint("8765").show(childFragmentManager)
-    }
-
-    /** 平台设置第二段：信号服务总开关（下拉二选一），确认后立即启停 SignalHub */
-    private fun showSignalEnabledDialog() {
-        val options = arrayOf(R.string.toggle_off.str, R.string.toggle_on.str)
-        val current = Preferences.signalEnabled
-        val title = R.string.signal_enabled.str + "（" +
-                (if (current) R.string.toggle_on else R.string.toggle_off).str + "）"
-        TextEditorDialog().init(title, options[if (current) 1 else 0]) { input ->
-            val enable = input == options[1]
-            if (enable != current) {
-                Preferences.signalEnabled = enable
-            }
-            // 无论是否变化都按当前配置重启，保证端口/令牌即时生效
-            top.xjunz.tasker.task.signal.SignalHub.restartIfEnabled(requireContext())
-            toast(
-                if (Preferences.signalEnabled) R.string.signal_hub_running.str
-                else R.string.signal_hub_stopped.str
-            )
+        showSignalPlatformDialog {
             adapter.notifyItemChanged(
                 MainOption.ALL_OPTIONS.indexOf(MainOption.SignalPlatform)
             )
-            null
-        }.setAllowEmptyInput().setDropDownData(options, options).show(childFragmentManager)
+        }
     }
 }

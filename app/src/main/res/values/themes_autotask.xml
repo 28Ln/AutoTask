@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 只给平台新壳使用；旧 AppTheme 保持不动，确保 ui_platform_v2=false 时旧 5 tab 完全回滚。 -->
+    <style name="Theme.AutoTask.Platform" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/autotask_accent</item>
+        <item name="colorOnPrimary">@color/autotask_accent_on</item>
+        <item name="colorPrimaryContainer">@color/autotask_accent_soft</item>
+        <item name="colorOnPrimaryContainer">@color/autotask_text</item>
+        <item name="colorSecondary">@color/autotask_green</item>
+        <item name="colorOnSecondary">@color/autotask_green_on</item>
+        <item name="colorTertiary">@color/autotask_amber</item>
+        <item name="colorOnTertiary">@color/autotask_amber_on</item>
+        <item name="colorError">@color/autotask_red</item>
+        <item name="colorOnError">@color/autotask_red_on</item>
+        <item name="colorSurface">@color/autotask_surface</item>
+        <item name="colorOnSurface">@color/autotask_text</item>
+        <item name="colorSurfaceVariant">@color/autotask_surface_2</item>
+        <item name="colorOnSurfaceVariant">@color/autotask_text_2</item>
+        <item name="colorOutline">@color/autotask_line</item>
+        <item name="android:colorBackground">@color/autotask_bg</item>
+        <item name="android:windowBackground">@color/autotask_bg</item>
+        <item name="android:statusBarColor">@color/autotask_bg</item>
+        <item name="android:navigationBarColor">@color/autotask_bg</item>
+        <item name="android:windowLightStatusBar">@bool/lightTheme</item>
+        <item name="android:windowLightNavigationBar">@bool/lightTheme</item>
+    </style>
+</resources>

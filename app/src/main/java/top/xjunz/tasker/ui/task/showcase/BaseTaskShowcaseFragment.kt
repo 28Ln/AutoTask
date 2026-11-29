@@ -21,7 +21,6 @@ import com.google.android.material.transition.platform.MaterialFadeThrough
 import com.google.android.material.transition.platform.MaterialSharedAxis
 import top.xjunz.tasker.BuildConfig
 import top.xjunz.tasker.R
-import top.xjunz.tasker.app
 import top.xjunz.tasker.databinding.FragmentTaskShowcaseBinding
 import top.xjunz.tasker.databinding.ItemTaskGroupHeaderBinding
 import top.xjunz.tasker.databinding.ItemTaskShowcaseBinding
@@ -30,15 +29,14 @@ import top.xjunz.tasker.ktx.*
 import top.xjunz.tasker.service.serviceController
 import top.xjunz.tasker.task.runtime.LocalTaskManager
 import top.xjunz.tasker.task.runtime.LocalTaskManager.isEnabled
-import top.xjunz.tasker.task.storage.TaskStorage.X_TASK_FILE_SUFFIX
 import top.xjunz.tasker.task.storage.TaskStorage.fileOnStorage
 import top.xjunz.tasker.ui.base.BaseFragment
 import top.xjunz.tasker.ui.main.ColorScheme
 import top.xjunz.tasker.ui.main.MainViewModel
 import top.xjunz.tasker.ui.main.ScrollTarget
+import top.xjunz.tasker.ui.platform.TaskCommandController
 import top.xjunz.tasker.util.ClickListenerUtil.setNoDoubleClickListener
 import top.xjunz.tasker.util.formatTime
-import java.io.File
 import java.util.*
 
 /**
@@ -126,13 +124,7 @@ abstract class BaseTaskShowcaseFragment : BaseFragment<FragmentTaskShowcaseBindi
             }
             binding.ibShare.setNoDoubleClickListener {
                 val task = getTask(adapterPosition) ?: return@setNoDoubleClickListener
-                val origin = task.fileOnStorage
-                val target = File(
-                    app.getSharedFileCacheDir(),
-                    task.title.replace('/', '\\') + X_TASK_FILE_SUFFIX
-                )
-                origin.copyRecursively(target, true)
-                mvm.requestShareFile.value = target
+                mvm.requestShareFile.value = TaskCommandController.prepareShareFile(task)
             }
         }
     }

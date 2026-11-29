@@ -7,6 +7,7 @@ package top.xjunz.tasker
 import android.content.SharedPreferences
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.edit
+import top.xjunz.tasker.core.AppConfig
 import top.xjunz.tasker.service.OperatingMode
 import kotlin.properties.ReadWriteProperty
 import kotlin.reflect.KProperty
@@ -31,15 +32,32 @@ object Preferences {
 
     var nightMode by global.primitive("night_mode", AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
 
+    /** 平台化新壳开关；关闭时完全保留旧 5 tab 壳，用于灰度和回滚。 */
+    var uiPlatformV2 by global.primitive(
+        "ui_platform_v2",
+        AppConfig.Platform.UI_PLATFORM_V2_DEFAULT
+    )
+
     var privacyPolicyAcknowledged by global.primitive("privacy_policy_acknowledged", false)
+
+    /** 列表密度：0=舒适，1=紧凑。只影响行高与卡片内边距，不改字号。 */
+    var uiDensityCompact by global.primitive("ui_density_compact", false)
+
+    /** 动效开关：false 时页面转场 0ms、进度不 pulse、列表不 stagger。 */
+    var uiMotionEnabled by global.primitive("ui_motion_enabled", true)
+
+    /** 日志保留天数（展示与策略）；快照保留天数。 */
+    var logRetentionDays by global.primitive("log_retention_days", 7)
+
+    var snapshotRetentionDays by global.primitive("snapshot_retention_days", 30)
 
     var enableWakeLock by global.primitive("enable_wake_lock", false)
 
     var recordedVersionCode by global.primitive("recorded_version_code", -1)
 
-    var llmBaseUrl by global.string("llm_base_url", "http://127.0.0.1:11434/v1")
+    var llmBaseUrl by global.string("llm_base_url", AppConfig.Llm.DEFAULT_BASE_URL)
 
-    var llmModel by global.string("llm_model", "qwen2.5vl:7b")
+    var llmModel by global.string("llm_model", AppConfig.Llm.DEFAULT_MODEL)
 
     var llmApiKey by global.string("llm_api_key", "")
 
@@ -51,7 +69,7 @@ object Preferences {
     var signalEnabled by global.primitive("signal_enabled", false)
 
     /** 平台信号中心监听端口（fusion 新增） */
-    var signalPort by global.primitive("signal_port", 8765)
+    var signalPort by global.primitive("signal_port", AppConfig.Signal.DEFAULT_PORT)
 
     /**
      * 平台信号中心访问令牌（fusion 新增）：为空时拒绝所有外部信号请求并告警，

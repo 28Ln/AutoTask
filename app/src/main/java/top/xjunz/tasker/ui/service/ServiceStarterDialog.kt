@@ -12,30 +12,35 @@ import android.view.View
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.view.isVisible
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import top.xjunz.tasker.BuildConfig
+import top.xjunz.tasker.Preferences
 import top.xjunz.tasker.R
 import top.xjunz.tasker.app
 import top.xjunz.tasker.databinding.DialogServiceStarterBinding
 import top.xjunz.tasker.ktx.beginAutoTransition
-import top.xjunz.tasker.ktx.observe
 import top.xjunz.tasker.ktx.text
 import top.xjunz.tasker.ktx.toast
+import top.xjunz.tasker.service.A11yAutomatorService
 import top.xjunz.tasker.service.OperatingMode
+import top.xjunz.tasker.service.a11yAutomatorService
 import top.xjunz.tasker.service.serviceController
 import top.xjunz.tasker.ui.base.BaseBottomSheetDialog
-import top.xjunz.tasker.ui.main.MainViewModel.Companion.peekMainViewModel
 import top.xjunz.tasker.util.ClickListenerUtil.setNoDoubleClickListener
 
 /**
  * @author xjunz 2022/12/24
+ *
+ * 服务启动面板不依赖 MainActivity/MainViewModel，旧壳与新壳都可直接使用。
  */
 class ServiceStarterDialog : BaseBottomSheetDialog<DialogServiceStarterBinding>() {
 
-    private val mvm by lazy {
-        peekMainViewModel()
-    }
-
     private lateinit var overlaySettingLauncher: ActivityResultLauncher<Intent>
+
+    private var statePollJob: Job? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -50,14 +55,15 @@ class ServiceStarterDialog : BaseBottomSheetDialog<DialogServiceStarterBinding>(
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         binding.btnStart.setNoDoubleClickListener {
-            serviceController.bindService()
+            startService()
         }
+        val currentMode = OperatingMode.CURRENT
         binding.rgModes.check(
-            if (OperatingMode.CURRENT == OperatingMode.Privilege)
+            if (currentMode == OperatingMode.Privilege)
                 R.id.rb_mode_shizuku else R.id.rb_mode_a11y
         )
         binding.rgModes.setOnCheckedChangeListener { _, checkedId ->
-            mvm.setCurrentOperatingMode(
+            applyOperatingMode(
                 if (checkedId == R.id.rb_mode_shizuku) OperatingMode.Privilege
                 else OperatingMode.Accessibility
             )
@@ -69,34 +75,52 @@ class ServiceStarterDialog : BaseBottomSheetDialog<DialogServiceStarterBinding>(
                     .setData(Uri.parse("package:${BuildConfig.APPLICATION_ID}"))
             )
         }
-        observe(mvm.operatingMode) {
-            binding.root.rootView.beginAutoTransition()
-            binding.containerOverlayPermission.isVisible = it == OperatingMode.Accessibility
-            if (it == OperatingMode.Privilege) {
-                binding.tvMode.text = R.string.shizuku.text
-                binding.tvModeIntro.text = R.string.desc_shizuku_mode.text
-            } else {
-                binding.tvMode.text = R.string.a11y_service.text
-                binding.tvModeIntro.text = R.string.desc_a11y_mode.text
-            }
-        }
+        applyOperatingMode(currentMode)
+        binding.btnStart.isEnabled = true
+        binding.tvState.text = R.string.service_not_started.text
+    }
 
-        observe(mvm.isServiceBinding) {
-            binding.btnStart.isEnabled = !it
-            if (it) {
-                binding.spreadContainer.clearSpreading()
-                binding.tvState.text = R.string.launching.text
-            } else {
-                binding.spreadContainer.startSpreading()
-                binding.tvState.text = R.string.service_not_started.text
+    private fun startService() {
+        binding.btnStart.isEnabled = false
+        binding.spreadContainer.clearSpreading()
+        binding.tvState.text = R.string.launching.text
+        serviceController.bindService()
+        statePollJob?.cancel()
+        statePollJob = viewLifecycleOwner.lifecycleScope.launch {
+            repeat(120) {
+                if (serviceController.isServiceRunning) {
+                    toast(R.string.service_started)
+                    dismiss()
+                    return@launch
+                }
+                delay(500)
+            }
+            binding.btnStart.isEnabled = true
+            binding.spreadContainer.startSpreading()
+            binding.tvState.text = R.string.service_not_started.text
+        }
+    }
+
+    private fun applyOperatingMode(mode: OperatingMode) {
+        Preferences.operatingMode = mode.VALUE
+        binding.root.rootView.beginAutoTransition()
+        binding.containerOverlayPermission.isVisible = mode == OperatingMode.Accessibility
+        if (mode == OperatingMode.Privilege) {
+            binding.tvMode.text = R.string.shizuku.text
+            binding.tvModeIntro.text = R.string.desc_shizuku_mode.text
+        } else {
+            binding.tvMode.text = R.string.a11y_service.text
+            binding.tvModeIntro.text = R.string.desc_a11y_mode.text
+            if (A11yAutomatorService.get()?.isInspectorMode == true) {
+                a11yAutomatorService.switchToWorkerMode()
             }
         }
-        observe(mvm.isServiceRunning) {
-            if (it) {
-                toast(R.string.service_started)
-                dismiss()
-            }
-        }
+    }
+
+    override fun onDestroyView() {
+        statePollJob?.cancel()
+        statePollJob = null
+        super.onDestroyView()
     }
 
     private fun updateOverlayButton() {
