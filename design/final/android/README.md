@@ -1,81 +1,56 @@
-# Android Starter（Material 3 Views）
+# Android 资源落地映射（AT-UI-023）
 
-这是 **资源 starter**，不是直接覆盖到 `app/src/main` 的补丁。复制前先读本文件。
+> 设计源：`design/final/android/res/`（starter，独立目录，不覆盖 app 源码）。
+> 落地：`app/src/main/res/`。逐文件 `source → destination → status`。
 
-## 1. 当前项目栈
+## 1. values / night / drawable / layout / menu
 
-- AppCompat + Material Components `1.10.0`
-- DataBinding + ViewPager2 + Fragment
-- 主题：`Theme.Material3.Light.NoActionBar` / `Theme.Material3.Dark.NoActionBar`
-- 没有 Compose 依赖
+| 设计源 | 目标 | 状态 |
+|---|---|---|
+| `values/colors_autotask.xml` | `app/src/main/res/values/colors_autotask.xml` | ✅ 复制并编译 |
+| `values-night/colors_autotask.xml` | `app/src/main/res/values-night/colors_autotask.xml` | ✅ |
+| `values/dimens_autotask.xml` | `app/src/main/res/values/dimens_autotask.xml` | ✅（+ `values-land/` 覆盖，AT-UI-031） |
+| `values/styles_autotask.xml` | `app/src/main/res/values/styles_autotask.xml` | ✅（+ BottomNav 指示样式） |
+| `values/strings_autotask.xml` | `app/src/main/res/values/strings_autotask.xml` | ✅（app 内追加状态文案） |
+| `values/motion_autotask.xml` | `app/src/main/res/values/motion_autotask.xml` | ✅ |
+| `color/autotask_nav_item.xml` | `app/src/main/res/color/autotask_nav_item.xml` | ✅ |
+| `drawable/bg_autotask_dot.xml` | `app/src/main/res/drawable/bg_autotask_dot.xml` | ✅ |
+| `drawable/bg_autotask_task_row.xml` | `app/src/main/res/drawable/bg_autotask_task_row.xml` | ✅ |
+| `drawable/ic_autotask_bell.xml` | `app/src/main/res/drawable/ic_autotask_bell.xml` | ✅ |
+| `drawable/ic_autotask_plus.xml` | `app/src/main/res/drawable/ic_autotask_plus.xml` | ✅ |
+| `layout/activity_autotask_shell.xml` | `app/src/main/res/layout/activity_autotask_shell.xml` | ✅（+ `layout-land/` 覆盖） |
+| `layout/view_autotask_livebar.xml` | `app/src/main/res/layout/view_autotask_livebar.xml` | ✅ |
+| `layout/item_task_row.xml` | `app/src/main/res/layout/item_task_row.xml` | ✅（starter 参考；平台任务行为自绘，未覆盖旧布局） |
+| `menu/menu_autotask_bottom.xml` | `app/src/main/res/menu/menu_autotask_bottom.xml` | ✅ |
+| 平台子页布局 | `app/src/main/res/layout/activity_autotask_subpage.xml`（app 自有） | ✅ 非 starter，app 实现 |
 
-因此本包只提供 **Material3 Views** 资源；不做全量 Compose 迁移。
+校验：`cmp` 4 个导航图标与设计源逐字节一致（见下 §3）。
 
-## 2. 复制顺序
+## 2. Material3 组件
 
-```text
-android/res/values/colors_autotask.xml        → app/src/main/res/values/
-android/res/values/dimens_autotask.xml        → app/src/main/res/values/
-android/res/values/motion_autotask.xml        → app/src/main/res/values/
-android/res/values/styles_autotask.xml        → app/src/main/res/values/
-android/res/values/strings_autotask.xml       → app/src/main/res/values/（合并，不覆盖 app_name）
-android/res/values-night/colors_autotask.xml  → app/src/main/res/values-night/
-android/res/color/autotask_nav_item.xml       → app/src/main/res/color/
-android/res/drawable/ic_autotask_*.xml        → app/src/main/res/drawable/
-android/res/drawable/bg_autotask_*.xml        → app/src/main/res/drawable/
-android/res/layout/activity_autotask_shell.xml→ app/src/main/res/layout/（示例，不要直接替换 activity_main）
-android/res/layout/view_autotask_livebar.xml  → app/src/main/res/layout/
-android/res/layout/item_task_row.xml          → app/src/main/res/layout/
-android/res/menu/menu_autotask_bottom.xml     → app/src/main/res/menu/
-```
+平台页统一用 Material3 Views（非 Compose）：
 
-## 3. 主题接线
+- `MaterialCardView` — `PlatformPageKit.card()` 卡片/状态卡/任务卡。
+- `MaterialButton` — `button()/outlineButton()`；任务页筛选 `chipButtons`。
+- `MaterialSwitch` — `switchRow()` 开关（主题/动效/前台/保留）。
+- `BottomSheetDialogFragment` — 模板包详情 sheet。
+- `MaterialToolbar` — 子页返回栏。
 
-在现有 `values/themes.xml` / `values-night/themes.xml` 里把品牌色指向 token：
+使用文件计数（`ui/platform/**`）：13 处引用四类组件（`grep -l`）。
 
-```xml
-<item name="colorPrimary">@color/autotask_accent</item>
-<item name="colorOnPrimary">@color/autotask_accent_on</item>
-<item name="colorSurface">@color/autotask_surface</item>
-<item name="colorOnSurface">@color/autotask_text</item>
-<item name="colorSurfaceVariant">@color/autotask_surface_2</item>
-<item name="colorOutline">@color/autotask_line</item>
-<item name="android:windowBackground">@color/autotask_bg</item>
-```
+## 3. nav icon 与 icon-map
 
-不要直接替换整个 theme；用 `ThemeOverlay` 或在现有 theme 里逐项覆盖，避免破坏现有页面。
+| 菜单项 | 图标 | 设计源 = app |
+|---|---|---|
+| nav_home 工作台 | `ic_autotask_home` | ✅ 逐字节一致 |
+| nav_tasks 任务 | `ic_autotask_tasks` | ✅ 逐字节一致 |
+| nav_templates 模板 | `ic_autotask_templates` | ✅ 逐字节一致 |
+| nav_tools 工具 | `ic_autotask_tools` | ✅ 逐字节一致 |
 
-## 4. 壳接入
+图标集：`design/final/icons/`、`design/final/android/icons/`。
 
-`activity_autotask_shell.xml` 是 4 tab 示例：
+## 4. 约束
 
-- `ViewPager2` + `BottomNavigationView` 4 item。
-- 保留 `autotask_status_spacer`；生产用 `WindowInsets` 处理状态栏，不要硬编码 28dp。
-- 子页用 `FragmentContainerView` 替换 `ViewPager2` 的可见区域，或使用 Navigation。
-- 旧 `MainActivity` 的 5 tab 先加 `ui_platform_v2` 开关；开关关闭时保留旧壳。
-
-## 5. 组件约定
-
-- 卡片：`MaterialCardView` + `AutoTask.Card`；`cardElevation=0`。
-- 按钮：`AutoTask.Button.Primary` / `.Secondary` / `.Danger`；高度 48dp。
-- 开关：`MaterialSwitch`；外层触控容器 48dp。
-- 底部弹层：`BottomSheetDialogFragment` + `BottomSheetBehavior`；不要自定义 Dialog 动画。
-- 列表：`RecyclerView` + `ListAdapter/DiffUtil`；>200 条加 Paging3。
-- 正文 ≥12sp；装饰性 mono ≥10sp；触控 ≥48dp。
-- 不硬编码 hex；不复制多套字号。
-
-## 6. 编译检查
-
-```powershell
-.\gradlew.bat :app:assembleDebug
-```
-
-如果资源名冲突：
-
-- 统一前缀 `autotask_`；不要改现有 `colors.xml` 里的旧名字。
-- `strings_autotask.xml` 只新增；若与现有 string 重名，改新名而不是覆盖。
-- `item_task_row.xml` 是示例；接入时按现有 `TaskStorage` 数据字段改 id，不要直接绑定不存在的字段。
-
-## 7. 图标
-
-见 `../icons/README.md`。4 个 nav 图标已提供 vector；其余 44 个 HTML symbol 用 Material Symbols Rounded 或按同一 24dp/1.5 stroke 规则生成。不要从截图切图。
+- starter 目录保留为设计源，app 私有追加（子页布局、values-land）记录在本文件；不把 starter 直接当 app 源。
+- 未覆盖/删除旧 5 tab 任何资源；旧壳 `res/layout/activity_main.xml` 等保持原状（回滚）。
+- 资源名冲突通过新增限定目录/新名解决，未改旧名。

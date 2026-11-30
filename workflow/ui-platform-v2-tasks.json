@@ -761,7 +761,7 @@
       ],
       "parallel_group": "android",
       "estimate": "2d",
-      "status": "todo",
+      "status": "done",
       "files": [
         "design/final/android/res/",
         "app/src/main/res/values/themes.xml",
