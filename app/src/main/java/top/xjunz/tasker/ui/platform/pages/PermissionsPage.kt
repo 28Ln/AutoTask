@@ -20,6 +20,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import top.xjunz.tasker.R
 import top.xjunz.tasker.service.A11yAutomatorService
+import top.xjunz.tasker.core.logging.AppLogger
 import top.xjunz.tasker.util.ShizukuUtil
 
 /**
@@ -66,6 +67,16 @@ class PermissionsPage(
         addView(kit.button(R.string.autotask_perm_recheck, primary = false) {
             recheck()
         }, kit.cardParams(10))
+    }
+
+    fun renderCheckFailed() {
+        removeAllViews()
+        val ctx = host.hostContext()
+        addView(kit.header(R.string.autotask_route_permissions, R.string.autotask_subpage_permissions_intro))
+        addView(kit.errorState(
+            ctx.getString(R.string.autotask_perm_check_failed_title),
+            ctx.getString(R.string.autotask_perm_check_failed_body),
+        ) { recheck() })
     }
 
     private fun collect(): List<Check> {
@@ -176,9 +187,15 @@ class PermissionsPage(
         scope.launch {
             host.toast(ctx.getString(R.string.autotask_perm_rechecking))
             withContext(Dispatchers.Main) { delay(600) }
-            render()
-            val pending = collect().count { !it.ok && !it.optional }
-            host.toast(ctx.getString(R.string.autotask_perm_rechecked, pending))
+            try {
+                render()
+                val pending = collect().count { !it.ok && !it.optional }
+                host.toast(ctx.getString(R.string.autotask_perm_rechecked, pending))
+            } catch (t: Throwable) {
+                // AT-UI-030: 检测失败要有可行动错误态，而不是静默或误报“全部通过”。
+                AppLogger.e("PermissionsPage", "recheck failed", t)
+                renderCheckFailed()
+            }
         }
     }
 

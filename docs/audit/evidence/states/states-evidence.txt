@@ -1,0 +1,20 @@
+AT-UI-030 boundary states evidence
+
+IMPLEMENTED this round:
+  skeleton: PlatformPageKit.skeleton(vararg heights) - rounded blocks, pulse off when reduced-motion
+    wired: PlatformSubpageActivity.addLoading() (10 subpages) + PlatformTaskListSection.renderLoading()
+  permissions detection failure: PermissionsPage.renderCheckFailed() (errorState + retry), recheck() try/catch -> log + error state
+
+E3 (current build, emulator-5554):
+  states/detail-collapsed.png: subpage in skeleton loading state then full detail
+  states/detail-loading-done.png / detail-recent-runs.png: loaded detail, all sections (status/meta/trigger/flow/recent/snapshots/actions)
+  states/permissions-loading.png / states/_tasks* : loading state captured live
+
+EXISTING boundary states (verified in code, UI_STATE_MATRIX.md):
+  empty/error on home/tasks/templates/tools/inbox/logs/run/settings/signal/llm; permissions is the license checklist
+
+KNOWN REMAINING (honest):
+  templates/tools have no separate loading placeholder; detail/editor distinguish missing but not parse-error separately.
+  These are documented in UI_STATE_MATRIX.md as partial; not claimed done beyond code + skeleton.
+
+NOTE: full 14-page x 9-state E3 grid not captured due to emulator instability (hostile com.ln28 watchdog steals foreground; system ANR).

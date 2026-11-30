@@ -51,6 +51,7 @@ import top.xjunz.tasker.core.logging.AppLogger
 import top.xjunz.tasker.engine.task.XTask
 import top.xjunz.tasker.task.runtime.LocalTaskManager.isEnabled
 import top.xjunz.tasker.task.storage.TaskStorage
+import top.xjunz.tasker.ui.platform.pages.PlatformPageKit
 import top.xjunz.tasker.ui.platform.PlatformSubpageActivity
 import top.xjunz.tasker.ui.platform.PlatformUiState
 import top.xjunz.tasker.ui.platform.TaskCommandController
@@ -207,7 +208,8 @@ class PlatformTaskListSection(
         headCount.text = ctx.getString(R.string.autotask_shell_state_loading)
         metaText.text = ""
         content.removeAllViews()
-        content.addView(message(R.string.autotask_shell_state_loading))
+        // AT-UI-030: 用骨架行代替单行文字，首屏不再空背景（PlatformPageKit.skeleton）。
+        content.addView(PlatformPageKit(ctx).skeleton(56, 56, 56, 56, 56))
     }
 
     fun renderError() {

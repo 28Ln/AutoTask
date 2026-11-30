@@ -345,6 +345,9 @@
     <string name="autotask_detail_flow_empty">该任务还没有流程步骤。</string>
     <string name="autotask_detail_recent_title">最近运行</string>
     <string name="autotask_detail_recent_empty">还没有运行记录。运行一次后会出现在这里。</string>
+    <string name="autotask_expand_recent">展开步骤与开始时间</string>
+    <string name="autotask_expand_run">展开这次运行</string>
+    <string name="autotask_collapse_run">收起这次运行</string>
     <string name="autotask_detail_snapshot_title">快照回放</string>
     <string name="autotask_detail_snapshot_hint">失败运行的快照标红边；点按进入运行详情回放。</string>
     <string name="autotask_detail_snapshot_none">暂无快照。运行并失败后会保留界面快照。</string>
@@ -583,6 +586,8 @@
     <string name="autotask_perm_recheck">重新检测</string>
     <string name="autotask_perm_rechecking">正在重新检测…</string>
     <string name="autotask_perm_rechecked">已重新检测 · %1$d 项待处理</string>
+    <string name="autotask_perm_check_failed_title">检测失败</string>
+    <string name="autotask_perm_check_failed_body">读取权限状态时出错；这不代表权限一定缺失。请重试或到系统设置核对。</string>
     <string name="autotask_perm_why">为什么需要这些权限？\nAutoTask 是自动化执行器，必须在系统层模拟点击与读取界面状态。所有任务定义都保存在本机，不会上传；LLM 动作只有你在任务里显式添加时才会发送截图与控件树。</string>
 
     <!-- ===== G3 SignalHub AT-UI-015 ===== -->
