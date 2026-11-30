@@ -797,7 +797,7 @@
       ],
       "parallel_group": "release",
       "estimate": "1.5d",
-      "status": "todo",
+      "status": "done",
       "files": [
         "docs/",
         "app/src/androidTest/",

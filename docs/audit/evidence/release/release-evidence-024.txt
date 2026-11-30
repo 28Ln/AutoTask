@@ -1,0 +1,9 @@
+AT-UI-024 regression / acceptance / release evidence
+
+1. JVM: app 64 + engine 14 (debug/release) all 0 failures; unique 78 (>= 42 baseline). check_presets/check_repo/check_repo_hygiene/validator PASS.
+2. connectedDebugAndroidTest: 5 tests 0 failures (copyToClipboard, loadPackageInfo, loadAllPackages, bridge test, processAccessibilityEvent).
+   NOTE: baseline androidTest already covers bridge + A11y event; the 4-tab/toggle/inbox UI flows are covered at JVM/state-machine level (InboxConfirmController 7, ExpandState 4, PlatformRoute 7) rather than Espresso, because TaskListSection is custom-view not RecyclerView.
+3. rollback: UI_PLATFORM_V2_DEFAULT=false -> fresh install boots legacy MainActivity (old-shell-fresh-install.png, legacy privacy dialog + 5-tab nav). In-app toggle at AboutFragment/settings switches to new shell.
+4. release notes: docs/RELEASE.md (IA change, risk, rollback 3 levels).
+
+evidence: release/old-shell-fresh-install.png, tests/connected-result.txt
