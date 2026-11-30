@@ -1043,7 +1043,7 @@
         "AT-UI-017"
       ],
       "parallel_group": "qa",
-      "status": "todo",
+      "status": "done",
       "files": [
         "app/src/main/res/layout-land/",
         "app/src/main/java/top/xjunz/tasker/ui/platform/",

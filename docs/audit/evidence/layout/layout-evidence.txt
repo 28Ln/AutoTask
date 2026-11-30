@@ -1,0 +1,18 @@
+AT-UI-031 landscape / width tiers evidence
+
+code changes:
+  res/values-land/dimens_autotask.xml: autotask_bottom_nav 64->48dp, autotask_status_bar 28->0dp (reclaim landscape height)
+  res/layout-land/activity_autotask_shell.xml: bottom nav labelVisibilityMode=auto (icon-first, active label only)
+  styles_autotask.xml: Widget.AutoTask.BottomNav.Indicator 44x28dp (no 64dp capsule clip)
+  task filter row is already HorizontalScrollView (chips scroll, no page overflow)
+
+E3 (emulator-5554, 844x390 landscape after fixes):
+  home-landscape.png: nav icon-first, no clipped labels; status spacer gone; 4 metric cards visible
+  tasks-landscape.png: 13 TASKS/2 GROUPS, search+filters fit, no horizontal page scroll
+  12 more routes captured: templates/tools/detail/editor/inbox/logs/run/settings/permissions/signal/llm/system-landscape.png
+
+E3 width tiers:
+  360dp: tasks-360/home-360/settings-360.png - content fits, actions not clipped, filter chips scroll
+  420dp: tasks-420/home-420/settings-420.png
+
+NOTE: long-title ellipsize already present (11 places per UI_STATE_MATRIX); rotation via user_rotation restored to portrait after capture.

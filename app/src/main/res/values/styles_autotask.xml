@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- AutoTask Material3 Views starter styles. Copy to app/src/main/res/values/. -->
 <resources>
+
+    <!-- AT-UI-031: 横屏导航用图标态，避免 48dp 高度下文字被裁切；竖屏保持 labeled。
+         itemActiveIndicatorStyle 去掉 64dp 指示胶囊，防止图标底部被裁。 -->
+    <style name="Widget.AutoTask.BottomNav" parent="Widget.Material3.BottomNavigationView">
+        <item name="itemActiveIndicatorStyle">@style/Widget.AutoTask.BottomNav.Indicator</item>
+    </style>
+
+    <style name="Widget.AutoTask.BottomNav.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:width">44dp</item>
+        <item name="android:height">28dp</item>
+    </style>
     <style name="AutoTask.Text.Display" parent="TextAppearance.Material3.DisplaySmall">
         <item name="android:textSize">@dimen/autotask_text_display</item>
         <item name="android:textColor">@color/autotask_text</item>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AT-UI-031 landscape overrides: reclaim vertical space, keep nav labels from clipping.
+     844x390 landscape is height-constrained, so the bottom bar shrinks and status spacer drops. -->
+<resources>
+    <dimen name="autotask_bottom_nav">48dp</dimen>
+    <dimen name="autotask_status_bar">0dp</dimen>
+</resources>
