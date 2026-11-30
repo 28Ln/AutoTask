@@ -1,0 +1,40 @@
+type,id,title,status,gate,evidence
+task,AT-UI-000,基线、feature flag 与截图基线,done,,g0-g3-historical
+task,AT-UI-001,冻结 IA、路由与术语,done,,g0-g3-historical
+task,AT-UI-002,Token、双主题与字体资源,done,,g0-g3-historical
+task,AT-UI-003,全局壳、Live Bar 与 4 项底部导航,done,,g0-g3-historical
+task,AT-UI-004,工作台,done,,g0-g3-historical
+task,AT-UI-005,任务库：分组、搜索、分页、批量,done,,g0-g3-historical
+task,AT-UI-006,任务详情,done,,g0-g3-historical
+task,AT-UI-007,流程编辑器,done,,g0-g3-historical
+task,AT-UI-008,模板包与导入,done,,g0-g3-historical
+task,AT-UI-009,工具与服务卡,done,,g0-g3-historical
+task,AT-UI-010,收件箱：逐条确认与撤销,done,,g0-g3-historical
+task,AT-UI-011,运行日志,done,,g0-g3-historical
+task,AT-UI-012,运行详情与快照回放,done,,g0-g3-historical
+task,AT-UI-013,平台设置,done,,g0-g3-historical
+task,AT-UI-014,权限与自启动,done,,g0-g3-historical
+task,AT-UI-015,SignalHub,done,,g0-g3-historical
+task,AT-UI-016,LLM 动作配置,done,,g0-g3-historical
+task,AT-UI-017,设计规范页,done,,g0-g3-historical
+task,AT-UI-018,亮/暗主题 QA,done,,theme/
+task,AT-UI-019,动效系统与 reduced motion,done,,motion/
+task,AT-UI-020,大数据与长列表性能,done,,perf/
+task,AT-UI-021,长期运行、通知与崩溃恢复,done,,reliability/
+task,AT-UI-022,可访问性与文案,done,,a11y/
+task,AT-UI-023,Android 组件与资源落地,done,,design/final/android/README.md
+task,AT-UI-024,回归、验收与发布,done,,release/old-shell-fresh-install.png
+task,AT-UI-025,新壳架构：EntryRouter + PlatformMainActivity + 命令抽取,done,,g0-historical
+task,AT-UI-026,路由、返回栈与深链,done,,g1-historical
+task,AT-UI-027,数据契约：Repository 与 PlatformUiState,done,,g0-historical
+task,AT-UI-028,测试套件：单测 + 仪器 + 截图回归,done,,tests/
+task,AT-UI-029,灰度、监控与回滚,done,,RELEASE_UI_PLATFORM_V2.md
+task,AT-UI-030,14 页边界态补齐：骨架、空、错误、权限,done,,states/
+task,AT-UI-031,横竖屏与 360/390/420 三档适配,done,,layout/
+task,AT-UI-032,详情、日志、编辑器展开/收起,done,,states/expand-evidence.txt
+gate,G0,Baseline/host,PASS,,workflow/ui-platform-v2.yaml; PROGRESS.md
+gate,G1,Shell/design,PASS,,workflow/ui-platform-v2.yaml; PROGRESS.md
+gate,G2,Core task flow,PASS,,workflow/ui-platform-v2.yaml; PROGRESS.md
+gate,G3,Templates/services/risk,PASS,,workflow/ui-platform-v2.yaml; PROGRESS.md
+gate,G4,Hardening,PASS,,workflow/ui-platform-v2.yaml; PROGRESS.md
+gate,G5,Rollout,PASS,,workflow/ui-platform-v2.yaml; PROGRESS.md

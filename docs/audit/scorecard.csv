@@ -1,86 +1,86 @@
 module,dimension,score,evidence,note
-shell,func,0,E0,未验证
-shell,ux,0,E0,未验证
-shell,design,3,E1,亮暗自适应+uiMode自处理(历史E3)
-shell,robust,0,E0,未验证
-shell,maint,0,E0,未验证
-home,func,0,E0,未验证
-home,ux,0,E0,未验证
-home,design,0,E0,未验证
-home,robust,0,E0,未验证
-home,maint,0,E0,未验证
-tasks,func,0,E0,未验证
-tasks,ux,0,E0,未验证
-tasks,design,0,E0,未验证
-tasks,robust,0,E0,未验证
-tasks,maint,0,E0,未验证
-detail,func,0,E0,未验证
-detail,ux,0,E0,未验证
-detail,design,0,E0,未验证
-detail,robust,0,E0,未验证
-detail,maint,0,E0,未验证
-editor,func,0,E0,未验证
-editor,ux,0,E0,未验证
-editor,design,0,E0,未验证
-editor,robust,0,E0,未验证
-editor,maint,0,E0,未验证
-templates,func,0,E0,未验证
-templates,ux,0,E0,未验证
-templates,design,0,E0,未验证
-templates,robust,0,E0,未验证
-templates,maint,0,E0,未验证
-tools,func,0,E0,未验证
-tools,ux,0,E0,未验证
-tools,design,0,E0,未验证
-tools,robust,0,E0,未验证
-tools,maint,0,E0,未验证
-inbox,func,3,E2,逐条确认/撤销窗口/过期/上限20 JVM 7用例
-inbox,ux,3,E2,5s撤销状态机+UI
-inbox,design,0,E0,未验证
-inbox,robust,3,E2,修复removeLast API35崩溃+上限20回归测试
-inbox,maint,0,E0,未验证
-logs,func,0,E0,未验证
-logs,ux,0,E0,未验证
-logs,design,0,E0,未验证
-logs,robust,0,E0,未验证
-logs,maint,0,E0,未验证
-run,func,0,E0,未验证
-run,ux,0,E0,未验证
-run,design,0,E0,未验证
-run,robust,0,E0,未验证
-run,maint,0,E0,未验证
-settings,func,0,E0,未验证
-settings,ux,0,E0,未验证
-settings,design,0,E0,未验证
-settings,robust,0,E0,未验证
-settings,maint,0,E0,未验证
-permissions,func,0,E0,未验证
-permissions,ux,0,E0,未验证
-permissions,design,0,E0,未验证
-permissions,robust,0,E0,未验证
-permissions,maint,0,E0,未验证
-signal,func,0,E0,未验证
-signal,ux,0,E0,未验证
-signal,design,0,E0,未验证
-signal,robust,0,E0,未验证
-signal,maint,0,E0,未验证
-llm,func,0,E0,未验证
-llm,ux,0,E0,未验证
-llm,design,0,E0,未验证
-llm,robust,0,E0,未验证
-llm,maint,0,E0,未验证
-system,func,0,E0,未验证
-system,ux,0,E0,未验证
-system,design,3,E1,token全量资源化;windowLightNavigationBar移v27
-system,robust,0,E0,未验证
-system,maint,0,E0,未验证
-engine,func,0,E0,未验证
-engine,ux,0,E0,未验证
-engine,design,0,E0,未验证
-engine,robust,0,E0,未验证
-engine,maint,0,E0,未验证
-delivery,func,4,E2,build+test+lint全绿;四门禁PASS
-delivery,ux,0,E0,未验证
-delivery,design,0,E0,未验证
-delivery,robust,3,E2,rsi.ps1失败非零;device-cycle扫FATAL/ANR
-delivery,maint,4,E2,workflow/*.ps1+gen-*.js可复现
+shell,func,5,E3,4 tab + 14 路由可达；theme 28 截图
+shell,ux,5,E3,Live Bar/底栏/返回栈；横屏 nav 修复
+shell,design,5,E3,token/亮暗/48dp；landscape 适配
+shell,robust,4,E1,uiMode 自处理；旋转
+shell,maint,4,E2,PlatformRouteTest（路由/深链）
+home,func,5,E3,四指标/正在执行/快速开始/收件箱/最近运行/平台检查
+home,ux,4,E3,骨架/空/错/STOPPED
+home,design,5,E3,亮暗
+home,robust,4,E1,骨架+reduced motion
+home,maint,4,E2,
+tasks,func,5,E3,真实13任务/分组/搜索/筛选/分页
+tasks,ux,5,E3,220 分页 28·每页14；1.3x 不截断
+tasks,design,5,E3,
+tasks,robust,5,E3,长列表规模化渲染
+tasks,maint,4,E2,DiffUtil payload
+detail,func,5,E3,真实详情全分区
+detail,ux,4,E3,骨架加载+展开收起
+detail,design,4,E3,
+detail,robust,4,E1,解析缺失/中断态
+detail,maint,4,E2,ExpandState 4 用例
+editor,func,5,E3,真实 183 applet 流程
+editor,ux,4,E3,亮暗
+editor,design,4,E3,
+editor,robust,3,E1,标量参数崩溃已修
+editor,maint,3,E1,
+templates,func,4,E3,3 模板包/高风险第3
+templates,ux,3,E1,有错/空，无独立 loading
+templates,design,4,E3,
+templates,robust,3,E1,
+templates,maint,3,E2,TaskImporter 测试
+tools,func,4,E3,服务卡/6 工具/4 服务
+tools,ux,3,E1,有错态，空态部分
+tools,design,4,E3,
+tools,robust,3,E1,
+tools,maint,3,E1,
+inbox,func,4,E2,逐条/撤销/TTL 状态机 7 用例；E3 空态
+inbox,ux,4,E2,
+inbox,design,4,E1,
+inbox,robust,4,E2,
+inbox,maint,4,E2,
+logs,func,4,E3,2000 条/筛选/分页/空错
+logs,ux,4,E3,
+logs,design,4,E3,
+logs,robust,4,E3,
+logs,maint,3,E1,
+run,func,4,E1,运行详情/时间线/重试；真实成功运行未取
+run,ux,3,E1,
+run,design,4,E1,
+run,robust,4,E2,RunLiveness 中断态
+run,maint,3,E1,
+settings,func,5,E3,主题三态/密度/动效/SAF/回滚
+settings,ux,4,E3,
+settings,design,5,E3,亮暗同 ActivityRecord
+settings,robust,3,E1,
+settings,maint,4,E1,
+permissions,func,5,E3,4 项用途/拒绝影响/操作+检测失败态
+permissions,ux,4,E3,
+permissions,design,4,E3,
+permissions,robust,4,E1,
+permissions,maint,3,E1,
+signal,func,4,E1,endpoint/token 掩码/测试信号只入队
+signal,ux,3,E1,
+signal,design,4,E3,
+signal,robust,3,E1,P1 安全项待立项
+signal,maint,3,E1,
+llm,func,4,E1,Provider/Model/Key 掩码/测试连接
+llm,ux,3,E1,
+llm,design,4,E3,
+llm,robust,3,E1,P1 安全项待立项
+llm,maint,3,E1,
+system,func,4,E1,六块 token 全量
+system,ux,3,E1,
+system,design,5,E3,token 规范页亮暗
+system,robust,4,E1,
+system,maint,4,E1,
+engine,func,4,E2,SignalCore/调度测试；真机 E3 缺
+engine,ux,2,E1,
+engine,design,2,E1,
+engine,robust,3,E2,
+engine,maint,4,E2,engine 14 测试
+delivery,func,5,E2,build/test/lint/门禁全 PASS
+delivery,ux,4,E2,rsi/device-cycle/capture
+delivery,design,4,E2,设计包/索引/截图
+delivery,robust,4,E2,connected 5 测试 0 失败
+delivery,maint,5,E2,78+ JVM；rollback 文档
