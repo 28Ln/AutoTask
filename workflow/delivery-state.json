@@ -78,6 +78,10 @@
     {
       "at": "2026-11-30T11:14:09.302Z",
       "event": "AT-UI-018 done: 28 theme screenshots PASS, 14 contrast PASS, 0 hardcoded hex"
+    },
+    {
+      "at": "2026-11-30T11:16:20.099Z",
+      "event": "checkpoint: 22/33 done (018 done), gates PASS, tree clean at de51d86; next 030 skeleton install+evidence, 031/032 layouts"
     }
   ]
 }
