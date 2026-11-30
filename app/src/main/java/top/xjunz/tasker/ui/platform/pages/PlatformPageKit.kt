@@ -374,6 +374,57 @@ class PlatformPageKit(private val ctx: Context) {
             addView(outlineButton(R.string.autotask_action_retry, retry))
         }
 
+    /**
+     * 骨架屏（AT-UI-030）：替代纯文字加载。
+     *
+     * 用 [autotask_surface_3] 圆角块模拟“标题 / 副标题 / 若干卡片”，首屏不再空白；
+     * 当系统动画被关闭（`animator_duration_scale=0` 或平台 `uiMotionEnabled=false`）时
+     * 不播放透明度脉冲，直接显示最终态（AT-UI-019 规则）。
+     */
+    fun skeleton(vararg placeholderHeightsDp: Int): LinearLayout {
+        val container = LinearLayout(ctx).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(0, dp(12), 0, dp(8))
+            contentDescription = ctx.getString(R.string.autotask_state_loading)
+        }
+        val heights = if (placeholderHeightsDp.isEmpty()) intArrayOf(20, 14, 72, 72, 72) else placeholderHeightsDp
+        val pulseOn = shouldAnimate()
+        heights.forEachIndexed { i, h ->
+            val line = View(ctx).apply {
+                background = android.graphics.drawable.GradientDrawable().apply {
+                    cornerRadius = dp(if (h >= 48) 16 else 7).toFloat()
+                    setColor(color(R.color.autotask_surface_3))
+                }
+                layoutParams = LinearLayout.LayoutParams(
+                    if (i == 1) (dp(220)) else ViewGroup.LayoutParams.MATCH_PARENT,
+                    dp(h)
+                ).apply { topMargin = dp(if (i == 0) 0 else 10) }
+            }
+            container.addView(line)
+            if (pulseOn) animatePulse(line)
+        }
+        return container
+    }
+
+    private fun shouldAnimate(): Boolean {
+        // 平台动效开关 + 系统 animator scale 双重判定
+        val systemScale = runCatching {
+            android.provider.Settings.Global.getFloat(ctx.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f)
+        }.getOrDefault(1f)
+        val platform = runCatching { top.xjunz.tasker.Preferences.uiMotionEnabled }.getOrDefault(true)
+        return platform && systemScale > 0f
+    }
+
+    private fun animatePulse(v: View) {
+        val anim = android.animation.ObjectAnimator.ofFloat(v, View.ALPHA, 0.45f, 1f).apply {
+            duration = 1_800L
+            repeatCount = android.animation.ValueAnimator.INFINITE
+            repeatMode = android.animation.ValueAnimator.REVERSE
+        }
+        v.animate().withEndAction { }.start()
+        anim.start()
+    }
+
     fun formatTime(ts: Long, pattern: String = "MM-dd HH:mm:ss"): String {
         if (ts <= 0) return "—"
         return SimpleDateFormat(pattern, Locale.getDefault()).format(Date(ts))

@@ -62,6 +62,7 @@ import top.xjunz.tasker.ui.platform.pages.LogsPage
 import top.xjunz.tasker.ui.platform.pages.PageBound
 import top.xjunz.tasker.ui.platform.pages.PermissionsPage
 import top.xjunz.tasker.ui.platform.pages.PlatformPageHost
+import top.xjunz.tasker.ui.platform.pages.PlatformPageKit
 import top.xjunz.tasker.ui.platform.pages.RunPage
 import top.xjunz.tasker.ui.platform.pages.SettingsPage
 import top.xjunz.tasker.ui.platform.pages.SignalPage
@@ -754,6 +755,9 @@ class PlatformSubpageActivity : AppCompatActivity() {
     }
 
     private fun addLoading(): TextView {
+        // AT-UI-030: skeleton instead of a bare "loading" text - subpages take seconds to draw,
+        // so an empty background reads as broken. Skeleton honours reduced-motion (no pulse).
+        content.addView(PlatformPageKit(this).skeleton())
         return TextView(this).apply {
             setTextAppearance(R.style.AutoTask_Text_Micro)
             text = getString(R.string.autotask_subpage_loading)

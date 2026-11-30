@@ -1,0 +1,17 @@
+# Baseline 2026-11-30T18:48:35+08:00
+## git
+?? docs/audit/evidence/baseline/
+5a8a137 docs(workflow): 明确交付收敛与 UI/引擎解耦边界
+d7e5211..main count: 24
+
+## gates
+
+ALL INVARIANTS PASS
+
+ALL CHECKS PASS
+TRACKED: 1053
+
+RESULT: PASS
+
+## tasks
+total 33 {"done":21,"todo":12}

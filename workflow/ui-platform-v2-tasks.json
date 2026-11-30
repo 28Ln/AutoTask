@@ -585,7 +585,7 @@
       ],
       "parallel_group": "qa",
       "estimate": "1.5d",
-      "status": "todo",
+      "status": "done",
       "files": [
         "design/final/previews/",
         "app/src/main/res/values/colors_autotask.xml",

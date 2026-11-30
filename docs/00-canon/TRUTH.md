@@ -117,6 +117,7 @@
 | 封板后复跑（2026-11-30） | PASS | `:app:testDebugUnitTest :tasker-engine:test` BUILD SUCCESSFUL（232 tasks up-to-date，代码未变）；`check_presets` / `check_repo` / `check_repo_hygiene`（TRACKED 996）/ workflow validator 全 PASS |
 | RSI round-1（2026-11-30） | build PASS / test PASS / lint FAIL | `workflow/rsi.ps1 -Round 1`：assembleDebug 6m9s、test 32s、lint 4 error（`InboxConfirmController:124` removeLast API35 等）、scorecard 0.00 |
 | RSI round-2（2026-11-30） | PASS | `workflow/rsi.ps1 -Round 2`：assembleDebug 30s、test 27s（app 50 用例含新增上限回归）、lint 0 error（128s）、四门禁 PASS、scorecard 0.32 |
+| `AT-UI-018` 主题 QA（2026-11-30） | PASS | `tools/audit/capture-theme.ps1`：14 路由 × 亮/暗 = 28 张当前构建截图，前台校验全 PASS（`docs/audit/evidence/theme/`、`theme-log.csv`）；`tools/audit/check-contrast.js`：14 组对比全 PASS（正文 6.47–10.51:1、标题 14.8–18:1，`theme/contrast.csv`）；`grep "#[0-9A-Fa-f]{6}"` 平台代码 0 命中；真实任务详情 id `2a7be13` 详情/编辑器亮暗 E3 已取 |
 | `.\gradlew.bat :app:testDebugUnitTest :tasker-engine:test`（G0） | PASS（2026-11-28，1m08s） | 42 个 JVM 用例（app 28 + engine 14），0 失败 |
 | `.\gradlew.bat :app:testDebugUnitTest`（027 数据契约） | PASS（2026-11-28，1m14s） | app 33 个用例，0 失败；新增 Repository 映射 / 运行快照 / TTL / 状态计数 / 模板可用性 |
 | `grep mock/fake`（`ui/platform`） | PASS | 仅命中注释“不引入 mock 行”，无 mock 数据源 |

@@ -1,0 +1,15 @@
+theme,pair,fg_hex,bg_hex,ratio,threshold,result,note
+light,autotask_text/autotask_bg,0B1F1C,EEF4F0,15.35,3,PASS,heading/display on bg
+light,autotask_text/autotask_surface,0B1F1C,FFFFFF,17.12,3,PASS,heading on surface
+light,autotask_text_2/autotask_bg,3F5D56,EEF4F0,6.47,4.5,PASS,body/bodySmall on bg
+light,autotask_text_2/autotask_surface,3F5D56,FFFFFF,7.21,4.5,PASS,body/bodySmall on surface
+light,autotask_accent_on/autotask_accent,FFFFFF,0E7C72,5.07,4.5,PASS,on-accent text (buttons)
+light,autotask_text/autotask_surface_2,0B1F1C,E8F1EC,14.85,3,PASS,heading on surface_2
+light,autotask_text_2/autotask_surface_2,3F5D56,E8F1EC,6.26,4.5,PASS,body on surface_2
+dark,autotask_text/autotask_bg,EDF7F4,070C10,17.97,3,PASS,heading/display on bg
+dark,autotask_text/autotask_surface,EDF7F4,0D151A,16.86,3,PASS,heading on surface
+dark,autotask_text_2/autotask_bg,A9C3BE,070C10,10.51,4.5,PASS,body/bodySmall on bg
+dark,autotask_text_2/autotask_surface,A9C3BE,0D151A,9.86,4.5,PASS,body/bodySmall on surface
+dark,autotask_accent_on/autotask_accent,04231F,5EEAD4,11.22,4.5,PASS,on-accent text (buttons)
+dark,autotask_text/autotask_surface_2,EDF7F4,101B21,16.00,3,PASS,heading on surface_2
+dark,autotask_text_2/autotask_surface_2,A9C3BE,101B21,9.36,4.5,PASS,body on surface_2

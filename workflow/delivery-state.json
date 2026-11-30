@@ -1,0 +1,83 @@
+{
+  "wave": "DELIVERY-G4-G5",
+  "startedAt": "2026-11-30T18:48:35+08:00",
+  "head": "5a8a137",
+  "tasks": {
+    "done": [
+      "AT-UI-000",
+      "AT-UI-001",
+      "AT-UI-002",
+      "AT-UI-003",
+      "AT-UI-004",
+      "AT-UI-005",
+      "AT-UI-006",
+      "AT-UI-007",
+      "AT-UI-008",
+      "AT-UI-009",
+      "AT-UI-010",
+      "AT-UI-011",
+      "AT-UI-012",
+      "AT-UI-013",
+      "AT-UI-014",
+      "AT-UI-015",
+      "AT-UI-016",
+      "AT-UI-017",
+      "AT-UI-025",
+      "AT-UI-026",
+      "AT-UI-027",
+      "AT-UI-018"
+    ],
+    "doing": [],
+    "todo": [
+      "AT-UI-019",
+      "AT-UI-020",
+      "AT-UI-021",
+      "AT-UI-022",
+      "AT-UI-023",
+      "AT-UI-024",
+      "AT-UI-028",
+      "AT-UI-029",
+      "AT-UI-030",
+      "AT-UI-031",
+      "AT-UI-032"
+    ],
+    "blocked": []
+  },
+  "gates": {
+    "H4": "PASS",
+    "G0": "PASS",
+    "G1": "PASS",
+    "G2": "PASS",
+    "G3": "PASS",
+    "G4": "READY",
+    "G5": "TODO"
+  },
+  "evidence": {
+    "root": "docs/audit/evidence",
+    "buildUiEvidence": 0
+  },
+  "blockers": [
+    {
+      "id": "PUSH-403",
+      "detail": "origin ssh://git@ssh.github.com:443/xjunz/AutoTask.git ; 28Ln no write access; produce local bundle",
+      "action": "local bundle",
+      "resolved": false
+    },
+    {
+      "id": "E3-DEVICE",
+      "detail": "emulator-5554 x86_64 unstable (ln28 watchdog, system ANR, ~30s cold start); Binance needs arm64",
+      "action": "E2 + ENV-BLOCKED, keep D01/D02/D03 open",
+      "resolved": false
+    }
+  ],
+  "log": [
+    {
+      "at": "2026-11-30T18:48:35+08:00",
+      "event": "baseline recorded: HEAD 5a8a137, 24 commits since d7e5211, 21 done / 12 todo, gates PASS"
+    },
+    {
+      "at": "2026-11-30T11:14:09.302Z",
+      "event": "AT-UI-018 done: 28 theme screenshots PASS, 14 contrast PASS, 0 hardcoded hex"
+    }
+  ]
+}
