@@ -57,7 +57,7 @@ Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 
 $archive = [System.IO.Compression.ZipFile]::Open($tmpZip, [System.IO.Compression.ZipArchiveMode]::Create)
-$fixedTime = [DateTimeOffset]::new(2026, 11, 30, 0, 0, 0, [TimeSpan]::Zero)
+$fixedTime = [DateTimeOffset]::new(2026, 12, 1, 0, 0, 0, [TimeSpan]::Zero)
 try {
     $all = Get-ChildItem -LiteralPath $stage -Recurse -File | Sort-Object FullName
     foreach ($f in $all) {
@@ -99,8 +99,8 @@ foreach ($e in $entries) {
 
 $manifest = [ordered]@{
     package = 'autotask-ui-kit'
-    version = '2.1.0'
-    generated = '2026-11-30'
+    version = '2.2.0'
+    generated = '2026-12-01'
     source = 'design/final'
     zip = 'design/final/autotask-ui-kit.zip'
     zipBytes = $zipInfo.Length
@@ -108,7 +108,8 @@ $manifest = [ordered]@{
     entryCount = $entries.Count
     entries = $entries
 }
-$manifest | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $manifestPath -Encoding UTF8
+$json = $manifest | ConvertTo-Json -Depth 8
+[System.IO.File]::WriteAllText($manifestPath, $json.Replace("`r`n", "`n"), [System.Text.UTF8Encoding]::new($false))
 
 Remove-Item -LiteralPath $stage -Recurse -Force
 Write-Host ("ZIP: {0} ({1:N0} bytes)" -f $zipPath, $zipInfo.Length)

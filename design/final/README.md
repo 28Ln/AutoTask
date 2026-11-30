@@ -2,6 +2,18 @@
 
 这是用户已选定方案 **A（01-workbench）** 的最终高保真版本与 Android 改造包。
 
+> 版本：v2.2.0 · 2026-12-01。v2 在 v1 基线上追加状态层、左侧评审导航与交互补全；页面版式、业务口径、DEV 面板未改。
+
+## 0. 本轮补全（二次全量检查）
+
+- 模板包筛选、运行日志筛选、首页暂停/继续、设置页日志/快照保留均从“只有样式”补成可操作状态，并带空态/提示。
+- 失败日志进入运行详情时渲染 FAILED 状态卡、失败步与失败快照；成功日志恢复 SUCCESS 展示。
+- 任务筛选计数按当前搜索词动态计算；搜索支持 200ms 防抖、清空、⌘/Ctrl+K。
+- 密度/动效写入 `localStorage` 并在刷新后恢复；主题“跟随系统”监听系统亮暗变化。
+- 弹层增加关闭按钮、`role=dialog`、焦点陷阱/恢复、Escape 关闭；非原生可点击项补 `role=button`/`tabindex`，开关补 `role=switch`/`aria-checked`。
+- 360 宽修复 DEV 内联宽度覆盖；14 页 × 6 态、390/420/横屏均无横向溢出。
+- QA 证据在本轮工作区 `build/qa/`（不提交）；最终交互截图同步到 `docs/audit/evidence/ui-states/`。
+
 ## 1. 先看什么
 
 1. 打开 `autotask-ui-final-v2.html`（最终状态评审版，建议 Chrome，600×960 视口）。
@@ -44,7 +56,7 @@ autotask-ui-final-v2.html?screen=run&theme=dark
 | `android/` | Material3 Views starter 资源（不覆盖 app） |
 | `icons/README.md` | 已提供 vector + 其余 Material Symbols 映射 |
 | `previews/` | 14 页 × 亮/暗，600×960 |
-| `autotask-ui-kit.zip` | 可分发设计包：v2 + v1 + tokens/UI_SPEC/矩阵 + android + icons + previews + 17 张状态截图（含左侧导航）；`MANIFEST.json` 记录逐文件 SHA256 |
+| `autotask-ui-kit.zip` | 可分发设计包：v2 + v1 + tokens/UI_SPEC/矩阵 + android + icons + previews + 22 张状态/交互截图（含左侧导航与弹层）；`MANIFEST.json` 记录逐文件 SHA256 |
 | `MANIFEST.json` | 设计包清单与校验值；由 `tools/design/package-ui-kit.ps1` 生成 |
 | `../../tools/design/package-ui-kit.ps1` | 确定性重打包脚本（固定时间戳、逐文件 SHA256） |
 

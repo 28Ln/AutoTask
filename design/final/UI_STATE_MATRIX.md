@@ -1,6 +1,6 @@
 # AutoTask 最终原型 · 14 页状态覆盖矩阵
 
-> 日期：2026-11-30 · 分支：`main`
+> 日期：2026-12-01 · 分支：`main`
 > 原型：`design/final/autotask-ui-final-v2.html`（在 `autotask-ui-final.html` 基础上追加状态层，未改业务结构）
 > 截图：`docs/audit/evidence/ui-states/`
 > 结论只写代码与截图能证明的事实；E3 未实测的项一律降级，不按“应该没问题”记。
@@ -121,6 +121,11 @@ autotask-ui-final-v2.html?screen=tasks&orient=land&theme=dark&dev=0
 | `inbox-empty-390.png` | 收件箱空态 |
 | `settings-denied-light.png` | 亮色 · 设置权限受限 |
 | `logs-expanded-390.png` | 日志页（点击进入运行详情，不是展开） |
+| `templates-filter-daily-390.png` | 模板包 · 日常效率筛选后仅 1 包 |
+| `logs-filter-fail-390.png` | 运行日志 · 失败筛选 + 空结果保护 |
+| `run-failed-390.png` | 失败运行详情 · 红色状态卡/失败步/失败快照 |
+| `sheet-create-390.png` | 新建任务弹层 · 关闭按钮/焦点/键盘 |
+| `sheet-retention-390.png` | 日志保留弹层 · 3/7/14/30 天选项 |
 
 复现命令（PowerShell）：
 
@@ -139,3 +144,22 @@ autotask-ui-final-v2.html?screen=tasks&orient=land&theme=dark&dev=0
   - `AT-UI-031` 横竖屏与三档宽度：`layout-land` 平台布局、360/390/420 截图回归、长标题截断用例。
   - `AT-UI-032` 展开/收起：详情运行记录、日志步骤、编辑器节点参数三处，先做交互契约与截图回归。
 - E3 仍受设备环境阻塞（`com.ln28` 测试台抢占前台、system_server ANR），上述状态在补到代码后，至少要用 JVM/Robolectric 或截图回归证明可达，不能只写“已实现”。
+
+## 7. 本轮交互与可访问性回归（v2.2.0）
+
+以下均为原型 DOM 实测，不是 app 实现：
+
+| 项 | 实测结果 |
+|---|---|
+| 模板筛选 | `daily=1`、`trade=1`、`all=3`，空筛选有 `#packEmpty` |
+| 日志筛选 | `fail=2`、`slow=3`、`oneshot=2`、`all=10`，空筛选有 `#logEmpty` |
+| 任务筛选 | `48 / 37 / 11 / 2 / 5`；搜索“微信”为 8，有清空按钮 |
+| 暂停 | 点击后按钮“继续”、pill `PAUSED`；再点恢复“暂停”、pill `RUNNING` |
+| 保留策略 | 日志/快照弹层分别 4/3 个选项，选择后右侧值更新 |
+| 失败运行 | `微信朋友圈点赞` 显示 `FAILED`、失败步、失败快照；成功日志恢复 `SUCCESS` |
+| 弹层 | 打开后焦点落在首个 `.sheet-option`；Tab 循环、Escape 关闭、关闭后焦点恢复 |
+| 键盘 | `Ctrl/⌘+K` 进入任务库并聚焦搜索；开关 Space 可切换；非原生点击项 Enter/Space 可用 |
+| 持久化 | 密度/动效刷新后保持；360×800、420×900、844×390 横向溢出均为 0 |
+| 受控扫描 | 无重复 `id`、无无名称按钮、无可点击但无 `role/tabindex` 的遗留项 |
+
+证据：`build/qa/new-*.png`、`build/qa/audit2.json`、`build/qa/states.json`、`build/qa/viewports2.json`；其中代表性截图已复制到 `docs/audit/evidence/ui-states/`。

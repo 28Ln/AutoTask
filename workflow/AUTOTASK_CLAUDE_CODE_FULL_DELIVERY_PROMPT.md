@@ -79,7 +79,7 @@
 | 证据 | `docs/audit/evidence` 55 文件；`build/ui-evidence` **0**；248 张历史 E3 截图已丢 |
 | 交叉矩阵 | 69 用例（auto 44 / manual 25），**全部 NOT-RUN** |
 | 1:1 | 综合 59%；可交付度约 20%；P0×3、P1×12、P2×12 |
-| 设计包 | `design/final/autotask-ui-final-v2.html` 172,576 B；`autotask-ui-kit.zip` 7,396,392 B，75 entries |
+| 设计包 | `design/final/autotask-ui-final-v2.html` 191,868 B；`autotask-ui-kit.zip` 7,687,323 B，80 entries，v2.2.0，SHA256 `c3ee94479c8aac8e1669fd69c332f8ba26a407e72126b4f7653342a73dcd1b19` |
 | 远端 | `origin` = SSH-over-443；`28Ln` 无写权限，push 403 |
 
 本 prompt 已把 **AT-UI-030 / 031 / 032** 写入任务图并更新到 33 条；不要重复添加，不要改回 30 条。

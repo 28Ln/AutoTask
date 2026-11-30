@@ -131,6 +131,8 @@ html[data-theme="light"] .statusbar .notch{background:#0B1714}
 .section{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin:16px 0 8px}
 .section h2{margin:0;font:600 10px var(--font-sans);letter-spacing:.01em;color:var(--text)}
 .section .r{font:500 6.5px var(--font-mono);color:var(--text-3);letter-spacing:.06em;white-space:nowrap}
+.section .r.link{color:var(--accent);cursor:pointer}
+[hidden]{display:none!important}
 .note{font:400 7px/1.7 var(--font-sans);color:var(--text-3);border-left:1px solid var(--line-strong);padding-left:8px;margin-top:10px}
 .card{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-16);padding:12px;transition:background var(--motion-base),border-color var(--motion-base)}
 .hairline{height:1px;background:var(--line);border:0;margin:10px 0}
@@ -140,7 +142,7 @@ html[data-theme="light"] .statusbar .notch{background:#0B1714}
 .toggle.on::after{left:19px;background:var(--accent);box-shadow:0 0 8px color-mix(in srgb,var(--accent) 40%,transparent)}
 .progress{display:flex;gap:3px;margin-top:9px}
 .progress i{height:3px;flex:1;border-radius:99px;background:var(--line)}
-.progress i.done{background:var(--accent);opacity:.48}.progress i.now{background:var(--accent);box-shadow:0 0 8px color-mix(in srgb,var(--accent) 34%,transparent);animation:pulseBar 1.5s var(--ease) infinite}
+.progress i.done{background:var(--accent);opacity:.48}.progress i.now{background:var(--accent);box-shadow:0 0 8px color-mix(in srgb,var(--accent) 34%,transparent);animation:pulseBar 1.5s var(--ease) infinite}.progress i.fail{background:var(--red)}
 @keyframes pulseBar{0%,100%{opacity:.8}50%{opacity:1}}
 .inline-banner{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-left:2px solid var(--amber);background:var(--amber-soft);padding:9px 10px;border-radius:0 var(--r-12) var(--r-12) 0;margin:9px 0}
 .inline-banner.accent{border-left-color:var(--accent);background:var(--accent-soft)}
@@ -243,6 +245,9 @@ html[data-theme="light"] .statusbar .notch{background:#0B1714}
 .searchbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font:400 7.5px var(--font-sans)}
 .searchbox input::placeholder{color:var(--text-3)}
 .searchbox kbd{font:500 5.5px var(--font-mono);color:var(--text-3);border:1px solid var(--line);border-radius:3px;padding:1px 3px}
+.searchclear{display:none;place-items:center;width:17px;height:17px;border:0;border-radius:50%;background:var(--surface-3);color:var(--text-2);font:500 10px/1 var(--font-mono);padding:0}
+.searchbox.hasq .searchclear{display:grid}
+.searchclear:hover{color:var(--text)}
 .filters{display:flex;gap:5px;overflow:auto;scrollbar-width:none;margin:7px 0 4px}
 .filters::-webkit-scrollbar{display:none}
 .filters button{appearance:none;border:1px solid var(--line);background:transparent;color:var(--text-3);border-radius:999px;padding:4px 8px;font:500 6.5px var(--font-sans);white-space:nowrap;transition:all var(--motion-base)}
@@ -255,7 +260,7 @@ html[data-theme="light"] .statusbar .notch{background:#0B1714}
 .gtoggle{width:26px;height:14px;border:1px solid var(--line-strong);border-radius:99px;background:var(--bg-elev);position:relative;cursor:pointer}
 .gtoggle::after{content:"";position:absolute;left:1px;top:1px;width:10px;height:10px;border-radius:50%;background:var(--text-3)}
 .gtoggle.on{border-color:color-mix(in srgb,var(--accent) 45%,transparent);background:var(--accent-soft)}.gtoggle.on::after{left:13px;background:var(--accent)}
-.taskrow{display:grid;grid-template-columns:20px minmax(0,1fr) 47px 34px;gap:7px;align-items:center;padding:var(--density-row) 0;border-bottom:1px solid var(--line);cursor:pointer;transition:background var(--motion-base),opacity var(--motion-base)}
+.taskrow{display:grid;grid-template-columns:20px minmax(0,1fr) 47px 34px;gap:var(--density-gap);align-items:center;padding:var(--density-row) 0;border-bottom:1px solid var(--line);cursor:pointer;transition:background var(--motion-base),opacity var(--motion-base)}
 .taskrow:hover{background:color-mix(in srgb,var(--accent) 3%,transparent)}
 .taskrow .ticon{width:19px;height:19px;border:1px solid var(--line);border-radius:6px;display:grid;place-items:center;font:500 6px var(--font-mono);color:var(--text-3);background:var(--surface-2)}
 .taskrow .ticon.one{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 24%,transparent)}
@@ -290,6 +295,7 @@ html[data-theme="light"] .statusbar .notch{background:#0B1714}
 .detail-head .chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
 .detail-head p{margin:7px 0 0;font:400 7px/1.65 var(--font-sans);color:var(--text-2)}
 .status-card{border:1px solid color-mix(in srgb,var(--accent) 26%,transparent);background:linear-gradient(100deg,var(--accent-soft),var(--surface) 64%);border-radius:var(--r-16);padding:11px 12px;margin-top:9px}
+.status-card.failed{border-color:color-mix(in srgb,var(--red) 34%,transparent);background:linear-gradient(100deg,var(--red-soft),var(--surface) 64%)}
 .status-card .top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
 .status-card .state{display:flex;align-items:center;gap:5px;font:600 6.5px var(--font-mono);color:var(--accent);letter-spacing:.06em}
 .status-card .big{font:600 16px/1 var(--font-mono);color:var(--text);margin-top:8px;font-variant-numeric:tabular-nums}
@@ -302,6 +308,7 @@ html[data-theme="light"] .statusbar .notch{background:#0B1714}
 .mrow .k{font:500 5.5px var(--font-mono);letter-spacing:.08em;color:var(--text-3)}
 .mrow .v{font:500 7px var(--font-sans);color:var(--text-2);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mrow .x{font:500 5.5px var(--font-mono);color:var(--text-3);white-space:nowrap}
+.mrow[data-copy]{cursor:pointer}
 .trigger-card{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-12);padding:9px 10px}
 .trigger-card .t{display:flex;align-items:center;gap:6px;font:600 8px var(--font-sans)}
 .trigger-card .t .ic{color:var(--accent)}
@@ -482,6 +489,8 @@ html[data-theme="light"] .statusbar .notch{background:#0B1714}
 .tstep .body span{display:block;font:400 7px/1.5 var(--font-sans);color:var(--text-3);margin-top:2px}
 .tstep .dur{font:500 6px var(--font-mono);color:var(--text-3);text-align:right;padding-top:1px}
 .tstep.active .body b{color:var(--accent)}
+.tstep.fail .body b,.tstep.fail .dur{color:var(--red)}
+.tstep.fail{background:linear-gradient(90deg,var(--red-soft),transparent 70%);margin:0 -10px;padding-left:10px;padding-right:10px}
 .tstep.active{background:linear-gradient(90deg,var(--accent-soft),transparent 70%);margin:0 -10px;padding-left:10px;padding-right:10px}
 .shots{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .shot{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-8);padding:6px;cursor:pointer}
@@ -498,6 +507,8 @@ html[data-theme="light"] .statusbar .notch{background:#0B1714}
 .scrim.show{opacity:1;pointer-events:auto}
 .sheet{position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line-strong);border-radius:var(--r-20) var(--r-20) 0 0;padding:8px 16px 20px;transform:translateY(102%);transition:transform var(--motion-sheet) var(--ease);z-index:21;max-height:82%;overflow:auto;box-shadow:0 -20px 50px var(--shadow)}
 .sheet.show{transform:translateY(0)}
+.sheet-close{position:absolute;right:12px;top:10px;width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);color:var(--text-2);z-index:2}
+.sheet-close:hover{color:var(--text);border-color:var(--line-strong)}
 @keyframes sheetIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .sheet .grab{width:31px;height:2px;border-radius:99px;background:var(--line-strong);margin:0 auto 11px}
 .sheet h3{margin:0;font:600 11px var(--font-sans)}
@@ -509,7 +520,7 @@ html[data-theme="light"] .statusbar .notch{background:#0B1714}
 .sheet-option b{display:block;font:500 8px var(--font-sans)}
 .sheet-option span{display:block;font:400 5.5px var(--font-sans);color:var(--text-3);margin-top:2px}
 .sheet-option .arr{font:500 6px var(--font-mono);color:var(--text-3)}
-.toast{position:absolute;left:50%;bottom:78px;transform:translateX(-50%) translateY(8px);background:var(--surface-3);border:1px solid var(--line-strong);color:var(--text);padding:7px 9px;border-radius:8px;font:500 6.5px var(--font-sans);opacity:0;pointer-events:none;transition:opacity var(--motion-base),transform var(--motion-base);z-index:30;white-space:nowrap;max-width:84%;box-shadow:0 10px 30px var(--shadow);display:flex;align-items:center;gap:7px}
+.toast{position:absolute;left:50%;bottom:78px;transform:translateX(-50%) translateY(8px);background:var(--surface-3);border:1px solid var(--line-strong);color:var(--text);padding:7px 9px;border-radius:8px;font:500 6.5px var(--font-sans);opacity:0;pointer-events:none;transition:opacity var(--motion-base),transform var(--motion-base);z-index:30;white-space:normal;line-height:1.5;max-width:84%;box-shadow:0 10px 30px var(--shadow);display:flex;align-items:center;gap:7px}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .toast button{appearance:none;border:0;background:transparent;color:var(--accent);font:600 6px var(--font-mono);padding:0;white-space:nowrap}
 .loading-demo{display:flex;gap:5px;align-items:center}
@@ -565,7 +576,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar,.frame::-webkit-scrollbar,.scree
 @media (max-width:520px){
   .stage{padding:0;gap:0;min-height:100vh}
   .meta{display:none}
-  .frame{width:100vw;height:100vh;border-radius:0;border:0;box-shadow:none}
+  .frame{width:100vw!important;height:100vh!important;max-width:100vw;border-radius:0;border:0;box-shadow:none}
   .statusbar{height:42px}
   .frame::after{border-radius:0}
 }
@@ -713,7 +724,7 @@ html[data-motion="off"] *{animation:none!important;transition:none!important;scr
               <div><b>通知权限未开启</b><p>后台任务完成或失败时不会提醒你，可能错过需要处理的异常。</p><button onclick="go('permissions')">去开启 →</button></div>
             </div>
 
-            <div class="section"><h2>正在执行</h2><span class="r">任务详情 →</span></div>
+            <div class="section"><h2>正在执行</h2><span class="r link" role="button" tabindex="0" onclick="go('detail')">任务详情 →</span></div>
             <div class="active-card">
               <div class="active-top">
                 <div><div class="active-title">企业微信消息转发 <span class="pill accent">RUNNING</span></div><div class="active-sub">DAILY · 通知关键词「客户」· 常驻任务</div></div>
@@ -721,7 +732,7 @@ html[data-motion="off"] *{animation:none!important;transition:none!important;scr
               </div>
               <div class="progress"><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i><i></i></div>
               <div class="active-foot"><span>STEP 03 / 06 · TAP CUSTOMER CHAT</span><span>VERIFYING</span></div>
-              <div class="active-foot"><span>离开页面也会继续运行，结果写入运行记录</span><span class="active-actions"><button>暂停</button><button onclick="go('detail')">查看</button></span></div>
+              <div class="active-foot"><span>离开页面也会继续运行，结果写入运行记录</span><span class="active-actions"><button id="runPauseBtn" onclick="toggleRunPause(this)">暂停</button><button onclick="go('detail')">查看</button></span></div>
             </div>
 
             <div class="section"><h2>快速开始</h2><span class="r">183 APPLETS</span></div>
@@ -761,7 +772,7 @@ html[data-motion="off"] *{animation:none!important;transition:none!important;scr
               <div><h1>任务库</h1><span class="c" id="taskCount">48 TASKS · 6 GROUPS</span></div>
               <div class="actions"><button class="iconbtn" onclick="toggleManage()" aria-label="管理任务"><svg class="ic"><use href="#i-list"/></svg></button><button class="iconbtn" onclick="openCreate()" aria-label="新建任务"><svg class="ic"><use href="#i-plus"/></svg></button></div>
             </div>
-            <div class="searchbox"><svg class="ic"><use href="#i-search"/></svg><input id="taskSearch" placeholder="搜索任务 / 分组 / 触发器" oninput="setQuery(this.value)"><kbd>⌘ K</kbd></div>
+            <div class="searchbox" id="searchBox"><svg class="ic"><use href="#i-search"/></svg><input id="taskSearch" aria-label="搜索任务" placeholder="搜索任务 / 分组 / 触发器" oninput="setQuery(this.value)"><button class="searchclear" id="searchClear" type="button" aria-label="清空搜索" onclick="clearSearch()">×</button><kbd>⌘ K</kbd></div>
             <div class="filters" id="taskFilters">
               <button class="on" data-filter="all" onclick="setFilter('all')">全部 48</button>
               <button data-filter="resident" onclick="setFilter('resident')">常驻 31</button>
@@ -783,24 +794,25 @@ html[data-motion="off"] *{animation:none!important;transition:none!important;scr
           <div class="scroll">
             <div class="pagehead"><div><h1>模板包</h1><span class="c">3 PACKS · 15 TASKS</span></div><div class="actions"><button class="iconbtn" onclick="toast('从文件导入（原型）')" aria-label="导入"><svg class="ic"><use href="#i-upload"/></svg></button></div></div>
             <div class="inline-banner accent"><svg class="ic"><use href="#i-info"/></svg><div><b>模板是任务包，不是平台身份</b><p>安装后进入任务库，可编辑、分享、导出。事件合约只是第 3 个场景包。</p></div></div>
-            <div class="filters"><button class="on">全部 3</button><button>效率</button><button>微信</button><button>场景包</button></div>
-            <div class="templates-grid" style="margin-top:5px">
-              <div class="pack" onclick="openPack('daily')">
+            <div class="filters" id="packFilters"><button class="on" data-pack-filter="all" onclick="setPackFilter('all')">全部 3</button><button data-pack-filter="daily" onclick="setPackFilter('daily')">效率</button><button data-pack-filter="wechat" onclick="setPackFilter('wechat')">微信</button><button data-pack-filter="trade" onclick="setPackFilter('trade')">场景包</button></div>
+            <div class="templates-grid" id="packTemplates" style="margin-top:5px">
+              <div class="pack" data-pack="daily" onclick="openPack('daily')">
                 <div class="top"><span class="code">PK-01</span><div><h3>日常效率</h3><p>签到 · 通知转发 · 剪贴板收藏 · 夜间静音</p></div><span class="tag">6 TASKS</span></div>
                 <div class="tags"><span class="pill ok">STARTER</span><span class="pill">TIME</span><span class="pill">NOTIFY</span><span class="pill">NO-SHIZUKU</span></div>
                 <div class="foot"><span>推荐 · 约 2 分钟</span><button class="btn primary" onclick="event.stopPropagation();toast('导入 6 个任务（原型）')">IMPORT →</button></div>
               </div>
-              <div class="pack" onclick="openPack('wechat')">
+              <div class="pack" data-pack="wechat" onclick="openPack('wechat')">
                 <div class="top"><span class="code">PK-02</span><div><h3>微信自动化</h3><p>朋友圈 · 拦截微信 · 进出提示 · 自定义手势</p></div><span class="tag">4 TASKS</span></div>
                 <div class="tags"><span class="pill ok">EXAMPLE</span><span class="pill">UI EVENTS</span><span class="pill">A11Y</span></div>
                 <div class="foot"><span>来自 examples.xtsks</span><button class="btn" onclick="event.stopPropagation();toast('导入 4 个示例任务（原型）')">IMPORT →</button></div>
               </div>
-              <div class="pack risk" onclick="go('inbox')">
+              <div class="pack risk" data-pack="trade" onclick="go('inbox')">
                 <div class="top"><span class="code">PK-03</span><div><h3>事件合约</h3><p>导航 · 页面临测 · 控件树 · UP / DOWN 下单</p></div><span class="tag">5 TASKS</span></div>
                 <div class="tags"><span class="pill danger">SCENARIO</span><span class="pill danger">HIGH RISK</span><span class="pill">A11Y</span><span class="pill warn">CONFIRM</span></div>
                 <div class="foot"><span>P0 未过不接真实资金</span><button class="btn danger" onclick="event.stopPropagation();go('inbox')">INBOX →</button></div>
               </div>
             </div>
+            <div class="empty" id="packEmpty" hidden><div class="orb"><svg class="ic"><use href="#i-search"/></svg></div><b>没有匹配的模板包</b><p>换个分类，或查看全部 3 个模板包。</p><button class="btn primary" onclick="setPackFilter('all')">查看全部</button></div>
             <div class="importbox" onclick="toast('从文件导入 .xtsks / 文件夹（原型）')"><b>＋ 从文件导入任务包</b><span>.xtsk / .xtsks · 支持整个文件夹</span></div>
             <div class="note">平台自带 4 个示例任务与 5 个事件合约预置任务；模板页只负责发现与安装。</div>
             <div class="section"><h2>最近导入</h2><span class="r">RECENT</span></div>
@@ -927,7 +939,7 @@ html[data-motion="off"] *{animation:none!important;transition:none!important;scr
               <div class="mrow"><span class="k">静态检查</span><span class="v">0 错误 · 2 个建议</span></div>
               <div class="mrow"><span class="k">最近保存</span><span class="v">今天 09:34 · DRAFT</span></div>
             </div>
-            <div class="sticky-actions"><button class="btn primary" onclick="toast('正在试运行（原型）')"><svg class="ic"><use href="#i-play"/></svg>试运行</button><button class="btn" onclick="toast('已保存（原型）')"><svg class="ic"><use href="#i-check"/></svg>保存</button><button class="btn" onclick="toast('更多操作（原型）')"><svg class="ic"><use href="#i-more"/></svg></button></div>
+            <div class="sticky-actions"><button class="btn primary" onclick="toast('正在试运行（原型）')"><svg class="ic"><use href="#i-play"/></svg>试运行</button><button class="btn" onclick="toast('已保存（原型）')"><svg class="ic"><use href="#i-check"/></svg>保存</button><button class="btn" aria-label="更多操作" title="更多操作" onclick="toast('更多操作（原型）')"><svg class="ic"><use href="#i-more"/></svg></button></div>
           </div>
         </section>
 
@@ -968,18 +980,21 @@ html[data-motion="off"] *{animation:none!important;transition:none!important;scr
           <div class="subhead"><button class="back" onclick="backTo('tools')" aria-label="返回"><svg class="ic"><use href="#i-back"/></svg></button><div class="ttl">运行日志<small>24H · 48 RECORDS</small></div><button class="back" onclick="toast('导出日志（原型）')" aria-label="导出"><svg class="ic"><use href="#i-download"/></svg></button></div>
           <div class="scroll">
             <div class="inline-banner accent"><svg class="ic"><use href="#i-info"/></svg><div><b>日志保留 7 天 / 最多 2,000 条</b><p>超出后自动清理最旧记录；失败快照可单独保留。不会因为清理日志而删除任务。</p><button onclick="go('settings')">调整保留策略 →</button></div></div>
-            <div class="log-filters"><button class="on">全部 48</button><button>失败 2</button><button>常驻 31</button><button>一次性 17</button><button>慢运行 3</button></div>
-            <div>
-              <div class="logrow" onclick="openRun('08:02','京东每日签到','日常 · 08:00 触发','SUCCESS · 1.2s')"><span class="t">08:02</span><div><b>京东每日签到</b><span>日常 · 08:00 触发 · 6 步</span></div><span class="s ok">SUCCESS</span></div>
-              <div class="logrow" onclick="openRun('07:58','企业微信消息转发','日常 · 通知「客户」','SUCCESS · 1.8s')"><span class="t">07:58</span><div><b>企业微信消息转发</b><span>日常 · 通知「客户」· 6 步</span></div><span class="s ok">SUCCESS</span></div>
-              <div class="logrow" onclick="openRun('07:41','微信朋友圈点赞','内容 · 进入朋友圈','FAILED · 控件超时')"><span class="t">07:41</span><div><b>微信朋友圈点赞</b><span>内容 · 进入朋友圈 · 第 3 步超时</span></div><span class="s fail">FAILED</span></div>
-              <div class="logrow" onclick="openRun('07:20','剪贴板收藏到笔记','日常 · 剪贴板变化','SUCCESS · 0.9s')"><span class="t">07:20</span><div><b>剪贴板收藏到笔记</b><span>日常 · 剪贴板变化 · 3 步</span></div><span class="s ok">SUCCESS</span></div>
-              <div class="logrow" onclick="openRun('06:58','夜间自动静音','日常 · 23:00 触发','SUCCESS · 2.4s')"><span class="t">06:58</span><div><b>夜间自动静音</b><span>日常 · 23:00 触发 · 硬件动作</span></div><span class="s ok">SUCCESS</span></div>
-              <div class="logrow" onclick="openRun('06:30','支付宝能量收取','日常 · 07:00 触发','SUCCESS · 3.1s')"><span class="t">06:30</span><div><b>支付宝能量收取</b><span>日常 · 07:00 触发 · 5 步</span></div><span class="s ok">SUCCESS</span></div>
-              <div class="logrow" onclick="openRun('05:50','服务保活检查','系统 · 定时','SUCCESS · 0.2s')"><span class="t">05:50</span><div><b>服务保活检查</b><span>系统 · 定时 · 健康检查</span></div><span class="s ok">SUCCESS</span></div>
-              <div class="logrow" onclick="openRun('05:12','WiFi 断连重连','系统 · 网络变化','FAILED · 重试 2 次')"><span class="t">05:12</span><div><b>WiFi 断连重连</b><span>系统 · 网络变化 · 重试 2 次</span></div><span class="s fail">FAILED</span></div>
+            <div class="log-filters" id="logFilters"><button class="on" data-log-filter="all" onclick="setLogFilter('all')">全部 48</button><button data-log-filter="fail" onclick="setLogFilter('fail')">失败 2</button><button data-log-filter="resident" onclick="setLogFilter('resident')">常驻 31</button><button data-log-filter="oneshot" onclick="setLogFilter('oneshot')">一次性 17</button><button data-log-filter="slow" onclick="setLogFilter('slow')">慢运行 3</button></div>
+            <div id="logList">
+              <div class="logrow" data-type="resident" onclick="openRun('08:02','京东每日签到','日常 · 08:00 触发','SUCCESS · 1.2s')"><span class="t">08:02</span><div><b>京东每日签到</b><span>日常 · 08:00 触发 · 6 步</span></div><span class="s ok">SUCCESS</span></div>
+              <div class="logrow" data-type="resident" onclick="openRun('07:58','企业微信消息转发','日常 · 通知「客户」','SUCCESS · 1.8s')"><span class="t">07:58</span><div><b>企业微信消息转发</b><span>日常 · 通知「客户」· 6 步</span></div><span class="s ok">SUCCESS</span></div>
+              <div class="logrow" data-type="resident" data-fail="1" onclick="openRun('07:41','微信朋友圈点赞','内容 · 进入朋友圈','FAILED · 控件超时')"><span class="t">07:41</span><div><b>微信朋友圈点赞</b><span>内容 · 进入朋友圈 · 第 3 步超时</span></div><span class="s fail">FAILED</span></div>
+              <div class="logrow" data-type="resident" onclick="openRun('07:20','剪贴板收藏到笔记','日常 · 剪贴板变化','SUCCESS · 0.9s')"><span class="t">07:20</span><div><b>剪贴板收藏到笔记</b><span>日常 · 剪贴板变化 · 3 步</span></div><span class="s ok">SUCCESS</span></div>
+              <div class="logrow" data-type="resident" data-slow="1" onclick="openRun('06:58','夜间自动静音','日常 · 23:00 触发','SUCCESS · 2.4s')"><span class="t">06:58</span><div><b>夜间自动静音</b><span>日常 · 23:00 触发 · 硬件动作</span></div><span class="s ok">SUCCESS</span></div>
+              <div class="logrow" data-type="resident" data-slow="1" onclick="openRun('06:30','支付宝能量收取','日常 · 07:00 触发','SUCCESS · 3.1s')"><span class="t">06:30</span><div><b>支付宝能量收取</b><span>日常 · 07:00 触发 · 5 步</span></div><span class="s ok">SUCCESS</span></div>
+              <div class="logrow" data-type="oneshot" onclick="openRun('06:10','导出控件树','系统 · 手动运行','SUCCESS · 0.8s')"><span class="t">06:10</span><div><b>导出控件树</b><span>系统 · 手动运行 · 1 步</span></div><span class="s ok">SUCCESS</span></div>
+              <div class="logrow" data-type="oneshot" onclick="openRun('05:46','新机初始化检查','系统 · 手动运行','SUCCESS · 1.4s')"><span class="t">05:46</span><div><b>新机初始化检查</b><span>系统 · 手动运行 · 4 步</span></div><span class="s ok">SUCCESS</span></div>
+              <div class="logrow" data-type="resident" onclick="openRun('05:50','服务保活检查','系统 · 定时','SUCCESS · 0.2s')"><span class="t">05:50</span><div><b>服务保活检查</b><span>系统 · 定时 · 健康检查</span></div><span class="s ok">SUCCESS</span></div>
+              <div class="logrow" data-type="resident" data-fail="1" data-slow="1" onclick="openRun('05:12','WiFi 断连重连','系统 · 网络变化','FAILED · 重试 2 次')"><span class="t">05:12</span><div><b>WiFi 断连重连</b><span>系统 · 网络变化 · 重试 2 次</span></div><span class="s fail">FAILED</span></div>
             </div>
-            <button class="btn loadmore" onclick="toast('加载更多日志（原型）')">加载更多 · 还有 40 条</button>
+            <div class="empty" id="logEmpty" hidden><div class="orb"><svg class="ic"><use href="#i-search"/></svg></div><b>当前筛选没有记录</b><p>日志按保留策略自动清理；失败快照可能单独保留。</p><button class="btn primary" onclick="setLogFilter('all')">查看全部</button></div>
+            <button class="btn loadmore" onclick="toast('加载更多日志（原型）')">加载更多 · 还有 38 条</button>
           </div>
         </section>
 
@@ -989,37 +1004,37 @@ html[data-motion="off"] *{animation:none!important;transition:none!important;scr
         <section class="screen" id="run">
           <div class="subhead"><button class="back" onclick="backTo('logs')" aria-label="返回"><svg class="ic"><use href="#i-back"/></svg></button><div class="ttl">运行详情<small>RUN / TRACE</small></div><button class="back" onclick="toast('导出诊断包（原型）')" aria-label="导出"><svg class="ic"><use href="#i-download"/></svg></button></div>
           <div class="scroll">
-            <div class="detail-head"><div class="kicker">RUN #8F2A · 2026-11-28 08:12</div><h1>企业微信消息转发</h1><div class="chips"><span class="pill ok">SUCCESS</span><span class="pill">6 STEPS</span><span class="pill">A11Y</span><span class="pill">Pixel 8</span></div><p>从通知到达、条件判断、启动企业微信到发送完成。每个步骤都保留时间、耗时和界面快照。</p></div>
+            <div class="detail-head"><div class="kicker" id="runKicker">RUN #8F2A · 2026-11-28 08:12</div><h1 id="runTitle">企业微信消息转发</h1><div class="chips" id="runChips"><span class="pill ok">SUCCESS</span><span class="pill">6 STEPS</span><span class="pill">A11Y</span><span class="pill">Pixel 8</span></div><p id="runDesc">从通知到达、条件判断、启动企业微信到发送完成。每个步骤都保留时间、耗时和界面快照。</p></div>
 
-            <div class="status-card" style="margin-top:0">
-              <div class="top"><div><div class="state"><i class="status-dot ok"></i> ALL STEPS PASSED</div><div class="big">1.84<small>s</small></div><div class="sub">08:12:03.120 → 08:12:04.960 · 6/6 完成</div></div><span class="pill ok">SUCCESS</span></div>
-              <div class="progress"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i></div>
-              <div class="active-foot"><span>TRIGGER · 通知「客户」</span><span>无重试</span></div>
+            <div class="status-card" id="runStatusCard" style="margin-top:0">
+              <div class="top"><div><div class="state" id="runState"><i class="status-dot ok"></i> ALL STEPS PASSED</div><div class="big"><span id="runBig">1.84</span><small id="runUnit">s</small></div><div class="sub" id="runSub">08:12:03.120 → 08:12:04.960 · 6/6 完成</div></div><span class="pill ok" id="runPill">SUCCESS</span></div>
+              <div class="progress" id="runProgress"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i></div>
+              <div class="active-foot"><span id="runFootA">TRIGGER · 通知「客户」</span><span id="runFootB">无重试</span></div>
             </div>
 
             <div class="section"><h2>执行时间线</h2><span class="r">6 STEPS</span></div>
-            <div class="trace">
+            <div class="trace" id="runTrace">
               <div class="tstep"><span class="tm">03.120</span><span class="dot ok"></span><div class="body"><b>收到通知</b><span>com.tencent.wework · 文本包含「客户」</span></div><span class="dur">0ms</span></div>
               <div class="tstep"><span class="tm">03.126</span><span class="dot ok"></span><div class="body"><b>条件判断通过</b><span>关键字匹配 · 进入主分支</span></div><span class="dur">6ms</span></div>
               <div class="tstep"><span class="tm">03.240</span><span class="dot ok"></span><div class="body"><b>启动企业微信</b><span>等待前台 · com.tencent.wework</span></div><span class="dur">114ms</span></div>
-              <div class="tstep active"><span class="tm">03.480</span><span class="dot ok"></span><div class="body"><b>点击客户会话</b><span>控件树匹配 · 「客户 A」 · 已校验可点击</span></div><span class="dur">240ms</span></div>
+              <div class="tstep" data-step="4"><span class="tm">03.480</span><span class="dot ok"></span><div class="body"><b>点击客户会话</b><span>控件树匹配 · 「客户 A」 · 已校验可点击</span></div><span class="dur">240ms</span></div>
               <div class="tstep"><span class="tm">04.120</span><span class="dot ok"></span><div class="body"><b>填入模板消息</b><span>设置文本 · 模板 #3 · 长度 42</span></div><span class="dur">640ms</span></div>
               <div class="tstep"><span class="tm">04.900</span><span class="dot ok"></span><div class="body"><b>点击发送</b><span>文本「发送」且可点击 · 已确认发送</span></div><span class="dur">60ms</span></div>
             </div>
 
             <div class="section"><h2>界面快照</h2><span class="r">2 SHOTS · 30 天</span></div>
-            <div class="shots">
-              <div class="shot" onclick="toast('打开快照大图（原型）')"><div class="mini"></div><span class="lbl">STEP 04 · 点击客户会话</span><span class="sub">1080×2400 · 08:12:03</span></div>
-              <div class="shot" onclick="toast('打开快照大图（原型）')"><div class="mini"></div><span class="lbl">STEP 06 · 发送完成</span><span class="sub">1080×2400 · 08:12:04</span></div>
+            <div class="shots" id="runShots">
+              <div class="shot" onclick="toast('打开快照大图（原型）')"><div class="mini"></div><span class="lbl" id="runShot1Label">STEP 04 · 点击客户会话</span><span class="sub">1080×2400 · 08:12:03</span></div>
+              <div class="shot" onclick="toast('打开快照大图（原型）')"><div class="mini"></div><span class="lbl" id="runShot2Label">STEP 06 · 发送完成</span><span class="sub">1080×2400 · 08:12:04</span></div>
             </div>
 
             <div class="section"><h2>运行信息</h2><span class="r">CONTEXT</span></div>
             <div class="card" style="overflow:hidden">
-              <div class="mrow"><span class="k">TRIGGER</span><span class="v">通知监听 · com.tencent.wework</span><span class="x">EVENT</span></div>
-              <div class="mrow"><span class="k">TASK</span><span class="v">企业微信消息转发 · v19</span><span class="x">DAILY</span></div>
+              <div class="mrow"><span class="k">TRIGGER</span><span class="v" id="runTriggerVal">通知监听 · com.tencent.wework</span><span class="x">EVENT</span></div>
+              <div class="mrow"><span class="k">TASK</span><span class="v" id="runTaskVal">企业微信消息转发 · v19</span><span class="x">DAILY</span></div>
               <div class="mrow"><span class="k">DEVICE</span><span class="v">Pixel 8 · Android 15 · A11Y</span><span class="x">LOCAL</span></div>
               <div class="mrow"><span class="k">SCREEN</span><span class="v">前台 · 已解锁 · 竖屏</span><span class="x">ON</span></div>
-              <div class="mrow"><span class="k">TRACE ID</span><span class="v">8f2a-09d1-4c7e</span><span class="x">COPY</span></div>
+              <div class="mrow" data-copy onclick="copyText('8f2a-09d1-4c7e')"><span class="k">TRACE ID</span><span class="v">8f2a-09d1-4c7e</span><span class="x">COPY</span></div>
             </div>
 
             <div class="note">运行详情是只读的：失败步骤可回放、导出诊断包或“从这一步重试”。重试会创建新的运行记录，不会覆盖这次成功记录。</div>
@@ -1052,8 +1067,8 @@ html[data-motion="off"] *{animation:none!important;transition:none!important;scr
             <div class="setrow"><div class="l"><b>前台服务通知</b><span>长期运行时常驻通知栏</span></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
 
             <div class="set-section">数据与记录</div>
-            <div class="setrow"><div class="l"><b>日志保留</b><span>自动清理最旧记录，不删除任务</span></div><div class="r">7 天 →</div></div>
-            <div class="setrow"><div class="l"><b>快照保留</b><span>失败步骤的截图 / 控件树 / 日志</span></div><div class="r">30 天 →</div></div>
+            <div class="setrow" onclick="openRetention('logs')"><div class="l"><b>日志保留</b><span>自动清理最旧记录，不删除任务</span></div><div class="r" id="logRetentionValue">7 天 →</div></div>
+            <div class="setrow" onclick="openRetention('snapshot')"><div class="l"><b>快照保留</b><span>失败步骤的截图 / 控件树 / 日志</span></div><div class="r" id="snapshotRetentionValue">30 天 →</div></div>
             <div class="setrow" onclick="toast('导出全部任务（原型）')"><div class="l"><b>导出全部任务</b><span>打包为 .xtsks</span></div><div class="r">EXPORT →</div></div>
             <div class="setrow" onclick="toast('从文件导入（原型）')"><div class="l"><b>导入任务包</b><span>.xtsk / .xtsks / 文件夹</span></div><div class="r">IMPORT →</div></div>
 
@@ -1156,7 +1171,7 @@ html[data-motion="off"] *{animation:none!important;transition:none!important;scr
 
             <div class="section"><h2>组件状态</h2><span class="r">CORE</span></div>
             <div class="state-grid">
-              <div class="state-card"><div class="cap">BUTTON / PRIMARY</div><button class="btn primary">立即运行</button></div>
+              <div class="state-card"><div class="cap">BUTTON / PRIMARY</div><button class="btn primary" onclick="toast('组件示例：立即运行（原型）')">立即运行</button></div>
               <div class="state-card"><div class="cap">BUTTON / DISABLED</div><button class="btn" disabled>已停用</button></div>
               <div class="state-card"><div class="cap">CHIP / RISK</div><span class="pill danger">HIGH RISK</span></div>
               <div class="state-card"><div class="cap">SWITCH / ON</div><div class="toggle on" style="margin-top:6px"></div></div>
@@ -1170,15 +1185,15 @@ html[data-motion="off"] *{animation:none!important;transition:none!important;scr
             <div class="section"><h2>页面状态</h2><span class="r">EMPTY / ERROR / OFFLINE</span></div>
             <div class="state-grid">
               <div class="state-card"><div class="cap">EMPTY</div><div class="empty" style="padding:14px 8px"><div class="orb"><svg class="ic"><use href="#i-folder"/></svg></div><b>这里还没有任务</b><p>从一个模板开始，或手动创建。</p><button class="btn primary" onclick="openCreate()">新建任务</button></div></div>
-              <div class="state-card"><div class="cap">ERROR</div><div class="inline-banner danger" style="margin:0"><svg class="ic"><use href="#i-alert"/></svg><div><b>任务文件损坏</b><p>checksum 校验失败，已跳过 1 个文件。</p><button>查看详情</button></div></div><div class="inline-banner" style="margin-top:6px"><svg class="ic"><use href="#i-refresh"/></svg><div><b>重试可用</b><p>不会重复执行已成功的步骤。</p></div></div></div>
+              <div class="state-card"><div class="cap">ERROR</div><div class="inline-banner danger" style="margin:0"><svg class="ic"><use href="#i-alert"/></svg><div><b>任务文件损坏</b><p>checksum 校验失败，已跳过 1 个文件。</p><button onclick="toast('查看损坏文件诊断（原型）')">查看详情</button></div></div><div class="inline-banner" style="margin-top:6px"><svg class="ic"><use href="#i-refresh"/></svg><div><b>重试可用</b><p>不会重复执行已成功的步骤。</p></div></div></div>
             </div>
             <div class="note">亮色/暗色都使用同一套语义 token；所有页面必须检查对比度、48dp 触控面积、TalkBack 可读性与 reduced motion。</div>
           </div>
         </section>
       </div>
 
-      <nav class="tabbar" id="tabbar">
-        <button class="on" data-tab="home" onclick="go('home')"><svg class="ic"><use href="#i-home"/></svg><b>工作台</b></button>
+      <nav class="tabbar" id="tabbar" aria-label="主导航">
+        <button class="on" data-tab="home" aria-current="page" onclick="go('home')"><svg class="ic"><use href="#i-home"/></svg><b>工作台</b></button>
         <button data-tab="tasks" onclick="go('tasks')"><svg class="ic"><use href="#i-tasks"/></svg><b>任务</b></button>
         <button data-tab="templates" onclick="go('templates')"><svg class="ic"><use href="#i-layers"/></svg><b>模板</b></button>
         <button data-tab="tools" onclick="go('tools')"><svg class="ic"><use href="#i-tools"/></svg><b>工具</b></button>
@@ -1187,8 +1202,8 @@ html[data-motion="off"] *{animation:none!important;transition:none!important;scr
 
     <div class="batchbar" id="batchBar"><div class="cnt"><b id="batchCount">0</b> 项已选</div><div class="acts"><button class="btn" onclick="batchAction('enable')">启用</button><button class="btn" onclick="batchAction('disable')">停用</button><button class="btn danger" onclick="batchAction('delete')">删除</button></div></div>
     <div class="scrim" id="scrim" onclick="closeSheet()"></div>
-    <div class="sheet" id="sheet"><div class="grab"></div><h3 id="sheetTitle">标题</h3><div class="sub" id="sheetSub">SUBTITLE</div><div class="sheet-body" id="sheetBody"></div></div>
-    <div class="toast" id="toast"></div>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true" tabindex="-1"><button class="sheet-close" id="sheetClose" type="button" aria-label="关闭弹层" onclick="closeSheet()"><svg class="ic"><use href="#i-x"/></svg></button><div class="grab"></div><h3 id="sheetTitle">标题</h3><div class="sub" id="sheetSub">SUBTITLE</div><div class="sheet-body" id="sheetBody"></div></div>
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
   </div>
   <div class="meta"><span>FINAL / AUTOTASK PLATFORM</span><span>亮暗主题 · 动效 · 长列表 · 任务清单</span></div>
   </div>
@@ -1209,6 +1224,10 @@ const savedTheme=localStorage.getItem('autotask-ui-theme');
 let themeChoice=themeParam||savedTheme||'system';
 const initialTheme=themeParam==='light'||themeParam==='dark'?themeParam:(savedTheme|| (matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));
 html.dataset.theme=initialTheme;
+const savedDensity=localStorage.getItem('autotask-ui-density');
+if(savedDensity==='compact'||savedDensity==='comfortable') html.dataset.density=savedDensity;
+const savedMotion=localStorage.getItem('autotask-ui-motion');
+if(savedMotion==='off') html.dataset.motion='off';
 function syncThemeUI(){
   const glyph=document.getElementById('themeGlyph');
   if(glyph) glyph.innerHTML='<use href="#'+(html.dataset.theme==='dark'?'i-sun':'i-moon')+'"/>';
@@ -1227,14 +1246,20 @@ function setTheme(t){
   toast('已切换到'+(html.dataset.theme==='dark'?'暗色':'亮色')+'主题');
 }
 function toggleTheme(){setTheme(html.dataset.theme==='dark'?'light':'dark')}
+function syncDensityUI(){document.querySelectorAll('[data-density-choice]').forEach(b=>b.classList.toggle('on',b.dataset.densityChoice===html.dataset.density))}
+function syncMotionUI(){const el=document.getElementById('motionToggle');if(el){const on=html.dataset.motion!=='off';el.classList.toggle('on',on);el.setAttribute('aria-checked',on?'true':'false');}}
 syncThemeUI();
+syncDensityUI();
+syncMotionUI();
+const systemThemeMq=matchMedia('(prefers-color-scheme: light)');
+if(systemThemeMq.addEventListener) systemThemeMq.addEventListener('change',()=>{if(themeChoice==='system'){html.dataset.theme=systemThemeMq.matches?'light':'dark';syncThemeUI();}});
 
 /* =========================================================
    NAVIGATION
    ========================================================= */
 function go(id){
   screens.forEach(s=>s.classList.toggle('active',s.id===id));
-  tabs.forEach(b=>b.classList.toggle('on',b.dataset.tab===id));
+  tabs.forEach(b=>{const on=b.dataset.tab===id;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
   app.classList.toggle('subpage',!mainScreens.includes(id));
   const sc=document.querySelector('#'+id+' .scroll'); if(sc) sc.scrollTop=0;
   if(id==='tasks') renderTasks();
@@ -1246,20 +1271,46 @@ document.querySelectorAll('.tabbar button').forEach(b=>b.addEventListener('click
    TOAST / SHEET
    ========================================================= */
 let toastTimer;
-function toast(msg,actionLabel,onAction){
+let lastFocus=null;
+let pendingConfirm=null;
+function getFocusable(root){
+  return [...root.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')]
+    .filter(el=>el.getClientRects().length>0&&el.tabIndex>=0);
+}
+function toast(msg,actionLabel,onAction,duration=1800){
   const t=document.getElementById('toast');
   t.innerHTML='<span>'+msg+'</span>'+(actionLabel?'<button>'+actionLabel+'</button>':'');
   if(actionLabel) t.querySelector('button').onclick=()=>{t.classList.remove('show');onAction&&onAction()};
-  t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),1800);
+  t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),duration);
 }
 function showSheet(title,sub,body){
+  const sheet=document.getElementById('sheet');
+  if(!sheet.classList.contains('show')) lastFocus=document.activeElement;
   document.getElementById('sheetTitle').textContent=title;
   document.getElementById('sheetSub').textContent=sub;
   document.getElementById('sheetBody').innerHTML=body;
+  document.getElementById('sheetBody').scrollTop=0;
   document.getElementById('scrim').classList.add('show');
-  document.getElementById('sheet').classList.add('show');
+  sheet.classList.add('show');
+  sheet.setAttribute('aria-hidden','false');
+  setTimeout(()=>{
+    if(!sheet.classList.contains('show'))return;
+    const list=getFocusable(sheet);
+    const first=list.find(el=>!el.classList.contains('sheet-close'))||list[0]||sheet;
+    first.focus();
+  },40);
 }
-function closeSheet(){document.getElementById('scrim').classList.remove('show');document.getElementById('sheet').classList.remove('show')}
+function closeSheet(){
+  const sheet=document.getElementById('sheet');
+  document.getElementById('scrim').classList.remove('show');
+  sheet.classList.remove('show');
+  sheet.setAttribute('aria-hidden','true');
+  let target=(lastFocus&&!sheet.contains(lastFocus)&&lastFocus.getClientRects().length)?lastFocus:document.querySelector('.quick[onclick="openCreate()"]');
+  if(!target||!target.getClientRects().length) target=document.getElementById('railToggle');
+  if(target&&typeof target.focus==='function') target.focus();
+  lastFocus=null;
+  pendingConfirm=null;
+}
 function openCreate(){
   showSheet('新建任务','CHOOSE A STARTING POINT',`
     <div class="sheet-option" onclick="closeSheet();toast('新建常驻任务（原型）')"><div class="si"><svg class="ic"><use href="#i-clock"/></svg></div><div><b>常驻任务</b><span>由系统事件或信号触发，长期运行</span></div><span class="arr">→</span></div>
@@ -1278,7 +1329,7 @@ function openPack(key){
   const p=packData[key];
   showSheet(p.title,p.code+' · '+p.desc,`
     <div class="inline-banner ${key==='trade'?'danger':'accent'}" style="margin-top:0"><svg class="ic"><use href="#i-${key==='trade'?'alert':'info'}"/></svg><div><b>${key==='trade'?'高风险场景包':'安装后可在任务库编辑'}</b><p>${key==='trade'?'P0 未过不接真实资金；安装不会自动执行，先进入收件箱逐条确认。':'导入不覆盖现有任务；冲突时会先预览差异。'}</p></div></div>
-    ${p.tasks.map((t,i)=>`<div class="sheet-option"><div class="si"><span style="font:500 6px var(--font-mono);color:var(--text-3)">${String(i+1).padStart(2,'0')}</span></div><div><b>${t}</b><span>已包含在 ${p.code}</span></div><span class="arr">→</span></div>`).join('')}
+    ${p.tasks.map((t,i)=>`<div class="sheet-option" onclick="toast('查看任务：${t}（原型）')"><div class="si"><span style="font:500 6px var(--font-mono);color:var(--text-3)">${String(i+1).padStart(2,'0')}</span></div><div><b>${t}</b><span>已包含在 ${p.code}</span></div><span class="arr">→</span></div>`).join('')}
     <div style="display:flex;gap:6px;margin-top:10px"><button class="btn primary" style="flex:1;justify-content:center" onclick="closeSheet();toast('已导入 ${p.tasks.length} 个任务（原型）')">导入 ${p.tasks.length} 个任务</button><button class="btn" onclick="closeSheet()">取消</button></div>`);
 }
 function openTaskMore(){showSheet('任务操作','DETAIL · SAFE ACTIONS',`
@@ -1288,10 +1339,17 @@ function openTaskMore(){showSheet('任务操作','DETAIL · SAFE ACTIONS',`
   <div class="sheet-option" onclick="closeSheet();openConfirm('删除任务','删除后不可恢复；运行历史会保留 7 天。','删除','danger',()=>{toast('已删除（原型）');go('tasks')})"><div class="si"><svg class="ic"><use href="#i-trash"/></svg></div><div><b>删除任务</b><span>需要二次确认</span></div><span class="arr">→</span></div>`);
 }
 function openConfirm(title,body,label,kind,onConfirm){
-  showSheet(title,'DESTRUCTIVE ACTION · CONFIRM',`<p style="font:400 7.5px/1.7 var(--font-sans);color:var(--text-2);margin:0 0 10px">${body}</p><div style="display:flex;gap:6px"><button class="btn ${kind==='danger'?'danger':'primary'}" style="flex:1;justify-content:center" onclick="closeSheet();(${onConfirm.toString()})()">${label}</button><button class="btn" onclick="closeSheet()">取消</button></div>`);
+  pendingConfirm=onConfirm;
+  showSheet(title,'DESTRUCTIVE ACTION · CONFIRM',`<p style="font:400 7.5px/1.7 var(--font-sans);color:var(--text-2);margin:0 0 10px">${body}</p><div style="display:flex;gap:6px"><button class="btn ${kind==='danger'?'danger':'primary'}" style="flex:1;justify-content:center" onclick="runConfirm()">${label}</button><button class="btn" onclick="closeSheet()">取消</button></div>`);
 }
-function toggleMotion(el){el.classList.toggle('on');html.dataset.motion=el.classList.contains('on')?'on':'off';toast('动效已'+(html.dataset.motion==='on'?'开启':'关闭'))}
-function setDensity(d){html.dataset.density=d;document.querySelectorAll('[data-density-choice]').forEach(b=>b.classList.toggle('on',b.dataset.densityChoice===d));renderTasks();toast('列表密度：'+(d==='compact'?'紧凑':'舒适'))}
+function runConfirm(){
+  const fn=pendingConfirm;
+  pendingConfirm=null;
+  closeSheet();
+  if(typeof fn==='function') fn();
+}
+function toggleMotion(el){el.classList.toggle('on');html.dataset.motion=el.classList.contains('on')?'on':'off';localStorage.setItem('autotask-ui-motion',html.dataset.motion);el.setAttribute('aria-checked',el.classList.contains('on')?'true':'false');toast('动效已'+(html.dataset.motion==='on'?'开启':'关闭'))}
+function setDensity(d){html.dataset.density=d;localStorage.setItem('autotask-ui-density',d);document.querySelectorAll('[data-density-choice]').forEach(b=>b.classList.toggle('on',b.dataset.densityChoice===d));renderTasks();toast('列表密度：'+(d==='compact'?'紧凑':'舒适'))}
 
 /* =========================================================
    TASKS DATA + LONG LIST
@@ -1355,18 +1413,30 @@ function statusMeta(t){
   if(t.status==='run')return {label:'RUN',cls:'ok'};
   return {label:'ON',cls:'ok'};
 }
+function taskMatchesQuery(t){
+  const q=taskState.q.trim().toLowerCase();
+  return !q||t.title.toLowerCase().includes(q)||t.group.includes(q)||t.trigger.toLowerCase().includes(q);
+}
 function filteredTasks(){
-  let list=taskData.filter(t=>{
-    const q=taskState.q.trim().toLowerCase();
-    const hit=!q||t.title.toLowerCase().includes(q)||t.group.includes(q)||t.trigger.toLowerCase().includes(q);
-    if(!hit)return false;
+  return taskData.filter(t=>{
+    if(!taskMatchesQuery(t))return false;
     if(taskState.filter==='resident')return t.type==='常驻';
     if(taskState.filter==='oneshot')return t.type==='一次性';
     if(taskState.filter==='fail')return t.status==='fail';
     if(taskState.filter==='off')return t.status==='off';
     return true;
   });
-  return list;
+}
+const filterLabels={all:'全部',resident:'常驻',oneshot:'一次性',fail:'异常',off:'已停用'};
+function syncFilterAria(sel){document.querySelectorAll(sel+' button').forEach(b=>b.setAttribute('aria-pressed',String(b.classList.contains('on'))));}
+function syncTaskFilterCounts(){
+  const base=taskData.filter(taskMatchesQuery);
+  const counts={all:base.length,resident:base.filter(t=>t.type==='常驻').length,oneshot:base.filter(t=>t.type==='一次性').length,fail:base.filter(t=>t.status==='fail').length,off:base.filter(t=>t.status==='off').length};
+  document.querySelectorAll('#taskFilters button').forEach(b=>{const f=b.dataset.filter;if(counts[f]!=null)b.textContent=filterLabels[f]+' '+counts[f];});
+}
+function syncSearchClear(){
+  const box=document.getElementById('searchBox');
+  if(box) box.classList.toggle('hasq',!!taskState.q.trim());
 }
 function renderTasks(){
   const list=filteredTasks();
@@ -1376,7 +1446,7 @@ function renderTasks(){
   groups.forEach(g=>{
     const items=visible.filter(t=>t.group===g);
     const total=list.filter(t=>t.group===g).length;
-    html+=`<div class="grouphead"><div class="g">[${g}] <span>${total}</span></div><div class="r">GROUP ON <div class="gtoggle on" onclick="event.stopPropagation();this.classList.toggle('on')"></div></div></div>`;
+    html+=`<div class="grouphead"><div class="g">[${g}] <span>${total}</span></div><div class="r">GROUP ON <div class="gtoggle on" onclick="event.stopPropagation();this.classList.toggle('on');toast('已切换分组「${g}」（原型）')"></div></div></div>`;
     items.forEach(t=>{
       const sm=statusMeta(t);
       const sel=taskState.selected.has(t.id);
@@ -1398,6 +1468,9 @@ function renderTasks(){
   document.getElementById('taskFooter').innerHTML=remaining>0?`<button class="btn loadmore" onclick="loadMoreTasks()">加载更多 · 还有 ${remaining} 个</button>`:'';
   document.getElementById('listSummary').textContent=`${list.length} 个任务 · 已显示 ${visible.length}`;
   document.getElementById('taskCount').textContent=`${taskData.length} TASKS · ${groupOrder.length} GROUPS`;
+  syncTaskFilterCounts();
+  syncFilterAria('#taskFilters');
+  syncSearchClear();
   const batch=document.getElementById('batchBar'), bc=document.getElementById('batchCount');
   if(bc) bc.textContent=taskState.selected.size;
   batch.classList.toggle('show',taskState.manage);
@@ -1411,9 +1484,11 @@ function openTask(t){
   document.getElementById('detailDesc').textContent=t.trigger+' · '+t.group+' · '+t.type+'。点编辑查看完整 applet 树；所有运行历史与快照都可回放。';
   go('detail');
 }
-function setQuery(q){taskState.q=q;taskState.limit=14;renderTasks()}
-function setFilter(f){taskState.filter=f;taskState.limit=14;document.querySelectorAll('#taskFilters button').forEach(b=>b.classList.toggle('on',b.dataset.filter===f));renderTasks()}
-function clearTaskFilters(){document.getElementById('taskSearch').value='';taskState.q='';taskState.filter='all';taskState.limit=14;document.querySelectorAll('#taskFilters button').forEach(b=>b.classList.toggle('on',b.dataset.filter==='all'));renderTasks()}
+let queryTimer=null;
+function setQuery(q){taskState.q=q;taskState.limit=14;syncSearchClear();clearTimeout(queryTimer);queryTimer=setTimeout(()=>renderTasks(),180)}
+function clearSearch(){const input=document.getElementById('taskSearch');if(input)input.value='';taskState.q='';taskState.limit=14;syncSearchClear();renderTasks();if(input)input.focus()}
+function setFilter(f){taskState.filter=f;taskState.limit=14;document.querySelectorAll('#taskFilters button').forEach(b=>b.classList.toggle('on',b.dataset.filter===f));syncFilterAria('#taskFilters');renderTasks()}
+function clearTaskFilters(){document.getElementById('taskSearch').value='';taskState.q='';taskState.filter='all';taskState.limit=14;document.querySelectorAll('#taskFilters button').forEach(b=>b.classList.toggle('on',b.dataset.filter==='all'));syncFilterAria('#taskFilters');syncSearchClear();renderTasks()}
 function loadMoreTasks(){taskState.limit+=14;renderTasks()}
 function toggleManage(){
   taskState.manage=!taskState.manage; if(!taskState.manage)taskState.selected.clear(); renderTasks();
@@ -1427,17 +1502,94 @@ function batchAction(kind){
   taskState.selected.clear();taskState.manage=false;renderTasks();
 }
 renderTasks();
+syncFilterAria('#packFilters');
+syncFilterAria('#logFilters');
+
+/* =========================================================
+   FILTERS / RETENTION
+   ========================================================= */
+function setPackFilter(f){
+  document.querySelectorAll('#packFilters button').forEach(b=>b.classList.toggle('on',b.dataset.packFilter===f));
+  syncFilterAria('#packFilters');
+  let visible=0;
+  document.querySelectorAll('#packTemplates .pack').forEach(p=>{const on=f==='all'||p.dataset.pack===f;p.hidden=!on;if(on)visible++;});
+  const empty=document.getElementById('packEmpty');if(empty)empty.hidden=visible>0;
+}
+function setLogFilter(f){
+  document.querySelectorAll('#logFilters button').forEach(b=>b.classList.toggle('on',b.dataset.logFilter===f));
+  syncFilterAria('#logFilters');
+  let visible=0;
+  document.querySelectorAll('#logList .logrow').forEach(r=>{
+    const on=f==='all'||(f==='fail'&&r.dataset.fail==='1')||(f==='slow'&&r.dataset.slow==='1')||r.dataset.type===f;
+    r.hidden=!on;if(on)visible++;
+  });
+  const empty=document.getElementById('logEmpty');if(empty)empty.hidden=visible>0;
+}
+function openRetention(kind){
+  const isLog=kind==='logs';
+  const title=isLog?'日志保留':'快照保留';
+  const options=isLog?[3,7,14,30]:[7,30,90];
+  showSheet(title,'DATA RETENTION',`<div class="inline-banner accent" style="margin-top:0"><svg class="ic"><use href="#i-info"/></svg><div><b>只清理历史，不删除任务</b><p>${isLog?'日志超过保留期后自动清理最旧记录；失败快照可单独保留。':'失败步骤的截图、控件树与日志会按保留期清理。'}</p></div></div>${options.map(d=>`<div class="sheet-option" onclick="setRetention('${kind}',${d})"><div class="si"><span style="font:500 6px var(--font-mono);color:var(--text-3)">${String(d).padStart(2,'0')}</span></div><div><b>${d} 天</b><span>保留最近 ${d} 天的${isLog?'运行日志':'失败快照'}</span></div><span class="arr">→</span></div>`).join('')}`);
+}
+function setRetention(kind,days){
+  closeSheet();
+  const id=kind==='logs'?'logRetentionValue':'snapshotRetentionValue';
+  const el=document.getElementById(id);if(el)el.textContent=days+' 天 →';
+  toast((kind==='logs'?'日志':'快照')+'保留已设为 '+days+' 天（原型）');
+}
 
 /* =========================================================
    INBOX
    ========================================================= */
 function toggleTicket(el){el.classList.toggle('sel');const n=document.querySelectorAll('.ticket.sel').length;document.getElementById('selCount').textContent=n;const btn=document.getElementById('confirmBtn');btn.textContent='CONFIRM '+n+' ITEM'+(n===1?'':'S');btn.disabled=n===0}
-function submitInbox(){const n=document.querySelectorAll('.ticket.sel').length;if(!n)return;toast('已确认 '+n+' 条（原型）','撤销',()=>toast('已撤销（原型）'));setTimeout(()=>go('home'),800)}
+function submitInbox(){const n=document.querySelectorAll('.ticket.sel').length;if(!n)return;toast('已确认 '+n+' 条（原型）','撤销',()=>toast('已撤销（原型）'),5000);setTimeout(()=>go('home'),800)}
 
 /* =========================================================
    LOGS / RUN SHEET
    ========================================================= */
-function openRun(){go('run')}
+function openRun(time,title,trigger,status){
+  time=time||'08:12';title=title||'企业微信消息转发';trigger=trigger||'通知「客户」';status=status||'SUCCESS · 1.84s';
+  const failed=String(status).indexOf('FAILED')===0;
+  const enterprise=title==='企业微信消息转发';
+  const h=document.getElementById('runTitle');if(h)h.textContent=title;
+  const k=document.getElementById('runKicker');if(k)k.textContent='RUN · 2026-11-28 '+time;
+  const chips=document.getElementById('runChips');
+  if(chips)chips.innerHTML=`<span class="pill ${failed?'danger':'ok'}">${failed?'FAILED':'SUCCESS'}</span><span class="pill">6 STEPS</span><span class="pill">A11Y</span><span class="pill">Pixel 8</span>`;
+  const card=document.getElementById('runStatusCard');if(card)card.classList.toggle('failed',failed);
+  const state=document.getElementById('runState');
+  if(state)state.innerHTML=`<i class="status-dot ${failed?'bad':'ok'}"></i> ${failed?'STEP 04 FAILED':'ALL STEPS PASSED'}`;
+  const big=document.getElementById('runBig');if(big)big.textContent=failed?'2.10':'1.84';
+  const sub=document.getElementById('runSub');if(sub)sub.textContent=failed?'08:12:03.120 → 08:12:05.220 · 4/6 完成 · 重试 1 次':'08:12:03.120 → 08:12:04.960 · 6/6 完成';
+  const pill=document.getElementById('runPill');if(pill){pill.textContent=failed?'FAILED':'SUCCESS';pill.className='pill '+(failed?'danger':'ok');}
+  const bars=[...document.querySelectorAll('#runProgress i')];
+  bars.forEach((bar,i)=>{bar.className='';if(failed){if(i<3)bar.classList.add('done');else if(i===3)bar.classList.add('fail');}else bar.classList.add('done');});
+  const footA=document.getElementById('runFootA');if(footA)footA.textContent=failed?'STEP 04 · CONTROL TIMEOUT':'TRIGGER · '+trigger;
+  const footB=document.getElementById('runFootB');if(footB)footB.textContent=failed?'重试 1 次后停止':'无重试';
+  const desc=document.getElementById('runDesc');if(desc)desc.textContent=failed?`从触发「${trigger}」到关键操作；第 4 步控件超时，已保留界面快照与重试记录。`:(enterprise?'从通知到达、条件判断、启动企业微信到发送完成。每个步骤都保留时间、耗时和界面快照。':`从触发「${trigger}」到执行完成；每个步骤都保留时间、耗时和界面快照。`);
+  const steps=[...document.querySelectorAll('#runTrace .tstep')];
+  const labels=failed?(title==='微信朋友圈点赞'?[
+    ['收到触发','内容 · 进入朋友圈'],['条件判断通过','内容分组 · 进入主分支'],['启动微信','等待前台 · com.tencent.mm'],['点击朋友圈入口','控件树未找到 · 超时 2000ms'],['填入互动内容','前序步骤失败，未执行'],['点击发送','前序步骤失败，未执行']
+  ]:[
+    ['收到触发',trigger||'事件触发'],['条件判断通过','按任务条件进入主分支'],['启动目标应用','等待前台 · 已就绪'],['执行关键操作','控件树未找到 · 超时 2000ms'],['后续操作','前序步骤失败，未执行'],['完成校验','前序步骤失败，未执行']
+  ]):(enterprise?[
+    ['收到通知','com.tencent.wework · 文本包含「客户」'],['条件判断通过','关键字匹配 · 进入主分支'],['启动企业微信','等待前台 · com.tencent.wework'],['点击客户会话','控件树匹配 · 「客户 A」 · 已校验可点击'],['填入模板消息','设置文本 · 模板 #3 · 长度 42'],['点击发送','文本「发送」且可点击 · 已确认发送']
+  ]:[
+    ['收到触发',trigger||'事件触发'],['条件判断通过','按任务条件进入主分支'],['启动目标应用','等待前台 · 已就绪'],['执行关键操作','控件树匹配 · 已校验可点击'],['写入 / 操作','按任务配置执行'],['完成校验','结果已确认']
+  ]);
+  steps.forEach((step,i)=>{
+    step.classList.toggle('fail',failed&&i===3);
+    step.classList.remove('active');
+    const b=step.querySelector('.body b');const sp=step.querySelector('.body span');const dot=step.querySelector('.dot');const dur=step.querySelector('.dur');
+    if(b)b.textContent=labels[i][0];if(sp)sp.textContent=labels[i][1];
+    if(dot){dot.className='dot '+(failed?(i<3?'ok':i===3?'bad':''):'ok');}
+    if(dur)dur.textContent=failed?(i===3?'2000ms':i<3?'114ms':'—'):(i===0?'0ms':i===1?'6ms':i===2?'114ms':i===3?'240ms':i===4?'640ms':'60ms');
+  });
+  const shot1=document.getElementById('runShot1Label');if(shot1)shot1.textContent='STEP 04 · '+labels[3][0];
+  const shot2=document.getElementById('runShot2Label');if(shot2)shot2.textContent=failed?'STEP 04 · 失败快照':'STEP 06 · '+labels[5][0];
+  const trig=document.getElementById('runTriggerVal');if(trig)trig.textContent=trigger;
+  const task=document.getElementById('runTaskVal');if(task)task.textContent=title+' · v19';
+  go('run');
+}
 function openSignalTest(){showSheet('发送测试信号','POST /signal · DEMO',`<div class="formrow"><label>GROUP</label><input value="binance"></div><div class="formrow"><label>EVENT</label><input value="UP"></div><div class="formrow"><label>IDEMPOTENCY KEY</label><input value="demo-20261128-001"></div><button class="btn primary" style="width:100%;justify-content:center" onclick="closeSheet();toast('测试信号已入队（原型）')">发送测试</button><div class="note">测试信号不会触发真实下单；只用于验证队列与通知链路。</div>`)}
 function copyText(text){navigator.clipboard?.writeText(text).then(()=>toast('已复制')).catch(()=>toast('已复制（模拟）'))}
 
@@ -1445,7 +1597,16 @@ function copyText(text){navigator.clipboard?.writeText(text).then(()=>toast('已
    LIVE RUN TIMER
    ========================================================= */
 let elapsed=12.4;
-setInterval(()=>{elapsed+=0.1;const m=String(Math.floor(elapsed/60)).padStart(2,'0');const s=(elapsed%60).toFixed(1).padStart(4,'0');const el=document.getElementById('runElapsed');if(el)el.textContent=m+':'+s;},1000);
+let runPaused=false;
+function toggleRunPause(btn){
+  runPaused=!runPaused;
+  if(btn)btn.textContent=runPaused?'继续':'暂停';
+  const card=btn&&btn.closest('.active-card');
+  const pill=card&&card.querySelector('.pill');
+  if(pill){pill.textContent=runPaused?'PAUSED':'RUNNING';pill.classList.toggle('warn',runPaused);pill.classList.toggle('accent',!runPaused);}
+  toast(runPaused?'已暂停当前运行（原型）':'已继续当前运行（原型）');
+}
+setInterval(()=>{if(runPaused)return;elapsed+=0.1;const m=String(Math.floor(elapsed/60)).padStart(2,'0');const s=(elapsed%60).toFixed(1).padStart(4,'0');const el=document.getElementById('runElapsed');if(el)el.textContent=m+':'+s;},1000);
 
 /* init */
 const initScreen=new URLSearchParams(location.search).get('screen');
@@ -1596,6 +1757,8 @@ body.rail-open .rail-scrim{display:block}
     border-radius:18px;padding-bottom:20px;
   }
   body.rail-open .page-rail{transform:none}
+  body.rail-open{overflow:hidden}
+  body.rail-open .app .scroll{overflow:hidden}
   .rail-toggle{display:grid}
   .rail-close{display:grid}
 }
@@ -1785,11 +1948,26 @@ body.rail-open .rail-scrim{display:block}
   const toggle=document.getElementById('railToggle');
   const scrim=document.getElementById('railScrim');
   const closeBtn=document.getElementById('railClose');
+  const stage=document.querySelector('.stage-canvas');
   const mq=window.matchMedia('(max-width:1100px)');
   function setOpen(open){
     document.body.classList.toggle('rail-open',!!open);
     if(toggle) toggle.setAttribute('aria-expanded',open?'true':'false');
+    if(stage) stage.inert=!!open&&mq.matches;
+    if(mq.matches){
+      setTimeout(()=>{if(open&&closeBtn)closeBtn.focus();else if(!open&&toggle)toggle.focus();},40);
+    }
   }
+  function railFocusables(){return [...rail.querySelectorAll('button:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(el=>el.getClientRects().length)}
+  document.addEventListener('keydown',e=>{
+    if(!document.body.classList.contains('rail-open')||!mq.matches)return;
+    if(e.key==='Escape'){e.preventDefault();setOpen(false);return;}
+    if(e.key!=='Tab')return;
+    const f=railFocusables();if(!f.length)return;
+    const first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  });
   function syncRail(id){
     document.querySelectorAll('.rail-item').forEach(b=>{
       const on=b.dataset.page===id;
@@ -1808,12 +1986,63 @@ body.rail-open .rail-scrim{display:block}
   if(toggle) toggle.addEventListener('click',()=>setOpen(!document.body.classList.contains('rail-open')));
   if(scrim) scrim.addEventListener('click',()=>setOpen(false));
   if(closeBtn) closeBtn.addEventListener('click',()=>setOpen(false));
-  document.addEventListener('keydown',e=>{if(e.key==='Escape') setOpen(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('rail-open')) setOpen(false)});
   if(mq.addEventListener) mq.addEventListener('change',e=>{if(!e.matches) setOpen(false)});
   const prevGo=window.go;
   window.go=function(id){ prevGo(id); syncRail(id); };
   const active=document.querySelector('.screen.active');
   syncRail(active?active.id:'home');
+})();
+</script>
+<script>
+/* 交互补全：键盘可访问、开关语义、弹层焦点陷阱、搜索快捷键 */
+(function(){
+  const nativeTags=/^(BUTTON|A|INPUT|SELECT|TEXTAREA)$/;
+  function enhance(root){
+    root.querySelectorAll('[onclick]').forEach(el=>{
+      if(nativeTags.test(el.tagName))return;
+      if(!el.hasAttribute('role'))el.setAttribute('role','button');
+      if(!el.hasAttribute('tabindex'))el.tabIndex=0;
+    });
+    root.querySelectorAll('.toggle,.gtoggle').forEach(el=>{
+      if(!el.hasAttribute('role'))el.setAttribute('role','switch');
+      el.tabIndex=0;
+      el.setAttribute('aria-checked',el.classList.contains('on')?'true':'false');
+    });
+  }
+  enhance(document);
+  const mo=new MutationObserver(()=>enhance(document));
+  mo.observe(document.body,{childList:true,subtree:true});
+  document.addEventListener('click',e=>{
+    const sw=e.target.closest('.toggle,.gtoggle');
+    if(sw)setTimeout(()=>sw.setAttribute('aria-checked',sw.classList.contains('on')?'true':'false'),0);
+  },true);
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='Enter'&&e.key!==' ')return;
+    const sw=e.target.closest('.toggle,.gtoggle');
+    if(sw){e.preventDefault();sw.click();return;}
+    const el=e.target.closest('[role="button"][onclick]');
+    if(el&&!nativeTags.test(el.tagName)){e.preventDefault();el.click();}
+  });
+  const sheet=document.getElementById('sheet');
+  document.addEventListener('keydown',e=>{
+    if(!sheet.classList.contains('show'))return;
+    if(e.key==='Escape'){e.preventDefault();closeSheet();return;}
+    if(e.key!=='Tab')return;
+    const f=[...sheet.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(x=>x.getClientRects().length&&x.tabIndex>=0);
+    if(!f.length)return;
+    const first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  });
+  document.addEventListener('keydown',e=>{
+    if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){
+      if(sheet.classList.contains('show'))return;
+      e.preventDefault();
+      if(typeof go==='function')go('tasks');
+      setTimeout(()=>{const input=document.getElementById('taskSearch');if(input)input.focus();},80);
+    }
+  });
 })();
 </script>
 </body></html>

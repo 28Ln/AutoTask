@@ -36,11 +36,13 @@
 
 http:// 也可用 `file:///…/design/final/autotask-ui-final-v2.html?...`。
 
-## 3. 状态截图（15 张）
+## 3. 状态截图（22 张）
 
 `tasks-empty-360` `tasks-loading-390` `tasks-error-390` `tasks-long-390` `tasks-land` `tasks-420`
 `home-normal-390` `home-loading-390` `detail-error-390` `detail-expanded-390` `editor-empty-390`
 `inbox-empty-390` `logs-expanded-390` `permissions-empty` `settings-denied-light`
+`rail-desktop` `rail-mobile-390` `templates-filter-daily-390` `logs-filter-fail-390`
+`run-failed-390` `sheet-create-390` `sheet-retention-390`
 
 复现（PowerShell，headless Chrome）：
 
@@ -56,6 +58,6 @@ http:// 也可用 `file:///…/design/final/autotask-ui-final-v2.html?...`。
 
 ## 5. 设计包校验
 
-- `design/final/autotask-ui-kit.zip`（71 entries，含 15 张状态截图、android starter、icons、previews、v1+v2 原型）。
+- `design/final/autotask-ui-kit.zip`（80 entries，含 22 张状态/交互截图、android starter、icons、previews、v1+v2 原型）。
 - `design/final/MANIFEST.json`：逐文件 SHA256 / bytes + zip SHA256 + entryCount。
-- 校验：`entryCount=71`；`Expand-Archive` 后文件数 71；无绝对路径、无 `.DS_Store`。
+- 校验：`entryCount=80`；`Expand-Archive` 后文件数 80；无绝对路径、无 `.DS_Store`。

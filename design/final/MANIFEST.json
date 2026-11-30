@@ -1,12 +1,12 @@
 {
   "package": "autotask-ui-kit",
-  "version": "2.1.0",
-  "generated": "2026-11-30",
+  "version": "2.2.0",
+  "generated": "2026-12-01",
   "source": "design/final",
   "zip": "design/final/autotask-ui-kit.zip",
-  "zipBytes": 7396392,
-  "zipSha256": "8611e053470cf4630ae283a2b4e75bed498758c93503ba9de9779ccbff34da62",
-  "entryCount": 75,
+  "zipBytes": 7687323,
+  "zipSha256": "c3ee94479c8aac8e1669fd69c332f8ba26a407e72126b4f7653342a73dcd1b19",
+  "entryCount": 80,
   "entries": [
     {
       "path": "android/README.md",
@@ -110,8 +110,8 @@
     },
     {
       "path": "autotask-ui-final-v2.html",
-      "bytes": 172576,
-      "sha256": "b013df2fba9aac110820bf23f632d4ad9d7356e633e4114f2cfb1bb0de6b9c88"
+      "bytes": 191868,
+      "sha256": "4f885f2630cb8f97829699a282b569a7c4ff5faad14f6e5539d3ca424b6bcf21"
     },
     {
       "path": "autotask-ui-final.html",
@@ -154,6 +154,11 @@
       "sha256": "ee86b0efc4b680639724ebecbe8a23c536b8addd0e6c8a006a54538240eeb1c5"
     },
     {
+      "path": "evidence/ui-states/logs-filter-fail-390.png",
+      "bytes": 31557,
+      "sha256": "ae22e27452d56c3799550e02177fb6a911e9c0cb42eb9ddb676194db0e189636"
+    },
+    {
       "path": "evidence/ui-states/permissions-empty.png",
       "bytes": 93619,
       "sha256": "c47cab26d62ee13a854aee872c1556ebc9fc676190ef34e49fa24ad7f853eb59"
@@ -169,9 +174,24 @@
       "sha256": "60a5b0b50def6031b94839c6d55eca3f8cc4e1209a37e01f328e895e70397565"
     },
     {
+      "path": "evidence/ui-states/run-failed-390.png",
+      "bytes": 86236,
+      "sha256": "f69d3f8c5ed70bfda5b9e3a6aaf3d9cc6686717117992db9d2a120a2350e91a9"
+    },
+    {
       "path": "evidence/ui-states/settings-denied-light.png",
       "bytes": 55707,
       "sha256": "baf4250b30dc32fc36ab7b00b42ea62048895e68fa2bbe2a0547a17a6ac428f0"
+    },
+    {
+      "path": "evidence/ui-states/sheet-create-390.png",
+      "bytes": 68515,
+      "sha256": "c1010119bf222d3abc2d71f9075688b6e9732f2bcc880e52936ee2c2976a3ace"
+    },
+    {
+      "path": "evidence/ui-states/sheet-retention-390.png",
+      "bytes": 45211,
+      "sha256": "e9ee05d2597f5af1f28a00242d2bfbd9836cfa42756691d449196b9a050ba3ed"
     },
     {
       "path": "evidence/ui-states/tasks-420.png",
@@ -202,6 +222,11 @@
       "path": "evidence/ui-states/tasks-long-390.png",
       "bytes": 195454,
       "sha256": "5e25fd70f5bcf995a28b51ca253e1c8d7838ae932d922e2f626e51e7c751c9de"
+    },
+    {
+      "path": "evidence/ui-states/templates-filter-daily-390.png",
+      "bytes": 58838,
+      "sha256": "12333dca7d3906ffd936758aa92a53620917bdec2ec464dd98e2cf6ba7bf31ec"
     },
     {
       "path": "ICON_MAP.md",
@@ -360,13 +385,13 @@
     },
     {
       "path": "PROTOTYPE_INDEX.md",
-      "bytes": 3130,
-      "sha256": "b4dd7073bf2f4ee58cbc92f141027fca701571625cbb2d5f5381ef31e9f10677"
+      "bytes": 3280,
+      "sha256": "b662870ba0292fc8c436da5b81cf3e1a5cafd760c2f435fb17a6982906c81f07"
     },
     {
       "path": "README.md",
-      "bytes": 4632,
-      "sha256": "fda457d6c1f60c8a6781ce3b9dbc46b361e465beb83493f18f09b8019743d31d"
+      "bytes": 5750,
+      "sha256": "ef3ffa85c5bfccdb61f3c30b70b684a114512dad895300a2691f97625530665f"
     },
     {
       "path": "tokens.json",
@@ -380,8 +405,8 @@
     },
     {
       "path": "UI_STATE_MATRIX.md",
-      "bytes": 9640,
-      "sha256": "a2c7b3844b9b07971e5d5a7e80516d80c3d65da89d6c3866fcdba52b956acab6"
+      "bytes": 11362,
+      "sha256": "9cdebcdd0c2208b13dc203e2f93e9263f6b1ec00861bac09d25de0dd462ae890"
     }
   ]
 }
