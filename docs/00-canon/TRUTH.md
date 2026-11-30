@@ -162,7 +162,7 @@
 - `TaskCommandController` 已抽出并被旧壳导入/导出/分享/启停/删除入口调用，新壳工具页调用导入/导出，任务页调用运行/启停/分享/删除；单次任务的“运行”进入 `ServiceStarterDialog` 或任务助手。
 - `AT-UI-003` / `AT-UI-026` 验收文案已按“新壳 `PlatformMainActivity` 4 tab、旧 `MainActivity` 保留 5 tab 回滚”修正；任务 JSON 与 `UI_SPEC §10.4` 一致。
 - `AT-UI-026` 的“筛选状态保留”依赖 `AT-UI-005`，当前任务页无筛选 UI，只验证了滚动位置保留；不得把该条写成已实测。
-- 当前 JVM 用例实际 65（app 37 + engine 28）；此前的 37 口径漏计 app 内 signal/util 28 个；42/49/50 更不能作为当前口径。D08 的关键接线覆盖缺口仍未关闭。
+- 当前 JVM 用例实际 **64 个唯一（app 50 + engine 14），78 次执行，0 失败**；此前的 65（app 37 + engine 28）、37、42/49/50/51/63 口径均不复用。D08 的关键接线覆盖缺口仍未关闭。
 - 设计包的 starter 资源已复制进 `app/src/main/res` 并通过编译；`design/final/android/` 仍保留为设计源。
 - `docs/archive/2026-11-audit/AUDIT_REPORT.md` 中的 52/100 是过期评分，不得作为当前结论。
 - 当前仓库没有 CI；门禁靠本地命令。
