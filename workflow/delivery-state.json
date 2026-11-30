@@ -33,14 +33,13 @@
       "AT-UI-032",
       "AT-UI-021",
       "AT-UI-022",
-      "AT-UI-028"
-    ],
-    "doing": [],
-    "todo": [
+      "AT-UI-028",
       "AT-UI-023",
       "AT-UI-024",
       "AT-UI-029"
     ],
+    "doing": [],
+    "todo": [],
     "blocked": []
   },
   "gates": {
@@ -50,7 +49,7 @@
     "G2": "PASS",
     "G3": "PASS",
     "G4": "READY",
-    "G5": "TODO"
+    "G5": "PASS"
   },
   "evidence": {
     "root": "docs/audit/evidence",
@@ -94,6 +93,10 @@
     {
       "at": "2026-11-30T12:09:44.431Z",
       "event": "021/022/028 done; 30/33; app 64 tests / engine 14; connected 5"
+    },
+    {
+      "at": "2026-11-30T12:25:32.734Z",
+      "event": "G5 tasks 023/024/029 done; 33/33"
     }
   ]
 }

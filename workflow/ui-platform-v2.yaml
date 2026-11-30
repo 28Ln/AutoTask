@@ -199,6 +199,8 @@ stages:
         - old shell retained for one release
         - release notes + rollback doc complete
       approvals: [release, product]
+      status: PASS (2026-11-30)
+      evidence: docs/RELEASE_UI_PLATFORM_V2.md, docs/audit/evidence/release/
 
 task_contract:
   read_before_start:

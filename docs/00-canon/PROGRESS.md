@@ -9,8 +9,8 @@
 - **产品目标**：平台级自动化应用，核心是任务的定义 → 触发 → 执行 → 复用；事件合约只是高风险模板包，不占首页主叙事。
 - **架构蓝图**：`docs/00-canon/BLUEPRINT.md` 的七层：Platform Shell / Task Domain / Engine / Execution / Signal & Events / Storage & Portability / Diagnostics & Config。
 - **UI 蓝图**：4 个一级入口 + 14 个路由；设计基准 `design/final/autotask-ui-final-v2.html`（状态评审版，v1 保留基线），规格 `design/final/UI_SPEC.md`，状态矩阵 `design/final/UI_STATE_MATRIX.md`。
-- **总进度**：仓库卫生 15/15 done；UI 30/33 done、0 doing、3 todo；UI Gate 5/6 PASS（G0、G1、G2、G3、G4）。
-- **当前 Gate**：G4 PASS（018/019/020/021/022/028/030/031/032 全 done）；G5 READY（`AT-UI-023` 组件落地 / `024` 回归验收 / `029` 灰度回滚）。
+- **总进度**：仓库卫生 15/15 done；UI 33/33 done、0 doing、0 todo；UI Gate 6/6 PASS（G0–G5）。
+- **当前 Gate**：G5 PASS（`AT-UI-023` 资源落地 / `AT-UI-024` 回归验收 / `AT-UI-029` 灰度回滚全 done）；UI 全量 33/33 done、6/6 Gate PASS。
 - **分支与封板**：`main`（2026-11-29 封板）；工作区干净；封板提交 `44aef3d`（卫生/文档）、`bf6782e`（设计包）、`8b399a4`（UI 壳）、`8be57f8`（引擎/测试）；基线 tag `pre-seal-2026-11-29` → `d7e5211`。
 - **blocked**：0；环境限制记入文末“风险 / 环境限制”，不阻塞任务计数。
 
@@ -143,6 +143,13 @@
 - [x] **AT-UI-032 展开收起 done**：`ui/platform/states/ExpandState.kt`（单开/切换/恢复）+ 4 JVM；detail recent 卡展开
 - [x] **AT-UI-028 测试套件 done**：JVM 78 唯一（app 64 + engine 14）0 失败；`PlatformRouteTest` 7 用例；connected 5 测试 0 失败
 - [x] **G4 Gate PASS**：build/test/lint/四门禁 PASS；G4 9/9 tasks done — 2026-11-30
+
+### G5 已完成（2026-11-30）
+
+- [x] **AT-UI-023 资源落地**：design/final/android/README.md 逐文件映射；ICON_MAP 4 icon 一致；Material3 组件全用
+- [x] **AT-UI-024 回归与回滚**：JVM 78 唯一 0 失败；connected 5 测试 0 失败；默认 false 新装即旧 5 tab（old-shell-fresh-install.png）
+- [x] **AT-UI-029 灰度/监控/回滚**：FeatureFlags(override>本地>默认) + PlatformMetrics + RELEASE_UI_PLATFORM_V2.md 四阶段回滚
+- [x] **G5 Gate PASS**：build/test/lint/四门禁 PASS；33/33 done — 2026-11-30
 
 ## 阶段 3 · 交付审计 + RSI（2026-11-30，进行中）
 
