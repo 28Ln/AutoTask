@@ -2,13 +2,13 @@
 
 > 唯一进度看板。只允许 orchestrator 更新。
 > 不写工时、不写日期排期；只写 Wave / Gate / 任务状态 / 阻塞。
-> 最后更新：2026-11-30（封板后卫生复核：工作区 0 未提交、TRACKED 996、四道门禁全 PASS）
+> 最后更新：2026-11-30（最终原型 v2 + 14 页状态矩阵入库；TRACKED 1049；四道门禁全 PASS）
 
 ## 目标与蓝图
 
 - **产品目标**：平台级自动化应用，核心是任务的定义 → 触发 → 执行 → 复用；事件合约只是高风险模板包，不占首页主叙事。
 - **架构蓝图**：`docs/00-canon/BLUEPRINT.md` 的七层：Platform Shell / Task Domain / Engine / Execution / Signal & Events / Storage & Portability / Diagnostics & Config。
-- **UI 蓝图**：4 个一级入口 + 14 个路由；设计基准 `design/final/autotask-ui-final.html`，规格 `design/final/UI_SPEC.md`。
+- **UI 蓝图**：4 个一级入口 + 14 个路由；设计基准 `design/final/autotask-ui-final-v2.html`（状态评审版，v1 保留基线），规格 `design/final/UI_SPEC.md`，状态矩阵 `design/final/UI_STATE_MATRIX.md`。
 - **总进度**：仓库卫生 15/15 done；UI 21/30 done、0 doing、9 todo；UI Gate 4/6 PASS（G0、G1、G2、G3）。
 - **当前 Gate**：G3 PASS（008–016 全 done）；G4 READY（`AT-UI-018` / `019` / `020` / `021` / `022` / `028`）。`AT-UI-023` 属 G5，不得提前执行。
 - **分支与封板**：`main`（2026-11-29 封板）；工作区干净；封板提交 `44aef3d`（卫生/文档）、`bf6782e`（设计包）、`8b399a4`（UI 壳）、`8be57f8`（引擎/测试）；基线 tag `pre-seal-2026-11-29` → `d7e5211`。
