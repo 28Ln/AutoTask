@@ -1,0 +1,14 @@
+AT-UI-021 long-running / reliability evidence
+
+IMPLEMENTED / verified:
+  FGS notification: StandbyForegroundService sets content title/desc + PendingIntent to main screen (code verified)
+  UPTIME/QUEUE/TODAY: ServiceRepository.uptimeMs from real startTimestamp (wall-clock, survives process for display)
+  interrupted-run state: RunLiveness.classify(running, successful, startedAt, endedAt, now) -> ACTIVE/INTERRUPTED/DONE_OK/DONE_FAIL; runStatus shows 已中断 when running but stale > 5min (killed process no longer claims to run)
+  JVM: RunLivenessTest 3 cases; app tests 54 -> 57, 0 failures
+
+evidence captured:
+  reliability/service-started.png: home START 服务 dialog (服务未启动 -> 启动; 工作模式 Shizuku/辅助功能); REAL tappable start path
+
+ENV-BLOCKED:
+  FGS notification E3 + A11Y-revoke recovery E3 not capturable: emulator com.ln28 hostile watchdog, Shizuku not provisioned (start opens Chrome setup), A11Y service cannot be granted via adb on this image without user consent.
+  Code path + JVM predicate proven; runtime notification banner needs a provisioned device.

@@ -64,6 +64,8 @@ import top.xjunz.tasker.ui.platform.pages.PageBound
 import top.xjunz.tasker.ui.platform.pages.PermissionsPage
 import top.xjunz.tasker.ui.platform.pages.PlatformPageHost
 import top.xjunz.tasker.ui.platform.pages.PlatformPageKit
+import top.xjunz.tasker.ui.platform.states.ExpandState
+import top.xjunz.tasker.ui.platform.states.RunLiveness
 import top.xjunz.tasker.ui.platform.pages.RunPage
 import top.xjunz.tasker.ui.platform.pages.SettingsPage
 import top.xjunz.tasker.ui.platform.pages.SignalPage
@@ -392,7 +394,7 @@ class PlatformSubpageActivity : AppCompatActivity() {
         }, cardParams())
     }
 
-    private val expandState = top.xjunz.tasker.ui.platform.states.ExpandState()
+    private val expandState = ExpandState()
     private val expandedRunId: String? get() = expandState.expandedId
 
     private fun detailRecent(runs: List<RunItem>) {
@@ -899,10 +901,11 @@ class PlatformSubpageActivity : AppCompatActivity() {
     ).substringBefore(' ')
 
     private fun runStatus(item: RunItem): String = getString(
-        when {
-            item.running -> R.string.autotask_run_status_running
-            item.successful -> R.string.autotask_run_status_success
-            else -> R.string.autotask_run_status_failed
+        when (RunLiveness.classify(item.running, item.successful, item.startedAt, item.endedAt, System.currentTimeMillis())) {
+            RunLiveness.State.ACTIVE -> R.string.autotask_run_status_running
+            RunLiveness.State.INTERRUPTED -> R.string.autotask_run_status_interrupted
+            RunLiveness.State.DONE_OK -> R.string.autotask_run_status_success
+            RunLiveness.State.DONE_FAIL -> R.string.autotask_run_status_failed
         }
     )
 

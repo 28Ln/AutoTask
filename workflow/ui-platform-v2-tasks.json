@@ -689,7 +689,7 @@
       ],
       "parallel_group": "reliability",
       "estimate": "2d",
-      "status": "todo",
+      "status": "done",
       "files": [
         "app/src/main/java/top/xjunz/tasker/service/",
         "app/src/main/java/top/xjunz/tasker/ui/home/",
