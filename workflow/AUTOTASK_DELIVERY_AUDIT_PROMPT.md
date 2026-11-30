@@ -1,5 +1,8 @@
 # AutoTask 交付审计与自动收敛 — AI 执行提示词（阶段 3 · 自主版）
 
+> **旧版提示词（2026-11-30）**：当前 UI 已 33/33 done、G0–G5 PASS；本文件的 21/30、G4 起点已过期。
+> **当前请以 `workflow/AUTOTASK_CLAUDE_CODE_FULL_DELIVERY_PROMPT.md` 为准**；本文件只保留阶段 3 历史方法，不再作为执行入口。
+>
 > 贴给 Claude Code / 任意编码 Agent。执行产出写进 `docs/exports/`，不要改本文档。
 
 ## 0. 你的权限（先读，不需要逐次请示）
