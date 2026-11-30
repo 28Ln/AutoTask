@@ -1,0 +1,11 @@
+AT-UI-029 canary / monitoring / rollback evidence
+
+code:
+  ui/platform/FeatureFlags.kt: override > Preferences.uiPlatformV2 > AppConfig default(false)
+  ui/platform/PlatformMetrics: crashCount/misTapCount/confirmErrorCount/pageLaunchMs (in-process counters)
+  FeatureFlagsTest: override wins, fallback, metrics counters (3 cases)
+doc: docs/RELEASE_UI_PLATFORM_V2.md - 4-phase canary, metrics thresholds, <=3-step rollback, release notes (IA/permissions/data-stable)
+
+rollback proven earlier (AT-UI-024): default false -> legacy MainActivity on fresh install.
+
+status: app tests 64 -> 67, 0 failures
