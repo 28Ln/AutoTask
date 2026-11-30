@@ -1,7 +1,7 @@
 # AutoTask Truth
 
 > 只写**已验证**的事实。推断、计划、评分、愿景一律不写在这里。
-> 最后验证：2026-11-30（阶段 3 RSI round-2：build/lint PASS、64 唯一 JVM（app 50 + engine 14）0 失败、四道门禁 PASS；封板后复跑 232 tasks up-to-date；未完成项明确标注）。
+> 最后验证：2026-11-30（交付收口：UI 33/33 done、G0–G5 6/6 PASS；app 67 + engine 14 JVM 0 失败；lint 0；connected 5/0；四门禁 PASS；降级项明确标注）。
 
 ## 1. 仓库与版本
 
@@ -118,6 +118,10 @@
 | RSI round-1（2026-11-30） | build PASS / test PASS / lint FAIL | `workflow/rsi.ps1 -Round 1`：assembleDebug 6m9s、test 32s、lint 4 error（`InboxConfirmController:124` removeLast API35 等）、scorecard 0.00 |
 | RSI round-2（2026-11-30） | PASS | `workflow/rsi.ps1 -Round 2`：assembleDebug 30s、test 27s（app 50 用例含新增上限回归）、lint 0 error（128s）、四门禁 PASS、scorecard 0.32 |
 | `AT-UI-018` 主题 QA（2026-11-30） | PASS | `tools/audit/capture-theme.ps1`：14 路由 × 亮/暗 = 28 张当前构建截图，前台校验全 PASS（`docs/audit/evidence/theme/`、`theme-log.csv`）；`tools/audit/check-contrast.js`：14 组对比全 PASS（正文 6.47–10.51:1、标题 14.8–18:1，`theme/contrast.csv`）；`grep "#[0-9A-Fa-f]{6}"` 平台代码 0 命中；真实任务详情 id `2a7be13` 详情/编辑器亮暗 E3 已取 |
+| 交付收口构建（2026-11-30） | PASS | `:app:assembleDebug :app:testDebugUnitTest :tasker-engine:test` BUILD SUCCESSFUL；app 67 + engine 14（×2）0 失败；lint 0；connected 5/0；APK 50,351,903 bytes SHA256 28E7CB5E…；四门禁 + validator(33/0/0) PASS |
+| 任务/Gate 收口（2026-11-30） | PASS | `ui-platform-v2-tasks.json` 33/33 done 0 todo；`ui-platform-v2.yaml` G0–G5 status PASS；tag `g4-pass-2026-11-30` `g5-pass-2026-11-30` |
+| 回滚（2026-11-30） | PASS | `UI_PLATFORM_V2_DEFAULT=false` 新装进旧 `MainActivity`（evidence/release/old-shell-fresh-install.png）；About/设置可切回新壳 |
+| 设计包（2026-11-30） | PASS | `design/final/autotask-ui-kit.zip` 73 entries SHA256 559db7b2…；`MANIFEST.json` 逐文件校验；解压 73 文件一致 |
 | `.\gradlew.bat :app:testDebugUnitTest :tasker-engine:test`（G0） | PASS（2026-11-28，1m08s） | 42 个 JVM 用例（app 28 + engine 14），0 失败 |
 | `.\gradlew.bat :app:testDebugUnitTest`（027 数据契约） | PASS（2026-11-28，1m14s） | app 33 个用例，0 失败；新增 Repository 映射 / 运行快照 / TTL / 状态计数 / 模板可用性 |
 | `grep mock/fake`（`ui/platform`） | PASS | 仅命中注释“不引入 mock 行”，无 mock 数据源 |
