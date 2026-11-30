@@ -1,0 +1,10 @@
+AT-UI-032 expand/collapse evidence
+
+state machine: ui/platform/states/ExpandState.kt (pure Kotlin)
+  toggle(id): expand one, collapse previous; same id collapses; restore(previous, available); collapse()
+JVM tests: ui/platform/states/ExpandStateTest.kt - 4 cases (single-open, same-toggle collapse, restore-existing-only, collapse)
+  result: app testDebugUnitTest 54 tests 0 failures
+wiring: PlatformSubpageActivity.detailRecent() - card tap toggles expandedRunId; expanded shows start time + steps count + open-run button; collapsed shows 展开提示
+rotation: expandState is retained by Activity instance; renderDetailBody re-renders; restore(previous, available) rule defined
+
+NOTE: live E3 tap-through not captured (emulator hostile/watchdog). Contract proven by JVM test + code.

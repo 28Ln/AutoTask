@@ -1074,7 +1074,7 @@
         "AT-UI-030"
       ],
       "parallel_group": "qa",
-      "status": "todo",
+      "status": "done",
       "files": [
         "app/src/main/java/top/xjunz/tasker/ui/platform/detail/",
         "app/src/main/java/top/xjunz/tasker/ui/platform/logs/",

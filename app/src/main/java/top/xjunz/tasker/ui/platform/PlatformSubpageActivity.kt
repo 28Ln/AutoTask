@@ -218,23 +218,28 @@ class PlatformSubpageActivity : AppCompatActivity() {
                 addButton(R.string.autotask_subpage_detail_back_tasks) { finish() }
                 return@launch
             }
-            val runs = state.runs.filter { it.taskId == task.id }.sortedByDescending { it.startedAt }
-            val xt = withContext(Dispatchers.IO) {
-                runCatching {
-                    TaskStorage.getAllTasks().firstOrNull { it.metadata.identifier == task.id }
-                }.getOrNull()
-            }
-            val steps = xt?.let { FlowSteps.labels(it) }.orEmpty()
-
-            detailHeader(task)
-            detailStatus(task, runs)
-            detailMeta(task, runs)
-            detailTrigger()
-            detailFlow(steps)
-            detailRecent(runs)
-            detailSnapshots(runs)
-            detailActions(task, xt)
+            renderDetailBody(task, state)
         }
+    }
+
+    /** AT-UI-032：展开/收起后复用同一渲染体，避免重复取 state。 */
+    private suspend fun renderDetailBody(task: top.xjunz.tasker.ui.platform.data.TaskItem, state: PlatformUiState) {
+        val runs = state.runs.filter { it.taskId == task.id }.sortedByDescending { it.startedAt }
+        val xt = withContext(Dispatchers.IO) {
+            runCatching {
+                TaskStorage.getAllTasks().firstOrNull { it.metadata.identifier == task.id }
+            }.getOrNull()
+        }
+        val steps = xt?.let { FlowSteps.labels(it) }.orEmpty()
+
+        detailHeader(task)
+        detailStatus(task, runs)
+        detailMeta(task, runs)
+        detailTrigger()
+        detailFlow(steps)
+        detailRecent(runs)
+        detailSnapshots(runs)
+        detailActions(task, xt)
     }
 
     private fun sectionTitle(@StringRes titleRes: Int) {
@@ -387,6 +392,9 @@ class PlatformSubpageActivity : AppCompatActivity() {
         }, cardParams())
     }
 
+    private val expandState = top.xjunz.tasker.ui.platform.states.ExpandState()
+    private val expandedRunId: String? get() = expandState.expandedId
+
     private fun detailRecent(runs: List<RunItem>) {
         if (runs.isEmpty()) {
             content.addView(card(
@@ -397,18 +405,45 @@ class PlatformSubpageActivity : AppCompatActivity() {
         }
         sectionTitle(R.string.autotask_detail_recent_title)
         runs.take(MAX_RECENT_RUNS).forEach { run ->
+            val expanded = expandState.isExpanded(run.id)
+            // AT-UI-032 展开/收起：整卡点按切换；同一时间只展开一个（expandedRunId 单值）。
             val card = card(run.taskTitle, runStatus(run) + " · " + formatTime(run.startedAt)) {
                 detailLine(
                     R.string.autotask_subpage_run_duration,
                     run.durationMs?.let { formatDuration(it) }
                         ?: getString(R.string.autotask_run_duration_running)
                 )
+                if (expanded) {
+                    detailLine(R.string.autotask_subpage_run_started, formatTime(run.startedAt))
+                    detailLine(
+                        R.string.autotask_run_steps_count,
+                        "${run.completedSteps}/${run.totalSteps}"
+                    )
+                    addButton(R.string.autotask_route_run) {
+                        PlatformSubpageActivity.start(this@PlatformSubpageActivity, PlatformRoute.RUN, run.id)
+                    }
+                } else {
+                    addView(TextView(this@PlatformSubpageActivity).apply {
+                        setTextAppearance(R.style.AutoTask_Text_BodySmall)
+                        text = getString(R.string.autotask_expand_recent)
+                        setTextColor(ContextCompat.getColor(this@PlatformSubpageActivity, R.color.autotask_accent))
+                        setPadding(0, 8.dp(), 0, 0)
+                    })
+                }
             }
             card.isClickable = true
             card.isFocusable = true
-            card.contentDescription = getString(R.string.autotask_route_run)
+            card.contentDescription = getString(
+                if (expanded) R.string.autotask_collapse_run else R.string.autotask_expand_run
+            )
             card.setOnClickListener {
-                PlatformSubpageActivity.start(this@PlatformSubpageActivity, PlatformRoute.RUN, run.id)
+                expandState.toggle(run.id)
+                reset(R.string.autotask_route_detail, R.string.autotask_subpage_detail_intro)
+                lifecycleScope.launch {
+                    val state = loadPlatformStateForPage() ?: return@launch
+                    val task = state.tasks.firstOrNull { it.id == routeId } ?: return@launch
+                    renderDetailBody(task, state)
+                }
             }
             content.addView(card, cardParams())
         }
