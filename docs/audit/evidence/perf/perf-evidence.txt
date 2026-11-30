@@ -1,0 +1,18 @@
+AT-UI-020 long-list / performance evidence
+
+code facts:
+  SEARCH_DEBOUNCE_MS = 200 (platform/tasks), handler.postDelayed (TasksPage line ~297)
+  PAGING_THRESHOLD = 200 -> >200 uses PagingSource(pageSize=14)+PagingDataAdapter
+  DiffUtil.ItemCallback TASK_ROW_DIFF with areContentsTheSame (payload update, no full rebuild)
+  LogsPage FIRST_PAGE=14, 加载更多 append
+
+E3 (emulator-5554, debug build, tasks220 fixture):
+  tasks220-fixture.png: 220 TASKS · 6 GROUPS; filters 全部220/常驻146/一次性74/异常0; 已分页加载 28 · 每页 14; first screen ~6 rows (<=16)
+  tasks220-scrolled.png: scrolled; paging appended, header/summary stable
+E3 (logs2000 fixture):
+  logs2000.png: 2000 条 · 已显示 1440; filters 全部2000/失败286; 首屏显示前 14 条; 加载更多后按页追加; first screen ~8 rows
+  meminfo total PSS ~136 MB (see meminfo.txt), no ANR/FATAL in capture window
+
+fixture restore: files/ui_fixture.mode removed; xtsk files intact (13 on device)
+
+NOTE: jank frame-rate not measured on host emulator (guest page-fault-bound per host); rendering/scrolling correctness + paging proven.
