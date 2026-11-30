@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark" data-density="comfortable" data-motion="on">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AutoTask · 平台版 UI 终极方案</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap">
+<style>
+/* =========================================================
+   0. TOKENS — 所有颜色/间距/动效的唯一来源
+   ========================================================= */
+html{
+  color-scheme: dark;
+  --bg:#070C10; --bg-elev:#0A1216; --surface:#0D151A; --surface-2:#111D22; --surface-3:#16262C;
+  --line:#1E2F35; --line-strong:#2B4148;
+  --text:#E8F4F1; --text-2:#9DB2AE; --text-3:#708783;
+  --accent:#5EEAD4; --accent-press:#7FF0DE; --accent-soft:rgba(94,234,212,.10); --accent-soft-2:rgba(94,234,212,.18); --on-accent:#04201C;
+  --amber:#FFB86B; --amber-soft:rgba(255,184,107,.10); --amber-press:#FFC98A;
+  --red:#FF8A80; --red-soft:rgba(255,138,128,.10);
+  --green:#7EE2B8; --green-soft:rgba(126,226,184,.10);
+  --blue:#8AB4F8; --blue-soft:rgba(138,180,248,.10);
+  --shadow:rgba(0,0,0,.55); --scrim:rgba(0,0,0,.64);
+  --focus:rgba(94,234,212,.55);
+  --font-sans:'Noto Sans SC',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-mono:'Space Grotesk','Noto Sans SC',ui-monospace,monospace;
+  --r-8:8px; --r-12:12px; --r-16:16px; --r-20:20px; --r-28:28px;
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:20px; --s-6:24px; --s-8:32px;
+  --motion-fast:120ms; --motion-base:220ms; --motion-page:300ms; --motion-sheet:340ms;
+  --ease:cubic-bezier(.2,.8,.2,1); --ease-out:cubic-bezier(.16,1,.3,1);
+}
+html[data-theme="light"]{
+  color-scheme: light;
+  --bg:#EEF4F0; --bg-elev:#F7FAF8; --surface:#FFFFFF; --surface-2:#F8FBF9; --surface-3:#EDF4F0;
+  --line:#D9E4DE; --line-strong:#BDCFC7;
+  --text:#0C1A1D; --text-2:#526760; --text-3:#7B8F88;
+  --accent:#0E7C72; --accent-press:#0A635B; --accent-soft:#DFF4EF; --accent-soft-2:#CCEDE5; --on-accent:#FFFFFF;
+  --amber:#B45309; --amber-soft:#FDF0D8; --amber-press:#92400E;
+  --red:#B3261E; --red-soft:#FBE5E2;
+  --green:#16734A; --green-soft:#E2F3E9;
+  --blue:#1D5FA8; --blue-soft:#E8F0FB;
+  --shadow:rgba(16,40,34,.12); --scrim:rgba(9,20,17,.46);
+  --focus:rgba(14,124,114,.45);
+}
+html[data-density="compact"]{--density-row:7px;--density-gap:6px}
+html[data-density="comfortable"]{--density-row:10px;--density-gap:8px}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{margin:0;font-family:var(--font-sans);background:var(--bg);color:var(--text);overflow-x:hidden;transition:background var(--motion-base) var(--ease),color var(--motion-base) var(--ease)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+::selection{background:var(--accent-soft-2)}
+
+/* =========================================================
+   1. DEVICE FRAME
+   ========================================================= */
+.stage{
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:30px 16px;position:relative;
+  background:
+    radial-gradient(ellipse at 16% 4%,rgba(94,234,212,.10),transparent 32%),
+    radial-gradient(ellipse at 88% 92%,rgba(255,184,107,.06),transparent 28%),
+    linear-gradient(180deg,#05090B,#080F12 54%,#04080A);
+  transition:background var(--motion-base) var(--ease);
+}
+html[data-theme="light"] .stage{
+  background:
+    radial-gradient(ellipse at 16% 4%,rgba(14,124,114,.10),transparent 34%),
+    radial-gradient(ellipse at 88% 92%,rgba(180,83,9,.06),transparent 28%),
+    linear-gradient(180deg,#E8F0EB,#EEF4F0 54%,#E3EDE8);
+}
+.stage::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.10;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:40px 40px;mask-image:radial-gradient(ellipse at 50% 42%,#000 10%,transparent 74%);
+}
+.meta{width:390px;display:flex;justify-content:space-between;align-items:center;font:500 8px var(--font-mono);letter-spacing:.14em;color:var(--text-3);text-transform:uppercase;transition:color var(--motion-base)}
+.meta b{color:var(--accent);font-weight:500}
+.frame{width:390px;height:844px;border-radius:var(--r-28);border:1px solid var(--line-strong);background:var(--bg);position:relative;overflow:hidden;
+  box-shadow:0 40px 100px var(--shadow),0 0 0 1px rgba(255,255,255,.03) inset,0 0 70px rgba(94,234,212,.055);
+  transition:background var(--motion-base) var(--ease),border-color var(--motion-base),box-shadow var(--motion-base);
+}
+.frame::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.025);z-index:50}
+.statusbar{height:42px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;position:relative;z-index:3;color:var(--text);font:600 10px var(--font-mono);background:var(--bg-elev);transition:background var(--motion-base),color var(--motion-base)}
+.statusbar .notch{position:absolute;left:50%;top:8px;transform:translateX(-50%);width:96px;height:24px;border-radius:14px;background:#010101}
+html[data-theme="light"] .statusbar .notch{background:#0B1714}
+.statusbar .right{display:flex;align-items:center;gap:6px;font-size:8px;color:var(--text-2)}
+.signal{display:flex;align-items:flex-end;gap:2px}.signal i{display:block;width:3px;background:currentColor}.signal i:nth-child(1){height:4px}.signal i:nth-child(2){height:7px}.signal i:nth-child(3){height:10px}.signal i:nth-child(4){height:13px;opacity:.45}
+.battery{width:19px;height:9px;border:1px solid currentColor;border-radius:2px;position:relative}.battery::after{content:"";position:absolute;right:-3px;top:2px;width:2px;height:4px;background:currentColor}.battery::before{content:"";position:absolute;inset:1px 3px 1px 1px;background:currentColor}
+
+.app{position:absolute;inset:42px 0 0;display:flex;flex-direction:column;overflow:hidden;z-index:2;transition:background var(--motion-base)}
+.livebar{flex:none;height:28px;display:flex;align-items:center;gap:0;overflow:hidden;border-bottom:1px solid var(--line);background:var(--bg-elev);transition:background var(--motion-base),border-color var(--motion-base)}
+.livebar span{flex:none;display:flex;align-items:center;gap:4px;padding:0 9px;border-right:1px solid var(--line);font:500 6.5px var(--font-mono);letter-spacing:.08em;color:var(--text-3);white-space:nowrap}
+.livebar b{color:var(--text-2);font-weight:500}
+.livebar .ok{color:var(--green)}.livebar .warn{color:var(--amber)}.livebar .live{color:var(--accent)}
+.livebar .dot{width:4px;height:4px;border-radius:50%;background:currentColor}
+.screens{flex:1;min-height:0;position:relative}
+.screen{display:none;height:100%;min-height:0;flex-direction:column;animation:pageIn var(--motion-page) var(--ease-out)}
+.screen.active{display:flex}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;padding:14px 16px 22px;scrollbar-width:none;overscroll-behavior:contain}
+.scroll::-webkit-scrollbar{display:none}
+.app.subpage .livebar,.app.subpage .tabbar{display:none}
+.app.subpage .scroll{padding-top:0}
+@keyframes pageIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes rowIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* =========================================================
+   2. GLOBAL COMPONENTS
+   ========================================================= */
+.ic{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic.sm{width:13px;height:13px}.ic.lg{width:22px;height:22px}
+.btn{appearance:none;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--text-2);padding:8px 10px;border-radius:var(--r-8);font:500 8px var(--font-sans);display:inline-flex;align-items:center;gap:5px;min-height:32px;transition:transform var(--motion-fast),background var(--motion-base),color var(--motion-base),border-color var(--motion-base)}
+.btn:active{transform:scale(.97)}
+.btn svg{width:12px;height:12px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{background:var(--accent-press)}
+.btn.ghost{background:transparent}
+.btn.warn{background:var(--amber-soft);border-color:color-mix(in srgb,var(--amber) 45%,transparent);color:var(--amber)}
+.btn.danger{background:var(--red-soft);border-color:color-mix(in srgb,var(--red) 45%,transparent);color:var(--red)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.iconbtn{appearance:none;border:1px solid var(--line);background:var(--surface-2);color:var(--text-2);width:32px;height:32px;border-radius:var(--r-8);display:grid;place-items:center;position:relative;flex:none;transition:background var(--motion-base),border-color var(--motion-base),color var(--motion-base),transform var(--motion-fast)}
+.iconbtn:active{transform:scale(.94)}
+.iconbtn:hover{border-color:var(--line-strong);color:var(--text)}
+.iconbtn .badge{position:absolute;right:-5px;top:-5px;min-width:13px;height:13px;padding:0 3px;background:var(--accent);color:var(--on-accent);font:600 6px var(--font-mono);display:grid;place-items:center;border-radius:999px;border:1px solid var(--bg)}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border:1px solid var(--line);border-radius:999px;font:500 6px var(--font-mono);letter-spacing:.05em;color:var(--text-3);white-space:nowrap}
+.pill.accent{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 34%,transparent);background:var(--accent-soft)}
+.pill.warn{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 34%,transparent);background:var(--amber-soft)}
+.pill.danger{color:var(--red);border-color:color-mix(in srgb,var(--red) 34%,transparent);background:var(--red-soft)}
+.pill.ok{color:var(--green);border-color:color-mix(in srgb,var(--green) 30%,transparent);background:var(--green-soft)}
+.kicker{display:flex;align-items:center;gap:7px;font:500 6.5px var(--font-mono);letter-spacing:.16em;color:var(--text-3);text-transform:uppercase}
+.kicker::before{content:"";width:14px;height:1px;background:var(--accent);opacity:.7}
+.section{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin:16px 0 8px}
+.section h2{margin:0;font:600 10px var(--font-sans);letter-spacing:.01em;color:var(--text)}
+.section .r{font:500 6.5px var(--font-mono);color:var(--text-3);letter-spacing:.06em;white-space:nowrap}
+.note{font:400 7px/1.7 var(--font-sans);color:var(--text-3);border-left:1px solid var(--line-strong);padding-left:8px;margin-top:10px}
+.card{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-16);padding:12px;transition:background var(--motion-base),border-color var(--motion-base)}
+.hairline{height:1px;background:var(--line);border:0;margin:10px 0}
+.toggle{width:34px;height:18px;border:1px solid var(--line-strong);background:var(--bg-elev);border-radius:999px;position:relative;flex:none;cursor:pointer;transition:background var(--motion-base),border-color var(--motion-base)}
+.toggle::after{content:"";position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:var(--text-3);transition:left var(--motion-base) var(--ease),background var(--motion-base)}
+.toggle.on{border-color:color-mix(in srgb,var(--accent) 48%,transparent);background:var(--accent-soft)}
+.toggle.on::after{left:19px;background:var(--accent);box-shadow:0 0 8px color-mix(in srgb,var(--accent) 40%,transparent)}
+.progress{display:flex;gap:3px;margin-top:9px}
+.progress i{height:3px;flex:1;border-radius:99px;background:var(--line)}
+.progress i.done{background:var(--accent);opacity:.48}.progress i.now{background:var(--accent);box-shadow:0 0 8px color-mix(in srgb,var(--accent) 34%,transparent);animation:pulseBar 1.5s var(--ease) infinite}
+@keyframes pulseBar{0%,100%{opacity:.8}50%{opacity:1}}
+.inline-banner{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-left:2px solid var(--amber);background:var(--amber-soft);padding:9px 10px;border-radius:0 var(--r-12) var(--r-12) 0;margin:9px 0}
+.inline-banner.accent{border-left-color:var(--accent);background:var(--accent-soft)}
+.inline-banner.danger{border-left-color:var(--red);background:var(--red-soft)}
+.inline-banner .ic{color:var(--amber);margin-top:1px}.inline-banner.accent .ic{color:var(--accent)}.inline-banner.danger .ic{color:var(--red)}
+.inline-banner b{display:block;font:600 8px var(--font-sans);color:var(--text);margin-bottom:2px}
+.inline-banner p{margin:0;font:400 6.5px/1.6 var(--font-sans);color:var(--text-2)}
+.inline-banner button{appearance:none;border:0;background:transparent;color:var(--amber);font:500 6.5px var(--font-mono);padding:0;margin-top:4px}
+.inline-banner.accent button{color:var(--accent)}.inline-banner.danger button{color:var(--red)}
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 20px;border:1px dashed var(--line-strong);border-radius:var(--r-16);background:var(--surface-2)}
+.empty .orb{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);margin-bottom:10px}
+.empty b{font:600 10px var(--font-sans)}.empty p{margin:5px 0 10px;font:400 7px/1.6 var(--font-sans);color:var(--text-3);max-width:240px}
+.skeleton{height:11px;border-radius:4px;background:linear-gradient(90deg,var(--surface-2),var(--surface-3),var(--surface-2));background-size:200% 100%;animation:shimmer 1.4s linear infinite}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+.status-dot{width:6px;height:6px;border-radius:50%;display:inline-block;flex:none}
+.status-dot.ok{background:var(--green)}.status-dot.warn{background:var(--amber)}.status-dot.bad{background:var(--red)}.status-dot.live{background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft);animation:livePulse 1.8s var(--ease) infinite}
+@keyframes livePulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 28%,transparent)}50%{box-shadow:0 0 0 6px transparent}}
+
+/* =========================================================
+   3. SHELL
+   ========================================================= */
+.brandrow{height:57px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 14px 0 16px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);position:relative;z-index:4;transition:background var(--motion-base),border-color var(--motion-base)}
+.brandleft{display:flex;align-items:center;gap:9px;min-width:0}
+.logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(145deg,var(--accent),color-mix(in srgb,var(--accent) 48%,#0A5B52));display:grid;place-items:center;color:var(--on-accent);box-shadow:0 0 22px color-mix(in srgb,var(--accent) 18%,transparent);flex:none}
+.logo svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.7}
+.brandname{font:600 13px var(--font-mono);letter-spacing:.12em;line-height:1}
+.brandsub{font:500 6px var(--font-mono);color:var(--text-3);letter-spacing:.12em;margin-top:4px}
+.brandright{display:flex;align-items:center;gap:6px}
+.tabbar{height:64px;flex:none;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(18px);padding:6px 10px 7px;z-index:8;transition:background var(--motion-base),border-color var(--motion-base)}
+.tabbar button{appearance:none;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--text-3);position:relative;border-radius:10px;transition:color var(--motion-base),background var(--motion-base)}
+.tabbar button .ic{width:19px;height:19px}
+.tabbar button b{font:500 7px var(--font-sans);letter-spacing:.02em}
+.tabbar button.on{color:var(--accent);background:var(--accent-soft)}
+.tabbar button.on::before{content:"";position:absolute;top:-6px;left:32%;right:32%;height:2px;border-radius:99px;background:var(--accent);box-shadow:0 0 8px color-mix(in srgb,var(--accent) 50%,transparent)}
+.pagehead{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:2px 0 9px}
+.pagehead h1{margin:0;font:600 25px/1.15 var(--font-sans);letter-spacing:-.04em}
+.pagehead .c{display:block;margin-top:5px;font:500 6.5px var(--font-mono);letter-spacing:.06em;color:var(--text-3)}
+.pagehead .actions{display:flex;gap:5px;align-items:center;padding-bottom:1px}
+.subhead{height:50px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 13px;border-bottom:1px solid var(--line);background:var(--bg-elev);position:relative;z-index:4;transition:background var(--motion-base),border-color var(--motion-base)}
+.subhead .ttl{text-align:center;font:600 9px var(--font-sans);letter-spacing:.02em}
+.subhead .ttl small{display:block;font:500 5.5px var(--font-mono);letter-spacing:.1em;color:var(--text-3);margin-top:3px}
+.subhead .back{width:30px;height:30px;border:1px solid var(--line);background:var(--surface-2);border-radius:var(--r-8);display:grid;place-items:center;color:var(--text-2);flex:none;transition:background var(--motion-base),color var(--motion-base)}
+.subhead .back:active{transform:scale(.94)}
+.subhead .sp{width:30px}
+
+/* =========================================================
+   4. HOME
+   ========================================================= */
+.hero{padding:1px 0 2px}
+.hero h1{margin:7px 0 0;font:600 31px/1.16 var(--font-sans);letter-spacing:-.055em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{margin:8px 0 0;font:400 8.5px/1.65 var(--font-sans);color:var(--text-2);max-width:94%}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 2px}
+.metric{border:1px solid var(--line);background:linear-gradient(180deg,var(--surface),var(--surface-2));border-radius:var(--r-12);padding:8px 8px 7px;position:relative;overflow:hidden;transition:background var(--motion-base),border-color var(--motion-base)}
+.metric::after{content:"";position:absolute;right:-10px;top:-14px;width:38px;height:38px;border:1px solid color-mix(in srgb,var(--accent) 14%,transparent);border-radius:50%}
+.metric .k{font:500 6.5px var(--font-mono);letter-spacing:.08em;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.metric .v{font:600 21px/1 var(--font-mono);letter-spacing:-.04em;margin-top:6px;font-variant-numeric:tabular-nums}
+.metric .v small{font:500 7px var(--font-mono);color:var(--text-3);margin-left:2px}
+.metric .s{font:400 6px/1.4 var(--font-sans);color:var(--text-3);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.metric.accent .v{color:var(--accent)}.metric.amber .v{color:var(--amber)}.metric.green .v{color:var(--green)}
+.active-card{border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);background:linear-gradient(100deg,var(--accent-soft),var(--surface) 66%);border-radius:var(--r-16);padding:11px 12px;position:relative;overflow:hidden;transition:background var(--motion-base),border-color var(--motion-base)}
+.active-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--accent)}
+.active-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.active-title{font:600 12px var(--font-sans);line-height:1.35}
+.active-title .pill{margin-left:4px;vertical-align:1px}
+.active-sub{font:400 6.5px/1.5 var(--font-sans);color:var(--text-2);margin-top:4px}
+.active-time{font:500 8px var(--font-mono);color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+.active-foot{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font:500 6px var(--font-mono);color:var(--text-3);letter-spacing:.04em}
+.active-actions{display:flex;gap:5px}
+.active-actions button{appearance:none;border:1px solid var(--line);background:var(--surface-2);color:var(--text-2);border-radius:6px;padding:3px 5px;font:500 5.5px var(--font-mono)}
+.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.quick{appearance:none;border:1px solid var(--line);background:var(--surface-2);border-radius:var(--r-12);padding:9px;display:flex;align-items:center;gap:8px;text-align:left;transition:background var(--motion-base),border-color var(--motion-base),transform var(--motion-fast)}
+.quick:active{transform:scale(.985)}
+.quick:hover{border-color:var(--line-strong);background:var(--surface)}
+.quick .qi{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;color:var(--text-2);flex:none}
+.quick .qi .ic{width:14px;height:14px}
+.quick b{display:block;font:500 8px var(--font-sans);line-height:1.3}
+.quick span{display:block;font:400 5.5px var(--font-sans);color:var(--text-3);margin-top:2px;line-height:1.4}
+.inbox-strip{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid color-mix(in srgb,var(--amber) 30%,transparent);border-left:2px solid var(--amber);background:var(--amber-soft);border-radius:0 var(--r-12) var(--r-12) 0;padding:9px 10px;margin-top:10px;cursor:pointer;transition:background var(--motion-base)}
+.inbox-strip .l{display:flex;align-items:center;gap:8px;min-width:0}
+.inbox-strip .n{font:600 18px/1 var(--font-mono);color:var(--amber);font-variant-numeric:tabular-nums}
+.inbox-strip b{display:block;font:600 8px var(--font-sans)}
+.inbox-strip span{display:block;font:400 5.5px var(--font-sans);color:var(--text-3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inbox-strip .go{font:500 6px var(--font-mono);color:var(--amber);letter-spacing:.08em;white-space:nowrap}
+.runrow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:7px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font:400 6.5px var(--font-sans)}
+.runrow .t{font:500 6px var(--font-mono);color:var(--text-3);font-variant-numeric:tabular-nums}
+.runrow .s{font:500 6px var(--font-mono);white-space:nowrap}
+.runrow .s.ok{color:var(--green)}.runrow .s.fail{color:var(--red)}.runrow .s.wait{color:var(--amber)}
+.health-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.health-row .l{display:flex;align-items:center;gap:7px;font:500 7px var(--font-sans)}
+.health-row .r{font:500 5.5px var(--font-mono);color:var(--text-3);display:flex;align-items:center;gap:4px}
+.health-row .r.warn{color:var(--amber)}.health-row .r.ok{color:var(--green)}
+
+/* =========================================================
+   5. TASKS
+   ========================================================= */
+.searchbox{height:36px;border:1px solid var(--line);background:var(--surface);border-radius:var(--r-12);display:flex;align-items:center;gap:7px;padding:0 9px;transition:border-color var(--motion-base),background var(--motion-base)}
+.searchbox:focus-within{border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.searchbox .ic{width:13px;height:13px;color:var(--text-3)}
+.searchbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font:400 7.5px var(--font-sans)}
+.searchbox input::placeholder{color:var(--text-3)}
+.searchbox kbd{font:500 5.5px var(--font-mono);color:var(--text-3);border:1px solid var(--line);border-radius:3px;padding:1px 3px}
+.filters{display:flex;gap:5px;overflow:auto;scrollbar-width:none;margin:7px 0 4px}
+.filters::-webkit-scrollbar{display:none}
+.filters button{appearance:none;border:1px solid var(--line);background:transparent;color:var(--text-3);border-radius:999px;padding:4px 8px;font:500 6.5px var(--font-sans);white-space:nowrap;transition:all var(--motion-base)}
+.filters button.on{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,transparent);background:var(--accent-soft)}
+.listmeta{display:flex;align-items:center;justify-content:space-between;margin:5px 0 7px;font:500 5.5px var(--font-mono);letter-spacing:.06em;color:var(--text-3)}
+.grouphead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 0 5px;border-bottom:1px solid var(--line-strong);position:relative;z-index:2;background:linear-gradient(var(--bg),color-mix(in srgb,var(--bg) 78%,transparent));}
+.grouphead .g{font:600 7px var(--font-mono);letter-spacing:.12em;color:var(--text-2)}
+.grouphead .g span{color:var(--text-3);margin-left:4px;font-weight:500}
+.grouphead .r{display:flex;align-items:center;gap:5px;font:500 5px var(--font-mono);color:var(--text-3);letter-spacing:.08em}
+.gtoggle{width:26px;height:14px;border:1px solid var(--line-strong);border-radius:99px;background:var(--bg-elev);position:relative;cursor:pointer}
+.gtoggle::after{content:"";position:absolute;left:1px;top:1px;width:10px;height:10px;border-radius:50%;background:var(--text-3)}
+.gtoggle.on{border-color:color-mix(in srgb,var(--accent) 45%,transparent);background:var(--accent-soft)}.gtoggle.on::after{left:13px;background:var(--accent)}
+.taskrow{display:grid;grid-template-columns:20px minmax(0,1fr) 47px 34px;gap:7px;align-items:center;padding:var(--density-row) 0;border-bottom:1px solid var(--line);cursor:pointer;transition:background var(--motion-base),opacity var(--motion-base)}
+.taskrow:hover{background:color-mix(in srgb,var(--accent) 3%,transparent)}
+.taskrow .ticon{width:19px;height:19px;border:1px solid var(--line);border-radius:6px;display:grid;place-items:center;font:500 6px var(--font-mono);color:var(--text-3);background:var(--surface-2)}
+.taskrow .ticon.one{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 24%,transparent)}
+.taskrow .ttl{font:600 9px/1.3 var(--font-sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.taskrow .tmeta{margin-top:3px;display:flex;align-items:center;gap:4px;font:400 5.8px/1.4 var(--font-sans);color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.taskrow .tmeta .dot{width:2px;height:2px;border-radius:50%;background:var(--line-strong);flex:none}
+.taskrow .health{text-align:right;font:500 5.5px var(--font-mono);color:var(--text-3);white-space:nowrap}
+.taskrow .health strong{display:block;font:600 7px var(--font-mono);color:var(--text-2);font-weight:500}
+.taskrow .health.fail strong{color:var(--red)}.taskrow .health.warn strong{color:var(--amber)}
+.taskrow.off{opacity:.48}
+.taskrow.selected{background:var(--accent-soft)}
+.taskrow .check{display:none;width:15px;height:15px;border:1px solid var(--line-strong);border-radius:4px;place-items:center;color:var(--accent)}
+.taskrow .check .ic{width:9px;height:9px;opacity:0}
+.managing .taskrow{grid-template-columns:15px 20px minmax(0,1fr) 47px 34px}
+.managing .taskrow .check{display:grid}
+.managing .taskrow.selected .check{border-color:var(--accent);background:var(--accent-soft)}
+.managing .taskrow.selected .check .ic{opacity:1}
+.taskrow .rowswitch{justify-self:end}
+.loadmore{width:100%;justify-content:center;margin-top:10px;border-style:dashed;background:transparent;color:var(--text-3)}
+.batchbar{position:absolute;left:14px;right:14px;bottom:68px;z-index:12;border:1px solid var(--line-strong);background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(16px);border-radius:var(--r-12);padding:8px 9px;display:none;align-items:center;justify-content:space-between;box-shadow:0 14px 30px var(--shadow);transition:background var(--motion-base)}
+.batchbar.show{display:flex;animation:sheetIn var(--motion-fast) var(--ease-out)}
+.batchbar .cnt{font:500 6.5px var(--font-mono);color:var(--text-3)}
+.batchbar .cnt b{color:var(--text);font-weight:600}
+.batchbar .acts{display:flex;gap:4px}
+.batchbar .btn{padding:6px 7px;font-size:6.5px;min-height:28px}
+
+/* =========================================================
+   6. DETAIL / EDITOR / TEMPLATES
+   ========================================================= */
+.detail-head{padding:8px 0 4px}
+.detail-head h1{margin:0;font:600 19px/1.3 var(--font-sans);letter-spacing:-.02em}
+.detail-head .chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.detail-head p{margin:7px 0 0;font:400 7px/1.65 var(--font-sans);color:var(--text-2)}
+.status-card{border:1px solid color-mix(in srgb,var(--accent) 26%,transparent);background:linear-gradient(100deg,var(--accent-soft),var(--surface) 64%);border-radius:var(--r-16);padding:11px 12px;margin-top:9px}
+.status-card .top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.status-card .state{display:flex;align-items:center;gap:5px;font:600 6.5px var(--font-mono);color:var(--accent);letter-spacing:.06em}
+.status-card .big{font:600 16px/1 var(--font-mono);color:var(--text);margin-top:8px;font-variant-numeric:tabular-nums}
+.status-card .big small{font:500 6px var(--font-mono);color:var(--text-3);margin-left:3px}
+.status-card .sub{font:400 6px/1.5 var(--font-sans);color:var(--text-3);margin-top:5px}
+.status-card .top .toggle{margin-top:1px}
+.meta-table{border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line-strong);margin-top:9px}
+.mrow{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:7px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.mrow:last-child{border-bottom:0}
+.mrow .k{font:500 5.5px var(--font-mono);letter-spacing:.08em;color:var(--text-3)}
+.mrow .v{font:500 7px var(--font-sans);color:var(--text-2);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrow .x{font:500 5.5px var(--font-mono);color:var(--text-3);white-space:nowrap}
+.trigger-card{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-12);padding:9px 10px}
+.trigger-card .t{display:flex;align-items:center;gap:6px;font:600 8px var(--font-sans)}
+.trigger-card .t .ic{color:var(--accent)}
+.trigger-card p{margin:5px 0 0;font:400 6.5px/1.65 var(--font-sans);color:var(--text-3)}
+.flowlist{border-top:1px solid var(--line-strong)}
+.fnode{display:grid;grid-template-columns:14px 18px minmax(0,1fr) auto;gap:5px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);position:relative}
+.fnode .no{font:500 5.5px var(--font-mono);color:var(--text-3)}
+.fnode .fic{width:16px;height:16px;border-radius:5px;border:1px solid var(--line);display:grid;place-items:center;color:var(--text-2)}
+.fnode .fic .ic{width:9px;height:9px}
+.fnode b{display:block;font:500 7.5px var(--font-sans)}
+.fnode span{display:block;font:400 5.5px var(--font-sans);color:var(--text-3);margin-top:2px}
+.fnode .tag{font:500 5px var(--font-mono);color:var(--text-3);border:1px solid var(--line);padding:1px 3px;white-space:nowrap}
+.snaps{display:flex;gap:6px;overflow:auto;scrollbar-width:none;padding:2px 0 4px}
+.snaps::-webkit-scrollbar{display:none}
+.snap{flex:none;width:112px;border:1px solid var(--line);background:var(--surface);border-radius:var(--r-8);padding:6px 7px;cursor:pointer}
+.snap .t{font:500 5.5px var(--font-mono);color:var(--text-3)}
+.snap b{display:block;font:500 7px var(--font-sans);margin-top:4px}
+.snap span{display:block;font:400 5px var(--font-sans);color:var(--text-3);margin-top:2px}
+.sticky-actions{display:flex;gap:5px;padding-top:9px;position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 28%)}
+.sticky-actions .btn{flex:1;justify-content:center;padding:8px}
+.editor-head{padding:8px 0 4px}
+.editor-head h1{margin:0;font:600 17px/1.3 var(--font-sans)}
+.editor-head p{margin:4px 0 0;font:400 6px var(--font-mono);color:var(--text-3)}
+.check-banner{display:flex;align-items:center;gap:5px;border:1px solid color-mix(in srgb,var(--green) 30%,transparent);background:var(--green-soft);color:var(--green);border-radius:6px;padding:5px 7px;font:500 5.5px var(--font-mono);margin-top:7px}
+.check-banner.warn{border-color:color-mix(in srgb,var(--amber) 30%,transparent);background:var(--amber-soft);color:var(--amber)}
+.tree{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-12);padding:7px 9px;margin-top:8px}
+.tnode{display:grid;grid-template-columns:10px 14px minmax(0,1fr) 44px;gap:5px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.tnode:last-child{border-bottom:0}
+.tnode .drag{color:var(--text-3);font:500 7px var(--font-mono);letter-spacing:1px}
+.tnode .no{font:500 5.5px var(--font-mono);color:var(--accent)}
+.tnode b{display:block;font:500 7.5px var(--font-sans)}
+.tnode span{display:block;font:400 5.5px var(--font-sans);color:var(--text-3);margin-top:2px}
+.tnode .tag{font:500 5px var(--font-mono);color:var(--text-3);border:1px solid var(--line);padding:1px 2px;text-align:center}
+.addapplet{width:100%;justify-content:center;margin-top:7px;border-style:dashed;background:transparent;color:var(--text-3)}
+.palette{display:flex;gap:3px;flex-wrap:wrap;margin-top:7px}
+.palette span{font:500 5px var(--font-mono);color:var(--text-3);border:1px solid var(--line);padding:2px 4px;border-radius:3px}
+.templates-grid{display:flex;flex-direction:column;gap:8px}
+.pack{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-16);padding:10px;cursor:pointer;transition:background var(--motion-base),border-color var(--motion-base),transform var(--motion-fast)}
+.pack:active{transform:scale(.99)}
+.pack:hover{border-color:var(--line-strong)}
+.pack .top{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:7px;align-items:start}
+.pack .code{font:600 13px/1 var(--font-mono);letter-spacing:-.04em;color:var(--text-3)}
+.pack h3{margin:0;font:600 10px var(--font-sans)}
+.pack p{margin:3px 0 0;font:400 6px/1.5 var(--font-sans);color:var(--text-3)}
+.pack .tag{font:500 5.5px var(--font-mono);color:var(--text-3);border:1px solid var(--line);padding:2px 4px;white-space:nowrap}
+.pack .tags{display:flex;gap:3px;flex-wrap:wrap;margin-top:6px}
+.pack .foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:6px;border-top:1px solid var(--line)}
+.pack .foot span{font:400 5.5px var(--font-mono);color:var(--text-3)}
+.pack .foot .btn{height:26px;min-height:26px;padding:0 9px;font-size:7px}
+.pack.risk{border-color:color-mix(in srgb,var(--red) 28%,transparent);background:linear-gradient(120deg,var(--red-soft),var(--surface) 64%)}
+.pack.risk .code,.pack.risk h3{color:var(--red)}
+.importbox{border:1px dashed var(--line-strong);border-radius:var(--r-12);padding:11px;text-align:center;cursor:pointer;background:var(--surface-2);margin-top:2px}
+.importbox b{display:block;font:600 7px var(--font-mono);color:var(--text-2);letter-spacing:.06em}
+.importbox span{display:block;font:400 5.5px var(--font-sans);color:var(--text-3);margin-top:3px}
+
+/* =========================================================
+   7. TOOLS / INBOX / LOGS / SETTINGS / PERMISSIONS
+   ========================================================= */
+.service-card{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-16);padding:10px 11px;position:relative;overflow:hidden}
+.service-card::after{content:"";position:absolute;right:-20px;top:-24px;width:72px;height:72px;border:1px solid color-mix(in srgb,var(--accent) 12%,transparent);border-radius:50%}
+.service-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.service-top .l{display:flex;align-items:center;gap:7px}
+.service-top .l b{font:600 10px var(--font-sans)}
+.service-top .l span{display:block;font:400 5.5px var(--font-sans);color:var(--text-3);margin-top:2px}
+.service-top .state{display:flex;align-items:center;gap:4px;font:600 6px var(--font-mono);color:var(--green);white-space:nowrap}
+.service-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);margin-top:9px;padding-top:7px}
+.service-stats .st{padding-right:7px;border-right:1px solid var(--line)}
+.service-stats .st:last-child{border-right:0}
+.service-stats .k{font:500 5px var(--font-mono);color:var(--text-3);letter-spacing:.06em}
+.service-stats .v{font:600 11px var(--font-mono);margin-top:3px;color:var(--text-2)}
+.tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tool-tile{appearance:none;border:1px solid var(--line);background:var(--surface-2);border-radius:var(--r-12);padding:9px;text-align:left;display:flex;gap:8px;align-items:center;transition:background var(--motion-base),border-color var(--motion-base),transform var(--motion-fast)}
+.tool-tile:active{transform:scale(.985)}
+.tool-tile:hover{border-color:var(--line-strong);background:var(--surface)}
+.tool-tile .ti{width:25px;height:25px;border-radius:7px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;color:var(--accent);flex:none}
+.tool-tile .ti .ic{width:13px;height:13px}
+.tool-tile b{display:block;font:500 8px var(--font-sans)}
+.tool-tile span{display:block;font:400 5.5px var(--font-sans);color:var(--text-3);margin-top:2px}
+.toolrow{display:grid;grid-template-columns:27px minmax(0,1fr) auto;gap:7px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.toolrow .ti{width:25px;height:25px;border-radius:7px;background:var(--surface-2);border:1px solid var(--line);display:grid;place-items:center;color:var(--text-2)}
+.toolrow .ti .ic{width:13px;height:13px}
+.toolrow b{display:block;font:500 8px var(--font-sans)}
+.toolrow span{display:block;font:400 5.5px var(--font-sans);color:var(--text-3);margin-top:2px}
+.toolrow .r{font:500 5.5px var(--font-mono);color:var(--text-3);white-space:nowrap}
+.inbox-intro{font:400 7px/1.65 var(--font-sans);color:var(--text-2);margin:2px 0 9px}
+.inbox-group{display:flex;align-items:center;justify-content:space-between;margin:11px 0 4px;font:600 6.5px var(--font-mono);letter-spacing:.1em;color:var(--text-3)}
+.inbox-group .risk{color:var(--red)}.inbox-group .count{color:var(--text-3);font-weight:500}
+.ticket{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-12);padding:9px 10px;margin-bottom:6px;display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:7px;cursor:pointer;transition:border-color var(--motion-base),background var(--motion-base)}
+.ticket.sel{border-color:color-mix(in srgb,var(--amber) 42%,transparent);background:var(--amber-soft)}
+.ticket.risk{border-left:2px solid var(--red)}
+.cbox{width:15px;height:15px;border:1px solid var(--line-strong);border-radius:4px;display:grid;place-items:center;margin-top:1px}
+.cbox .ic{width:9px;height:9px;opacity:0;color:var(--amber)}
+.ticket.sel .cbox{border-color:var(--amber);background:var(--amber-soft)}.ticket.sel .cbox .ic{opacity:1}
+.ticket .p{font:600 8px var(--font-mono);letter-spacing:.01em}
+.ticket .d{font:400 5.5px/1.55 var(--font-sans);color:var(--text-3);margin-top:2px}
+.ticket .tag{font:500 5px var(--font-mono);color:var(--amber);border:1px solid color-mix(in srgb,var(--amber) 30%,transparent);padding:1px 3px;margin-left:3px}
+.ticket.risk .tag{color:var(--red);border-color:color-mix(in srgb,var(--red) 30%,transparent)}
+.ticket .amt{font:600 9px var(--font-mono);color:var(--amber);white-space:nowrap;text-align:right}
+.ticket.risk .amt{color:var(--red)}
+.impact{border-top:1px solid var(--line-strong);margin-top:8px;padding-top:1px}
+.impact .r{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--line);font:400 6px var(--font-sans);color:var(--text-2)}
+.impact .r b{font:500 5.5px var(--font-mono);color:var(--text-3);font-weight:500}
+.inbox-actions{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 26%);padding-top:8px}
+.inbox-actions .sum{display:flex;justify-content:space-between;font:500 5.5px var(--font-mono);color:var(--text-3);margin-bottom:5px}
+.inbox-actions .sum b{color:var(--text);font-weight:500}
+.inbox-actions .btn{width:100%;justify-content:center;padding:9px}
+.log-filters{display:flex;gap:5px;overflow:auto;scrollbar-width:none;margin:3px 0 7px}
+.log-filters::-webkit-scrollbar{display:none}
+.log-filters button{appearance:none;border:1px solid var(--line);background:transparent;color:var(--text-3);border-radius:999px;padding:4px 7px;font:500 6px var(--font-mono);white-space:nowrap}
+.log-filters button.on{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,transparent);background:var(--accent-soft)}
+.logrow{display:grid;grid-template-columns:39px minmax(0,1fr) auto;gap:7px;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer;align-items:center}
+.logrow .t{font:500 5.5px var(--font-mono);color:var(--text-3)}
+.logrow b{display:block;font:500 7.5px var(--font-sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logrow span{display:block;font:400 5.5px var(--font-sans);color:var(--text-3);margin-top:2px}
+.logrow .s{font:500 5.5px var(--font-mono);white-space:nowrap}
+.logrow .s.ok{color:var(--green)}.logrow .s.fail{color:var(--red)}.logrow .s.wait{color:var(--amber)}
+.set-section{display:flex;align-items:center;justify-content:space-between;margin:15px 0 5px;font:600 6.5px var(--font-mono);letter-spacing:.1em;color:var(--text-3)}
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.setrow .l b{display:block;font:500 8px var(--font-sans)}
+.setrow .l span{display:block;font:400 5.5px/1.5 var(--font-sans);color:var(--text-3);margin-top:2px}
+.setrow .r{font:500 5.5px var(--font-mono);color:var(--text-3);white-space:nowrap;display:flex;align-items:center;gap:5px}
+.segmented{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:var(--r-8);padding:2px;background:var(--surface-2);gap:2px}
+.segmented button{appearance:none;border:0;background:transparent;color:var(--text-3);border-radius:6px;padding:5px 2px;font:500 6.5px var(--font-sans)}
+.segmented button.on{background:var(--accent-soft);color:var(--accent)}
+.permission-card{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-12);padding:9px 10px;margin-bottom:6px;display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;align-items:center}
+.permission-card .pi{width:25px;height:25px;border-radius:7px;background:var(--surface-2);border:1px solid var(--line);display:grid;place-items:center;color:var(--text-2)}
+.permission-card .pi .ic{width:13px;height:13px}
+.permission-card b{display:block;font:600 8px var(--font-sans)}
+.permission-card p{margin:3px 0 0;font:400 5.5px/1.55 var(--font-sans);color:var(--text-3)}
+.permission-card .state{font:500 5.5px var(--font-mono);white-space:nowrap}
+.permission-card .state.ok{color:var(--green)}.permission-card .state.warn{color:var(--amber)}
+.permission-card .act{margin-top:5px}
+.why{border-left:1px solid var(--line-strong);padding-left:8px;margin-top:10px;font:400 6px/1.7 var(--font-sans);color:var(--text-3)}
+
+/* =========================================================
+   8. SIGNAL / LLM / SYSTEM / STATES
+   ========================================================= */
+.endpoint{border:1px solid color-mix(in srgb,var(--accent) 26%,transparent);background:var(--accent-soft);border-radius:var(--r-12);padding:9px 10px}
+.endpoint .t{display:flex;align-items:center;justify-content:space-between;font:600 6px var(--font-mono);letter-spacing:.08em;color:var(--accent)}
+.endpoint .url{margin-top:6px;font:500 8px var(--font-mono);color:var(--text);word-break:break-all}
+.endpoint .acts{display:flex;gap:5px;margin-top:7px}
+.token{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);background:var(--surface);border-radius:var(--r-8);padding:7px 8px;margin-top:7px}
+.token .k{font:500 5.5px var(--font-mono);color:var(--text-3);letter-spacing:.06em}
+.token .v{font:500 6.5px var(--font-mono);color:var(--text-2)}
+.sigrow{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:6px;padding:6px 0;border-bottom:1px solid var(--line);font:400 6px var(--font-sans)}
+.sigrow .t{font:500 5.5px var(--font-mono);color:var(--text-3)}
+.sigrow .s{font:500 5.5px var(--font-mono);color:var(--green)}
+.formrow{margin-bottom:8px}
+.formrow label{display:block;font:500 5.5px var(--font-mono);letter-spacing:.08em;color:var(--text-3);margin-bottom:4px}
+.formrow input,.formrow select{width:100%;height:32px;border:1px solid var(--line);background:var(--surface);border-radius:var(--r-8);padding:0 8px;font:400 7px var(--font-sans);color:var(--text);outline:none}
+.formrow input:focus,.formrow select:focus{border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.system-title{padding:8px 0 3px}
+.system-title h1{margin:0;font:600 21px/1.2 var(--font-sans);letter-spacing:-.03em}
+.system-title p{margin:5px 0 0;font:400 7px/1.65 var(--font-sans);color:var(--text-2)}
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:7px}
+.sw{border:1px solid var(--line);border-radius:var(--r-8);padding:5px;background:var(--surface)}
+.sw i{display:block;height:21px;border-radius:5px;border:1px solid rgba(255,255,255,.08)}
+.sw span{display:block;font:500 5px var(--font-mono);color:var(--text-3);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.type-row{display:flex;align-items:baseline;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--line)}
+.type-row .a{font:600 17px/1.15 var(--font-sans)}
+.type-row .b{font:500 5px var(--font-mono);color:var(--text-3)}
+.type-row .a.mono{font:600 13px var(--font-mono)}
+.motion-row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--line);font:400 6px var(--font-sans);color:var(--text-2)}
+.motion-row b{font:500 5.5px var(--font-mono);color:var(--text-3);font-weight:500}
+.state-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.state-card{border:1px solid var(--line);border-radius:var(--r-8);padding:8px;background:var(--surface)}
+.state-card .cap{font:500 5.5px var(--font-mono);color:var(--text-3);margin-bottom:5px}
+
+/* RUN TRACE — 运行详情时间线 */
+.trace{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-12);padding:6px 10px}
+.tstep{display:grid;grid-template-columns:50px 14px minmax(0,1fr) 38px;gap:6px;align-items:start;padding:8px 0;position:relative}
+.tstep:not(:last-child){border-bottom:1px solid var(--line)}
+.tstep .tm{font:500 6.5px var(--font-mono);color:var(--text-3);padding-top:1px}
+.tstep .dot{width:6px;height:6px;border-radius:50%;justify-self:center;margin-top:3px;background:var(--line-strong);position:relative;z-index:1}
+.tstep .dot.ok{background:var(--green)}.tstep .dot.bad{background:var(--red)}.tstep .dot.now{background:var(--amber);box-shadow:0 0 0 3px var(--amber-soft)}
+.tstep:not(:last-child)::after{content:"";position:absolute;left:56px;top:18px;bottom:-9px;width:1px;background:var(--line)}
+.tstep .body b{display:block;font:500 8.5px var(--font-sans);line-height:1.35}
+.tstep .body span{display:block;font:400 7px/1.5 var(--font-sans);color:var(--text-3);margin-top:2px}
+.tstep .dur{font:500 6px var(--font-mono);color:var(--text-3);text-align:right;padding-top:1px}
+.tstep.active .body b{color:var(--accent)}
+.tstep.active{background:linear-gradient(90deg,var(--accent-soft),transparent 70%);margin:0 -10px;padding-left:10px;padding-right:10px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.shot{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-8);padding:6px;cursor:pointer}
+.shot .mini{height:66px;border:1px solid var(--line);border-radius:5px;background:linear-gradient(180deg,var(--surface-2),var(--surface));position:relative;overflow:hidden}
+.shot .mini::before{content:"";position:absolute;left:7px;top:7px;width:24px;height:4px;border-radius:2px;background:var(--line-strong);box-shadow:0 8px 0 var(--line),0 16px 0 var(--line)}
+.shot .mini::after{content:"";position:absolute;right:7px;bottom:7px;width:30px;height:14px;border:1px solid var(--accent-line);border-radius:3px;background:var(--accent-soft)}
+.shot .lbl{display:block;font:500 7px var(--font-sans);margin-top:5px}
+.shot .sub{display:block;font:400 6px var(--font-mono);color:var(--text-3);margin-top:2px}
+
+/* =========================================================
+   9. SHEETS / TOAST / LOADING
+   ========================================================= */
+.scrim{position:absolute;inset:0;background:var(--scrim);opacity:0;pointer-events:none;transition:opacity var(--motion-base);z-index:20}
+.scrim.show{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line-strong);border-radius:var(--r-20) var(--r-20) 0 0;padding:8px 16px 20px;transform:translateY(102%);transition:transform var(--motion-sheet) var(--ease);z-index:21;max-height:82%;overflow:auto;box-shadow:0 -20px 50px var(--shadow)}
+.sheet.show{transform:translateY(0)}
+@keyframes sheetIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sheet .grab{width:31px;height:2px;border-radius:99px;background:var(--line-strong);margin:0 auto 11px}
+.sheet h3{margin:0;font:600 11px var(--font-sans)}
+.sheet .sub{font:500 5.5px var(--font-mono);color:var(--text-3);letter-spacing:.1em;margin-top:4px}
+.sheet-body{margin-top:9px}
+.sheet-option{display:grid;grid-template-columns:27px minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.sheet-option .si{width:26px;height:26px;border-radius:7px;border:1px solid var(--line);background:var(--surface-2);display:grid;place-items:center;color:var(--accent)}
+.sheet-option .si .ic{width:13px;height:13px}
+.sheet-option b{display:block;font:500 8px var(--font-sans)}
+.sheet-option span{display:block;font:400 5.5px var(--font-sans);color:var(--text-3);margin-top:2px}
+.sheet-option .arr{font:500 6px var(--font-mono);color:var(--text-3)}
+.toast{position:absolute;left:50%;bottom:78px;transform:translateX(-50%) translateY(8px);background:var(--surface-3);border:1px solid var(--line-strong);color:var(--text);padding:7px 9px;border-radius:8px;font:500 6.5px var(--font-sans);opacity:0;pointer-events:none;transition:opacity var(--motion-base),transform var(--motion-base);z-index:30;white-space:nowrap;max-width:84%;box-shadow:0 10px 30px var(--shadow);display:flex;align-items:center;gap:7px}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast button{appearance:none;border:0;background:transparent;color:var(--accent);font:600 6px var(--font-mono);padding:0;white-space:nowrap}
+.loading-demo{display:flex;gap:5px;align-items:center}
+.loading-demo .spinner{width:14px;height:14px;border:2px solid var(--line-strong);border-top-color:var(--accent);border-radius:50%;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* =========================================================
+   10. LEGIBILITY PASS — 保证 390 宽下主要信息可读
+   ========================================================= */
+.hero p{font-size:9.5px;line-height:1.65}
+.active-sub,.trigger-card p,.detail-head p,.status-card .sub,.pack p,.tool-tile span,.toolrow span,.ticket .d,.permission-card p,.why,.note,.inbox-intro{font-size:7.8px;line-height:1.6}
+.active-foot{font-size:7.2px}
+.metric .k,.grouphead .r,.listmeta,.snap .t,.service-stats .k{font-size:7px}
+.sw span{font-size:6.5px}
+.metric .s,.quick span,.inbox-strip span,.health-row .r,.taskrow .health,.fnode .tag,.tnode .tag,.pack .foot span{font-size:7px}
+.quick b,.inbox-strip b,.tool-tile b,.toolrow b,.setrow .l b,.permission-card b,.pack h3{font-size:9.5px}
+.section h2{font-size:11.5px}
+.section .r{font-size:7.5px}
+.taskrow .ttl{font-size:10.5px}
+.taskrow .tmeta{font-size:7.5px}
+.taskrow .health strong{font-size:8px}
+.filters button,.searchbox input{font-size:8.5px}
+.runrow{font-size:7.5px}
+.logrow b{font-size:9px}
+.logrow span{font-size:7px}
+.mrow .v{font-size:8px}
+.fnode b,.tnode b{font-size:8.5px}
+.ticket .p{font-size:9px}
+.ticket .d{font-size:7px}
+.ticket .tag{font-size:6px}
+.inbox-actions .sum{font-size:7px}
+.service-top .state{font-size:7px}
+.service-stats .v{font-size:12px}
+.setrow .r{font-size:6.5px}
+.segmented button{font-size:8px}
+.permission-card .state{font-size:6.5px}
+.endpoint .url{font-size:9px}
+.sigrow{font-size:7px}
+.why{font-size:7.5px}
+.brandsub{font-size:7px}
+.livebar{overflow:hidden}
+.livebar span{font-size:7px}
+.livebar span:last-child{display:none}
+
+/* 隐藏浏览器滚动手势残留，避免截图右缘出现细线 */
+html,body,.frame,.screens,.scroll{scrollbar-width:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar,.frame::-webkit-scrollbar,.screens::-webkit-scrollbar,.scroll::-webkit-scrollbar{display:none;width:0;height:0}
+.taskrow{overflow:hidden}
+
+/* =========================================================
+   11. RESPONSIVE / MOTION PREFERENCES
+   ========================================================= */
+@media (max-width:520px){
+  .stage{padding:0;gap:0;min-height:100vh}
+  .meta{display:none}
+  .frame{width:100vw;height:100vh;border-radius:0;border:0;box-shadow:none}
+  .statusbar{height:42px}
+  .frame::after{border-radius:0}
+}
+@media (min-width:720px){
+  .stage{padding:32px}
+}
+html[data-motion="off"] *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+</style>
+</head>
+<body>
+<!-- Icon sprite -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.8L12 3l9 7.8"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></symbol>
+  <symbol id="i-tasks" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13"/><path d="M3 5h.01M3 12h.01M3 19h.01"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5M3 17l9 5 9-5"/></symbol>
+  <symbol id="i-tools" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 015.6 5.6l-8.4 8.4a5 5 0 01-7.1-7.1z"/><path d="M9 9l6 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 10-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1-2.1 2.1-.1-.1a1.7 1.7 0 001.9-.3 1.7 1.7 0 00-.3-1.9l-.1-.1a1.7 1.7 0 00.3-2.7l.1-.1a1.7 1.7 0 00-3-1.2 1.7 1.7 0 00-1.9.3l-.1.1a1.7 1.7 0 00-2.7-.3l-.1-.1a1.7 1.7 0 00-1.9.3 1.7 1.7 0 00.3 1.9l.1.1a1.7 1.7 0 00-.3 2.7l-.1.1a1.7 1.7 0 003 1.2 1.7 1.7 0 001.9-.3l.1-.1a1.7 1.7 0 002.7.3l.1.1z"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l9 17h-18z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.5A8.5 8.5 0 018.5 4 8.5 8.5 0 1011.5 11.5z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-signal" viewBox="0 0 24 24"><path d="M4 20V10M9 20V6M14 20V13M19 20V4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M19 4l1 1"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h5l2 2h7a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h7"/><path d="M15 3h6v6M10 14L21 3"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4l11-11-4-4L4 16z"/><path d="M13 5l4 4"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l2-6 4 12 3-8 2 2h3"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 20V8M7 13l5-5 5 5M4 4h16"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M7 9l3 3-3 3M13 15h4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.3 6.7"/><path d="M20 5v6h-6"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+  <symbol id="i-drag" viewBox="0 0 24 24"><circle cx="9" cy="7" r="1"/><circle cx="15" cy="7" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="17" r="1"/><circle cx="15" cy="17" r="1"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h14v4H5a2 2 0 00-2 2zm0 0v10a2 2 0 002 2h14V9"/><path d="M16 13h.01"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z"/><path d="M8 8h8M8 12h5"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
+  <symbol id="i-battery" viewBox="0 0 24 24"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 10v4M6 10v4M10 10v4"/></symbol>
+  <symbol id="i-app" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13"/><path d="M3 5h.01M3 12h.01M3 19h.01"/></symbol>
+  <symbol id="i-arrowright" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrowdown" viewBox="0 0 24 24"><path d="M12 4v16M6 14l6 6 6-6"/></symbol>
+  <symbol id="i-arrowup" viewBox="0 0 24 24"><path d="M12 20V4M6 10l6-6 6 6"/></symbol>
+</svg>
+
+<div class="stage">
+  <div class="meta"><span><b>AUTOTASK</b> · PLATFORM UI / FINAL</span><span>390 × 844 · 示例数据</span></div>
+
+  <div class="frame">
+    <div class="statusbar"><span>09:41</span><div class="notch"></div><div class="right"><div class="signal"><i></i><i></i><i></i><i></i></div><span>5G</span><div class="battery"></div></div></div>
+
+    <div class="app" id="app">
+      <div class="livebar" id="livebar">
+        <span><i class="dot ok"></i><b>A11Y</b> 已连接</span>
+        <span><i class="dot live"></i><b>ENGINE</b> 运行中</span>
+        <span><b>SIGNAL</b> 8765</span>
+        <span><i class="dot warn"></i><b>QUEUE</b> 2</span>
+        <span><b>LONG RUN</b> 4h 12m</span>
+      </div>
+
+      <div class="screens" id="screens">
+        <!-- =================================================
+             HOME / 工作台
+             ================================================= -->
+        <section class="screen active" id="home">
+          <header class="brandrow">
+            <div class="brandleft">
+              <div class="logo"><svg viewBox="0 0 24 24"><path d="M12 2l9 7-3 13H6L3 9z"/><path d="M12 7v7M9 11l3 3 3-3"/></svg></div>
+              <div><div class="brandname">AUTOTASK</div><div class="brandsub">PLATFORM · 2.1.0</div></div>
+            </div>
+            <div class="brandright">
+              <button class="iconbtn" onclick="toggleTheme()" aria-label="切换亮暗主题"><svg class="ic" id="themeGlyph"><use href="#i-moon"/></svg></button>
+              <button class="iconbtn" onclick="go('inbox')" aria-label="收件箱"><svg class="ic"><use href="#i-bell"/></svg><span class="badge">2</span></button>
+            </div>
+          </header>
+          <div class="scroll">
+            <div class="hero">
+              <div class="kicker">WORKBENCH · 2026.11.28</div>
+              <h1>手机在跑，<br><em>你在掌控。</em></h1>
+              <p>12 个任务 · 5 个常驻 · 今日 18 次运行。平台负责执行，你只处理例外。</p>
+            </div>
+
+            <div class="metrics">
+              <div class="metric"><div class="k">TODAY RUNS</div><div class="v">18<small>次</small></div><div class="s">+6 较昨日</div></div>
+              <div class="metric green"><div class="k">SUCCESS</div><div class="v">94<small>%</small></div><div class="s">17 成功 / 1 失败</div></div>
+              <div class="metric amber"><div class="k">INBOX</div><div class="v">2<small>条</small></div><div class="s">需人工确认</div></div>
+              <div class="metric accent"><div class="k">RESIDENT</div><div class="v">5<small>个</small></div><div class="s">3 个分组</div></div>
+            </div>
+
+            <div class="inline-banner">
+              <svg class="ic"><use href="#i-alert"/></svg>
+              <div><b>通知权限未开启</b><p>后台任务完成或失败时不会提醒你，可能错过需要处理的异常。</p><button onclick="go('permissions')">去开启 →</button></div>
+            </div>
+
+            <div class="section"><h2>正在执行</h2><span class="r">任务详情 →</span></div>
+            <div class="active-card">
+              <div class="active-top">
+                <div><div class="active-title">企业微信消息转发 <span class="pill accent">RUNNING</span></div><div class="active-sub">DAILY · 通知关键词「客户」· 常驻任务</div></div>
+                <div class="active-time" id="runElapsed">00:12.4</div>
+              </div>
+              <div class="progress"><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i><i></i></div>
+              <div class="active-foot"><span>STEP 03 / 06 · TAP CUSTOMER CHAT</span><span>VERIFYING</span></div>
+              <div class="active-foot"><span>离开页面也会继续运行，结果写入运行记录</span><span class="active-actions"><button>暂停</button><button onclick="go('detail')">查看</button></span></div>
+            </div>
+
+            <div class="section"><h2>快速开始</h2><span class="r">183 APPLETS</span></div>
+            <div class="quick-grid">
+              <button class="quick" onclick="openCreate()"><div class="qi"><svg class="ic"><use href="#i-plus"/></svg></div><div><b>新建任务</b><span>常驻 / 一次性</span></div></button>
+              <button class="quick" onclick="toast('打开手势录制（原型）')"><div class="qi"><svg class="ic"><use href="#i-drag"/></svg></div><div><b>录制手势</b><span>点击 / 滑动 / 长按</span></div></button>
+              <button class="quick" onclick="toast('打开点击自动化（原型）')"><div class="qi"><svg class="ic"><use href="#i-eye"/></svg></div><div><b>点击自动化</b><span>选控件，生成流程</span></div></button>
+              <button class="quick" onclick="toast('导入任务包（原型）')"><div class="qi"><svg class="ic"><use href="#i-upload"/></svg></div><div><b>导入任务</b><span>.xtsk / .xtsks</span></div></button>
+            </div>
+
+            <div class="inbox-strip" onclick="go('inbox')">
+              <div class="l"><span class="n">2</span><div><b>待确认 · 收件箱</b><span>事件合约 1 条 · 自定义任务 1 条</span></div></div>
+              <span class="go">REVIEW →</span>
+            </div>
+
+            <div class="section"><h2>最近运行</h2><span class="r">LAST 24H</span></div>
+            <div>
+              <div class="runrow"><span class="t">08:02</span><span>京东每日签到 · 日常</span><span class="s ok">SUCCESS</span></div>
+              <div class="runrow"><span class="t">07:58</span><span>企业微信消息转发 · 日常</span><span class="s ok">SUCCESS · 1.8s</span></div>
+              <div class="runrow"><span class="t">07:41</span><span>微信朋友圈点赞 · 内容</span><span class="s fail">FAILED · TIMEOUT</span></div>
+            </div>
+
+            <div class="section"><h2>平台检查</h2><span class="r">4 项 · 1 项待处理</span></div>
+            <div class="health-row" onclick="go('permissions')"><div class="l"><i class="status-dot ok"></i>无障碍服务</div><div class="r ok">已连接 <svg class="ic sm"><use href="#i-chev"/></svg></div></div>
+            <div class="health-row" onclick="go('permissions')"><div class="l"><i class="status-dot warn"></i>通知权限</div><div class="r warn">未授权 <svg class="ic sm"><use href="#i-chev"/></svg></div></div>
+            <div class="health-row" onclick="toast('已打开电池优化设置（原型）')"><div class="l"><i class="status-dot ok"></i>电池优化</div><div class="r ok">已忽略 <svg class="ic sm"><use href="#i-chev"/></svg></div></div>
+            <div class="health-row" onclick="go('signal')"><div class="l"><i class="status-dot ok"></i>SignalHub</div><div class="r ok">8765 <svg class="ic sm"><use href="#i-chev"/></svg></div></div>
+          </div>
+        </section>
+
+        <!-- =================================================
+             TASKS / 任务库
+             ================================================= -->
+        <section class="screen" id="tasks">
+          <div class="scroll">
+            <div class="pagehead">
+              <div><h1>任务库</h1><span class="c" id="taskCount">48 TASKS · 6 GROUPS</span></div>
+              <div class="actions"><button class="iconbtn" onclick="toggleManage()" aria-label="管理任务"><svg class="ic"><use href="#i-list"/></svg></button><button class="iconbtn" onclick="openCreate()" aria-label="新建任务"><svg class="ic"><use href="#i-plus"/></svg></button></div>
+            </div>
+            <div class="searchbox"><svg class="ic"><use href="#i-search"/></svg><input id="taskSearch" placeholder="搜索任务 / 分组 / 触发器" oninput="setQuery(this.value)"><kbd>⌘ K</kbd></div>
+            <div class="filters" id="taskFilters">
+              <button class="on" data-filter="all" onclick="setFilter('all')">全部 48</button>
+              <button data-filter="resident" onclick="setFilter('resident')">常驻 31</button>
+              <button data-filter="oneshot" onclick="setFilter('oneshot')">一次性 17</button>
+              <button data-filter="fail" onclick="setFilter('fail')">异常 2</button>
+              <button data-filter="off" onclick="setFilter('off')">已停用 6</button>
+            </div>
+            <div class="listmeta"><span id="listSummary">48 个任务 · 按分组</span><span>管理模式可多选</span></div>
+            <div id="taskList"></div>
+            <div id="taskFooter"></div>
+            <div class="note">任务按“分组 + 类型”组织，不按生命周期拆页。点行查看触发方式、流程与运行记录；开关只影响启用状态，不删除历史。</div>
+          </div>
+        </section>
+
+        <!-- =================================================
+             TEMPLATES / 模板包
+             ================================================= -->
+        <section class="screen" id="templates">
+          <div class="scroll">
+            <div class="pagehead"><div><h1>模板包</h1><span class="c">3 PACKS · 15 TASKS</span></div><div class="actions"><button class="iconbtn" onclick="toast('从文件导入（原型）')" aria-label="导入"><svg class="ic"><use href="#i-upload"/></svg></button></div></div>
+            <div class="inline-banner accent"><svg class="ic"><use href="#i-info"/></svg><div><b>模板是任务包，不是平台身份</b><p>安装后进入任务库，可编辑、分享、导出。事件合约只是第 3 个场景包。</p></div></div>
+            <div class="filters"><button class="on">全部 3</button><button>效率</button><button>微信</button><button>场景包</button></div>
+            <div class="templates-grid" style="margin-top:5px">
+              <div class="pack" onclick="openPack('daily')">
+                <div class="top"><span class="code">PK-01</span><div><h3>日常效率</h3><p>签到 · 通知转发 · 剪贴板收藏 · 夜间静音</p></div><span class="tag">6 TASKS</span></div>
+                <div class="tags"><span class="pill ok">STARTER</span><span class="pill">TIME</span><span class="pill">NOTIFY</span><span class="pill">NO-SHIZUKU</span></div>
+                <div class="foot"><span>推荐 · 约 2 分钟</span><button class="btn primary" onclick="event.stopPropagation();toast('导入 6 个任务（原型）')">IMPORT →</button></div>
+              </div>
+              <div class="pack" onclick="openPack('wechat')">
+                <div class="top"><span class="code">PK-02</span><div><h3>微信自动化</h3><p>朋友圈 · 拦截微信 · 进出提示 · 自定义手势</p></div><span class="tag">4 TASKS</span></div>
+                <div class="tags"><span class="pill ok">EXAMPLE</span><span class="pill">UI EVENTS</span><span class="pill">A11Y</span></div>
+                <div class="foot"><span>来自 examples.xtsks</span><button class="btn" onclick="event.stopPropagation();toast('导入 4 个示例任务（原型）')">IMPORT →</button></div>
+              </div>
+              <div class="pack risk" onclick="go('inbox')">
+                <div class="top"><span class="code">PK-03</span><div><h3>事件合约</h3><p>导航 · 页面临测 · 控件树 · UP / DOWN 下单</p></div><span class="tag">5 TASKS</span></div>
+                <div class="tags"><span class="pill danger">SCENARIO</span><span class="pill danger">HIGH RISK</span><span class="pill">A11Y</span><span class="pill warn">CONFIRM</span></div>
+                <div class="foot"><span>P0 未过不接真实资金</span><button class="btn danger" onclick="event.stopPropagation();go('inbox')">INBOX →</button></div>
+              </div>
+            </div>
+            <div class="importbox" onclick="toast('从文件导入 .xtsks / 文件夹（原型）')"><b>＋ 从文件导入任务包</b><span>.xtsk / .xtsks · 支持整个文件夹</span></div>
+            <div class="note">平台自带 4 个示例任务与 5 个事件合约预置任务；模板页只负责发现与安装。</div>
+            <div class="section"><h2>最近导入</h2><span class="r">RECENT</span></div>
+            <div class="logrow"><span class="t">11.27</span><div><b>PK-01 日常效率</b><span>6 个任务 · 未自动启用</span></div><span class="s ok">IMPORTED</span></div>
+            <div class="logrow"><span class="t">11.26</span><div><b>examples.xtsks</b><span>4 个示例任务 · 保留两者</span></div><span class="s ok">IMPORTED</span></div>
+            <div class="note">导入只安装任务，不会自动启用或运行；高风险包首次运行仍需逐条确认。</div>
+          </div>
+        </section>
+
+        <!-- =================================================
+             TOOLS / 工具与平台服务
+             ================================================= -->
+        <section class="screen" id="tools">
+          <div class="scroll">
+            <div class="pagehead"><div><h1>工具</h1><span class="c">DEBUG · SERVICE · DESIGN</span></div><div class="actions"><button class="iconbtn" onclick="go('settings')" aria-label="设置"><svg class="ic"><use href="#i-settings"/></svg></button></div></div>
+
+            <div class="service-card">
+              <div class="service-top"><div class="l"><i class="status-dot live"></i><div><b>自动化服务</b><span>无障碍 + 前台服务 · 已连续运行</span></div></div><div class="state">● LIVE</div></div>
+              <div class="service-stats"><div class="st"><div class="k">UPTIME</div><div class="v">4h 12m</div></div><div class="st"><div class="k">QUEUE</div><div class="v">2</div></div><div class="st"><div class="k">TODAY</div><div class="v">18</div></div></div>
+            </div>
+            <div class="inline-banner accent" style="margin-top:8px"><svg class="ic"><use href="#i-info"/></svg><div><b>长期运行提示</b><p>服务被系统杀掉后会自动尝试恢复；恢复结果会写入运行记录，不会静默失败。</p></div></div>
+
+            <div class="section"><h2>调试与检视</h2><span class="r">6 TOOLS</span></div>
+            <div class="tools-grid">
+              <button class="tool-tile" onclick="toast('打开悬浮检视器（原型）')"><div class="ti"><svg class="ic"><use href="#i-eye"/></svg></div><div><b>悬浮检视器</b><span>控件边界 / 层级 / 文本</span></div></button>
+              <button class="tool-tile" onclick="toast('导出控件树（原型）')"><div class="ti"><svg class="ic"><use href="#i-file"/></svg></div><div><b>控件树导出</b><span>selector 校准</span></div></button>
+              <button class="tool-tile" onclick="toast('打开手势录制（原型）')"><div class="ti"><svg class="ic"><use href="#i-drag"/></svg></div><div><b>手势录制</b><span>点击 / 滑动 / 长按</span></div></button>
+              <button class="tool-tile" onclick="toast('打开点击自动化（原型）')"><div class="ti"><svg class="ic"><use href="#i-zap"/></svg></div><div><b>点击自动化</b><span>选控件生成流程</span></div></button>
+              <button class="tool-tile" onclick="go('logs')"><div class="ti"><svg class="ic"><use href="#i-activity"/></svg></div><div><b>运行日志</b><span>失败回放 / 快照</span></div></button>
+              <button class="tool-tile" onclick="go('run')"><div class="ti"><svg class="ic"><use href="#i-clock"/></svg></div><div><b>快照回放</b><span>逐步重放失败步骤</span></div></button>
+            </div>
+
+            <div class="section"><h2>平台服务</h2><span class="r">4 SERVICES</span></div>
+            <div>
+              <div class="toolrow" onclick="go('signal')"><div class="ti"><svg class="ic"><use href="#i-signal"/></svg></div><div><b>SignalHub</b><span>HTTP 信号入口 · POST /signal</span></div><div class="r">8765 →</div></div>
+              <div class="toolrow" onclick="go('llm')"><div class="ti"><svg class="ic"><use href="#i-cpu"/></svg></div><div><b>LLM 动作</b><span>任务内决策节点 · 本地模型</span></div><div class="r">READY →</div></div>
+              <div class="toolrow" onclick="go('permissions')"><div class="ti"><svg class="ic"><use href="#i-shield"/></svg></div><div><b>权限与自启动</b><span>无障碍 / 通知 / 电池 / Shizuku</span></div><div class="r">1 待处理 →</div></div>
+              <div class="toolrow" onclick="go('settings')"><div class="ti"><svg class="ic"><use href="#i-settings"/></svg></div><div><b>平台设置</b><span>主题 / 密度 / 数据 / 版本</span></div><div class="r">→</div></div>
+            </div>
+
+            <div class="section"><h2>设计资源</h2><span class="r">HANDOFF</span></div>
+            <div class="toolrow" onclick="go('system')"><div class="ti"><svg class="ic"><use href="#i-layers"/></svg></div><div><b>设计规范 / UI Kit</b><span>色彩 · 字体 · 组件 · 动效 · 状态</span></div><div class="r">OPEN →</div></div>
+          </div>
+        </section>
+
+        <!-- =================================================
+             DETAIL / 任务详情
+             ================================================= -->
+        <section class="screen" id="detail">
+          <div class="subhead"><button class="back" onclick="backTo('tasks')" aria-label="返回"><svg class="ic"><use href="#i-back"/></svg></button><div class="ttl">任务详情<small>TASK / RESIDENT</small></div><button class="back" onclick="openTaskMore()" aria-label="更多"><svg class="ic"><use href="#i-more"/></svg></button></div>
+          <div class="scroll">
+            <div class="detail-head"><div class="kicker">ENTRY 02 · DAILY</div><h1 id="detailTitle">企业微信消息转发</h1><div class="chips"><span class="pill ok">常驻</span><span class="pill accent">已启用</span><span class="pill">v19</span></div><p id="detailDesc">通知关键词「客户」触发；打开企业微信，进入会话，发送模板消息。可分享、可导出、可快照回放。</p></div>
+
+            <div class="status-card">
+              <div class="top"><div><div class="state"><i class="status-dot live"></i> RUNNING · 00:12</div><div class="big">96<small>% HEALTH</small></div><div class="sub">最近 7 次运行 · 1 次失败 · 平均 1.9s</div></div><div class="toggle on" onclick="this.classList.toggle('on');toast('已切换启用状态（原型）')"></div></div>
+              <div class="progress"><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i><i></i></div>
+              <div class="active-foot"><span>STEP 03 / 06 · TAP CUSTOMER CHAT</span><span>离开页面继续运行</span></div>
+            </div>
+
+            <div class="meta-table">
+              <div class="mrow"><span class="k">TRIGGER</span><span class="v">通知监听 · com.tencent.wework</span><span class="x">EVENT</span></div>
+              <div class="mrow"><span class="k">KEYWORD</span><span class="v">「客户」</span><span class="x">4 chars</span></div>
+              <div class="mrow"><span class="k">GROUP</span><span class="v">日常 · 3 个任务共享</span><span class="x">GROUP</span></div>
+              <div class="mrow"><span class="k">LAST RUN</span><span class="v">07:58 · 1.8s</span><span class="x">SUCCESS</span></div>
+              <div class="mrow"><span class="k">NEXT</span><span class="v">等待下一条通知</span><span class="x">IDLE</span></div>
+            </div>
+
+            <div class="section"><h2>触发方式</h2><span class="r">WHEN</span></div>
+            <div class="trigger-card"><div class="t"><svg class="ic"><use href="#i-bell"/></svg>通知到达时</div><p>应用 com.tencent.wework 的通知文本包含「客户」。只监听通知标题与正文，不读取聊天内容。</p></div>
+
+            <div class="section"><h2>执行流程</h2><span class="r">6 STEPS</span></div>
+            <div class="flowlist">
+              <div class="fnode"><span class="no">01</span><div class="fic"><svg class="ic"><use href="#i-bell"/></svg></div><div><b>当收到通知</b><span>包名 = com.tencent.wework；文本包含「客户」</span></div><span class="tag">EVENT</span></div>
+              <div class="fnode"><span class="no">02</span><div class="fic"><svg class="ic"><use href="#i-shield"/></svg></div><div><b>如果包含「客户」</b><span>否则停止，不进入后续步骤</span></div><span class="tag">IF</span></div>
+              <div class="fnode"><span class="no">03</span><div class="fic"><svg class="ic"><use href="#i-app"/></svg></div><div><b>启动企业微信</b><span>等待前台窗口稳定</span></div><span class="tag">APP</span></div>
+              <div class="fnode"><span class="no">04</span><div class="fic"><svg class="ic"><use href="#i-eye"/></svg></div><div><b>点击客户会话</b><span>文本包含客户名 · 可点击</span></div><span class="tag">UI</span></div>
+              <div class="fnode"><span class="no">05</span><div class="fic"><svg class="ic"><use href="#i-edit"/></svg></div><div><b>填入模板消息</b><span>{{customer}} / {{time}} · 可编辑节点</span></div><span class="tag">TEXT</span></div>
+              <div class="fnode"><span class="no">06</span><div class="fic"><svg class="ic"><use href="#i-arrowright"/></svg></div><div><b>点击发送</b><span>文本「发送」且可点击 · 等待结果</span></div><span class="tag">UI</span></div>
+            </div>
+
+            <div class="section"><h2>最近运行</h2><span class="r">7 RUNS</span></div>
+            <div>
+              <div class="runrow"><span class="t">07:58</span><span>client A replied</span><span class="s ok">SUCCESS · 1.8s</span></div>
+              <div class="runrow"><span class="t">昨天 18:20</span><span>client B inquiry</span><span class="s ok">SUCCESS · 2.1s</span></div>
+              <div class="runrow"><span class="t">昨天 12:02</span><span>client C contract</span><span class="s fail">FAILED · timeout</span></div>
+            </div>
+
+            <div class="section"><h2>快照回放</h2><span class="r">保留 7 天</span></div>
+            <div class="snaps">
+              <div class="snap" onclick="go('run')"><div class="t">07:58:21</div><b>成功 · 6 步</b><span>企业微信 · 客户 A</span></div>
+              <div class="snap" onclick="go('run')"><div class="t">昨天 18:20</div><b>成功 · 6 步</b><span>企业微信 · 客户 B</span></div>
+              <div class="snap" onclick="go('run')"><div class="t">昨天 12:02</div><b>失败 · 第 4 步</b><span>控件超时 · 已重试 1 次</span></div>
+            </div>
+
+            <div class="sticky-actions"><button class="btn primary" onclick="toast('立即运行一次（原型）')"><svg class="ic"><use href="#i-play"/></svg>立即运行</button><button class="btn" onclick="go('editor')"><svg class="ic"><use href="#i-edit"/></svg>编辑流程</button><button class="btn" onclick="toast('分享 / 导出 .xtsk（原型）')"><svg class="ic"><use href="#i-share"/></svg>分享</button></div>
+          </div>
+        </section>
+
+        <!-- =================================================
+             EDITOR / 流程编辑器
+             ================================================= -->
+        <section class="screen" id="editor">
+          <div class="subhead"><button class="back" onclick="backTo('detail')" aria-label="返回"><svg class="ic"><use href="#i-back"/></svg></button><div class="ttl">流程编辑器<small>6 STEPS · UNSAVED</small></div><button class="back" onclick="toast('已保存（原型）')" aria-label="保存"><svg class="ic"><use href="#i-check"/></svg></button></div>
+          <div class="scroll">
+            <div class="editor-head"><div class="kicker">FLOW / ROOT</div><h1>企业微信消息转发</h1><p>root flow · 6 applets · 修改于 11.27 18:42</p></div>
+            <div class="check-banner"><svg class="ic sm"><use href="#i-check"/></svg>静态检查通过 · 0 个未绑定引用</div>
+
+            <div class="tree">
+              <div class="tnode"><span class="drag">⠿</span><span class="no">01</span><div><b>当收到通知</b><span>event · com.tencent.wework</span></div><span class="tag">EVENT</span></div>
+              <div class="tnode"><span class="drag">⠿</span><span class="no">02</span><div><b>如果文本包含「客户」</b><span> else stop</span></div><span class="tag">IF</span></div>
+              <div class="tnode"><span class="drag">⠿</span><span class="no">03</span><div><b>启动企业微信</b><span>app action · 等待前台</span></div><span class="tag">APP</span></div>
+              <div class="tnode"><span class="drag">⠿</span><span class="no">04</span><div><b>点击客户会话</b><span>rfc[0] 当前窗口 · 文本包含客户名</span></div><span class="tag">UI</span></div>
+              <div class="tnode"><span class="drag">⠿</span><span class="no">05</span><div><b>填入模板消息</b><span>text action · 可编辑节点</span></div><span class="tag">TEXT</span></div>
+              <div class="tnode"><span class="drag">⠿</span><span class="no">06</span><div><b>点击发送</b><span>文本「发送」且可点击</span></div><span class="tag">UI</span></div>
+            </div>
+            <button class="btn addapplet" onclick="toast('打开 Applet 选择器（原型）')">＋ 添加 Applet · 183 AVAILABLE</button>
+            <div class="palette"><span>控件条件 25</span><span>控件动作 17</span><span>流程骨架 33</span><span>事件 23</span><span>时间 10</span><span>Shell 2</span><span>LLM 2</span></div>
+            <div class="note">平台的核心不是“跑一个信号”，而是把任务拆成可编辑、可检查、可复用的 applet 树。编辑器支持拖拽排序、静态检查、引用绑定与拆分。</div>
+            <div class="section"><h2>引用与检查</h2><span class="r">STATIC</span></div>
+            <div class="card" style="overflow:hidden">
+              <div class="mrow"><span class="k">APPLET 依赖</span><span class="v">通知事件 · 条件分支 · UI 点击 · 文本输入</span></div>
+              <div class="mrow"><span class="k">被引用</span><span class="v">3 个任务共用此流程</span></div>
+              <div class="mrow"><span class="k">快照</span><span class="v">保存时生成 · 保留 30 天</span></div>
+              <div class="mrow"><span class="k">静态检查</span><span class="v">0 错误 · 2 个建议</span></div>
+              <div class="mrow"><span class="k">最近保存</span><span class="v">今天 09:34 · DRAFT</span></div>
+            </div>
+            <div class="sticky-actions"><button class="btn primary" onclick="toast('正在试运行（原型）')"><svg class="ic"><use href="#i-play"/></svg>试运行</button><button class="btn" onclick="toast('已保存（原型）')"><svg class="ic"><use href="#i-check"/></svg>保存</button><button class="btn" onclick="toast('更多操作（原型）')"><svg class="ic"><use href="#i-more"/></svg></button></div>
+          </div>
+        </section>
+
+        <!-- =================================================
+             INBOX / 收件箱
+             ================================================= -->
+        <section class="screen" id="inbox">
+          <div class="subhead"><button class="back" onclick="backTo('home')" aria-label="返回"><svg class="ic"><use href="#i-back"/></svg></button><div class="ttl">收件箱<small>2 ITEMS · 09:42</small></div><span class="pill warn">TTL</span></div>
+          <div class="scroll">
+            <p class="inbox-intro">所有需要人工介入的动作汇总到这里：交易确认、敏感操作、失败重试。它不是一级业务页面。</p>
+            <div class="inline-banner danger"><svg class="ic"><use href="#i-alert"/></svg><div><b>逐条确认，不提供全选</b><p>每条独立勾选；确认几条执行几条，未选项保留在队列。高风险操作没有“批量放行”。</p></div></div>
+            <div class="inbox-group"><span class="risk">HIGH RISK / 1</span><span class="count">09:42 失效</span></div>
+            <div class="ticket risk sel" data-ticket="1" onclick="toggleTicket(this)">
+              <div class="cbox"><svg class="ic"><use href="#i-check"/></svg></div>
+              <div><div class="p">事件合约 · ETHUSDT <span class="tag">开空</span></div><div class="d">SignalHub / binance · 1,200 USDT · 不是模拟金额</div></div><div class="amt">1,200</div>
+            </div>
+            <div class="inbox-group"><span>SENSITIVE / 1</span><span class="count">5 秒可撤销</span></div>
+            <div class="ticket sel" data-ticket="2" onclick="toggleTicket(this)">
+              <div class="cbox"><svg class="ic"><use href="#i-check"/></svg></div>
+              <div><div class="p">企业微信消息转发 <span class="tag">敏感</span></div><div class="d">发送给「client A」· 使用模板 · 失败可重试</div></div><div class="amt">1 条</div>
+            </div>
+            <div class="impact"><div class="r"><span>执行 1 条 · 占用交易组额度</span><b>2 / 10</b></div><div class="r"><span>确认后 5 秒内可撤销</span><b>UNDO</b></div><div class="r"><span>未选项保留在队列</span><b>09:42 失效</b></div></div>
+            <div class="inbox-actions"><div class="sum"><span>已选 <b id="selCount">2</b> / 2</span><span>逐条授权 · 可撤销</span></div><button class="btn primary" id="confirmBtn" onclick="submitInbox()">CONFIRM 2 ITEMS</button></div>
+            <div class="note" style="text-align:center">确认后只执行勾选项；其余保留在队列，9 分 42 秒后失效。</div>
+            <div class="section"><h2>最近处理</h2><span class="r">CLOSED</span></div>
+            <div>
+              <div class="logrow"><span class="t">09:31</span><div><b>事件合约 · BTCUSDT</b><span>800 · 已确认</span></div><span class="s ok">CONFIRMED</span></div>
+              <div class="logrow"><span class="t">09:28</span><div><b>微信朋友圈点赞</b><span>retry 1 · 成功</span></div><span class="s ok">SUCCESS</span></div>
+              <div class="logrow"><span class="t">09:16</span><div><b>剪贴板收藏到笔记</b><span>已确认</span></div><span class="s ok">CONFIRMED</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================
+             LOGS / 运行日志
+             ================================================= -->
+        <section class="screen" id="logs">
+          <div class="subhead"><button class="back" onclick="backTo('tools')" aria-label="返回"><svg class="ic"><use href="#i-back"/></svg></button><div class="ttl">运行日志<small>24H · 48 RECORDS</small></div><button class="back" onclick="toast('导出日志（原型）')" aria-label="导出"><svg class="ic"><use href="#i-download"/></svg></button></div>
+          <div class="scroll">
+            <div class="inline-banner accent"><svg class="ic"><use href="#i-info"/></svg><div><b>日志保留 7 天 / 最多 2,000 条</b><p>超出后自动清理最旧记录；失败快照可单独保留。不会因为清理日志而删除任务。</p><button onclick="go('settings')">调整保留策略 →</button></div></div>
+            <div class="log-filters"><button class="on">全部 48</button><button>失败 2</button><button>常驻 31</button><button>一次性 17</button><button>慢运行 3</button></div>
+            <div>
+              <div class="logrow" onclick="openRun('08:02','京东每日签到','日常 · 08:00 触发','SUCCESS · 1.2s')"><span class="t">08:02</span><div><b>京东每日签到</b><span>日常 · 08:00 触发 · 6 步</span></div><span class="s ok">SUCCESS</span></div>
+              <div class="logrow" onclick="openRun('07:58','企业微信消息转发','日常 · 通知「客户」','SUCCESS · 1.8s')"><span class="t">07:58</span><div><b>企业微信消息转发</b><span>日常 · 通知「客户」· 6 步</span></div><span class="s ok">SUCCESS</span></div>
+              <div class="logrow" onclick="openRun('07:41','微信朋友圈点赞','内容 · 进入朋友圈','FAILED · 控件超时')"><span class="t">07:41</span><div><b>微信朋友圈点赞</b><span>内容 · 进入朋友圈 · 第 3 步超时</span></div><span class="s fail">FAILED</span></div>
+              <div class="logrow" onclick="openRun('07:20','剪贴板收藏到笔记','日常 · 剪贴板变化','SUCCESS · 0.9s')"><span class="t">07:20</span><div><b>剪贴板收藏到笔记</b><span>日常 · 剪贴板变化 · 3 步</span></div><span class="s ok">SUCCESS</span></div>
+              <div class="logrow" onclick="openRun('06:58','夜间自动静音','日常 · 23:00 触发','SUCCESS · 2.4s')"><span class="t">06:58</span><div><b>夜间自动静音</b><span>日常 · 23:00 触发 · 硬件动作</span></div><span class="s ok">SUCCESS</span></div>
+              <div class="logrow" onclick="openRun('06:30','支付宝能量收取','日常 · 07:00 触发','SUCCESS · 3.1s')"><span class="t">06:30</span><div><b>支付宝能量收取</b><span>日常 · 07:00 触发 · 5 步</span></div><span class="s ok">SUCCESS</span></div>
+              <div class="logrow" onclick="openRun('05:50','服务保活检查','系统 · 定时','SUCCESS · 0.2s')"><span class="t">05:50</span><div><b>服务保活检查</b><span>系统 · 定时 · 健康检查</span></div><span class="s ok">SUCCESS</span></div>
+              <div class="logrow" onclick="openRun('05:12','WiFi 断连重连','系统 · 网络变化','FAILED · 重试 2 次')"><span class="t">05:12</span><div><b>WiFi 断连重连</b><span>系统 · 网络变化 · 重试 2 次</span></div><span class="s fail">FAILED</span></div>
+            </div>
+            <button class="btn loadmore" onclick="toast('加载更多日志（原型）')">加载更多 · 还有 40 条</button>
+          </div>
+        </section>
+
+        <!-- =================================================
+             RUN / 运行详情（日志 → 单次运行的完整回放）
+             ================================================= -->
+        <section class="screen" id="run">
+          <div class="subhead"><button class="back" onclick="backTo('logs')" aria-label="返回"><svg class="ic"><use href="#i-back"/></svg></button><div class="ttl">运行详情<small>RUN / TRACE</small></div><button class="back" onclick="toast('导出诊断包（原型）')" aria-label="导出"><svg class="ic"><use href="#i-download"/></svg></button></div>
+          <div class="scroll">
+            <div class="detail-head"><div class="kicker">RUN #8F2A · 2026-11-28 08:12</div><h1>企业微信消息转发</h1><div class="chips"><span class="pill ok">SUCCESS</span><span class="pill">6 STEPS</span><span class="pill">A11Y</span><span class="pill">Pixel 8</span></div><p>从通知到达、条件判断、启动企业微信到发送完成。每个步骤都保留时间、耗时和界面快照。</p></div>
+
+            <div class="status-card" style="margin-top:0">
+              <div class="top"><div><div class="state"><i class="status-dot ok"></i> ALL STEPS PASSED</div><div class="big">1.84<small>s</small></div><div class="sub">08:12:03.120 → 08:12:04.960 · 6/6 完成</div></div><span class="pill ok">SUCCESS</span></div>
+              <div class="progress"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i></div>
+              <div class="active-foot"><span>TRIGGER · 通知「客户」</span><span>无重试</span></div>
+            </div>
+
+            <div class="section"><h2>执行时间线</h2><span class="r">6 STEPS</span></div>
+            <div class="trace">
+              <div class="tstep"><span class="tm">03.120</span><span class="dot ok"></span><div class="body"><b>收到通知</b><span>com.tencent.wework · 文本包含「客户」</span></div><span class="dur">0ms</span></div>
+              <div class="tstep"><span class="tm">03.126</span><span class="dot ok"></span><div class="body"><b>条件判断通过</b><span>关键字匹配 · 进入主分支</span></div><span class="dur">6ms</span></div>
+              <div class="tstep"><span class="tm">03.240</span><span class="dot ok"></span><div class="body"><b>启动企业微信</b><span>等待前台 · com.tencent.wework</span></div><span class="dur">114ms</span></div>
+              <div class="tstep active"><span class="tm">03.480</span><span class="dot ok"></span><div class="body"><b>点击客户会话</b><span>控件树匹配 · 「客户 A」 · 已校验可点击</span></div><span class="dur">240ms</span></div>
+              <div class="tstep"><span class="tm">04.120</span><span class="dot ok"></span><div class="body"><b>填入模板消息</b><span>设置文本 · 模板 #3 · 长度 42</span></div><span class="dur">640ms</span></div>
+              <div class="tstep"><span class="tm">04.900</span><span class="dot ok"></span><div class="body"><b>点击发送</b><span>文本「发送」且可点击 · 已确认发送</span></div><span class="dur">60ms</span></div>
+            </div>
+
+            <div class="section"><h2>界面快照</h2><span class="r">2 SHOTS · 30 天</span></div>
+            <div class="shots">
+              <div class="shot" onclick="toast('打开快照大图（原型）')"><div class="mini"></div><span class="lbl">STEP 04 · 点击客户会话</span><span class="sub">1080×2400 · 08:12:03</span></div>
+              <div class="shot" onclick="toast('打开快照大图（原型）')"><div class="mini"></div><span class="lbl">STEP 06 · 发送完成</span><span class="sub">1080×2400 · 08:12:04</span></div>
+            </div>
+
+            <div class="section"><h2>运行信息</h2><span class="r">CONTEXT</span></div>
+            <div class="card" style="overflow:hidden">
+              <div class="mrow"><span class="k">TRIGGER</span><span class="v">通知监听 · com.tencent.wework</span><span class="x">EVENT</span></div>
+              <div class="mrow"><span class="k">TASK</span><span class="v">企业微信消息转发 · v19</span><span class="x">DAILY</span></div>
+              <div class="mrow"><span class="k">DEVICE</span><span class="v">Pixel 8 · Android 15 · A11Y</span><span class="x">LOCAL</span></div>
+              <div class="mrow"><span class="k">SCREEN</span><span class="v">前台 · 已解锁 · 竖屏</span><span class="x">ON</span></div>
+              <div class="mrow"><span class="k">TRACE ID</span><span class="v">8f2a-09d1-4c7e</span><span class="x">COPY</span></div>
+            </div>
+
+            <div class="note">运行详情是只读的：失败步骤可回放、导出诊断包或“从这一步重试”。重试会创建新的运行记录，不会覆盖这次成功记录。</div>
+            <div class="sticky-actions"><button class="btn primary" onclick="toast('重新运行一次（原型）')"><svg class="ic"><use href="#i-play"/></svg>重新运行</button><button class="btn" onclick="go('editor')"><svg class="ic"><use href="#i-edit"/></svg>编辑流程</button><button class="btn" onclick="toast('导出诊断包（原型）')"><svg class="ic"><use href="#i-share"/></svg>导出</button></div>
+          </div>
+        </section>
+
+        <!-- =================================================
+             SETTINGS / 平台设置
+             ================================================= -->
+        <section class="screen" id="settings">
+          <div class="subhead"><button class="back" onclick="backTo('tools')" aria-label="返回"><svg class="ic"><use href="#i-back"/></svg></button><div class="ttl">平台设置<small>APPEARANCE · DATA · ABOUT</small></div><span class="sp"></span></div>
+          <div class="scroll">
+            <div class="section"><h2>外观</h2><span class="r">即时生效</span></div>
+            <div class="card" style="padding:10px">
+              <div class="setrow" style="padding-top:0"><div class="l"><b>主题</b><span>跟随系统 / 固定亮色 / 固定暗色</span></div></div>
+              <div class="segmented" id="themeSeg">
+                <button data-theme-choice="system" onclick="setTheme('system')">跟随系统</button>
+                <button data-theme-choice="light" onclick="setTheme('light')">亮色</button>
+                <button data-theme-choice="dark" onclick="setTheme('dark')">暗色</button>
+              </div>
+              <div class="setrow" style="margin-top:8px"><div class="l"><b>列表密度</b><span>舒适适合阅读；紧凑适合 50+ 任务</span></div><div class="segmented" style="width:104px;grid-template-columns:1fr 1fr"><button data-density-choice="comfortable" onclick="setDensity('comfortable')">舒适</button><button data-density-choice="compact" onclick="setDensity('compact')">紧凑</button></div></div>
+              <div class="setrow"><div class="l"><b>动效</b><span>页面过渡 / 进度 / 按压反馈</span></div><div class="toggle on" id="motionToggle" onclick="toggleMotion(this)"></div></div>
+            </div>
+
+            <div class="set-section">运行与服务</div>
+            <div class="setrow" onclick="go('permissions')"><div class="l"><b>权限与自启动</b><span>无障碍 / 通知 / 电池 / Shizuku</span></div><div class="r">1 待处理 →</div></div>
+            <div class="setrow" onclick="go('signal')"><div class="l"><b>SignalHub</b><span>HTTP 信号入口 · 8765</span></div><div class="r">RUNNING →</div></div>
+            <div class="setrow" onclick="go('llm')"><div class="l"><b>LLM 动作</b><span>任务内决策节点</span></div><div class="r">READY →</div></div>
+            <div class="setrow"><div class="l"><b>前台服务通知</b><span>长期运行时常驻通知栏</span></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+
+            <div class="set-section">数据与记录</div>
+            <div class="setrow"><div class="l"><b>日志保留</b><span>自动清理最旧记录，不删除任务</span></div><div class="r">7 天 →</div></div>
+            <div class="setrow"><div class="l"><b>快照保留</b><span>失败步骤的截图 / 控件树 / 日志</span></div><div class="r">30 天 →</div></div>
+            <div class="setrow" onclick="toast('导出全部任务（原型）')"><div class="l"><b>导出全部任务</b><span>打包为 .xtsks</span></div><div class="r">EXPORT →</div></div>
+            <div class="setrow" onclick="toast('从文件导入（原型）')"><div class="l"><b>导入任务包</b><span>.xtsk / .xtsks / 文件夹</span></div><div class="r">IMPORT →</div></div>
+
+            <div class="set-section">关于</div>
+            <div class="setrow" onclick="go('system')"><div class="l"><b>设计规范 / UI Kit</b><span>色彩、字体、组件、动效、状态</span></div><div class="r">OPEN →</div></div>
+            <div class="setrow" onclick="toast('版本信息（原型）')"><div class="l"><b>版本</b><span>2.1.0-fusion · VC 19 · arm64</span></div><div class="r">ARM64 →</div></div>
+            <div class="note">换主题只改变显示；亮色/暗色都使用同一套语义 token，不在页面里硬编码颜色。</div>
+          </div>
+        </section>
+
+        <!-- =================================================
+             PERMISSIONS / 权限
+             ================================================= -->
+        <section class="screen" id="permissions">
+          <div class="subhead"><button class="back" onclick="backTo('tools')" aria-label="返回"><svg class="ic"><use href="#i-back"/></svg></button><div class="ttl">权限与自启动<small>4 CHECKS · 1 PENDING</small></div><span class="pill warn">CHECK</span></div>
+          <div class="scroll">
+            <div class="system-title"><div class="kicker">PERMISSIONS</div><h1>让平台稳定地跑下去。</h1><p>只申请执行任务必需的权限；每个权限都说明用途。拒绝不会导致应用不可用，但会影响对应能力。</p></div>
+            <div class="inline-banner"><svg class="ic"><use href="#i-alert"/></svg><div><b>通知权限未开启</b><p>后台任务完成、失败或等待确认时，系统不会提醒你。建议在首次启动时处理。</p><button onclick="toast('打开系统通知设置（原型）')">去开启 →</button></div></div>
+            <div class="permission-card"><div class="pi"><svg class="ic"><use href="#i-eye"/></svg></div><div><b>无障碍服务</b><p>执行点击、读取控件树、监听界面事件。关闭后所有 UI 任务停止。</p><div class="act"><button class="btn primary" onclick="toast('打开无障碍设置（原型）')">已开启 · 管理</button></div></div><span class="state ok">OK</span></div>
+            <div class="permission-card"><div class="pi"><svg class="ic"><use href="#i-bell"/></svg></div><div><b>通知权限</b><p>任务完成/失败、待确认、服务恢复的通知。不会读取你的通知内容。</p><div class="act"><button class="btn warn" onclick="toast('请求通知权限（原型）')">去开启</button></div></div><span class="state warn">PENDING</span></div>
+            <div class="permission-card"><div class="pi"><svg class="ic"><use href="#i-battery"/></svg></div><div><b>电池优化</b><p>避免长任务被系统冻结。已加入忽略名单，重启后仍建议复查。</p><div class="act"><button class="btn" onclick="toast('打开电池优化设置（原型）')">已忽略 · 复查</button></div></div><span class="state ok">OK</span></div>
+            <div class="permission-card"><div class="pi"><svg class="ic"><use href="#i-terminal"/></svg></div><div><b>Shizuku（可选）</b><p>需要 shell 级动作时使用；普通点击任务不需要。未安装不影响 A11y 模式。</p><div class="act"><button class="btn" onclick="toast('打开 Shizuku 管理（原型）')">未连接 · 配置</button></div></div><span class="state">OPTIONAL</span></div>
+            <div class="why"><b>为什么需要这些权限？</b><br>AutoTask 是自动化执行器，必须在系统层模拟点击与读取界面状态。所有任务定义都保存在本机，不会上传；LLM 动作只有你在任务里显式添加时才会发送截图与控件树。</div>
+            <button class="btn" style="width:100%;justify-content:center;margin-top:10px" onclick="toast('已重新检测（原型）')">重新检测</button>
+          </div>
+        </section>
+
+        <!-- =================================================
+             SIGNAL / 信号服务
+             ================================================= -->
+        <section class="screen" id="signal">
+          <div class="subhead"><button class="back" onclick="backTo('tools')" aria-label="返回"><svg class="ic"><use href="#i-back"/></svg></button><div class="ttl">SignalHub<small>HTTP INGRESS · 8765</small></div><span class="pill ok">RUNNING</span></div>
+          <div class="scroll">
+            <div class="inline-banner accent"><svg class="ic"><use href="#i-signal"/></svg><div><b>通用信号入口，不是交易专用</b><p>任何 HTTP 客户端都可以 POST 事件；交易场景只是其中一个生产者。信号进入分组队列，受冷却与预算约束。</p></div></div>
+            <div class="endpoint"><div class="t"><span>LOCAL ENDPOINT</span><span>HTTP · JSON</span></div><div class="url">http://127.0.0.1:8765/signal</div><div class="acts"><button class="btn primary" onclick="copyText('http://127.0.0.1:8765/signal')">复制地址</button><button class="btn" onclick="openSignalTest()">发送测试</button></div></div>
+            <div class="token"><span class="k">BEARER TOKEN</span><span class="v">at_••••••••••••</span><button class="btn ghost" onclick="copyText('at_demo_token')">复制</button></div>
+            <div class="section"><h2>最近信号</h2><span class="r">LAST 10</span></div>
+            <div>
+              <div class="sigrow"><span class="t">09:42</span><div>binance · UP · ETHUSDT</div><span class="s">ACCEPTED</span></div>
+              <div class="sigrow"><span class="t">09:40</span><div>binance · DOWN · BTCUSDT</div><span class="s">QUEUED</span></div>
+              <div class="sigrow"><span class="t">09:31</span><div>custom · notify · client A</div><span class="s">ACCEPTED</span></div>
+              <div class="sigrow"><span class="t">09:28</span><div>binance · TEST · health</div><span class="s">OK</span></div>
+            </div>
+            <div class="section"><h2>安全边界</h2><span class="r">LOCAL ONLY</span></div>
+            <div class="card"><div class="why" style="margin:0">默认只监听回环地址；如果需要局域网访问，必须显式开启并设置 token。不要把端口暴露到公网。信号只负责触发任务，不绕过交易组风控与逐条确认。</div></div>
+            <div class="section"><h2>接口</h2><span class="r">DOCS</span></div>
+            <div class="toolrow" onclick="toast('查看 POST /signal 文档（原型）')"><div class="ti"><svg class="ic"><use href="#i-file"/></svg></div><div><b>POST /signal</b><span>事件体 / 分组 / 幂等键</span></div><div class="r">DOC →</div></div>
+            <div class="toolrow" onclick="toast('查看 GET /poll（原型）')"><div class="ti"><svg class="ic"><use href="#i-refresh"/></svg></div><div><b>GET /poll</b><span>队列与执行结果</span></div><div class="r">DOC →</div></div>
+            <div class="toolrow" onclick="toast('查看 /healthz（原型）')"><div class="ti"><svg class="ic"><use href="#i-activity"/></svg></div><div><b>GET /healthz</b><span>服务健康与 uptime</span></div><div class="r">DOC →</div></div>
+          </div>
+        </section>
+
+        <!-- =================================================
+             LLM / LLM 动作
+             ================================================= -->
+        <section class="screen" id="llm">
+          <div class="subhead"><button class="back" onclick="backTo('tools')" aria-label="返回"><svg class="ic"><use href="#i-back"/></svg></button><div class="ttl">LLM 动作<small>TASK DECISION NODE</small></div><span class="pill ok">READY</span></div>
+          <div class="scroll">
+            <div class="inline-banner accent"><svg class="ic"><use href="#i-cpu"/></svg><div><b>LLM 是任务里的一个动作，不是一级业务</b><p>只有在流程中显式添加「LLM 决策」节点时才会调用；普通任务不发送任何数据。</p></div></div>
+            <div class="card" style="padding:11px">
+              <div class="formrow"><label>PROVIDER</label><select><option>Local · Ollama</option><option>OpenAI compatible</option></select></div>
+              <div class="formrow"><label>MODEL</label><input value="qwen2.5vl:7b"></div>
+              <div class="formrow"><label>ENDPOINT</label><input value="http://127.0.0.1:11434/v1"></div>
+              <div class="formrow"><label>API KEY</label><input type="password" value="sk-demo-not-real"></div>
+              <button class="btn primary" style="width:100%;justify-content:center" onclick="toast('测试连接成功（原型）')">测试连接</button>
+            </div>
+            <div class="section"><h2>隐私边界</h2><span class="r">EXPLICIT ONLY</span></div>
+            <div class="card"><div class="why" style="margin:0">截图与控件树只在包含 LLM 节点的任务运行到该步骤时发送；发送前会显示一次确认。敏感界面（支付、密码、验证码）会被拦截，不进入模型。</div></div>
+            <div class="section"><h2>用法</h2><span class="r">2 APPLETS</span></div>
+            <div class="toolrow"><div class="ti"><svg class="ic"><use href="#i-zap"/></svg></div><div><b>LLM 决策</b><span>根据截图与控件树返回下一步动作</span></div><div class="r">2 个</div></div>
+            <div class="toolrow"><div class="ti"><svg class="ic"><use href="#i-shield"/></svg></div><div><b>敏感界面拦截</b><span>支付 / 密码 / 验证码页面直接停止</span></div><div class="r">ALWAYS</div></div>
+            <button class="btn" style="width:100%;justify-content:center;margin-top:10px" onclick="toast('已保存 LLM 配置（原型）')">保存配置</button>
+          </div>
+        </section>
+
+        <!-- =================================================
+             SYSTEM / 设计规范
+             ================================================= -->
+        <section class="screen" id="system">
+          <div class="subhead"><button class="back" onclick="backTo('tools')" aria-label="返回"><svg class="ic"><use href="#i-back"/></svg></button><div class="ttl">设计规范<small>AUTOTASK UI KIT</small></div><span class="pill accent">FINAL</span></div>
+          <div class="scroll">
+            <div class="system-title"><div class="kicker">DESIGN SYSTEM</div><h1>一套 token，两个主题。</h1><p>颜色只通过语义变量引用；亮色/暗色不是简单反相，分别校正对比度与层级。</p></div>
+
+            <div class="section"><h2>颜色 / 语义角色</h2><span class="r">LIGHT + DARK</span></div>
+            <div class="swatches">
+              <div class="sw"><i style="background:var(--bg)"></i><span>bg</span></div><div class="sw"><i style="background:var(--surface)"></i><span>surface</span></div><div class="sw"><i style="background:var(--surface-2)"></i><span>surface-2</span></div><div class="sw"><i style="background:var(--surface-3)"></i><span>surface-3</span></div>
+              <div class="sw"><i style="background:var(--text)"></i><span>text</span></div><div class="sw"><i style="background:var(--text-2)"></i><span>text-2</span></div><div class="sw"><i style="background:var(--accent)"></i><span>accent</span></div><div class="sw"><i style="background:var(--amber)"></i><span>amber</span></div>
+              <div class="sw"><i style="background:var(--red)"></i><span>danger</span></div><div class="sw"><i style="background:var(--green)"></i><span>success</span></div><div class="sw"><i style="background:var(--line)"></i><span>line</span></div><div class="sw"><i style="background:var(--line-strong)"></i><span>line-strong</span></div>
+            </div>
+
+            <div class="section"><h2>字体层级</h2><span class="r">NOTO SANS SC / SPACE GROTESK</span></div>
+            <div class="type-row"><span class="a">手机在跑，你在掌控。</span><span class="b">DISPLAY 30/36 600</span></div>
+            <div class="type-row"><span class="a" style="font-size:19px">任务库 / 企业微信消息转发</span><span class="b">H1 19/26 600</span></div>
+            <div class="type-row"><span class="a" style="font-size:14px">12 个任务 · 5 个常驻 · 今日 18 次运行</span><span class="b">TITLE 14/20 500</span></div>
+            <div class="type-row"><span class="a" style="font-size:11px;font-weight:400">只处理例外，不重复劳动。</span><span class="b">BODY 11/18 400</span></div>
+            <div class="type-row"><span class="a mono">SIGNAL / 8765 / 4h 12m</span><span class="b">MONO 10/14 500</span></div>
+
+            <div class="section"><h2>间距与圆角</h2><span class="r">4DP BASE · 8DP GRID</span></div>
+            <div class="motion-row"><span>屏幕边距 / gutter</span><b>16dp</b></div><div class="motion-row"><span>卡片间距 / gap</span><b>8dp</b></div><div class="motion-row"><span>触控最小面积</span><b>48dp</b></div><div class="motion-row"><span>卡片圆角</span><b>16dp</b></div><div class="motion-row"><span>底部弹层圆角</span><b>20dp</b></div>
+
+            <div class="section"><h2>组件状态</h2><span class="r">CORE</span></div>
+            <div class="state-grid">
+              <div class="state-card"><div class="cap">BUTTON / PRIMARY</div><button class="btn primary">立即运行</button></div>
+              <div class="state-card"><div class="cap">BUTTON / DISABLED</div><button class="btn" disabled>已停用</button></div>
+              <div class="state-card"><div class="cap">CHIP / RISK</div><span class="pill danger">HIGH RISK</span></div>
+              <div class="state-card"><div class="cap">SWITCH / ON</div><div class="toggle on" style="margin-top:6px"></div></div>
+              <div class="state-card"><div class="cap">LOADING</div><div class="loading-demo"><div class="spinner"></div><span class="skeleton" style="width:70px"></span></div></div>
+              <div class="state-card"><div class="cap">SKELETON</div><div class="skeleton" style="width:80%"></div><div class="skeleton" style="width:56%;margin-top:5px"></div></div>
+            </div>
+
+            <div class="section"><h2>动效</h2><span class="r">REDUCE MOTION AWARE</span></div>
+            <div class="motion-row"><span>页面进入</span><b>300ms · ease-out</b></div><div class="motion-row"><span>底部弹层</span><b>340ms · cubic(.2,.8,.2,1)</b></div><div class="motion-row"><span>按压反馈</span><b>120ms · scale .97</b></div><div class="motion-row"><span>运行进度</span><b>1.5s · pulse</b></div><div class="motion-row"><span>主题切换</span><b>220ms · color only</b></div>
+
+            <div class="section"><h2>页面状态</h2><span class="r">EMPTY / ERROR / OFFLINE</span></div>
+            <div class="state-grid">
+              <div class="state-card"><div class="cap">EMPTY</div><div class="empty" style="padding:14px 8px"><div class="orb"><svg class="ic"><use href="#i-folder"/></svg></div><b>这里还没有任务</b><p>从一个模板开始，或手动创建。</p><button class="btn primary" onclick="openCreate()">新建任务</button></div></div>
+              <div class="state-card"><div class="cap">ERROR</div><div class="inline-banner danger" style="margin:0"><svg class="ic"><use href="#i-alert"/></svg><div><b>任务文件损坏</b><p>checksum 校验失败，已跳过 1 个文件。</p><button>查看详情</button></div></div><div class="inline-banner" style="margin-top:6px"><svg class="ic"><use href="#i-refresh"/></svg><div><b>重试可用</b><p>不会重复执行已成功的步骤。</p></div></div></div>
+            </div>
+            <div class="note">亮色/暗色都使用同一套语义 token；所有页面必须检查对比度、48dp 触控面积、TalkBack 可读性与 reduced motion。</div>
+          </div>
+        </section>
+      </div>
+
+      <nav class="tabbar" id="tabbar">
+        <button class="on" data-tab="home" onclick="go('home')"><svg class="ic"><use href="#i-home"/></svg><b>工作台</b></button>
+        <button data-tab="tasks" onclick="go('tasks')"><svg class="ic"><use href="#i-tasks"/></svg><b>任务</b></button>
+        <button data-tab="templates" onclick="go('templates')"><svg class="ic"><use href="#i-layers"/></svg><b>模板</b></button>
+        <button data-tab="tools" onclick="go('tools')"><svg class="ic"><use href="#i-tools"/></svg><b>工具</b></button>
+      </nav>
+    </div>
+
+    <div class="batchbar" id="batchBar"><div class="cnt"><b id="batchCount">0</b> 项已选</div><div class="acts"><button class="btn" onclick="batchAction('enable')">启用</button><button class="btn" onclick="batchAction('disable')">停用</button><button class="btn danger" onclick="batchAction('delete')">删除</button></div></div>
+    <div class="scrim" id="scrim" onclick="closeSheet()"></div>
+    <div class="sheet" id="sheet"><div class="grab"></div><h3 id="sheetTitle">标题</h3><div class="sub" id="sheetSub">SUBTITLE</div><div class="sheet-body" id="sheetBody"></div></div>
+    <div class="toast" id="toast"></div>
+  </div>
+  <div class="meta"><span>FINAL / AUTOTASK PLATFORM</span><span>亮暗主题 · 动效 · 长列表 · 任务清单</span></div>
+</div>
+
+<script>
+/* =========================================================
+   STATE + THEME
+   ========================================================= */
+const html=document.documentElement;
+const app=document.getElementById('app');
+const screens=[...document.querySelectorAll('.screen')];
+const tabs=[...document.querySelectorAll('.tabbar button')];
+const mainScreens=['home','tasks','templates','tools'];
+const params=new URLSearchParams(location.search);
+const themeParam=params.get('theme');
+const savedTheme=localStorage.getItem('autotask-ui-theme');
+let themeChoice=themeParam||savedTheme||'system';
+const initialTheme=themeParam==='light'||themeParam==='dark'?themeParam:(savedTheme|| (matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));
+html.dataset.theme=initialTheme;
+function syncThemeUI(){
+  const glyph=document.getElementById('themeGlyph');
+  if(glyph) glyph.innerHTML='<use href="#'+(html.dataset.theme==='dark'?'i-sun':'i-moon')+'"/>';
+  document.querySelectorAll('#themeSeg [data-theme-choice]').forEach(b=>b.classList.toggle('on',b.dataset.themeChoice===themeChoice));
+}
+function setTheme(t){
+  themeChoice=t;
+  if(t==='system'){
+    localStorage.removeItem('autotask-ui-theme');
+    html.dataset.theme=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+  } else {
+    localStorage.setItem('autotask-ui-theme',t);
+    html.dataset.theme=t;
+  }
+  syncThemeUI();
+  toast('已切换到'+(html.dataset.theme==='dark'?'暗色':'亮色')+'主题');
+}
+function toggleTheme(){setTheme(html.dataset.theme==='dark'?'light':'dark')}
+syncThemeUI();
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+function go(id){
+  screens.forEach(s=>s.classList.toggle('active',s.id===id));
+  tabs.forEach(b=>b.classList.toggle('on',b.dataset.tab===id));
+  app.classList.toggle('subpage',!mainScreens.includes(id));
+  const sc=document.querySelector('#'+id+' .scroll'); if(sc) sc.scrollTop=0;
+  if(id==='tasks') renderTasks();
+}
+function backTo(id){go(id)}
+document.querySelectorAll('.tabbar button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.tab)));
+
+/* =========================================================
+   TOAST / SHEET
+   ========================================================= */
+let toastTimer;
+function toast(msg,actionLabel,onAction){
+  const t=document.getElementById('toast');
+  t.innerHTML='<span>'+msg+'</span>'+(actionLabel?'<button>'+actionLabel+'</button>':'');
+  if(actionLabel) t.querySelector('button').onclick=()=>{t.classList.remove('show');onAction&&onAction()};
+  t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),1800);
+}
+function showSheet(title,sub,body){
+  document.getElementById('sheetTitle').textContent=title;
+  document.getElementById('sheetSub').textContent=sub;
+  document.getElementById('sheetBody').innerHTML=body;
+  document.getElementById('scrim').classList.add('show');
+  document.getElementById('sheet').classList.add('show');
+}
+function closeSheet(){document.getElementById('scrim').classList.remove('show');document.getElementById('sheet').classList.remove('show')}
+function openCreate(){
+  showSheet('新建任务','CHOOSE A STARTING POINT',`
+    <div class="sheet-option" onclick="closeSheet();toast('新建常驻任务（原型）')"><div class="si"><svg class="ic"><use href="#i-clock"/></svg></div><div><b>常驻任务</b><span>由系统事件或信号触发，长期运行</span></div><span class="arr">→</span></div>
+    <div class="sheet-option" onclick="closeSheet();toast('新建一次性任务（原型）')"><div class="si"><svg class="ic"><use href="#i-play"/></svg></div><div><b>一次性任务</b><span>手动运行，适合临时流程</span></div><span class="arr">→</span></div>
+    <div class="sheet-option" onclick="closeSheet();toast('打开手势录制（原型）')"><div class="si"><svg class="ic"><use href="#i-drag"/></svg></div><div><b>录制手势</b><span>点击 / 滑动 / 长按</span></div><span class="arr">→</span></div>
+    <div class="sheet-option" onclick="closeSheet();toast('打开点击自动化（原型）')"><div class="si"><svg class="ic"><use href="#i-eye"/></svg></div><div><b>点击自动化</b><span>选控件，自动生成流程</span></div><span class="arr">→</span></div>
+    <div class="sheet-option" onclick="closeSheet();go('templates')"><div class="si"><svg class="ic"><use href="#i-layers"/></svg></div><div><b>从模板创建</b><span>日常 / 微信 / 场景包</span></div><span class="arr">→</span></div>
+    <div class="sheet-option" onclick="closeSheet();toast('导入任务包（原型）')"><div class="si"><svg class="ic"><use href="#i-upload"/></svg></div><div><b>导入任务包</b><span>.xtsk / .xtsks / 文件夹</span></div><span class="arr">→</span></div>`);
+}
+const packData={
+  daily:{title:'日常效率',code:'PK-01',desc:'6 个任务 · 签到 / 通知转发 / 剪贴板收藏 / 夜间静音',tasks:['京东每日签到','企业微信消息转发','剪贴板收藏到笔记','夜间自动静音','支付宝能量收取','每日天气播报']},
+  wechat:{title:'微信自动化',code:'PK-02',desc:'4 个任务 · 来自 examples.xtsks',tasks:['打开微信朋友圈','进入/退出应用提示','禁止打开微信','执行动作和自定义手势']},
+  trade:{title:'事件合约',code:'PK-03',desc:'5 个任务 · 高风险场景包，安装后进入收件箱确认',tasks:['导航到事件合约','页面临测','导出控件树','UP 下单','DOWN 下单']}
+};
+function openPack(key){
+  const p=packData[key];
+  showSheet(p.title,p.code+' · '+p.desc,`
+    <div class="inline-banner ${key==='trade'?'danger':'accent'}" style="margin-top:0"><svg class="ic"><use href="#i-${key==='trade'?'alert':'info'}"/></svg><div><b>${key==='trade'?'高风险场景包':'安装后可在任务库编辑'}</b><p>${key==='trade'?'P0 未过不接真实资金；安装不会自动执行，先进入收件箱逐条确认。':'导入不覆盖现有任务；冲突时会先预览差异。'}</p></div></div>
+    ${p.tasks.map((t,i)=>`<div class="sheet-option"><div class="si"><span style="font:500 6px var(--font-mono);color:var(--text-3)">${String(i+1).padStart(2,'0')}</span></div><div><b>${t}</b><span>已包含在 ${p.code}</span></div><span class="arr">→</span></div>`).join('')}
+    <div style="display:flex;gap:6px;margin-top:10px"><button class="btn primary" style="flex:1;justify-content:center" onclick="closeSheet();toast('已导入 ${p.tasks.length} 个任务（原型）')">导入 ${p.tasks.length} 个任务</button><button class="btn" onclick="closeSheet()">取消</button></div>`);
+}
+function openTaskMore(){showSheet('任务操作','DETAIL · SAFE ACTIONS',`
+  <div class="sheet-option" onclick="closeSheet();go('editor')"><div class="si"><svg class="ic"><use href="#i-edit"/></svg></div><div><b>编辑流程</b><span>打开完整 applet 树</span></div><span class="arr">→</span></div>
+  <div class="sheet-option" onclick="closeSheet();toast('已复制任务（原型）')"><div class="si"><svg class="ic"><use href="#i-share"/></svg></div><div><b>复制 / 分享</b><span>导出 .xtsk</span></div><span class="arr">→</span></div>
+  <div class="sheet-option" onclick="closeSheet();toast('已导出快照（原型）')"><div class="si"><svg class="ic"><use href="#i-download"/></svg></div><div><b>导出快照</b><span>最近一次运行</span></div><span class="arr">→</span></div>
+  <div class="sheet-option" onclick="closeSheet();openConfirm('删除任务','删除后不可恢复；运行历史会保留 7 天。','删除','danger',()=>{toast('已删除（原型）');go('tasks')})"><div class="si"><svg class="ic"><use href="#i-trash"/></svg></div><div><b>删除任务</b><span>需要二次确认</span></div><span class="arr">→</span></div>`);
+}
+function openConfirm(title,body,label,kind,onConfirm){
+  showSheet(title,'DESTRUCTIVE ACTION · CONFIRM',`<p style="font:400 7.5px/1.7 var(--font-sans);color:var(--text-2);margin:0 0 10px">${body}</p><div style="display:flex;gap:6px"><button class="btn ${kind==='danger'?'danger':'primary'}" style="flex:1;justify-content:center" onclick="closeSheet();(${onConfirm.toString()})()">${label}</button><button class="btn" onclick="closeSheet()">取消</button></div>`);
+}
+function toggleMotion(el){el.classList.toggle('on');html.dataset.motion=el.classList.contains('on')?'on':'off';toast('动效已'+(html.dataset.motion==='on'?'开启':'关闭'))}
+function setDensity(d){html.dataset.density=d;document.querySelectorAll('[data-density-choice]').forEach(b=>b.classList.toggle('on',b.dataset.densityChoice===d));renderTasks();toast('列表密度：'+(d==='compact'?'紧凑':'舒适'))}
+
+/* =========================================================
+   TASKS DATA + LONG LIST
+   ========================================================= */
+const taskData=[
+  {id:'T-01',group:'日常',title:'京东每日签到',type:'常驻',trigger:'每天 08:00',health:100,status:'on',last:'08:02'},
+  {id:'T-02',group:'日常',title:'企业微信消息转发',type:'常驻',trigger:'通知「客户」',health:96,status:'run',last:'07:58'},
+  {id:'T-03',group:'日常',title:'剪贴板收藏到笔记',type:'常驻',trigger:'剪贴板变化',health:100,status:'on',last:'09:12'},
+  {id:'T-04',group:'日常',title:'夜间自动静音',type:'常驻',trigger:'每天 23:00',health:100,status:'off',last:'—'},
+  {id:'T-05',group:'日常',title:'支付宝能量收取',type:'常驻',trigger:'每天 07:00',health:100,status:'on',last:'07:12'},
+  {id:'T-06',group:'日常',title:'每日天气播报',type:'常驻',trigger:'每天 07:30',health:100,status:'on',last:'07:31'},
+  {id:'T-07',group:'日常',title:'喝水提醒',type:'常驻',trigger:'每 2 小时',health:100,status:'on',last:'09:00'},
+  {id:'T-08',group:'日常',title:'睡前充电保护',type:'常驻',trigger:'充电 + 23:00',health:92,status:'on',last:'23:01'},
+  {id:'T-09',group:'日常',title:'周一周报提醒',type:'常驻',trigger:'每周一 09:00',health:100,status:'on',last:'周一 09:00'},
+  {id:'T-10',group:'日常',title:'通勤打卡提醒',type:'常驻',trigger:'工作日 08:40',health:100,status:'on',last:'08:40'},
+  {id:'T-11',group:'内容',title:'微信朋友圈点赞',type:'常驻',trigger:'进入朋友圈',health:92,status:'fail',last:'07:41 失败'},
+  {id:'T-12',group:'内容',title:'抖音收藏同步',type:'常驻',trigger:'分享面板',health:88,status:'on',last:'昨天 22:10'},
+  {id:'T-13',group:'内容',title:'小红书笔记备份',type:'常驻',trigger:'打开小红书',health:96,status:'on',last:'昨天 21:40'},
+  {id:'T-14',group:'内容',title:'相册截图归档',type:'常驻',trigger:'新截图',health:100,status:'on',last:'09:03'},
+  {id:'T-15',group:'内容',title:'剪贴板链接收藏',type:'常驻',trigger:'剪贴板含 http',health:100,status:'on',last:'08:20'},
+  {id:'T-16',group:'内容',title:'文章稍后读',type:'常驻',trigger:'分享到 AutoTask',health:94,status:'on',last:'昨天 20:12'},
+  {id:'T-17',group:'内容',title:'视频号点赞',type:'常驻',trigger:'进入视频号',health:90,status:'off',last:'—'},
+  {id:'T-18',group:'内容',title:'微博关注备份',type:'常驻',trigger:'每周日 20:00',health:100,status:'on',last:'周日 20:02'},
+  {id:'T-19',group:'微信',title:'自动回复客户',type:'常驻',trigger:'关键词「在吗」',health:94,status:'on',last:'09:20'},
+  {id:'T-20',group:'微信',title:'群消息关键词提醒',type:'常驻',trigger:'群消息「合同」',health:100,status:'on',last:'08:44'},
+  {id:'T-21',group:'微信',title:'朋友圈评论回复',type:'常驻',trigger:'评论通知',health:87,status:'on',last:'昨天 19:30'},
+  {id:'T-22',group:'微信',title:'文件传输助手归档',type:'常驻',trigger:'文件传输助手消息',health:100,status:'on',last:'08:10'},
+  {id:'T-23',group:'微信',title:'微信步数同步',type:'常驻',trigger:'每天 22:00',health:100,status:'on',last:'22:02'},
+  {id:'T-24',group:'微信',title:'公众号文章收藏',type:'常驻',trigger:'分享到 AutoTask',health:96,status:'on',last:'昨天 18:00'},
+  {id:'T-25',group:'交易场景',title:'币安 · 事件合约 UP',type:'常驻',trigger:'收到 UP 信号',health:72,status:'wait',last:'待确认 2 条'},
+  {id:'T-26',group:'交易场景',title:'币安 · 事件合约 DOWN',type:'常驻',trigger:'收到 DOWN 信号',health:72,status:'wait',last:'待确认 1 条'},
+  {id:'T-27',group:'交易场景',title:'币安 · 导航到事件合约',type:'一次性',trigger:'手动运行',health:100,status:'on',last:'昨天 17:40'},
+  {id:'T-28',group:'交易场景',title:'币安 · 页面临测',type:'一次性',trigger:'手动运行',health:100,status:'on',last:'昨天 17:38'},
+  {id:'T-29',group:'交易场景',title:'币安 · 导出控件树',type:'一次性',trigger:'手动运行',health:100,status:'on',last:'昨天 17:36'},
+  {id:'T-30',group:'交易场景',title:'信号风控检查',type:'常驻',trigger:'信号到达前',health:100,status:'on',last:'09:42'},
+  {id:'T-31',group:'系统',title:'新机初始化检查',type:'一次性',trigger:'手动运行',health:100,status:'on',last:'未运行'},
+  {id:'T-32',group:'系统',title:'导出当前界面控件树',type:'一次性',trigger:'手动运行',health:100,status:'on',last:'昨天 16:12'},
+  {id:'T-33',group:'系统',title:'分享当前任务包',type:'一次性',trigger:'手动运行',health:100,status:'on',last:'昨天 15:50'},
+  {id:'T-34',group:'系统',title:'电池低电量提醒',type:'常驻',trigger:'电量 < 20%',health:100,status:'on',last:'昨天 23:10'},
+  {id:'T-35',group:'系统',title:'WiFi 断连重连',type:'常驻',trigger:'网络变化',health:90,status:'fail',last:'05:12 失败'},
+  {id:'T-36',group:'系统',title:'蓝牙耳机连接提示',type:'常驻',trigger:'蓝牙连接',health:100,status:'on',last:'08:02'},
+  {id:'T-37',group:'系统',title:'屏幕旋转锁定',type:'常驻',trigger:'打开视频 App',health:100,status:'off',last:'—'},
+  {id:'T-38',group:'系统',title:'存储空间清理提醒',type:'常驻',trigger:'每周一 08:00',health:100,status:'on',last:'周一 08:01'},
+  {id:'T-39',group:'未分组',title:'测试手势录制',type:'一次性',trigger:'手动运行',health:100,status:'on',last:'昨天 14:20'},
+  {id:'T-40',group:'未分组',title:'测试点击选择',type:'一次性',trigger:'手动运行',health:100,status:'on',last:'昨天 14:10'},
+  {id:'T-41',group:'未分组',title:'每日日志归档',type:'常驻',trigger:'每天 00:05',health:100,status:'on',last:'00:06'},
+  {id:'T-42',group:'未分组',title:'通知关键词转发',type:'常驻',trigger:'通知含「客户」',health:96,status:'on',last:'07:58'},
+  {id:'T-43',group:'未分组',title:'剪贴板清空',type:'一次性',trigger:'手动运行',health:100,status:'off',last:'—'},
+  {id:'T-44',group:'未分组',title:'自动打开阅读模式',type:'常驻',trigger:'打开阅读 App',health:100,status:'on',last:'09:18'},
+  {id:'T-45',group:'未分组',title:'夜间勿扰',type:'常驻',trigger:'每天 23:30',health:100,status:'on',last:'23:30'},
+  {id:'T-46',group:'未分组',title:'开机自检',type:'一次性',trigger:'开机后',health:100,status:'on',last:'06:02'},
+  {id:'T-47',group:'未分组',title:'服务保活检查',type:'常驻',trigger:'每 30 分钟',health:100,status:'on',last:'09:30'},
+  {id:'T-48',group:'未分组',title:'一次性调试任务',type:'一次性',trigger:'手动运行',health:100,status:'off',last:'—'}
+];
+const groupOrder=['日常','内容','微信','交易场景','系统','未分组'];
+let taskState={q:'',filter:'all',limit:14,manage:false,selected:new Set()};
+function statusMeta(t){
+  if(t.status==='fail')return {label:'FAIL',cls:'fail'};
+  if(t.status==='wait')return {label:'WAIT',cls:'warn'};
+  if(t.status==='off')return {label:'OFF',cls:''};
+  if(t.status==='run')return {label:'RUN',cls:'ok'};
+  return {label:'ON',cls:'ok'};
+}
+function filteredTasks(){
+  let list=taskData.filter(t=>{
+    const q=taskState.q.trim().toLowerCase();
+    const hit=!q||t.title.toLowerCase().includes(q)||t.group.includes(q)||t.trigger.toLowerCase().includes(q);
+    if(!hit)return false;
+    if(taskState.filter==='resident')return t.type==='常驻';
+    if(taskState.filter==='oneshot')return t.type==='一次性';
+    if(taskState.filter==='fail')return t.status==='fail';
+    if(taskState.filter==='off')return t.status==='off';
+    return true;
+  });
+  return list;
+}
+function renderTasks(){
+  const list=filteredTasks();
+  const visible=list.slice(0, taskState.limit);
+  const groups=groupOrder.filter(g=>visible.some(t=>t.group===g));
+  let html='';
+  groups.forEach(g=>{
+    const items=visible.filter(t=>t.group===g);
+    const total=list.filter(t=>t.group===g).length;
+    html+=`<div class="grouphead"><div class="g">[${g}] <span>${total}</span></div><div class="r">GROUP ON <div class="gtoggle on" onclick="event.stopPropagation();this.classList.toggle('on')"></div></div></div>`;
+    items.forEach(t=>{
+      const sm=statusMeta(t);
+      const sel=taskState.selected.has(t.id);
+      html+=`<div class="taskrow ${t.status==='off'?'off':''} ${sel?'selected':''}" data-task="${t.id}" onclick="taskRowClick(event,'${t.id}')">
+        <div class="check"><svg class="ic"><use href="#i-check"/></svg></div>
+        <div class="ticon ${t.type==='一次性'?'one':''}">${t.type==='常驻'?'常':'单'}</div>
+        <div><div class="ttl">${t.title}</div><div class="tmeta">${t.trigger}<span class="dot"></span>${t.group}<span class="dot"></span>${t.type}</div></div>
+        <div class="health ${t.status==='fail'?'fail':t.status==='wait'?'warn':''}"><strong>${t.health}%</strong>${sm.label}</div>
+        <div class="toggle rowswitch ${t.status==='off'?'':'on'}" onclick="event.stopPropagation();this.classList.toggle('on');toast('已切换「${t.title}」（原型）')"></div>
+      </div>`;
+    });
+  });
+  if(!groups.length){
+    html=`<div class="empty"><div class="orb"><svg class="ic"><use href="#i-search"/></svg></div><b>没有匹配的任务</b><p>换个关键词，或清除筛选。任务不会因为搜索而消失。</p><button class="btn primary" onclick="clearTaskFilters()">清除筛选</button></div>`;
+  }
+  document.getElementById('taskList').innerHTML=html;
+  document.getElementById('taskList').classList.toggle('managing',taskState.manage);
+  const remaining=list.length-visible.length;
+  document.getElementById('taskFooter').innerHTML=remaining>0?`<button class="btn loadmore" onclick="loadMoreTasks()">加载更多 · 还有 ${remaining} 个</button>`:'';
+  document.getElementById('listSummary').textContent=`${list.length} 个任务 · 已显示 ${visible.length}`;
+  document.getElementById('taskCount').textContent=`${taskData.length} TASKS · ${groupOrder.length} GROUPS`;
+  const batch=document.getElementById('batchBar'), bc=document.getElementById('batchCount');
+  if(bc) bc.textContent=taskState.selected.size;
+  batch.classList.toggle('show',taskState.manage);
+}
+function taskRowClick(e,id){
+  if(taskState.manage){e.stopPropagation();const s=taskState.selected;if(s.has(id))s.delete(id);else s.add(id);renderTasks();return;}
+  const task=taskData.find(t=>t.id===id); if(task) openTask(task);
+}
+function openTask(t){
+  document.getElementById('detailTitle').textContent=t.title;
+  document.getElementById('detailDesc').textContent=t.trigger+' · '+t.group+' · '+t.type+'。点编辑查看完整 applet 树；所有运行历史与快照都可回放。';
+  go('detail');
+}
+function setQuery(q){taskState.q=q;taskState.limit=14;renderTasks()}
+function setFilter(f){taskState.filter=f;taskState.limit=14;document.querySelectorAll('#taskFilters button').forEach(b=>b.classList.toggle('on',b.dataset.filter===f));renderTasks()}
+function clearTaskFilters(){document.getElementById('taskSearch').value='';taskState.q='';taskState.filter='all';taskState.limit=14;document.querySelectorAll('#taskFilters button').forEach(b=>b.classList.toggle('on',b.dataset.filter==='all'));renderTasks()}
+function loadMoreTasks(){taskState.limit+=14;renderTasks()}
+function toggleManage(){
+  taskState.manage=!taskState.manage; if(!taskState.manage)taskState.selected.clear(); renderTasks();
+  toast(taskState.manage?'多选模式：点任务行选择':'已退出多选模式');
+}
+function batchAction(kind){
+  const n=taskState.selected.size;
+  if(!n){toast('先选择任务');return;}
+  if(kind==='delete'){openConfirm('删除 '+n+' 个任务','删除后不可恢复；历史运行记录会保留 7 天。','删除 '+n+' 个','danger',()=>{taskState.selected.clear();taskState.manage=false;renderTasks();toast('已删除 '+n+' 个任务（原型）')});return;}
+  toast('已'+(kind==='enable'?'启用':'停用')+' '+n+' 个任务（原型）','撤销',()=>toast('已撤销（原型）'));
+  taskState.selected.clear();taskState.manage=false;renderTasks();
+}
+renderTasks();
+
+/* =========================================================
+   INBOX
+   ========================================================= */
+function toggleTicket(el){el.classList.toggle('sel');const n=document.querySelectorAll('.ticket.sel').length;document.getElementById('selCount').textContent=n;const btn=document.getElementById('confirmBtn');btn.textContent='CONFIRM '+n+' ITEM'+(n===1?'':'S');btn.disabled=n===0}
+function submitInbox(){const n=document.querySelectorAll('.ticket.sel').length;if(!n)return;toast('已确认 '+n+' 条（原型）','撤销',()=>toast('已撤销（原型）'));setTimeout(()=>go('home'),800)}
+
+/* =========================================================
+   LOGS / RUN SHEET
+   ========================================================= */
+function openRun(){go('run')}
+function openSignalTest(){showSheet('发送测试信号','POST /signal · DEMO',`<div class="formrow"><label>GROUP</label><input value="binance"></div><div class="formrow"><label>EVENT</label><input value="UP"></div><div class="formrow"><label>IDEMPOTENCY KEY</label><input value="demo-20261128-001"></div><button class="btn primary" style="width:100%;justify-content:center" onclick="closeSheet();toast('测试信号已入队（原型）')">发送测试</button><div class="note">测试信号不会触发真实下单；只用于验证队列与通知链路。</div>`)}
+function copyText(text){navigator.clipboard?.writeText(text).then(()=>toast('已复制')).catch(()=>toast('已复制（模拟）'))}
+
+/* =========================================================
+   LIVE RUN TIMER
+   ========================================================= */
+let elapsed=12.4;
+setInterval(()=>{elapsed+=0.1;const m=String(Math.floor(elapsed/60)).padStart(2,'0');const s=(elapsed%60).toFixed(1).padStart(4,'0');const el=document.getElementById('runElapsed');if(el)el.textContent=m+':'+s;},1000);
+
+/* init */
+const initScreen=new URLSearchParams(location.search).get('screen');
+if(initScreen&&document.getElementById(initScreen))go(initScreen);
+if(html.dataset.theme==='light') syncThemeUI();
+</script>
+
+<!-- =========================================================
+     V2 · PAGE STATE LAYER（空 / 骨架 / 错误 / 权限 / 长内容 / 横屏）
+     仅用于原型评审；不改业务口径，不改既有版式
+     ========================================================= -->
+<style>
+/* 溢出与截断保护 */
+.screen .scroll{overflow-x:hidden}
+.screen .scroll > *{min-width:0}
+.card,.runrow,.active-card,.metric,.health-row{min-width:0}
+.mrow .v,.runrow span,.active-title,.pagehead h1{overflow-wrap:anywhere}
+.elide{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 状态层 */
+.screen.state-on .scroll > .st-hidden{display:none!important}
+.state-layer{display:flex;flex-direction:column;justify-content:center;gap:12px;min-height:58%;padding:22px 4px 30px;animation:pageIn var(--motion-page) var(--ease-out)}
+.state-layer .st-ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line);color:var(--text-2)}
+.state-layer .st-ico .ic{width:22px;height:22px}
+.state-layer[data-kind="error"] .st-ico{background:var(--red-soft);border-color:rgba(255,138,128,.28);color:var(--red)}
+.state-layer[data-kind="denied"] .st-ico{background:var(--amber-soft);border-color:rgba(255,184,107,.28);color:var(--amber)}
+.state-layer[data-kind="empty"] .st-ico{background:var(--accent-soft);border-color:rgba(94,234,212,.22);color:var(--accent)}
+.state-layer h2{margin:0;font:600 20px/1.25 var(--font-sans);letter-spacing:-.03em}
+.state-layer p{margin:0;font:400 11px/1.7 var(--font-sans);color:var(--text-2);max-width:94%}
+.state-layer .st-act{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.state-layer .st-act button{height:34px;padding:0 14px;border-radius:10px;border:1px solid var(--line-strong);background:transparent;color:var(--text);font:500 11px var(--font-sans)}
+.state-layer .st-act button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.state-layer .st-hint{font:500 8px/1.6 var(--font-mono);letter-spacing:.06em;color:var(--text-3);text-transform:uppercase;border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
+
+/* 骨架 */
+.sk{height:10px;border-radius:6px;background:linear-gradient(90deg,var(--surface-2),var(--surface-3),var(--surface-2));background-size:200% 100%;animation:sk 1.2s linear infinite}
+.sk.w90{width:90%}.sk.w70{width:70%}.sk.w50{width:50%}.sk.w30{width:30%}
+.sk.box{height:64px;border-radius:14px}
+@keyframes sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.sk-wrap{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.sk-card{border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--surface)}
+
+.long-block{display:flex;flex-direction:column;margin-top:6px}
+.long-banner{font:500 8px/1.5 var(--font-mono);letter-spacing:.08em;color:var(--amber);background:var(--amber-soft);border:1px solid rgba(255,184,107,.28);border-radius:10px;padding:8px 10px;margin-bottom:6px}
+.long-row{display:flex;gap:8px;align-items:center;padding:9px 2px;border-bottom:1px solid var(--line);min-width:0}
+.long-row b{font:500 8px var(--font-mono);color:var(--text-3);flex:none;width:32px}
+.long-row span{flex:1;min-width:0;font:500 10px var(--font-sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.long-row i{flex:none;font:600 7px var(--font-mono);color:var(--accent);letter-spacing:.06em}/* 长内容 */
+.long-block{display:flex;flex-direction:column;gap:0;margin-top:6px}
+.long-block .runrow span:nth-child(2){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:58%}
+
+/* 横屏 */
+.frame.land{width:844px!important;height:390px!important;border-radius:24px}
+.frame.land .scroll{padding:10px 22px 20px}
+.frame.land .hero h1{font-size:24px}
+.frame.land .hero p{max-width:70%}
+.frame.land .quick-grid{grid-template-columns:repeat(4,1fr)}
+.frame.land .metrics{gap:8px}
+.frame.land .templates-grid{grid-template-columns:repeat(3,1fr)}
+.frame.land .livebar span{font-size:7px}
+@media (orientation:landscape) and (max-height:560px){
+  .stage{padding:8px}
+  .frame{width:100vw!important;height:100vh!important;border-radius:0;border:0}
+  .frame .scroll{padding:10px 20px 18px}
+  .frame .quick-grid{grid-template-columns:repeat(4,1fr)}
+}
+
+/* 展开/收起 */
+.runrow{cursor:pointer}
+.runrow:active{background:var(--surface-2)}
+.expander{max-height:0;overflow:hidden;transition:max-height .28s var(--ease-out),opacity .2s;opacity:0;border-left:2px solid var(--accent);margin:0 0 2px 6px;padding:0 0 0 10px}
+.expander.open{max-height:220px;opacity:1;padding:6px 0 8px 10px}
+.expander .ex-step{font:500 9px/1.8 var(--font-mono);color:var(--text-3);letter-spacing:.04em}
+.expander .ex-step b{color:var(--accent)}
+/* Dev dock */
+#devdock{position:fixed;left:14px;bottom:14px;z-index:9999;font:500 10px var(--font-mono);letter-spacing:.04em;color:var(--text)}
+#devdock .pill{display:flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line-strong);cursor:pointer;box-shadow:0 8px 24px var(--shadow)}
+#devdock .pill i{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+#devdock .panel{display:none;margin-top:8px;width:246px;padding:10px;border-radius:14px;background:var(--surface);border:1px solid var(--line-strong);box-shadow:0 16px 40px var(--shadow)}
+#devdock.open .panel{display:block}
+#devdock .row{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 8px}
+#devdock .lbl{display:block;font-size:8px;color:var(--text-3);margin:8px 0 4px;letter-spacing:.1em}
+#devdock button{height:24px;padding:0 8px;border-radius:7px;border:1px solid var(--line);background:var(--surface-2);color:var(--text-2);font:500 9px var(--font-mono)}
+#devdock button.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+#devdock select{width:100%;height:26px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);font:500 10px var(--font-mono);padding:0 6px}
+</style>
+
+<script>
+(function(){
+  const q=new URLSearchParams(location.search);
+  const $=s=>document.querySelector(s);
+
+  const PAGES={
+    home:      {name:'工作台', empty:['还没有任务','从模板包安装，或新建一个任务开始。运行记录会出现在这里。'], error:['工作台数据加载失败','任务与运行记录读不出来，可能是存储不可用。'], denied:['通知权限未开启','后台任务完成或失败时不会提醒，可能错过需要处理的异常。']},
+    tasks:     {name:'任务库', empty:['没有匹配的任务','换个关键词，或清除筛选；也可以直接新建任务。'], error:['任务库读取失败','任务文件损坏或目录不可读，先尝试重新扫描。'], denied:['存储权限受限','无法读取外部任务目录，只能看到已导入到内部存储的任务。'], long:true},
+    templates: {name:'模板包', empty:['没有可安装的模板包','从文件导入 .xtsks，或检查内置模板是否被移除。'], error:['模板包解析失败','任务包格式不合法或版本不兼容。'], denied:['文件访问被拒绝','无法读取所选目录，请重新授权。']},
+    tools:     {name:'工具与服务', empty:['服务未启动','无障碍与前台服务都处于停止状态。'], error:['服务状态未知','读取服务状态失败，开关暂不可用。'], denied:['自启动受限','系统限制后台启动，常驻任务可能被杀死。']},
+    detail:    {name:'任务详情', empty:['任务不存在','可能已被删除，或任务文件被移走。'], error:['详情加载失败','任务文件存在但解析失败。'], denied:['无权查看','任务属于其他配置或受保护目录。']},
+    editor:    {name:'流程编辑器', empty:['流程为空','从 applet 面板添加第一个节点。'], error:['流程解析失败','节点缺少必要参数，无法渲染。'], denied:['只读模式','该任务来自模板包，需先复制再编辑。']},
+    inbox:     {name:'收件箱', empty:['没有待确认','需要人工确认的信号会出现在这里，逐条处理，不能全选。'], error:['收件箱读取失败','待确认队列不可用，信号可能被丢弃。'], denied:['通知权限未开启','确认提醒无法送达，只能进应用内查看。']},
+    logs:      {name:'运行日志', empty:['还没有运行记录','任务执行后，这里会按时间倒序显示结果与耗时。'], error:['日志读取失败','运行记录存储不可读。'], denied:['保留期已到','超过保留天数的记录已清理。'], long:true},
+    run:       {name:'运行详情', empty:['找不到这次运行','记录可能已被清理，或 Trace ID 不正确。'], error:['运行记录损坏','步骤与快照读不出来。'], denied:['快照不可用','截图已被清理或存储权限受限。']},
+    settings:  {name:'平台设置', empty:['使用默认设置','还没有改过任何选项。'], error:['设置读取失败','将使用默认值，修改可能不会保存。'], denied:['部分设置被策略锁定','由设备管理策略控制，应用内不可改。']},
+    permissions:{name:'权限与自启动', empty:['全部已授权','4 项检查都通过，不需要处理。'], error:['检测失败','无法读取权限状态，请重试。'], denied:['2 项待授权','通知与电池优化仍未处理。']},
+    signal:    {name:'SignalHub', empty:['SignalHub 未启动','启动后显示端口、token 与最近信号。'], error:['端口被占用','8765 已被其他进程监听，换端口或停止占用。'], denied:['token 未配置','未设置 token 时拒绝外部请求。']},
+    llm:       {name:'LLM 动作', empty:['未配置模型','填写 Provider、Model、Endpoint 与 Key 后可测试连接。'], error:['连接失败','Endpoint 不可达或 Key 无效。'], denied:['Key 未配置','涉及隐私，Key 只在本地保存并以掩码显示。']},
+    system:    {name:'设计规范', empty:['资源未加载','Token 表读取失败。'], error:['Token 读取失败','颜色/字号资源缺失，界面会回退默认值。'], denied:['资源只读','设计规范页仅展示，不提供编辑。']}
+  };
+  const KIND={empty:'空状态',loading:'加载中',error:'错误',denied:'权限/限制',long:'长内容'};
+  const ICON={empty:'#i-info',loading:'#i-clock',error:'#i-alert',denied:'#i-shield',long:'#i-list'};
+
+  const frame=document.querySelector('.frame');
+  const params={state:q.get('state')||'normal', orient:q.get('orient')||'port', w:q.get('w')||'390', dev:q.get('dev')!=='0'};
+  let state=params.state;
+
+  function currentId(){const s=document.querySelector('.screen.active');return s?s.id:'home';}
+
+  function clear(){
+    document.querySelectorAll('.state-layer,.long-block').forEach(n=>n.remove());
+    document.querySelectorAll('.st-hidden').forEach(n=>n.classList.remove('st-hidden'));
+    document.querySelectorAll('.subhead small[data-orig]').forEach(n=>{n.textContent=n.dataset.orig;delete n.dataset.orig;});
+    document.querySelectorAll('.screen.state-on').forEach(s=>s.classList.remove('state-on'));
+  }
+
+  function skeleton(){
+    return '<div class="sk-wrap">'+
+      '<div class="sk-card"><div class="sk w30"></div><div class="sk w90"></div><div class="sk w70"></div></div>'+
+      '<div class="sk-card"><div class="sk w50"></div><div class="sk w90"></div></div>'+
+      '<div class="sk-card"><div class="sk w30"></div><div class="sk w70"></div><div class="sk w50"></div></div>'+
+      '</div>';
+  }
+
+  function render(){
+    clear();
+    const id=currentId(), scr=document.getElementById(id);
+    if(!scr) return;
+    if(state==='normal') return;
+    const host=scr.querySelector('.scroll')||scr;
+
+    if(state==='long'){
+      if(!(PAGES[id]&&PAGES[id].long)){state='normal';return render();}
+      const box=document.createElement('div');box.className='long-block';
+      let rows='<div class="long-banner">长内容压力 · 40 条超长标题 · 左列时间 右列状态固定，中列截断</div>';
+      for(let i=1;i<=40;i++){
+        rows+='<div class="long-row"><b>'+String(8+Math.floor(i/6)).padStart(2,'0')+':'+String((i*7)%60).padStart(2,'0')+'</b><span>第 '+i+' 条任务名称非常长 · 包含多段触发条件与分组说明 · 中文与 English Mixed Content 测试溢出截断</span><i>SUCCESS</i></div>';
+      }
+      box.innerHTML=rows;
+      const meta=host.querySelector('.listmeta');
+      if(meta&&meta.parentElement===host){host.insertBefore(box,meta.nextSibling);}
+      else{const ph=host.querySelector('.pagehead');if(ph&&ph.parentElement===host){host.insertBefore(box,ph.nextSibling);}else{host.prepend(box);}}
+      host.scrollTop=Math.max(0,box.offsetTop-8);
+      return;
+    }
+
+    const cfg=PAGES[id]||{};
+    const pair=cfg[state]||(state==='loading'?['正在加载','正在读取数据，请稍候。']:['此状态未定义','该页面在该状态下没有专属文案。']);
+    const layer=document.createElement('div');
+    layer.className='state-layer';layer.dataset.kind=state;
+    let act='';
+    if(state==='error'){
+      act='<button class="primary" onclick="toast(\'已重试（原型）\')">重试</button><button onclick="go(\'home\')">回工作台</button>';
+    }else if(state==='denied'){
+      act='<button class="primary" onclick="go(\'permissions\')">去授权</button><button onclick="toast(\'已忽略（原型）\')">稍后</button>';
+    }else if(state==='empty'){
+      if(['home','tasks','templates'].includes(id)){
+        act='<button class="primary" onclick="openCreate()">新建任务</button><button onclick="go(\'templates\')">去模板包</button>';
+      }else if(['detail','editor','run','logs'].includes(id)){
+        act='<button class="primary" onclick="go(\'tasks\')">返回任务库</button>'+(id==='editor'?'<button onclick="toast(\'已添加节点（原型）\')">添加节点</button>':'');
+      }else if(id==='inbox'){
+        act='<button class="primary" onclick="toast(\'已刷新（原型）\')">刷新</button><button onclick="go(\'permissions\')">检查通知权限</button>';
+      }else if(['signal','llm','settings','tools','system'].includes(id)){
+        act='<button class="primary" onclick="toast(\'已重试（原型）\')">重试</button>';
+      }
+    }
+    layer.innerHTML=
+      '<div class="st-ico"><svg class="ic"><use href="'+ICON[state]+'"/></svg></div>'+
+      '<h2>'+pair[0]+'</h2><p>'+pair[1]+'</p>'+
+      (state==='loading'?skeleton():'')+
+      (act?'<div class="st-act">'+act+'</div>':'')+
+      '<div class="st-hint">'+KIND[state]+' · '+((cfg.name)||id).toUpperCase()+' · '+id+'</div>';
+    const anchor=host.querySelector('.pagehead,.brandrow');
+    if(anchor){
+      let node=anchor.nextElementSibling;
+      while(node&&node.matches('.searchbox,.filters')){node=node.nextElementSibling;}
+      host.insertBefore(layer,node||null);
+      let rest=layer.nextElementSibling;
+      while(rest){rest.classList.add('st-hidden');rest=rest.nextElementSibling;}
+    }else{host.prepend(layer);let rest=layer.nextElementSibling;while(rest){rest.classList.add('st-hidden');rest=rest.nextElementSibling;}}
+    if(id==='editor'&&state==='empty'){const sm=scr.querySelector('.subhead small');if(sm&&!sm.dataset.orig){sm.dataset.orig=sm.textContent;sm.textContent='0 STEPS · 草稿';}}
+    scr.classList.add('state-on');
+  }
+
+  function applyViewport(){
+    if(!frame) return;
+    frame.classList.toggle('land',params.orient==='land');
+    if(params.orient!=='land') frame.style.width=(params.w||390)+'px';
+    if(params.orient==='land'){frame.style.width='844px';frame.style.height='390px';}
+    else frame.style.height='';
+  }
+
+  function dock(){
+    if(!params.dev) return;
+    const d=document.createElement('div');d.id='devdock';
+    const opts=Object.keys(PAGES).map(k=>'<option value="'+k+'">'+PAGES[k].name+'</option>').join('');
+    d.innerHTML='<div class="pill" onclick="this.parentNode.classList.toggle(\'open\')"><i></i>DEV · 页面状态</div>'+
+      '<div class="panel">'+
+      '<span class="lbl">页面</span><select id="ddPage">'+opts+'</select>'+
+      '<span class="lbl">状态</span><div class="row" id="ddState">'+
+        ['normal','empty','loading','error','denied','long'].map(s=>'<button data-s="'+s+'">'+(s==='normal'?'正常':KIND[s])+'</button>').join('')+'</div>'+
+      '<span class="lbl">方向</span><div class="row" id="ddOrient"><button data-o="port">竖屏</button><button data-o="land">横屏</button></div>'+
+      '<span class="lbl">宽度</span><div class="row" id="ddW"><button data-w="360">360</button><button data-w="390">390</button><button data-w="420">420</button></div>'+
+      '<span class="lbl">主题</span><div class="row"><button onclick="toggleTheme()">切换亮/暗</button></div>'+
+      '</div>';
+    document.body.appendChild(d);
+    const pageSel=d.querySelector('#ddPage');pageSel.value=currentId();
+    pageSel.onchange=e=>{go(e.target.value);};
+    d.querySelectorAll('#ddState button').forEach(b=>b.onclick=()=>{state=b.dataset.s;mark(d,'#ddState',b);render();});
+    d.querySelectorAll('#ddOrient button').forEach(b=>b.onclick=()=>{params.orient=b.dataset.o;mark(d,'#ddOrient',b);applyViewport();});
+    d.querySelectorAll('#ddW button').forEach(b=>b.onclick=()=>{params.w=b.dataset.w;mark(d,'#ddW',b);applyViewport();});
+    const mark=(root,sel,btn)=>{root.querySelectorAll(sel+' button').forEach(x=>x.classList.toggle('on',x===btn));};
+    mark(d,'#ddState',d.querySelector('#ddState button[data-s="'+state+'"]'));
+    mark(d,'#ddOrient',d.querySelector('#ddOrient button[data-o="'+params.orient+'"]'));
+    mark(d,'#ddW',d.querySelector('#ddW button[data-w="'+params.w+'"]'));
+  }
+
+  const _go=window.go;
+  window.go=function(id){_go(id);setTimeout(()=>{if(params.dev){const s=document.querySelector('#ddPage');if(s)s.value=id;}render();},30);};
+
+  applyViewport();dock();render();
+  window.addEventListener('resize',applyViewport);
+})();
+</script>
+<script>
+/* 行展开：点击任意 runrow 展开步骤明细；?open=1 预展开第一条 */
+(function(){
+  const q=new URLSearchParams(location.search);
+  function wire(){
+    document.querySelectorAll('.runrow').forEach(r=>{
+      if(r.dataset.wired)return;r.dataset.wired='1';
+      r.addEventListener('click',()=>{
+        let n=r.nextElementSibling;
+        if(n&&n.classList.contains('expander')){n.classList.toggle('open');return;}
+        const d=document.createElement('div');d.className='expander';
+        d.innerHTML='<div class="ex-step"><b>01</b> 解析触发条件 · 命中日常分组</div>'+
+          '<div class="ex-step"><b>02</b> 执行动作链 · 打开目标应用</div>'+
+          '<div class="ex-step"><b>03</b> 校验结果 · 截图快照已留存</div>';
+        r.after(d);requestAnimationFrame(()=>d.classList.add('open'));
+      });
+    });
+  }
+  wire();
+  if(q.get('open')==='1'){setTimeout(()=>{const r=document.querySelector('.screen.active .runrow');if(r)r.click();},120);}
+  const _go=window.go;window.go=function(id){_go(id);setTimeout(wire,60);};
+})();
+</script>
+</body></html>
+
+
+
+
+
+
+
+
+

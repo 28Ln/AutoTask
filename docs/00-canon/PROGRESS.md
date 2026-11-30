@@ -190,3 +190,5 @@
 
 
 
+| 2026-11-30 | 最终原型 v2：14 页六态（空/骨架/错误/权限/长内容）、360/390/420、横屏、展开收起、DEV 面板 | `design/final/autotask-ui-final-v2.html`；`design/final/UI_STATE_MATRIX.md`；`docs/audit/evidence/ui-states/*.png` |
+

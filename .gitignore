@@ -31,6 +31,7 @@ screen*.png
 
 # ---- 审计证据：截图体积大，可由 workflow/*.ps1 重生成；仅保留文本日志与 summary ----
 docs/audit/evidence/**/*.png
+!docs/audit/evidence/ui-states/*.png
 
 # ---- OS ----
 .DS_Store
@@ -42,3 +43,4 @@ agents/
 .claude/
 skills-lock.json
 .idea/androidTestResultsUserPreferences.xml
+
