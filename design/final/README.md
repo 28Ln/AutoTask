@@ -4,17 +4,17 @@
 
 ## 1. 先看什么
 
-1. 打开 `autotask-ui-final.html`（建议 Chrome，600×960 视口）。
-2. 看 `previews/` 的 28 张亮/暗页面图。
-3. 读 `UI_SPEC.md` 的 §2（IA）、§3（全局壳）、§4（逐页）、§10（Android）。
-4. 要开始改造，先读 `IMPLEMENTATION_PLAN.md`；任务清单用根 `workflow/ui-platform-v2-tasks.json`（30 条 / 6 Gate）。
+1. 打开 `autotask-ui-final-v2.html`（最终状态评审版，建议 Chrome，600×960 视口）。
+2. 看 `previews/` 的 28 张亮/暗页面图；状态截图在 `docs/audit/evidence/ui-states/`。
+3. 读 `UI_SPEC.md` 的 §2（IA）、§3（全局壳）、§4（逐页）、§10（Android）；状态覆盖读 `UI_STATE_MATRIX.md`。
+4. 要开始改造，先读 `IMPLEMENTATION_PLAN.md`；任务清单用根 `workflow/ui-platform-v2-tasks.json`（33 条 / 6 Gate）。
 
 ## 2. 原型怎么用
 
 ```text
-autotask-ui-final.html?screen=home&theme=dark
-autotask-ui-final.html?screen=tasks&theme=light
-autotask-ui-final.html?screen=run&theme=dark
+autotask-ui-final-v2.html?screen=home&theme=dark
+autotask-ui-final-v2.html?screen=tasks&theme=light
+autotask-ui-final-v2.html?screen=run&theme=dark
 ```
 
 可用 `screen`：
@@ -28,11 +28,13 @@ autotask-ui-final.html?screen=run&theme=dark
 
 | 文件/目录 | 说明 |
 |---|---|
-| `autotask-ui-final.html` | 14 页高保真原型；单文件；Chrome 打开 |
+| `autotask-ui-final-v2.html` | 最终原型：14 页 × 6 态、360/390/420、横屏、展开、DEV 面板；后续只改这一份 |
+| `autotask-ui-final.html` | v1 基线，保留用于对照，不再扩展 |
+| `UI_STATE_MATRIX.md` | 14 页 × 空/加载/骨架/错误/权限/展开/横屏/长内容 覆盖矩阵 |
 | `tokens.json` | 亮/暗 token、字号、间距、圆角、动效、密度 |
 | `UI_SPEC.md` | 设计规范 + 逐页规格 + Android 映射 + QA |
 | `IMPLEMENTATION_PLAN.md` | 全量实现方案：可行性、架构、6 Gate、风险；不写工时/日期排期 |
-| `../../workflow/ui-platform-v2-tasks.json` | 30 条全量工程任务（含依赖、acceptance、verify） |
+| `../../workflow/ui-platform-v2-tasks.json` | 33 条全量工程任务（含依赖、acceptance、verify；G4 含 030/031/032） |
 | `../../workflow/ui-platform-v2.yaml` | 多角色编排：Gate、所有权、停止条件 |
 | `../../workflow/validate-workflow.ps1` | 校验依赖、输出 READY 任务 |
 | `../../workflow/ui/screenshot-regression.ps1` | 28 张截图对比，容差 2% |
@@ -41,7 +43,9 @@ autotask-ui-final.html?screen=run&theme=dark
 | `android/` | Material3 Views starter 资源（不覆盖 app） |
 | `icons/README.md` | 已提供 vector + 其余 Material Symbols 映射 |
 | `previews/` | 14 页 × 亮/暗，600×960 |
-| `autotask-ui-kit.zip` | 以上设计资源打包；不含根 workflow |
+| `autotask-ui-kit.zip` | 可分发设计包：v2 + v1 + tokens/UI_SPEC/矩阵 + android + icons + previews + 15 张状态截图；`MANIFEST.json` 记录逐文件 SHA256 |
+| `MANIFEST.json` | 设计包清单与校验值；由 `tools/design/package-ui-kit.ps1` 生成 |
+| `../../tools/design/package-ui-kit.ps1` | 确定性重打包脚本（固定时间戳、逐文件 SHA256） |
 
 ## 4. 关键决策
 

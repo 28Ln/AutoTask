@@ -130,7 +130,7 @@ autotask-ui-final-v2.html?screen=tasks&orient=land&theme=dark&dev=0
 ## 6. 结论与推进建议
 
 - 原型侧：v2 已能逐页演示 6 态、3 档宽度、横屏、展开；**后续迭代只改 v2，不再新建 v3**。v1 保留为基线，避免设计引用断链。
-- app 侧：按“页面有、状态不全”立项，不混进 G4 的主题/动效/性能任务。建议新增：
+- app 侧：按“页面有、状态不全”立项，不混进 G4 的主题/动效/性能任务。已写入 `workflow/ui-platform-v2-tasks.json`：
   - `AT-UI-030` 边界态补齐：骨架屏（14 页统一）、templates/tools 加载占位、detail/editor 解析错误与不存在分离、settings/signal/llm 未配置空态、permissions 检测失败。
   - `AT-UI-031` 横竖屏与三档宽度：`layout-land` 平台布局、360/390/420 截图回归、长标题截断用例。
   - `AT-UI-032` 展开/收起：详情运行记录、日志步骤、编辑器节点参数三处，先做交互契约与截图回归。
