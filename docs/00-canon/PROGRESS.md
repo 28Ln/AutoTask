@@ -2,7 +2,7 @@
 
 > 唯一进度看板。只允许 orchestrator 更新。
 > 不写工时、不写日期排期；只写 Wave / Gate / 任务状态 / 阻塞。
-> 最后更新：2026-11-30（最终原型 v2 + 14 页状态矩阵 + 1:1 差距表入库；TRACKED 1050；四道门禁全 PASS）
+> 最后更新：2026-11-30（任务图扩展为 33 条 + 全量交付 Prompt + 设计包重打；TRACKED 1053；四道门禁全 PASS）
 
 ## 目标与蓝图
 
@@ -194,4 +194,5 @@
 
 
 | 2026-11-30 | 最终原型 v2：14 页六态（空/骨架/错误/权限/长内容）、360/390/420、横屏、展开收起、DEV 面板 | `design/final/autotask-ui-final-v2.html`；`design/final/UI_STATE_MATRIX.md`；`docs/audit/evidence/ui-states/*.png` |
+| 2026-11-30 | 任务图扩展为 33 条（G4 新增 030/031/032）；输出全量交付 Prompt；设计包重打为 71 entries | `workflow/AUTOTASK_CLAUDE_CODE_FULL_DELIVERY_PROMPT.md`；`design/final/MANIFEST.json` |
 
