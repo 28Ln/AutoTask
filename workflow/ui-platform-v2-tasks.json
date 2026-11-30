@@ -1,13 +1,13 @@
 {
   "meta": {
     "project": "AutoTask UI Platform Redesign",
-    "version": "1.1.0",
-    "date": "2026-11-28",
-    "sourceDesign": "design/final/autotask-ui-final.html",
+    "version": "1.2.0",
+    "date": "2026-11-30",
+    "sourceDesign": "design/final/autotask-ui-final-v2.html",
     "spec": "design/final/UI_SPEC.md",
     "workflow": "workflow/ui-platform-v2.yaml",
     "platform": "Android / Material3 Views / DataBinding / ViewPager2 / Fragment",
-    "totalTasks": 30,
+    "totalTasks": 33,
     "fullWorkflow": "design/final/IMPLEMENTATION_PLAN.md"
   },
   "statusValues": [
@@ -975,6 +975,122 @@
         "开关开/关各启动 5 次",
         "灰度 1 天指标",
         "按文档回滚演练"
+      ]
+    },
+    {
+      "id": "AT-UI-030",
+      "phase": "P2",
+      "priority": "P1",
+      "title": "14 页边界态补齐：骨架、空、错误、权限",
+      "owner": "qa+android",
+      "depends_on": [
+        "AT-UI-004",
+        "AT-UI-005",
+        "AT-UI-006",
+        "AT-UI-007",
+        "AT-UI-008",
+        "AT-UI-009",
+        "AT-UI-010",
+        "AT-UI-011",
+        "AT-UI-012",
+        "AT-UI-013",
+        "AT-UI-014",
+        "AT-UI-015",
+        "AT-UI-016",
+        "AT-UI-017"
+      ],
+      "parallel_group": "qa",
+      "status": "todo",
+      "files": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/",
+        "app/src/main/res/layout/",
+        "design/final/UI_STATE_MATRIX.md"
+      ],
+      "acceptance": [
+        "所有数据页有骨架屏；不得再用单个 TextView 充当加载态",
+        "tools/settings/signal/llm 有可行动空态；permissions 有检测失败错误态",
+        "detail/editor 的解析失败与不存在分离，文案含发生什么/影响/下一步",
+        "home/inbox 的通知权限缺失有按钮级引导；settings 有默认值/策略锁定状态",
+        "14 页状态矩阵逐格有代码行号与截图/测试证据；不允许用 Toast 代替整页态"
+      ],
+      "verify": [
+        "逐页截图：docs/audit/evidence/states/",
+        "JVM/Robolectric 状态测试",
+        "node tools/check_repo.js"
+      ]
+    },
+    {
+      "id": "AT-UI-031",
+      "phase": "P2",
+      "priority": "P1",
+      "title": "横竖屏与 360/390/420 三档适配",
+      "owner": "android+qa",
+      "depends_on": [
+        "AT-UI-003",
+        "AT-UI-004",
+        "AT-UI-005",
+        "AT-UI-006",
+        "AT-UI-007",
+        "AT-UI-008",
+        "AT-UI-009",
+        "AT-UI-010",
+        "AT-UI-011",
+        "AT-UI-012",
+        "AT-UI-013",
+        "AT-UI-014",
+        "AT-UI-015",
+        "AT-UI-016",
+        "AT-UI-017"
+      ],
+      "parallel_group": "qa",
+      "status": "todo",
+      "files": [
+        "app/src/main/res/layout-land/",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/",
+        "docs/audit/evidence/ui-states/"
+      ],
+      "acceptance": [
+        "14 路由在 844×390 横屏可达、可操作，主操作不被裁切",
+        "360/390/420dp 三档无横向滚动，任务行/按钮/金额不截断",
+        "旋转后滚动位置、筛选、展开状态保留；不重建整页丢状态",
+        "超长标题/大金额/长分组名有省略与展开策略，不撑破布局"
+      ],
+      "verify": [
+        "adb shell wm size + settings put system user_rotation",
+        "14 路由横屏截图",
+        "360/390/420 截图回归"
+      ]
+    },
+    {
+      "id": "AT-UI-032",
+      "phase": "P2",
+      "priority": "P1",
+      "title": "详情、日志、编辑器展开/收起",
+      "owner": "android+qa",
+      "depends_on": [
+        "AT-UI-006",
+        "AT-UI-007",
+        "AT-UI-011",
+        "AT-UI-030"
+      ],
+      "parallel_group": "qa",
+      "status": "todo",
+      "files": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/detail/",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/logs/",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/editor/"
+      ],
+      "acceptance": [
+        "详情最近运行可展开 3 条步骤，再次点击收起，动画不超过 300ms",
+        "日志行可展开步骤摘要，不误触进入运行详情",
+        "编辑器节点参数可展开/收起，编辑后状态不丢",
+        "同时只允许一个展开项；旋转/返回后展开状态可恢复或有明确重置",
+        "TalkBack 能读出展开/收起状态与步骤数"
+      ],
+      "verify": [
+        "Espresso/Robolectric 展开状态测试",
+        "截图：detail/logs/editor expanded",
+        "TalkBack 走查"
       ]
     }
   ]

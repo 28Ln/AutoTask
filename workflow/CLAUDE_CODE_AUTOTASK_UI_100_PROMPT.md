@@ -1,5 +1,9 @@
 # AutoTask UI 全量 100% 执行提示词（Claude Code 专用）
 
+> **已过期，不要再用这份执行。** 当前基线、任务数与边界态要求见
+> `workflow/AUTOTASK_CLAUDE_CODE_FULL_DELIVERY_PROMPT.md`（33 任务 / G4 含 030–032 / P0-P1 清零 / 1:1 审计）。
+> 本文仅保留为历史交接，不再作为执行入口。
+
 > 使用方式：在 AutoTask 仓库根目录启动 Claude Code，把本文件全文作为首条消息，或发送本文件路径并要求它立即读取执行。
 >
 > 你是本轮的 **Orchestrator + 实现者 + QA + Release**。不要把任务再拆给用户确认；owner 已预授权本轮继续。你的目标是：把现有 AutoTask 平台 UI 的 30 个任务全部推进到 `done`，6 个 Gate 全部 PASS，最终交付 **30/30 任务、6/6 Gate、blocked=0** 的 100% 完成报告。

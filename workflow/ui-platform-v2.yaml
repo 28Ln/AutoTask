@@ -1,7 +1,7 @@
 schema: autotask.workflow/v1
 name: autotask-ui-full-implementation
-version: 1.0.0
-generated: 2026-11-28
+version: 1.2.0
+generated: 2026-11-30
 
 objective: >
   Implement the full AutoTask platform UI (4 primary destinations, 14 routes)
@@ -10,7 +10,7 @@ objective: >
   tests, feature flag, and rollback.
 
 source_of_truth:
-  design: design/final/autotask-ui-final.html
+  design: design/final/autotask-ui-final-v2.html
   spec: design/final/UI_SPEC.md
   tokens: design/final/tokens.json
   backlog: workflow/ui-platform-v2-tasks.json
@@ -166,22 +166,24 @@ stages:
       approvals: [product, security]
   - id: G4
     name: Hardening
-    goal: theme, motion, performance, reliability, accessibility, tests
-    tasks: [AT-UI-018, AT-UI-019, AT-UI-020, AT-UI-021, AT-UI-022, AT-UI-028]
+    goal: theme, motion, performance, reliability, accessibility, boundary states, orientation, tests
+    tasks: [AT-UI-018, AT-UI-019, AT-UI-020, AT-UI-021, AT-UI-022, AT-UI-028, AT-UI-030, AT-UI-031, AT-UI-032]
     depends_on_gate: G3
     parallel_groups: [qa, motion, performance, reliability]
     gate:
       commands:
         - .\gradlew.bat :app:testDebugUnitTest
         - .\gradlew.bat :app:connectedDebugAndroidTest
-        - .\design\final\workflow\screenshot-regression.ps1
+        - .\workflow\ui\screenshot-regression.ps1
       criteria:
-        - 28 screenshots (14 x light/dark) within 2% tolerance
-        - 2,000 logs scroll without jank; 48 tasks <=16 first rows
+        - 28 screenshots (14 x light/dark) within 2% tolerance, refreshed after code changes
+        - 2,000 logs scroll without jank; 48 tasks <=16 first rows; 220 tasks paging
         - "kill process / revoke A11Y / disable notifications: readable recovery"
         - TalkBack full flow; font scale 1.3x no clipped primary action
         - "animator scale 0: no pulse/stagger/page transition"
-        - 42 JVM pass; new UI tests pass; check scripts pass
+        - all applicable state cells implemented (skeleton/empty/error/denied/expand)
+        - 14 routes usable in landscape; 360/390/420 no horizontal scroll or clipped action
+        - 64+ JVM pass; new UI tests pass; check scripts pass
       approvals: [qa, design]
   - id: G5
     name: Rollout
@@ -226,9 +228,12 @@ definition_of_done:
   - 14 routes, 4 primary destinations, no placeholder
   - real task/run/inbox/service data; no mock
   - light/dark/density/motion/system theme
+  - 14 x 9 state matrix complete for all applicable cells
+  - 14 routes usable in landscape; 360/390/420 no overflow
+  - detail/logs/editor expand-collapse implemented
   - 48 tasks and 2,000 logs boundary states
   - per-item risk confirmation, no select-all, 5s undo, TTL
   - foreground notification, crash recovery, A11Y/notification failure paths
-  - 42 JVM + new UI tests + checks pass
+  - 64+ JVM + new UI tests + checks pass
   - ui_platform_v2 rollback; old 5 tabs one release
   - release notes, monitoring, rollback steps

@@ -31,14 +31,18 @@ node tools/check_repo_hygiene.js
 
 ## 2. UI：`ui-platform-v2`
 
-UI 全量实现已 **ACTIVE**：G0 done（5/5），G1 READY。旧 5 tab 保留回滚，新壳 4 tab 与 14 路由分阶段落地。
+UI 全量实现已 **ACTIVE**：33 任务，21 done / 0 doing / 12 todo；G0–G3 PASS，G4 READY（018/019/020/021/022/028/030/031/032），G5 未开始。旧 5 tab 保留回滚，新壳 4 tab 与 14 路由分阶段落地。
 
+- 执行 Prompt：`workflow/AUTOTASK_CLAUDE_CODE_FULL_DELIVERY_PROMPT.md`（当前唯一入口）
+- 历史 Prompt：`workflow/CLAUDE_CODE_AUTOTASK_UI_100_PROMPT.md`（已过期，只读）
 - `workflow/ui-platform-v2.yaml`
 - `workflow/ui-platform-v2-tasks.json`
 - `workflow/ui/README.md`
 - `design/final/IMPLEMENTATION_PLAN.md`
+- 设计基准：`design/final/autotask-ui-final-v2.html`
+- 状态矩阵：`design/final/UI_STATE_MATRIX.md`
 
-状态：`AT-UI-000/001/002/025/027` done；`AT-UI-003` READY；`AT-UI-026/017` 依赖 003。G0 证据见 `docs/00-canon/PROGRESS.md` 与 `TRUTH.md`；进入 G1 需 gate 审批。
+状态：`AT-UI-000`…`007`、`017`、`025`、`026`、`027`、`008`…`016` done；G4 从 `AT-UI-018` 开始。证据见 `docs/00-canon/PROGRESS.md`、`TRUTH.md` 与 `docs/audit/evidence/`。
 
 ## 3. 规则
 
