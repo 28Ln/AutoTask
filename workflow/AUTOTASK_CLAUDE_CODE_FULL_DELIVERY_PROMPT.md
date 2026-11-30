@@ -34,6 +34,7 @@
 - 运行 Gradle、JVM 测试、lint、androidTest、截图脚本、adb、模拟器/真机操作。
 - `git add` / `commit` / `tag` / `push origin main`；一个任务一个提交。
 - 修改 `tasker-engine` 与风控代码：**仅限关闭 D01/D02/D04/D05/D06/D07/D10/D11/D12/D13/D14/D24/D25**，且必须单独立项、单独提交、带测试。
+  - 这是“交付收敛”任务，不是 `AT-UI-*` 单任务；引擎/风控改动以 LEDGER 的 D0x 为独立任务，不混入 UI 提交，符合 `AGENTS.md` 的 UI/引擎解耦原则。
 - 修改 / 新增 `workflow/*.json`、`workflow/*.yaml`、`tools/**`、`docs/audit/**`、`design/final/**`。
 - 重打设计资源包、生成 manifest、生成交付 bundle。
 
