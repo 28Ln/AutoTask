@@ -149,7 +149,7 @@
 - `RH-014` 旧路径已修正为 `workflow/ui-platform-v2.yaml`；无第二份 UI 任务图。
 - `AT-UI-003` / `UI_SPEC §10.4` 已按“新壳 4 tab、旧 MainActivity 5 tab 回滚”修正。
 - `AT-UI-026` 的“筛选状态保留”依赖 `AT-UI-005`；本轮只验证滚动位置保留，不把筛选 UI 的缺失算作 026 已完成项。
-- 当前 JVM 实际 **63 个唯一用例（app 49 + engine 14，0 失败），共 77 次执行**（2026-11-29 G3 后实测；engine debug/release 各 14 次）；历史 42/49/50/51 口径不复用，D08 关键接线覆盖缺口仍未关闭。
+- 当前 JVM 实际 **64 个唯一用例（app 50 + engine 14，0 失败），共 78 次执行**（2026-11-30 RSI round-2 实测；engine debug/release 各 14 次）；历史 42/49/50/51/63 口径不复用，D08 关键接线覆盖缺口仍未关闭。
 
 ## 变更记录
 
@@ -182,6 +182,7 @@
 | 2026-11-29 | 封板：main 分支 4 提交（44aef3d/bf6782e/8b399a4/8be57f8），工作区清零；基线 tag pre-seal-2026-11-29 | `git status` 空；PROGRESS 封板记录 |
 | 2026-11-29 | G3 收口（008–016）与 TRUTH 回填 | 12 张 `g3-*.png`；63 唯一 JVM；APK 48,497,987 bytes |
 | 2026-11-29 | `AT-UI-005` Paging3 落地，G2 PASS | `paging-runtime-ktx:3.2.1`；任务页固定头 + RecyclerView + `PagingSource`/`PagingDataAdapter`；220 条首屏 14、滚动按页追加（logcat page0→3）；12 done / 0 doing / 18 todo；51 JVM、四道门禁 PASS；APK 52,442,874 bytes |
+
 
 
 

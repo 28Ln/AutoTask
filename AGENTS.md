@@ -96,7 +96,7 @@ node tools/check_repo_hygiene.js
 ## 7. 当前阶段
 
 - **H3 仓库卫生 / 唯一事实源**：done；`RH-010` / `RH-011` / `RH-013` 已通过。
-- **H4 基线**：PASS；构建、`check_*` 全过。JVM 实际 **63 个唯一用例（app 49 + engine 14，0 失败），共 77 次执行**（`:tasker-engine:test` 同时跑 debug/release）；历史 42/49/50/51 口径不复用，D08 仍开放。
+- **H4 基线**：PASS；构建、`check_*` 全过。JVM 实际 **64 个唯一用例（app 50 + engine 14，0 失败），共 78 次执行**（`:tasker-engine:test` 同时跑 debug/release）；历史 42/49/50/51/63 口径不复用，D08 仍开放。
 - **分支**：`main`（2026-11-29 封板，基线 tag `pre-seal-2026-11-29` → `d7e5211`）。每轮改动当轮提交，禁止再累积未入库修复。
 - **阶段 3（交付审计）**：执行 `workflow/AUTOTASK_DELIVERY_AUDIT_PROMPT.md`；该任务内已授权自主 commit / push / 重启设备，边界见其 §0。
 - **UI 全量重构**：STARTED；G0 / G1 / G2 / G3 均 PASS；G3 的 `AT-UI-008`…`016` 全 done；G4 READY（`AT-UI-018` / `019` / `020` / `021` / `022` / `028`）；`AT-UI-023` 属 G5 不得提前；`ui_platform_v2=false` 时旧 5 tab 完整回滚。
@@ -114,3 +114,4 @@ node tools/check_repo_hygiene.js
 - 构建/测试基线失败；
 - 需要真实密钥、真实账户、真实资金；
 - 任务验收无法用命令或截图证明。
+
