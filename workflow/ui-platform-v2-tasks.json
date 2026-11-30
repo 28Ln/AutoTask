@@ -930,7 +930,7 @@
       ],
       "parallel_group": "qa",
       "estimate": "2d",
-      "status": "todo",
+      "status": "done",
       "files": [
         "app/src/test/",
         "app/src/androidTest/",

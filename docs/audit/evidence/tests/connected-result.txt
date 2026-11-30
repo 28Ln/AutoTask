@@ -1,0 +1,2 @@
+connectedAndroidTest tests=5 failures=0 files=1
+cases: copyToClipboard, loadPackageInfo, loadAllPackages, test, processAccessibilityEvent

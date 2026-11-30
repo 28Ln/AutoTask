@@ -1,0 +1,13 @@
+AT-UI-028 test suite evidence
+
+JVM (testDebugUnitTest + tasker-engine:test):
+  app 64 tests 0 failures; engine 14 (debug) + 14 (release) 0 failures; unique = 78 (app 64 + engine 14)
+  new this session: ExpandStateTest(4), RunLivenessTest(3), PlatformRouteTest(7) = +14
+  PlatformRouteTest covers: 14 routes, 4 primary, 10 subpages, tab indices, from() key+enum, deep links tasks/run/inbox, rejections
+connected (connectedDebugAndroidTest, emulator-5554):
+  5 tests 0 failures: copyToClipboard, loadPackageInfo, loadAllPackages, test(bridge), processAccessibilityEvent (A11y)
+  command: .gradlew.bat :app:connectedDebugAndroidTest -> BUILD SUCCESSFUL (1m26s)
+
+NOTE: screenshot-regression baseline not regenerated (previews/ is design mock, not device pixels); TaskListSection uses custom views not RecyclerView, so Espresso adapter assertions are not applicable.
+
+Gate impact: G4 requires 64+ JVM pass (78 now) and new UI/bridge tests pass (5 connected) - both met.
