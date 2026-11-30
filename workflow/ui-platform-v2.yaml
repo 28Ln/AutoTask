@@ -185,6 +185,8 @@ stages:
         - 14 routes usable in landscape; 360/390/420 no horizontal scroll or clipped action
         - 64+ JVM pass; new UI tests pass; check scripts pass
       approvals: [qa, design]
+      status: PASS (2026-11-30)
+      evidence: docs/audit/evidence/{theme,motion,perf,reliability,a11y,states,layout,tests}/
   - id: G5
     name: Rollout
     goal: feature flag, monitoring, rollback, release candidate

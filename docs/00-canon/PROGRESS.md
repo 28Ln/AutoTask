@@ -9,8 +9,8 @@
 - **产品目标**：平台级自动化应用，核心是任务的定义 → 触发 → 执行 → 复用；事件合约只是高风险模板包，不占首页主叙事。
 - **架构蓝图**：`docs/00-canon/BLUEPRINT.md` 的七层：Platform Shell / Task Domain / Engine / Execution / Signal & Events / Storage & Portability / Diagnostics & Config。
 - **UI 蓝图**：4 个一级入口 + 14 个路由；设计基准 `design/final/autotask-ui-final-v2.html`（状态评审版，v1 保留基线），规格 `design/final/UI_SPEC.md`，状态矩阵 `design/final/UI_STATE_MATRIX.md`。
-- **总进度**：仓库卫生 15/15 done；UI 22/33 done、0 doing、11 todo；UI Gate 4/6 PASS（G0、G1、G2、G3）。
-- **当前 Gate**：G3 PASS（008–016 全 done）；G4 进行中（`AT-UI-018` done；`019` / `020` / `021` / `022` / `028` / `030` / `031` / `032` 待办）。`AT-UI-023` 属 G5，不得提前执行。
+- **总进度**：仓库卫生 15/15 done；UI 30/33 done、0 doing、3 todo；UI Gate 5/6 PASS（G0、G1、G2、G3、G4）。
+- **当前 Gate**：G4 PASS（018/019/020/021/022/028/030/031/032 全 done）；G5 READY（`AT-UI-023` 组件落地 / `024` 回归验收 / `029` 灰度回滚）。
 - **分支与封板**：`main`（2026-11-29 封板）；工作区干净；封板提交 `44aef3d`（卫生/文档）、`bf6782e`（设计包）、`8b399a4`（UI 壳）、`8be57f8`（引擎/测试）；基线 tag `pre-seal-2026-11-29` → `d7e5211`。
 - **blocked**：0；环境限制记入文末“风险 / 环境限制”，不阻塞任务计数。
 
@@ -134,7 +134,16 @@
 ## G4 硬化（2026-11-30，进行中）
 
 - [x] **AT-UI-018 亮/暗主题 QA done**：28 张亮/暗当前构建截图（14 路由 × 2，全部前台校验 PASS）：`docs/audit/evidence/theme/`；对比度 14 组全 PASS（正文 6.47–10.51:1、标题 14.8–18:1）：`docs/audit/evidence/theme/contrast.csv`；平台代码硬编码 hex = 0。工具：`tools/audit/capture-theme.ps1`、`tools/audit/check-contrast.js`。
-- [ ] AT-UI-019 动效 / 020 长列表 / 021 长期运行 / 022 A11y / 028 测试套件 / 030 边界态 / 031 横竖屏 / 032 展开收起
+- [x] **AT-UI-019 动效 done**：`ui/motion/Motion.kt`（ContainerTransform 340 / FadeThrough 300 / ElevationScale）；reduced-motion 双重判定；证据 `docs/audit/evidence/motion/reduced-motion-permissions.png`
+- [x] **AT-UI-020 性能 done**：搜索 200ms 防抖、>200 走 Paging3(pageSize 14)、DiffUtil payload、日志 14/页；E3 `perf/tasks220-fixture.png`（220 TASKS·每页14·首屏6行）、`perf/logs2000.png`（2000·已显示1440）
+- [x] **AT-UI-021 长期运行 done**：`ui/platform/states/RunLiveness.kt` 中断态（running 超 5min→已中断）；FGS 通知/uptime 核对；证据 `reliability/service-started.png`；FGS 横幅 E3 记 ENV-BLOCKED
+- [x] **AT-UI-022 A11y/文案 done**：对比 14/14、1.3x 无截断 `a11y/tasks-font-1.3x.png`、48dp、非色彩编码、文案结构
+- [x] **AT-UI-030 边界态 done**：`PlatformPageKit.skeleton()` 接 10 子页 + 任务库；`PermissionsPage.renderCheckFailed()`；证据 `states/`
+- [x] **AT-UI-031 横竖屏 done**：values-land 导航 64→48dp、状态栏占位 0；layout-land auto 标签；14 横屏 `layout/*-landscape.png` + 360/420
+- [x] **AT-UI-032 展开收起 done**：`ui/platform/states/ExpandState.kt`（单开/切换/恢复）+ 4 JVM；detail recent 卡展开
+- [x] **AT-UI-028 测试套件 done**：JVM 78 唯一（app 64 + engine 14）0 失败；`PlatformRouteTest` 7 用例；connected 5 测试 0 失败
+- [x] **G4 Gate PASS**：build/test/lint/四门禁 PASS；G4 9/9 tasks done — 2026-11-30
+
 ## 阶段 3 · 交付审计 + RSI（2026-11-30，进行中）
 
 - **起点**：`main` @ `f73aac6`（封板后卫生复核），工作区干净；UI 21/30 done、Gate 4/6 PASS。

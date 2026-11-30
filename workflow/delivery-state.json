@@ -30,15 +30,15 @@
       "AT-UI-020",
       "AT-UI-031",
       "AT-UI-030",
-      "AT-UI-032"
+      "AT-UI-032",
+      "AT-UI-021",
+      "AT-UI-022",
+      "AT-UI-028"
     ],
     "doing": [],
     "todo": [
-      "AT-UI-021",
-      "AT-UI-022",
       "AT-UI-023",
       "AT-UI-024",
-      "AT-UI-028",
       "AT-UI-029"
     ],
     "blocked": []
@@ -90,6 +90,10 @@
     {
       "at": "2026-11-30T11:55:34.631Z",
       "event": "031/030/032 done (layout/skeleton/expand + 4 JVM tests => app 54) ; 27/33 done"
+    },
+    {
+      "at": "2026-11-30T12:09:44.431Z",
+      "event": "021/022/028 done; 30/33; app 64 tests / engine 14; connected 5"
     }
   ]
 }
