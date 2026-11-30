@@ -56,6 +56,7 @@ import top.xjunz.tasker.ui.platform.data.TaskItem
 import top.xjunz.tasker.ui.platform.data.TaskType
 import top.xjunz.tasker.ui.platform.navigation.PlatformDeepLinks
 import top.xjunz.tasker.ui.platform.navigation.PlatformRoute
+import android.app.Activity
 import top.xjunz.tasker.ui.platform.pages.InboxPage
 import top.xjunz.tasker.ui.platform.pages.LlmPage
 import top.xjunz.tasker.ui.platform.pages.LogsPage
@@ -908,6 +909,12 @@ class PlatformSubpageActivity : AppCompatActivity() {
                     .putExtra(PlatformDeepLinks.EXTRA_ROUTE, route.key)
                     .putExtra(PlatformDeepLinks.EXTRA_ID, id)
             )
+            // AT-UI-019 reduced-motion: 系统动画关闭时取消页面过渡，避免位移闪烁。
+            if (context is PlatformSubpageActivity || context is Activity) {
+                if (!top.xjunz.tasker.ui.motion.Motion.enabled(context)) {
+                    (context as Activity).overridePendingTransition(0, 0)
+                }
+            }
         }
     }
 }

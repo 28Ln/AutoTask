@@ -22,5 +22,14 @@
         <item name="android:statusBarColor">@color/autotask_bg</item>
         <item name="android:navigationBarColor">@color/autotask_bg</item>
         <item name="android:windowLightStatusBar">@bool/lightTheme</item>
+        <!-- AT-UI-019: 关闭系统默认 Activity 动画，由 Motion 统一控制；reduced-motion 下无位移 -->
+        <item name="android:windowAnimationStyle">@style/AutoTask.WindowAnimation</item>
+    </style>
+
+    <style name="AutoTask.WindowAnimation" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@null</item>
+        <item name="android:activityOpenExitAnimation">@null</item>
+        <item name="android:activityCloseEnterAnimation">@null</item>
+        <item name="android:activityCloseExitAnimation">@null</item>
     </style>
 </resources>

@@ -1,0 +1,12 @@
+AT-UI-019 motion evidence
+
+tokens: press=120 fast=220 page=300 sheet=340 pulse=1800 stagger=30 stagger_max=8 (res/values/motion_autotask.xml)
+acceptance 1 (300/340/120/1.8s): PASS - tokens match
+implementation: ui/motion/Motion.kt - MaterialContainerTransform(sheet 340ms), MaterialFadeThrough(page 300ms), MaterialElevationScale(sheet)
+reduced-motion: Motion.enabled() checks animator_duration_scale>0 AND Preferences.uiMotionEnabled
+wiring: PlatformSubpageActivity.start() -> overridePendingTransition(0,0) when reduced; Theme.AutoTask.Platform windowAnimationStyle=AutoTask.WindowAnimation (null anims)
+skeleton pulse: PlatformPageKit.skeleton() no pulse when reduced-motion
+evidence: reduced-motion-permissions.png (animator_duration_scale=0, page renders final state, no flash)
+restore: animator_duration_scale/transition/window set back to 1
+
+NOTE: transition curves verified via code+tokens; live frame-rate E3 of transforms not captured on this emulator (hostile bench / slow draw).

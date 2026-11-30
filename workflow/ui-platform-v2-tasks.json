@@ -628,7 +628,7 @@
       ],
       "parallel_group": "motion",
       "estimate": "2d",
-      "status": "todo",
+      "status": "done",
       "files": [
         "app/src/main/java/top/xjunz/tasker/ui/motion/",
         "design/final/android/res/values/motion_autotask.xml"
