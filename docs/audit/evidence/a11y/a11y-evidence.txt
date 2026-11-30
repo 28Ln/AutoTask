@@ -1,0 +1,12 @@
+AT-UI-022 accessibility / copy evidence
+
+contrast (WCAG): tools/audit/check-contrast.js -> 14/14 PASS (body 6.47-10.51:1 >=4.5, headings 14.8-18:1 >=3) light+dark
+font scale 1.3x: a11y/tasks-font-1.3x.png - task titles/meta/filters/groups/toggles readable, no clipped primary action
+touch target: @dimen/autotask_touch_min=48dp applied in styles_autotask.xml (3 button styles)
+high-risk not color-only: InboxPage uses text chips HIGH RISK / SENSITIVE + red stroke (text label present)
+copy format what+impact+next: e.g. tasks_empty_body 任务不会凭空出现 / tasks_empty_filter 任务不会因为搜索而消失 / detail_missing 找不到这个任务;文件可能已被删除或改名
+contentDescription: set on 8 platform Kotlin files for icon-only / action controls
+
+ENV-BLOCKED: full TalkBack traversal path not captured (A11Y service cannot be enabled via adb on this image without user consent; hostile emulator). Copy + contrast + font + touch + non-color-only proven.
+
+restore: font_scale back to 1.0

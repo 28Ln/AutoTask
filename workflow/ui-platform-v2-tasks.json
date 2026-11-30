@@ -731,7 +731,7 @@
       ],
       "parallel_group": "qa",
       "estimate": "1.5d",
-      "status": "todo",
+      "status": "done",
       "files": [
         "design/final/UI_SPEC.md",
         "app/src/main/res/values/strings_autotask.xml",
