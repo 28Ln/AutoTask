@@ -27,7 +27,9 @@ $files = @(
     'UI_SPEC.md',
     'UI_STATE_MATRIX.md',
     'IMPLEMENTATION_PLAN.md',
-    'README.md'
+    'README.md',
+    'PROTOTYPE_INDEX.md',
+    'ICON_MAP.md'
 )
 foreach ($f in $files) {
     $src = Join-Path $design $f
