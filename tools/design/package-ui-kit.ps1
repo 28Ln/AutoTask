@@ -99,7 +99,7 @@ foreach ($e in $entries) {
 
 $manifest = [ordered]@{
     package = 'autotask-ui-kit'
-    version = '2.0.0'
+    version = '2.1.0'
     generated = '2026-11-30'
     source = 'design/final'
     zip = 'design/final/autotask-ui-kit.zip'

@@ -34,6 +34,8 @@
 
 页面内右下角 `DEV · 页面状态` 可切页、切状态、切方向、切宽度、切主题，不需要改 URL。
 
+桌面宽度下左侧还有 **评审导航**，可直接点击 14 个页面；窄屏收为左侧抽屉把手。它只做评审跳转，不改页面版式与状态逻辑。
+
 示例：
 
 ```
@@ -110,6 +112,8 @@ autotask-ui-final-v2.html?screen=tasks&orient=land&theme=dark&dev=0
 | `tasks-long-390.png` | 390 宽 · 40 条超长标题截断 + 内部滚动 |
 | `tasks-land.png` | 844×390 横屏 · 任务库 |
 | `tasks-420.png` | 420 宽 · 任务库 |
+| `rail-desktop.png` | 1440 宽 · 左侧评审导航 + 详情页激活态 |
+| `rail-mobile-390.png` | 460×960 · 窄屏左侧抽屉把手，页面版式不变 |
 | `home-loading-390.png` | 工作台骨架 |
 | `detail-error-390.png` | 详情错误（保留子页导航） |
 | `detail-expanded-390.png` | 运行记录展开/收起 |

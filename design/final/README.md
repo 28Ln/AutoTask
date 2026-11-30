@@ -5,9 +5,10 @@
 ## 1. 先看什么
 
 1. 打开 `autotask-ui-final-v2.html`（最终状态评审版，建议 Chrome，600×960 视口）。
-2. 看 `previews/` 的 28 张亮/暗页面图；状态截图在 `docs/audit/evidence/ui-states/`。
-3. 读 `UI_SPEC.md` 的 §2（IA）、§3（全局壳）、§4（逐页）、§10（Android）；状态覆盖读 `UI_STATE_MATRIX.md`。
-4. 要开始改造，先读 `IMPLEMENTATION_PLAN.md`；任务清单用根 `workflow/ui-platform-v2-tasks.json`（33 条 / 6 Gate）。
+2. 桌面宽度下左侧有 **评审导航**，可直接点击 14 个页面；窄屏收为左侧抽屉把手。页面版式本身未改。
+3. 看 `previews/` 的 28 张亮/暗页面图；状态截图在 `docs/audit/evidence/ui-states/`。
+4. 读 `UI_SPEC.md` 的 §2（IA）、§3（全局壳）、§4（逐页）、§10（Android）；状态覆盖读 `UI_STATE_MATRIX.md`。
+5. 要开始改造，先读 `IMPLEMENTATION_PLAN.md`；任务清单用根 `workflow/ui-platform-v2-tasks.json`（33 条 / 6 Gate）。
 
 ## 2. 原型怎么用
 
@@ -43,7 +44,7 @@ autotask-ui-final-v2.html?screen=run&theme=dark
 | `android/` | Material3 Views starter 资源（不覆盖 app） |
 | `icons/README.md` | 已提供 vector + 其余 Material Symbols 映射 |
 | `previews/` | 14 页 × 亮/暗，600×960 |
-| `autotask-ui-kit.zip` | 可分发设计包：v2 + v1 + tokens/UI_SPEC/矩阵 + android + icons + previews + 15 张状态截图；`MANIFEST.json` 记录逐文件 SHA256 |
+| `autotask-ui-kit.zip` | 可分发设计包：v2 + v1 + tokens/UI_SPEC/矩阵 + android + icons + previews + 17 张状态截图（含左侧导航）；`MANIFEST.json` 记录逐文件 SHA256 |
 | `MANIFEST.json` | 设计包清单与校验值；由 `tools/design/package-ui-kit.ps1` 生成 |
 | `../../tools/design/package-ui-kit.ps1` | 确定性重打包脚本（固定时间戳、逐文件 SHA256） |
 

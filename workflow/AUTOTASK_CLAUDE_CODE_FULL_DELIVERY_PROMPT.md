@@ -79,7 +79,7 @@
 | 证据 | `docs/audit/evidence` 55 文件；`build/ui-evidence` **0**；248 张历史 E3 截图已丢 |
 | 交叉矩阵 | 69 用例（auto 44 / manual 25），**全部 NOT-RUN** |
 | 1:1 | 综合 59%；可交付度约 20%；P0×3、P1×12、P2×12 |
-| 设计包 | `design/final/autotask-ui-final-v2.html` 161,451 B；`autotask-ui-kit.zip` 6,880,329 B，71 entries |
+| 设计包 | `design/final/autotask-ui-final-v2.html` 172,576 B；`autotask-ui-kit.zip` 7,396,392 B，75 entries |
 | 远端 | `origin` = SSH-over-443；`28Ln` 无写权限，push 403 |
 
 本 prompt 已把 **AT-UI-030 / 031 / 032** 写入任务图并更新到 33 条；不要重复添加，不要改回 30 条。
@@ -382,7 +382,7 @@ PASS 条件：P0=0；P1=0 或仅剩用户书面接受的残余风险；新增测
 - `android/**`（20 文件 starter）
 - `icons/**`
 - `previews/**`（28 张）
-- `evidence/ui-states/**`（15 张状态截图，后续 030 新增的也放入）
+- `evidence/ui-states/**`（17 张状态截图，含左侧导航桌面/窄屏，后续 030 新增的也放入）
 - `MANIFEST.json`（逐文件 SHA256、字节数、zip SHA256、entryCount）
 
 ### 9.2 打包脚本与校验
@@ -415,7 +415,7 @@ Expand-Archive design/final/autotask-ui-kit.zip build/ui-kit-check -Force
 
 ### 9.4 原型索引
 
-新增 `design/final/PROTOTYPE_INDEX.md`，列出 14 页 × 6 态 × 3 档宽度的可点击 URL 示例，以及 15 张状态截图路径。用户打开一个文件就能逐页验收。
+新增 `design/final/PROTOTYPE_INDEX.md`，列出 14 页 × 6 态 × 3 档宽度的可点击 URL 示例，以及 17 张状态截图路径。用户打开一个文件就能逐页验收。
 
 ---
 
