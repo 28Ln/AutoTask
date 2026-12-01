@@ -2,26 +2,40 @@
 
 > 唯一进度看板。只允许 orchestrator 更新。
 > 不写工时、不写日期排期；只写 Wave / Gate / 任务状态 / 阻塞。
-> 最后更新：2026-12-01（安全/可靠性收口 18 条债务关闭；JVM 105 唯一用例 0 失败；交叉矩阵 90 条；评分 4.03）
+> 最后更新：2026-12-01（最终交付收口：18 条债务关闭；JVM 105 唯一用例 0 失败；交叉矩阵 90 条；评分 4.03；交付 tag `delivery-2026-12-01`）
 
 ## 目标与蓝图
 
 - **产品目标**：平台级自动化应用，核心是任务的定义 → 触发 → 执行 → 复用；事件合约只是高风险模板包，不占首页主叙事。
-- **架构蓝图**：`docs/00-canon/BLUEPRINT.md` 的七层：Platform Shell / Task Domain / Engine / Execution / Signal & Events / Storage & Portability / Diagnostics & Config。
-- **UI 蓝图**：4 个一级入口 + 14 个路由；设计基准 `design/final/autotask-ui-final-v2.html`（状态评审版，v1 保留基线），规格 `design/final/UI_SPEC.md`，状态矩阵 `design/final/UI_STATE_MATRIX.md`。
-- **总进度**：仓库卫生 15/15 done；UI 33/33 done、0 doing、0 todo；UI Gate 6/6 PASS（G0–G5）；债务 9 活跃 / 31 已关闭。
-- **当前 Gate**：G5 PASS（`AT-UI-023` 资源落地 / `AT-UI-024` 回归验收 / `AT-UI-029` 灰度回滚全 done）；UI 全量 33/33 done、6/6 Gate PASS。
+- **架构蓝图**：`docs/00-canon/BLUEPRINT.md` 的七层 + 2026-12-01 补充的**任务包契约 / 执行契约 / 证据契约**；目标信息架构为 Build / Run / Platform，当前 4 tab 保留由 D20 收敛。
+- **UI 蓝图**：4 个一级入口 + 14 个路由；设计基准 `design/final/autotask-ui-final-v2.html`，规格 `design/final/UI_SPEC.md`，状态矩阵 `design/final/UI_STATE_MATRIX.md`。
+- **总进度**：仓库卫生 15/15 done；UI 33/33 done、0 doing、0 todo；UI Gate 6/6 PASS（G0–G5）；债务 9 活跃 / 31 已关闭；评分 4.03/5。
+- **当前 Gate**：G5 PASS（`AT-UI-023` 资源落地 / `AT-UI-024` 回归验收 / `AT-UI-029` 灰度回滚全 done）；UI 全量 33/33 done、6/6 Gate PASS；当前无 READY 任务。
 - **测试**：app 91 + engine 14 = 105 唯一用例，0 失败；lint 0 error / 609 warning；`check_presets` / `check_repo` / `check_repo_hygiene` 全 PASS。
 - **交叉矩阵**：90 条，48 PASS / 42 ENV-BLOCKED / 0 FAIL；新增 21 条因 `emulator-5554` 被 `com.ln28.platformcore_server_app` 抢前台标 ENV-BLOCKED，见 `docs/audit/cross-matrix-notes.md`。
-- **分支与封板**：`main`；2026-12-01 收口提交 `3b2ed06`、`a497ca0` 之后继续提交文档；基线 tag `pre-seal-2026-11-29` → `d7e5211`。
-- **blocked**：D01/D02/D03 需 arm64 真机；D17/D18/D20/D22/D23/D26 仍开放；环境限制记入文末“风险 / 环境限制”。
+- **分支与交付**：`main`；交付 tag `delivery-2026-12-01` → `ece5f52`；APK `build/release/autotask-2.2.1-debug.apk`；bundle `docs/exports/autotask-delivery-2026-12-01.bundle`；基线 tag `pre-seal-2026-11-29` → `d7e5211`。
+- **blocked**：D01/D02/D03 需 arm64 真机；D17/D18/D20/D22/D23/D26 仍开放；远端推送权限仍未确认。
 
 ## 当前状态
 
-- **Wave**：UI 全量交付收口
-- **Gate**：H4 PASS；G0–G5 全 PASS
-- **状态**：`AT-UI-000`…`033` 全 done（33/33），0 doing / 0 todo
+- **Wave**：交付收口（条件可交付）
+- **Gate**：G0–G5 全 PASS；H4 PASS
+- **状态**：`AT-UI-000`…`033` 全 done（33/33），0 doing / 0 todo；D01–D03 为业务阻塞，D17/D18/D20/D22/D23/D26 为后续债务
 - **UI 重构**：新壳 + 旧 5 tab 回滚均保留；`emulator-5554` 可安装启动，但 `com.ln28.*` 抢前台，E2 截图以 `ui-qa` 基线为准
+
+## 2026-12-01 最终交付收口
+
+| 项 | 结果 | 证据 |
+|---|---|---|
+| 构建 | PASS | `assembleDebug`；APK 53,605,239 B，SHA256 `A6D6E26173A52F8B7E668776BE7A5BF29CD925C0A4D676DCEA356CF38FD260C4` |
+| JVM | PASS | app 91 + engine 14 = 105 唯一，0 失败 |
+| Lint | PASS | 0 error / 609 warning |
+| 门禁 | PASS | `check_presets` / `check_repo` / `check_repo_hygiene` |
+| 交叉矩阵 | 条件通过 | 90 条：48 PASS / 42 ENV-BLOCKED / 0 FAIL |
+| 证据 | 完成 | 11 段链路 + `docs/audit/evidence/`；设计包 80 entries |
+| 交付 | 完成 | tag `delivery-2026-12-01`；APK + 完整历史 bundle |
+| 业务 E3 | 未完成 | D01/D02/D03 需 arm64 真机 + 币安 |
+| 推送 | 未确认 | `origin` 写权限待验证 |
 
 ## 已完成
 
@@ -124,7 +138,7 @@
 - **验证**：`assembleDebug` + JVM 77 次执行（63 唯一用例）0 失败；`check_presets` / `check_repo` / `check_repo_hygiene` / workflow validator PASS。
 - **清理**：`assists-log` 144、`.idea` 11、`.agents` 7、`.claude` 7、`debug.keystore` 2、`skills-lock.json` 1 已移出版本库；两份重复审计文档（`docs/AUDIT_PROMPT.md` / `docs/AUDIT_REPORT.md`）已由 `docs/exports/` 取代，不再跟踪。
 
-## 下一批（G4 READY）
+## 历史：G4 任务（已全部 PASS）
 
 1. `AT-UI-018` 亮/暗主题 QA（14 路由 × 2 截图）
 2. `AT-UI-019` 动效与 reduced motion
@@ -133,7 +147,7 @@
 5. `AT-UI-031` 横竖屏与 360/390/420 三档适配
 6. `AT-UI-032` 详情、日志、编辑器展开/收起
 
-## G4 硬化（2026-11-30，进行中）
+## G4 硬化（2026-11-30，已完成）
 
 - [x] **AT-UI-018 亮/暗主题 QA done**：28 张亮/暗当前构建截图（14 路由 × 2，全部前台校验 PASS）：`docs/audit/evidence/theme/`；对比度 14 组全 PASS（正文 6.47–10.51:1、标题 14.8–18:1）：`docs/audit/evidence/theme/contrast.csv`；平台代码硬编码 hex = 0。工具：`tools/audit/capture-theme.ps1`、`tools/audit/check-contrast.js`。
 - [x] **AT-UI-019 动效 done**：`ui/motion/Motion.kt`（ContainerTransform 340 / FadeThrough 300 / ElevationScale）；reduced-motion 双重判定；证据 `docs/audit/evidence/motion/reduced-motion-permissions.png`
@@ -153,7 +167,7 @@
 - [x] **AT-UI-029 灰度/监控/回滚**：FeatureFlags(override>本地>默认) + PlatformMetrics + RELEASE_UI_PLATFORM_V2.md 四阶段回滚
 - [x] **G5 Gate PASS**：build/test/lint/四门禁 PASS；33/33 done — 2026-11-30
 
-## 阶段 3 · 交付审计 + RSI（2026-11-30，进行中）
+## 阶段 3 · 交付审计 + RSI（已完成，条件可交付）
 
 - **起点**：`main` @ `f73aac6`（封板后卫生复核），工作区干净；UI 21/30 done、Gate 4/6 PASS。
 - **推送阻塞**：`28Ln` 非 `xjunz/AutoTask` 协作者（`git push` → `Permission denied`），fork 不存在；`origin` 已改 `ssh://git@ssh.github.com:443/xjunz/AutoTask.git`（SSH over 443 为唯一可用传输）。提交留本地，待写权限授权。
@@ -165,7 +179,7 @@
 - **未完成**：安全 P0×3（阻塞 arm64 真机）、P1×10；必测 12 条 E3；综合分 0.32 远低于 4.0 Gate。
 - **设备 E3 环境阻塞（实测）**：`emulator-5554` 冷启 ~30s、`com.ln28` 自重启测试台抢占前台并禁用 `top.xjunz.tasker`、系统 `system_server` ANR；`cross-test.ps1` 自动用例标 ENV-BLOCKED，不用伪截图充 E3；已还原测试期 `pm disable-user` 的 7 个 ln28 包与 `top.xjunz.tasker`。详见 `docs/audit/REPORT.md §6`。
 
-## 风险 / 环境限制（任务 blocked = 0）
+## 风险 / 环境限制（当前 blocked：D01/D02/D03）
 
 - `emulator-5554` 上的 `cn.ln28.eventcontract` EventContract 测试台会反复安装、抢占前台、改 `wm size/density`，长时间连续截图不稳定；`pm disable-user` + 短窗口取证可完成关键截图。本轮已恢复原始 9 个任务文件，并删除临时 `5e726b60.xtsk`。
 - G1 三个任务已全 done，owner 已批准；G1 Gate PASS 已同步到 `TRUTH.md` / `INDEX.md` / `AGENTS.md`，无待审批项。
@@ -174,7 +188,7 @@
 - `RH-014` 旧路径已修正为 `workflow/ui-platform-v2.yaml`；无第二份 UI 任务图。
 - `AT-UI-003` / `UI_SPEC §10.4` 已按“新壳 4 tab、旧 MainActivity 5 tab 回滚”修正。
 - `AT-UI-026` 的“筛选状态保留”依赖 `AT-UI-005`；本轮只验证滚动位置保留，不把筛选 UI 的缺失算作 026 已完成项。
-- 当前 JVM 实际 **64 个唯一用例（app 50 + engine 14，0 失败），共 78 次执行**（2026-11-30 RSI round-2 实测；engine debug/release 各 14 次）；历史 42/49/50/51/63 口径不复用，D08 关键接线覆盖缺口仍未关闭。
+- 当前 JVM 实际 **105 个唯一用例（app 91 + engine 14，0 失败，0 跳过）**；engine debug/release 双跑，执行次数高于唯一数。历史 42/49/50/51/63/64 口径不复用；D08 已关闭。
 
 ## 变更记录
 
@@ -219,5 +233,6 @@
 | 2026-11-30 | 任务图扩展为 33 条（G4 新增 030/031/032）；输出全量交付 Prompt；设计包重打为 71 entries | `workflow/AUTOTASK_CLAUDE_CODE_FULL_DELIVERY_PROMPT.md`；`design/final/MANIFEST.json` |
 
 | 2026-12-01 | 安全/可靠性收口：D04–D08、D10–D16、D19、D21、D24/D25、D27/D28 共 18 条关闭 | `LEDGER.md` §2.1；app 91 + engine 14 = 105 唯一用例 0 失败；lint 0 error；交叉矩阵 90 条 / 48 PASS / 42 ENV-BLOCKED / 0 FAIL；评分 4.03 |
+
 
 
