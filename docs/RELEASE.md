@@ -5,10 +5,11 @@
 
 ## 1. 版本与分支
 
-- 分支：`main`（基线 tag `pre-seal-2026-11-29` → `d7e5211`；2026-12-01 收口提交 `a497ca0` 之后）。
+- 分支：`main`（基线 tag `pre-seal-2026-11-29` → `d7e5211`；2026-12-01 收口 tag `delivery-2026-12-01` → `5379a7f`）。
 - 版本：`app/build.gradle` → `versionName 2.1.0-fusion` / `versionCode 19`；debug 追加 `-debug`。
-- 当前 debug APK：`app/build/outputs/apk/debug/app-debug.apk`，53,605,239 B，SHA256 `A6D6E26173A52F8B7E668776BE7A5BF29CD925C0A4D676DCEA356CF38FD260C4`。
-- 发布候选：达标后打 `v2.2.1-rc1`；本轮未打 tag。
+- 当前 debug APK：`build/release/autotask-2.2.1-debug.apk`，53,605,239 B，SHA256 `A6D6E26173A52F8B7E668776BE7A5BF29CD925C0A4D676DCEA356CF38FD260C4`。
+- 回滚 bundle：`docs/exports/autotask-delivery-2026-12-01.bundle`，40,862,500 B，SHA256 `B92BB21967D0BD16A084E8CABEFC46DDA0E36D5C77C2CA797357BCAA0CB4C0F9`；`git bundle verify` 为 complete history。
+- 结论：**条件可交付**；D01/D02/D03 需 arm64 真机与币安实盘，D17/D18/D20/D22/D23/D26 见 `LEDGER.md`。
 
 ## 2. 发布步骤
 
