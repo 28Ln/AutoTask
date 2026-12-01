@@ -24,6 +24,7 @@ import top.xjunz.tasker.task.applet.option.AppletOption
 import top.xjunz.tasker.task.inspector.StableNodeInfo.Companion.freeze
 import top.xjunz.tasker.task.llm.ActionExecutor
 import top.xjunz.tasker.task.llm.LlmClient
+import top.xjunz.tasker.task.llm.LlmConfigStore
 import top.xjunz.tasker.task.llm.NodeTreeSerializer
 import top.xjunz.tasker.task.llm.SafetyPolicy
 import top.xjunz.tasker.task.llm.ScreenshotProvider
@@ -222,18 +223,4 @@ class LLMActionRegistry(id: Int) : AppletOptionRegistry(id) {
     }
 }
 
-/** LLM 配置存取：从 Preferences 读取（设置页可修改），SafetyPolicy 开关一并管理 */
-object LlmConfigStore {
-
-    fun load(): LlmClient.LlmConfig = LlmClient.LlmConfig(
-        baseUrl = Preferences.llmBaseUrl,
-        model = Preferences.llmModel,
-        apiKey = Preferences.llmApiKey,
-    )
-
-    fun update(config: LlmClient.LlmConfig) {
-        Preferences.llmBaseUrl = config.baseUrl
-        Preferences.llmModel = config.model
-        Preferences.llmApiKey = config.apiKey
-    }
-}
+/** LLM 配置存取已迁至 [top.xjunz.tasker.task.llm.LlmConfigStore]（D16）。 */

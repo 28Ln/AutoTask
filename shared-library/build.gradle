@@ -34,6 +34,11 @@ android {
         jvmTarget = '1.8'
     }
     namespace 'top.xjunz.shared'
+
+    // D23：显式开启 BuildConfig，移除全局 buildconfig=true 的弃用开关。
+    buildFeatures {
+        buildConfig true
+    }
 }
 
 dependencies {

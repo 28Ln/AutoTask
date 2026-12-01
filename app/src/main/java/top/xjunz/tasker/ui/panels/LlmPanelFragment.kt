@@ -106,7 +106,7 @@ class LlmPanelFragment : BaseFragment<FragmentLlmPanelBinding>(), ScrollTarget {
                 runCatching {
                     LlmClient.chat(
                         listOf(LlmClient.ChatMessage("user", "回复两个字: 正常")),
-                        top.xjunz.tasker.task.applet.option.registry.LlmConfigStore.load()
+                        top.xjunz.tasker.task.llm.LlmConfigStore.load()
                     )
                 }
             }

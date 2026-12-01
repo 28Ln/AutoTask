@@ -64,7 +64,7 @@ import java.util.concurrent.atomic.AtomicBoolean
  */
 object SignalHub {
 
-    private const val TAG = "SignalHub"
+    private const val TAG = "SignalIngress"
 
     private const val CHANNEL_ID = "signal"
     private const val NOTIFICATION_ID = 2
