@@ -50,3 +50,4 @@ skills-lock.json
 
 # ---- 本地交付 bundle（体积大，按路径/哈希登记，不入库） ----
 /docs/exports/*.bundle
+/docs/exports/*.sha256
