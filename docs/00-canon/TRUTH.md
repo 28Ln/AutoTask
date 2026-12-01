@@ -134,7 +134,7 @@
 | 2026-12-01 收口构建 | PASS | `:app:testDebugUnitTest :tasker-engine:test` BUILD SUCCESSFUL（5m05s）；app 91 + engine 14 = 105 唯一，0 失败 |
 | 2026-12-01 Lint | PASS | `:app:lintDebug` BUILD SUCCESSFUL（5m16s）；`0 errors, 609 warnings` |
 | 2026-12-01 APK | PASS | `app-debug.apk` 53,605,239 B；SHA256 `A6D6E26173A52F8B7E668776BE7A5BF29CD925C0A4D676DCEA356CF38FD260C4` |
-| 2026-12-01 门禁 | PASS | `check_presets` ALL INVARIANTS PASS；`check_repo` ALL CHECKS PASS（TRACKED 1166）；`check_repo_hygiene` PASS |
+| 2026-12-01 门禁 | PASS | `check_presets` ALL INVARIANTS PASS；`check_repo` ALL CHECKS PASS（TRACKED 1223）；`check_repo_hygiene` PASS；workflow validator 33 tasks / 0 duplicate / 0 missing / 0 cycle |
 | 2026-12-01 交叉矩阵 | 48 PASS / 42 ENV-BLOCKED / 0 FAIL | 90 条；新增 21 条因 `com.ln28.platformcore_server_app` 抢前台标 ENV-BLOCKED，`cross-matrix-notes.md` |
 | 2026-12-01 真机/模拟器 | PARTIAL | `emulator-5554` x86_64；SignalHub 当前构建亮色可绘制（`ui-states/signal-light-390.png`）；无 arm64 真机，D01/D02/D03 未关闭 |
 | 2026-12-01 评分 | 4.03 / 5.00 | `scorecard.csv` 85 格；signal/llm 功能/交互 E2，健壮/维护补测试 |
