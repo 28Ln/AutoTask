@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="top.xjunz.tasker.task.signal.SignalHttpTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-01T04:49:04.019Z" hostname="DESKTOP-EAC1KTH" time="0.003">
+  <properties/>
+  <testcase name="actual utf8 bytes are checked" classname="top.xjunz.tasker.task.signal.SignalHttpTest" time="0.002"/>
+  <testcase name="invalid content length is rejected" classname="top.xjunz.tasker.task.signal.SignalHttpTest" time="0.001"/>
+  <testcase name="missing content length is allowed" classname="top.xjunz.tasker.task.signal.SignalHttpTest" time="0.0"/>
+  <testcase name="size boundary is enforced" classname="top.xjunz.tasker.task.signal.SignalHttpTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

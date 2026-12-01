@@ -57,13 +57,14 @@ function AdbStart([string]$route, [string]$id) {
     $comp = if ($primary) { $mainActivity } else { $subActivity }
     # Warm launch (no -S): cold starts on this emulator take ~30s and screenshots would catch
     # the launcher. -S is used only for the first/cold case to validate cold start.
-    & adb -s $Serial shell am start -n $comp @extra 2>&1 | Out-Null
+    & adb -s $Serial shell am start -W -n $comp @extra 2>&1 | Out-Null
 }
 
-function Wait-Foreground([int]$timeoutSec = 30) {
+function Wait-Foreground([string]$target, [int]$timeoutSec = 30) {
     $deadline = (Get-Date).AddSeconds($timeoutSec)
+    $pattern = 'ResumedActivity.*' + [regex]::Escape($target)
     while ((Get-Date) -lt $deadline) {
-        $top = (& adb -s $Serial shell dumpsys activity activities 2>&1) | Select-String -Pattern 'ResumedActivity.*top\.xjunz\.tasker' -Quiet
+        $top = (& adb -s $Serial shell dumpsys activity activities 2>&1) | Select-String -Pattern $pattern -Quiet
         if ($top) { return $true }
         Start-Sleep -Milliseconds 500
     }
@@ -111,10 +112,10 @@ foreach ($c in $caseList) {
         if ($c.id) { $extra += @('-e', 'platform_route_id', $c.id) }
         $primary = @('home','tasks','templates','tools') -contains $c.route
         $comp = if ($primary) { $mainActivity } else { $subActivity }
-        if ($cold) { & adb -s $Serial shell am start -S -n $comp @extra 2>&1 | Out-Null; $seenFirst = $true }
+        if ($cold) { & adb -s $Serial shell am start -S -W -n $comp @extra 2>&1 | Out-Null; $seenFirst = $true }
         else { AdbStart $c.route $c.id }
-        $fg = Wait-Foreground 30
-        Start-Sleep -Milliseconds 900
+        $fg = Wait-Foreground $comp 30
+        Start-Sleep -Milliseconds 3000
         $shot = Join-Path $evDir ("$sid.png")
         # PowerShell '>' is text and corrupts binary PNG; redirect via cmd /c for binary safety.
         $psi = "adb -s $Serial exec-out screencap -p > `"$shot`""

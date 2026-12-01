@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="top.xjunz.tasker.task.risk.RiskPolicyTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-01T04:49:03.975Z" hostname="DESKTOP-EAC1KTH" time="0.011">
+  <properties/>
+  <testcase name="allow when no risk rule hits" classname="top.xjunz.tasker.task.risk.RiskPolicyTest" time="0.004"/>
+  <testcase name="deny during cooldown" classname="top.xjunz.tasker.task.risk.RiskPolicyTest" time="0.004"/>
+  <testcase name="deny when hourly budget is exhausted" classname="top.xjunz.tasker.task.risk.RiskPolicyTest" time="0.001"/>
+  <testcase name="queue when confirm required" classname="top.xjunz.tasker.task.risk.RiskPolicyTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

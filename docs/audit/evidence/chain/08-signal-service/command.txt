@@ -1,0 +1,1 @@
+node tools/check_repo.js  # SignalCore 无 android.* 依赖；JVM SignalHttpTest

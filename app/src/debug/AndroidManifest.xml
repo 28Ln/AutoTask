@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- D20：仅 Debug 包暴露平台页入口，供 adb / 交叉矩阵自动化启动；Release 仍为 exported=false。 -->
+<!-- E2：仅 Debug 包暴露平台页入口，供 adb / 交叉矩阵自动化启动；Release 仍为 exported=false。 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="top.xjunz.tasker.task.llm.ActionExecutorTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-01T04:49:03.785Z" hostname="DESKTOP-EAC1KTH" time="0.161">
+  <properties/>
+  <testcase name="open app is blocked by default" classname="top.xjunz.tasker.task.llm.ActionExecutorTest" time="0.132"/>
+  <testcase name="screen tree is wrapped as untrusted data" classname="top.xjunz.tasker.task.llm.ActionExecutorTest" time="0.006"/>
+  <testcase name="tap on same package executes" classname="top.xjunz.tasker.task.llm.ActionExecutorTest" time="0.013"/>
+  <testcase name="unknown action is blocked before execution" classname="top.xjunz.tasker.task.llm.ActionExecutorTest" time="0.003"/>
+  <testcase name="package drift blocks next action" classname="top.xjunz.tasker.task.llm.ActionExecutorTest" time="0.006"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

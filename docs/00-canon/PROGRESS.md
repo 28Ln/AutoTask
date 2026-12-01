@@ -2,24 +2,26 @@
 
 > 唯一进度看板。只允许 orchestrator 更新。
 > 不写工时、不写日期排期；只写 Wave / Gate / 任务状态 / 阻塞。
-> 最后更新：2026-11-30（任务图扩展为 33 条 + 全量交付 Prompt + 设计包重打；TRACKED 1053；四道门禁全 PASS）
+> 最后更新：2026-12-01（安全/可靠性收口 18 条债务关闭；JVM 105 唯一用例 0 失败；交叉矩阵 90 条；评分 4.03）
 
 ## 目标与蓝图
 
 - **产品目标**：平台级自动化应用，核心是任务的定义 → 触发 → 执行 → 复用；事件合约只是高风险模板包，不占首页主叙事。
 - **架构蓝图**：`docs/00-canon/BLUEPRINT.md` 的七层：Platform Shell / Task Domain / Engine / Execution / Signal & Events / Storage & Portability / Diagnostics & Config。
 - **UI 蓝图**：4 个一级入口 + 14 个路由；设计基准 `design/final/autotask-ui-final-v2.html`（状态评审版，v1 保留基线），规格 `design/final/UI_SPEC.md`，状态矩阵 `design/final/UI_STATE_MATRIX.md`。
-- **总进度**：仓库卫生 15/15 done；UI 33/33 done、0 doing、0 todo；UI Gate 6/6 PASS（G0–G5）。
+- **总进度**：仓库卫生 15/15 done；UI 33/33 done、0 doing、0 todo；UI Gate 6/6 PASS（G0–G5）；债务 9 活跃 / 31 已关闭。
 - **当前 Gate**：G5 PASS（`AT-UI-023` 资源落地 / `AT-UI-024` 回归验收 / `AT-UI-029` 灰度回滚全 done）；UI 全量 33/33 done、6/6 Gate PASS。
-- **分支与封板**：`main`（2026-11-29 封板）；工作区干净；封板提交 `44aef3d`（卫生/文档）、`bf6782e`（设计包）、`8b399a4`（UI 壳）、`8be57f8`（引擎/测试）；基线 tag `pre-seal-2026-11-29` → `d7e5211`。
-- **blocked**：0；环境限制记入文末“风险 / 环境限制”，不阻塞任务计数。
+- **测试**：app 91 + engine 14 = 105 唯一用例，0 失败；lint 0 error / 609 warning；`check_presets` / `check_repo` / `check_repo_hygiene` 全 PASS。
+- **交叉矩阵**：90 条，48 PASS / 42 ENV-BLOCKED / 0 FAIL；新增 21 条因 `emulator-5554` 被 `com.ln28.platformcore_server_app` 抢前台标 ENV-BLOCKED，见 `docs/audit/cross-matrix-notes.md`。
+- **分支与封板**：`main`；2026-12-01 收口提交 `3b2ed06`、`a497ca0` 之后继续提交文档；基线 tag `pre-seal-2026-11-29` → `d7e5211`。
+- **blocked**：D01/D02/D03 需 arm64 真机；D17/D18/D20/D22/D23/D26 仍开放；环境限制记入文末“风险 / 环境限制”。
 
 ## 当前状态
 
-- **Wave**：UI-G3 — 模板、服务与风险（`AT-UI-008`…`016`）
-- **Gate**：H4 PASS；G0 PASS；G1 PASS；G2 PASS；G3 PASS（9/9 done）；G4 READY
-- **状态**：`AT-UI-000`…`007`、`017`、`025`、`026`、`027`、`008`…`016` done（21/33）；G4 从 `AT-UI-018` 开始
-- **UI 重构**：G0/G1 done；新壳默认关闭，旧 5 tab 完整保留回滚；模拟器 `emulator-5554` 已实机验证
+- **Wave**：UI 全量交付收口
+- **Gate**：H4 PASS；G0–G5 全 PASS
+- **状态**：`AT-UI-000`…`033` 全 done（33/33），0 doing / 0 todo
+- **UI 重构**：新壳 + 旧 5 tab 回滚均保留；`emulator-5554` 可安装启动，但 `com.ln28.*` 抢前台，E2 截图以 `ui-qa` 基线为准
 
 ## 已完成
 
@@ -215,4 +217,7 @@
 
 | 2026-11-30 | 最终原型 v2：14 页六态（空/骨架/错误/权限/长内容）、360/390/420、横屏、展开收起、DEV 面板 | `design/final/autotask-ui-final-v2.html`；`design/final/UI_STATE_MATRIX.md`；`docs/audit/evidence/ui-states/*.png` |
 | 2026-11-30 | 任务图扩展为 33 条（G4 新增 030/031/032）；输出全量交付 Prompt；设计包重打为 71 entries | `workflow/AUTOTASK_CLAUDE_CODE_FULL_DELIVERY_PROMPT.md`；`design/final/MANIFEST.json` |
+
+| 2026-12-01 | 安全/可靠性收口：D04–D08、D10–D16、D19、D21、D24/D25、D27/D28 共 18 条关闭 | `LEDGER.md` §2.1；app 91 + engine 14 = 105 唯一用例 0 失败；lint 0 error；交叉矩阵 90 条 / 48 PASS / 42 ENV-BLOCKED / 0 FAIL；评分 4.03 |
+
 

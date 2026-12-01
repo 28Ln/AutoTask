@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="top.xjunz.tasker.task.signal.GroupSignalGateTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-01T04:49:03.989Z" hostname="DESKTOP-EAC1KTH" time="0.003">
+  <properties/>
+  <testcase name="same group and signal only once in window" classname="top.xjunz.tasker.task.signal.GroupSignalGateTest" time="0.002"/>
+  <testcase name="different group or signal is independent" classname="top.xjunz.tasker.task.signal.GroupSignalGateTest" time="0.0"/>
+  <testcase name="window expiry allows next signal" classname="top.xjunz.tasker.task.signal.GroupSignalGateTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

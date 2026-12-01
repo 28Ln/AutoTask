@@ -1,0 +1,1 @@
+E1: ConfirmQueueTest 4 通过（逐条 pendingId、TTL、容量）；E2: 收件箱页真实截图（ui-qa 基线）。2 条信号只执行 2 条的设备级 E3 未做。

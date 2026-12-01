@@ -1,0 +1,1 @@
+E1: SafetyPolicyTest、ActionExecutorTest 通过（金融包名、注入包裹、动作白名单/包校验/前台漂移）；E2: LLM 页真实截图（ui-qa 基线）。无本地 mock server 端到端。

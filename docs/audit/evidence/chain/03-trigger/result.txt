@@ -1,0 +1,1 @@
+E2: 当前构建 SignalHub 亮色截图（含 D12 运行计数、D07 仅回环）；E1: SignalHttpTest/SignalPayloadTest/IdempotencyCacheTest 通过。未在真机触发真实信号，无 signal_id 实录。

@@ -1,0 +1,1 @@
+证据根 INDEX.md；ui-qa 54 文件；cross-test 90 条 CSV；chain 12 段目录。PNG 按 .gitignore 本地保留。

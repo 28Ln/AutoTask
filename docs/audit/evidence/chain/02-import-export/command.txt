@@ -1,0 +1,1 @@
+adb -s emulator-5554 shell am start -n top.xjunz.tasker/.ui.platform.PlatformMainActivity -e platform_route tools

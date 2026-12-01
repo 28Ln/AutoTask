@@ -25,7 +25,7 @@ import top.xjunz.tasker.ktx.str
  * 注意：本服务仅作为进程壳，不承载任何任务调度逻辑
  * （完整 PENDING_TASK 重启恢复队列将在后续版本实现）。
  *
- * FGS 类型为 systemExempted（见 manifest 声明），需 FOREGROUND_SERVICE_SYSTEM_EXEMPTED 权限。
+ * FGS 类型为 specialUse（见 manifest 声明），需 FOREGROUND_SERVICE_SPECIAL_USE 权限。
  *
  * @author fusion 2026/11/2
  */

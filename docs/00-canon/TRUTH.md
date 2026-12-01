@@ -1,16 +1,16 @@
 # AutoTask Truth
 
 > 只写**已验证**的事实。推断、计划、评分、愿景一律不写在这里。
-> 最后验证：2026-11-30（交付收口：UI 33/33 done、G0–G5 6/6 PASS；app 67 + engine 14 JVM 0 失败；lint 0；connected 5/0；四门禁 PASS；降级项明确标注）。
+> 最后验证：2026-12-01（安全/可靠性收口：17 条债务关闭；app 91 + engine 14 = 105 唯一 JVM 用例 0 失败；lint 0 error；交叉矩阵 90 条 / 48 PASS / 42 ENV-BLOCKED / 0 FAIL；四门禁 PASS）。
 
 ## 1. 仓库与版本
 
 | 项 | 值 | 证据 |
 |---|---|---|
 | 仓库 | `<repo>`（本机路径不入库） | 本机路径 |
-| 当前分支 | `main`（2026-11-29 封板；原 `feature/ui-platform-v2`） | `git branch --show-current` |
-| 当前 HEAD | 见 §5（封板提交） | `git log -1` |
-| tag | `fusion-v2.1.0` | `git tag --points-at HEAD` |
+| 当前分支 | `main`（2026-11-29 封板；2026-12-01 收口提交继续追加） | `git branch --show-current` |
+| 当前 HEAD | 见 §5（2026-12-01 收口提交） | `git log -1` |
+| tag | `pre-seal-2026-11-29` / `fusion-v2.1.0` / `g4-pass-2026-11-30` / `g5-pass-2026-11-30`；2026-12-01 未打新 tag | `git tag` |
 | 版本 | `2.1.0-fusion` / `versionCode 19` | `app/build.gradle` |
 | minSdk / targetSdk / compileSdk | 24 / 36 / 36 | `app/build.gradle` / root `build.gradle` |
 | ABI | 仅 `arm64-v8a` | `app/build.gradle` |
@@ -64,7 +64,7 @@
 - 预置任务门禁：`node tools/check_presets.js app/src/main/assets/presets.xtsks`。
 - 仓库门禁：`node tools/check_repo.js`。
 - `tasker-engine` 当前是 **Android library**（`com.android.library`），依赖 `appcompat` 与 `:ui-automator`；它是“可在 JVM 跑测试的引擎核心”，不是纯 JVM 模块。
-- 历史审计记录：42 个 JVM 用例（app 28 + engine 14），0 失败；后续文档曾记录 47/48/49/50/51/65，但统计口径不一致；2026-11-29 G3 后实测为 **63 个唯一用例**（app 49 + engine 14，0 失败），共 **77 次执行**（engine debug/release 各 14 次）。2026-11-30 阶段 3 round-2 实测新增 1 条收件箱上限回归后为 **64 个唯一用例（app 50 + engine 14）0 失败**，共 **78 次执行**。历史计数不可复现，D08 仍为测试缺口债务。
+- 历史审计记录：42 个 JVM 用例（app 28 + engine 14），0 失败；后续文档曾记录 47/48/49/50/51/65，但统计口径不一致；2026-11-29 G3 后实测为 **63 个唯一用例**（app 49 + engine 14，0 失败）；2026-11-30 阶段 3 为 **64 唯一（app 50 + engine 14）**，共 **78 次执行**。**2026-12-01 当前实测 105 唯一（app 91 + engine 14），0 失败、0 跳过；engine debug/release 双跑。** 历史计数不可复现，D08 已由 `RiskPolicyTest` 等补齐并关闭。
 - androidTest 仅 3 个旧用例，未跑。
 - `app/src/main/assets/presets.xtsks` 是生成产物；不要手改，改 `tools/build_presets.js` 后重生成。
 
@@ -131,24 +131,22 @@
 | `.\workflow\validate-workflow.ps1 -TasksFile .\workflow\ui-platform-v2-tasks.json` | PASS（2026-11-28） | 30 tasks；0 duplicate / 0 missing dependency / 0 cycle |
 | `git diff --stat -- tasker-engine` | PASS（空输出） | G0 未改引擎模块 |
 
+| 2026-12-01 收口构建 | PASS | `:app:testDebugUnitTest :tasker-engine:test` BUILD SUCCESSFUL（5m05s）；app 91 + engine 14 = 105 唯一，0 失败 |
+| 2026-12-01 Lint | PASS | `:app:lintDebug` BUILD SUCCESSFUL（5m16s）；`0 errors, 609 warnings` |
+| 2026-12-01 APK | PASS | `app-debug.apk` 53,605,239 B；SHA256 `A6D6E26173A52F8B7E668776BE7A5BF29CD925C0A4D676DCEA356CF38FD260C4` |
+| 2026-12-01 门禁 | PASS | `check_presets` ALL INVARIANTS PASS；`check_repo` ALL CHECKS PASS（TRACKED 1166）；`check_repo_hygiene` PASS |
+| 2026-12-01 交叉矩阵 | 48 PASS / 42 ENV-BLOCKED / 0 FAIL | 90 条；新增 21 条因 `com.ln28.platformcore_server_app` 抢前台标 ENV-BLOCKED，`cross-matrix-notes.md` |
+| 2026-12-01 真机/模拟器 | PARTIAL | `emulator-5554` x86_64；SignalHub 当前构建亮色可绘制（`ui-states/signal-light-390.png`）；无 arm64 真机，D01/D02/D03 未关闭 |
+| 2026-12-01 评分 | 4.03 / 5.00 | `scorecard.csv` 85 格；signal/llm 功能/交互 E2，健壮/维护补测试 |
+
 > 构建回填后，必须把“待回填”替换为 `PASS` / `FAIL` 与时间；不得保留占位。
 
-## 5. 当前 Git 状态（2026-11-29 封板后）
+## 5. 当前 Git 状态（2026-12-01 收口）
 
-- 分支 `main`（原 `feature/ui-platform-v2` 改名）；工作区 `git status` **干净**。
-- 本地 `master` 仍指向 `d7e5211`，与 `origin/master` 相差 10 个提交；远程无 `main`，未推送。
-- 封板提交（`git log --oneline -5`）：
-
-| 提交 | 内容 | 规模 |
-|---|---|---|
-| `44aef3d` | `chore(repo)`：移除 assists-log/.idea/.agents/.claude/skills-lock/debug.keystore，入库 canon + AGENTS + workflow + 门禁脚本 | 247 files |
-| `bf6782e` | `design(ui)`：最终原型（方案 A）、tokens、UI_SPEC、previews、android 包、ui-kit | 73 files |
-| `8b399a4` | `feat(ui)`：新壳 `ui_platform_v2`、14 路由、亮暗 token、Paging3、debug fixture | 77 files |
-| `8be57f8` | `feat(engine)`：SignalCore、DumpUiTree、TaskImporter、SafetyPolicy/调度/存储修复、测试 | 22 files |
-| `HEAD` | `docs(canon)`：封板回填（分支、提交清单、G3 证据、D09 关闭） | 5 files |
-
-- 备份点：`git tag pre-seal-2026-11-29 d7e5211`（封板前基线）；回滚到封板前用该 tag。
-- 禁止对未推送提交做 `reset --hard`；需要撤销单次改动用 `git revert <sha>`。
+- 分支 `main`；封板基线 tag `pre-seal-2026-11-29` → `d7e5211`。
+- 2026-12-01 已提交（按顺序）：`f3c814e` D04 → `235aaf3` D05/D06 → `dfdc637` D07 → `9c4490e` D10/D11 → `5a5a36a` D12/D13/D14 → `119c872` D24/D25 → `70cea64` D02 → `801a77b` D08 → `3b2ed06` D15/D16/D20/D23 → `a497ca0` 交叉矩阵/CI/QA 证据；文档提交随后追加。
+- 回滚：禁止对未推送历史 `reset --hard`；单次撤销用 `git revert <sha>`。
+- 远端：`origin` 推送无写权限，本地提交/bundle 为准。
 
 ## 6. 已知限制
 
@@ -163,15 +161,15 @@
 - `emulator-5554` 的 `com.ln28.*` 测试台会重装自身、抢占前台、修改 `wm size/density` 并触发重启；已备份 APK 到 `build/emulator-app-backup/`。该环境不能稳定验收 running run 与主题/空错态。
 - `AutoTask.Text.BodySmall` 使用 `autotask_text_2`，亮色对 bg `#EEF4F0` / surface `#FFFFFF` 为 6.47:1 / 7.21:1，满足 `UI_SPEC §7.2` 的 body/bodySmall ≥4.5:1；`autotask_text_3` token 值未改，仍用于 Micro/装饰文本。
 - G1 可视宽度复验：390×844 与 360dp 宽任务页无横向滚动，`启停/分享/删除` 三按钮不截断；证据 `build/ui-evidence/g1-390x844-tasks.png`、`g1-360-tasks.png`。
-- `PlatformUiState` 已能聚合七类数据，页面消费已到工作台计数、任务列表、模板包、工具页摘要及收件箱/运行日志只读预览；确认/取消与运行详情交互尚未实现。
+- `PlatformUiState` 已聚合七类数据；收件箱逐条确认由 `InboxConfirmController` + 真实 `RiskSignalHub.onUserConfirmed(pendingId)` 实现（D04），运行详情、失败步重试、日志筛选已落地。
 - `TaskCommandController` 已抽出并被旧壳导入/导出/分享/启停/删除入口调用，新壳工具页调用导入/导出，任务页调用运行/启停/分享/删除；单次任务的“运行”进入 `ServiceStarterDialog` 或任务助手。
 - `AT-UI-003` / `AT-UI-026` 验收文案已按“新壳 `PlatformMainActivity` 4 tab、旧 `MainActivity` 保留 5 tab 回滚”修正；任务 JSON 与 `UI_SPEC §10.4` 一致。
 - `AT-UI-026` 的“筛选状态保留”依赖 `AT-UI-005`，当前任务页无筛选 UI，只验证了滚动位置保留；不得把该条写成已实测。
-- 当前 JVM 用例实际 **64 个唯一（app 50 + engine 14），78 次执行，0 失败**；此前的 65（app 37 + engine 28）、37、42/49/50/51/63 口径均不复用。D08 的关键接线覆盖缺口仍未关闭。
+- 当前 JVM 用例实际 **105 个唯一（app 91 + engine 14），0 失败，0 跳过**；engine `:tasker-engine:test` 同时跑 debug/release，执行次数高于唯一数。历史 65（app 37 + engine 28）、37、42/49/50/51/63/64 口径均不复用。
 - 设计包的 starter 资源已复制进 `app/src/main/res` 并通过编译；`design/final/android/` 仍保留为设计源。
 - `docs/archive/2026-11-audit/AUDIT_REPORT.md` 中的 52/100 是过期评分，不得作为当前结论。
-- 当前仓库没有 CI；门禁靠本地命令。
-- UI 最终稿 `design/final/autotask-ui-final.html` 是设计基准；G0 只实现了壳与真实数据子集。
+- 当前仓库已有 GitHub Actions（`.github/workflows/android.yml`），跑 JVM/lint/node 门禁；远端尚未实际触发，本地等价命令已全过。
+- UI 最终稿 `design/final/autotask-ui-final-v2.html` 是设计基准（v1 保留基线）；14 路由、六态、亮暗、360/390/420、横屏、弹层/侧栏均已验证。
 
 ## 7. 事实更新规则
 

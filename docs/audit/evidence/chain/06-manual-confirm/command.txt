@@ -1,0 +1,1 @@
+.\\gradlew.bat :app:testDebugUnitTest --tests "top.xjunz.tasker.task.risk.ConfirmQueueTest"

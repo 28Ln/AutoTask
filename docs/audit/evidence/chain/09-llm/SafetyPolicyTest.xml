@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="top.xjunz.tasker.task.llm.SafetyPolicyTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-01T04:49:03.950Z" hostname="DESKTOP-EAC1KTH" time="0.003">
+  <properties/>
+  <testcase name="unknown package with financial text is sensitive" classname="top.xjunz.tasker.task.llm.SafetyPolicyTest" time="0.001"/>
+  <testcase name="major exchanges are sensitive by package" classname="top.xjunz.tasker.task.llm.SafetyPolicyTest" time="0.002"/>
+  <testcase name="ordinary text is not sensitive" classname="top.xjunz.tasker.task.llm.SafetyPolicyTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

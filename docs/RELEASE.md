@@ -5,9 +5,10 @@
 
 ## 1. 版本与分支
 
-- 分支：`main`（封板基线 tag `pre-seal-2026-11-29` → `d7e5211`；发布 tag `v2.2.0-ui-freeze` @ `cb24d79`）。
+- 分支：`main`（基线 tag `pre-seal-2026-11-29` → `d7e5211`；2026-12-01 收口提交 `a497ca0` 之后）。
 - 版本：`app/build.gradle` → `versionName 2.1.0-fusion` / `versionCode 19`；debug 追加 `-debug`。
-- 发布候选：达标后打 `v2.2.1-rc1`。
+- 当前 debug APK：`app/build/outputs/apk/debug/app-debug.apk`，53,605,239 B，SHA256 `A6D6E26173A52F8B7E668776BE7A5BF29CD925C0A4D676DCEA356CF38FD260C4`。
+- 发布候选：达标后打 `v2.2.1-rc1`；本轮未打 tag。
 
 ## 2. 发布步骤
 
@@ -42,14 +43,16 @@ git tag v2.2.1-rc1
 
 - 高风险操作前写回滚点：tag 或 APK 备份路径，记录在 `docs/audit/evidence/`。
 
-## 4. 监控（当前无 CI，靠本地/设备）
+## 4. 监控（CI + 本地/设备）
+
+CI：`.github/workflows/android.yml` 在 push/PR 跑 `:app:testDebugUnitTest`、`:tasker-engine:test`、`:app:lintDebug`、三项 node 门禁；远端尚未实际触发，本地等价命令已全过。
 
 | 面 | 手段 |
 |---|---|
 | 崩溃 | `CrashReportActivity`（`ui/outer/`）；`device-cycle.ps1` 扫 `FATAL EXCEPTION / ANR in` |
-| 日志 | `AppLogger` 统一 tag + trace/task/signal id；`adb logcat -s` 过滤 |
-| 信号链 | `SignalHub` HTTP `/healthz`、`/poll`；面板显示 received/hit/denied/dropped（D12 待补聚合计数）|
-| 服务 | `StandbyForegroundService` 常驻通知；Live Bar 显示 A11Y/ENGINE/SIGNAL/UPTIME |
+| 日志 | `AppLogger` 统一 tag + trace/task/signal id；HTTP 入口 TAG `SignalIngress`（D15） |
+| 信号链 | `SignalHub` HTTP `/healthz` 鉴权后返回 metrics；面板显示 received/hit/denied/dropped/confirmed/executorDown（D12/D13） |
+| 服务 | `StandbyForegroundService` 常驻通知；Live Bar 显示 A11Y/ENGINE/SIGNAL/UPTIME；A11y 不可用返回 503 `executor_down`（D14） |
 | 长稳 | `workflow/device-cycle.ps1` 冷启 + `rsi.ps1` 全量回归 |
 
 ## 5. 已知发布阻塞

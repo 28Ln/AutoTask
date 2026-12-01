@@ -1,0 +1,1 @@
+E1: ConfirmQueueTest 4、RiskPolicyTest 3、GroupSignalGateTest 3 通过；真实并发信号压测未做。

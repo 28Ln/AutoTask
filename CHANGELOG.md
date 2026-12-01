@@ -2,6 +2,28 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [2.2.1] — 2026-12-01
+
+安全与可靠性收口，关闭 17 条债务（D04/D05/D06/D07/D08/D10–D16/D19/D24/D25/D27/D28）。
+
+### 安全
+- 执行前确认逐条 `pendingId` 放行；通知/PendingIntent 独立，不再一次确认放行整组（D04）。
+- 同组同信号 800ms 幂等，`notifyExecuted` 同步记账（D05）。
+- HTTP body ≤64KB，Content-Length 坏值 400、超限 413，UTF-8 字节二次校验（D06）。
+- token 改 EncryptedSharedPreferences + 旧明文迁移；HTTP 仅绑定 loopback（D07）。
+- 金融包名正则 + 中英文关键词；控件树包 `<UNTRUSTED_SCREEN_DATA>`；动作白名单/目标包/前台漂移校验（D10/D11）。
+
+### 可靠性 / 可观测
+- `SignalMetrics`：received/hit/denied/droppedBusy/droppedQueue/duplicate/confirmed/executorDown；`/healthz` 鉴权返回；面板计数卡（D12/D13）。
+- A11y 不可用返回 503 `executor_down`（D14）。
+- `SignalStateStore` 持久化最近信号；`PendingRecoveryStore` 待确认快照恢复（D24/D25）。
+- 标量参数编辑器移除 `TODO()`，改 `RangeEditorDialog.asUnary()`（D19）。
+- 日志 TAG 区分 `SignalIngress`；`LlmConfigStore` 抽离；Gradle buildConfig/重复 ktor 清理（D15/D16/D23）。
+- 证据迁入 `docs/audit/evidence/`，CI 接入；Debug 包暴露平台页入口供自动化（D20/D22/D27）。
+
+### 测试
+- app 91 + engine 14 = 105 唯一 JVM，0 失败；lint 0 error；交叉矩阵 90 条（48 PASS / 42 ENV-BLOCKED / 0 FAIL）。
+
 ## [2.1.0-fusion] — 未发布
 
 基于上游 AutoTask `d7e5211` 的二次开发分支。

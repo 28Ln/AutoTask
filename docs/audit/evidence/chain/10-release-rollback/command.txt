@@ -1,0 +1,1 @@
+.\\workflow\\device-cycle.ps1 -Serial emulator-5554 -CaptureSeconds 12

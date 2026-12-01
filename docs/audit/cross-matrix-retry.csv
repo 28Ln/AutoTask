@@ -1,3 +1,0 @@
-"id","route","state","theme","density","screen","lifecycle","permission","service","auto","result","evidence","notes"
-"AUTO-020","settings","normal","dark","standard","390","cold","granted","stopped","yes","PASS","AUTO-020.png","settings 冷启动可达且无崩溃（dark）"
-"AUTO-042","signal","normal","dark","standard","360","cold","granted","stopped","yes","PASS","AUTO-042.png","signal 在 360dp 无横向滚动/截断（dark）"

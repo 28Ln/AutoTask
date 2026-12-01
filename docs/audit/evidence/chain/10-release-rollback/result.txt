@@ -1,0 +1,1 @@
+E2: install -r Success；force-stop 后 EntryRouterActivity 冷启动；12s logcat 无 FATAL/ANR；首页真实截图（ui-qa 基线）。ui_platform_v2 默认新壳；开/关各 5 次未重跑，旧 5 tab 仅历史证据。

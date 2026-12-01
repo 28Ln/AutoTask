@@ -1,0 +1,7 @@
+Starting: Intent { cmp=top.xjunz.tasker/.ui.EntryRouterActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity
+TotalTime: 11527
+WaitTime: 11568
+Complete

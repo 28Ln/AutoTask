@@ -1,0 +1,1 @@
+E1: SignalHttpTest 覆盖鉴权、Content-Length 400、>64KB 413、UTF-8 字节；SignalMetricsTest 覆盖 503 executor_down/计数；SignalCore 无 android.* 依赖。真实 adb reverse 未录。

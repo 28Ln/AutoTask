@@ -1,0 +1,1 @@
+E2: 编辑器页真实截图（ui-qa 基线，2026-11-30）；PlatformRouteTest/ExpandStateTest 通过。保存→重开→字段一致的 E3 未做（无 arm64 真机），当前构建未逐页重截。
