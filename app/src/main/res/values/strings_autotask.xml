@@ -366,6 +366,14 @@
 
     <!-- AT-UI-007 流程编辑器 -->
     <string name="autotask_editor_intro">真实流程树：可拖拽排序、点击编辑节点、长按删除；保存写回任务文件。</string>
+    <string name="autotask_editor_new_title">新建任务</string>
+    <string name="autotask_editor_new_intro">先定义任务身份，再进入流程编辑器。名称必填；描述、分组、订阅信号可留空。</string>
+    <string name="autotask_editor_new_type">任务类型</string>
+    <string name="autotask_editor_new_action">下一步：编辑流程</string>
+    <string name="autotask_editor_default_action_comment">新建任务占位动作：等待 200 毫秒，请替换为实际操作</string>
+    <string name="autotask_editor_created">任务已创建</string>
+    <string name="autotask_editor_duplicate">已存在完全相同的任务，未重复创建</string>
+    <string name="autotask_editor_create_failed">创建失败：%1$s</string>
     <string name="autotask_editor_open_edit">编辑流程</string>
     <string name="autotask_editor_try_run">试运行（不写正式日志）</string>
     <string name="autotask_editor_saved">流程已保存</string>

@@ -11,9 +11,11 @@ import android.net.Uri
 import android.os.Bundle
 import android.os.PowerManager
 import android.provider.Settings
+import android.text.InputType
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ArrayAdapter
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -27,8 +29,12 @@ import androidx.core.widget.NestedScrollView
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.button.MaterialButton
+import com.google.android.material.button.MaterialButtonToggleGroup
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.textfield.MaterialAutoCompleteTextView
+import com.google.android.material.textfield.TextInputEditText
+import com.google.android.material.textfield.TextInputLayout
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -36,6 +42,7 @@ import kotlinx.coroutines.withContext
 import top.xjunz.tasker.BuildConfig
 import top.xjunz.tasker.Preferences
 import top.xjunz.tasker.R
+import top.xjunz.tasker.app
 import top.xjunz.tasker.core.logging.AppLogger
 import top.xjunz.tasker.engine.task.XTask
 import top.xjunz.tasker.ktx.makeContentUri
@@ -44,6 +51,7 @@ import top.xjunz.tasker.service.serviceController
 import top.xjunz.tasker.task.inspector.InspectorMode
 import top.xjunz.tasker.task.import.ImportConflict
 import top.xjunz.tasker.task.import.TaskImporter
+import top.xjunz.tasker.task.applet.option.AppletOptionFactory
 import top.xjunz.tasker.task.runtime.LocalTaskManager
 import top.xjunz.tasker.task.runtime.LocalTaskManager.isEnabled
 import top.xjunz.tasker.task.signal.SignalHub
@@ -167,6 +175,7 @@ class PlatformSubpageActivity : AppCompatActivity() {
 
     private fun installShell(scrollY: Int) {
         setTheme(R.style.Theme_AutoTask_Platform)
+        app.setAppTheme(theme)
         setContentView(R.layout.activity_autotask_subpage)
         content = findViewById(R.id.autotask_subpage_content)
         scroll = findViewById(R.id.autotask_subpage_scroll)
@@ -574,6 +583,12 @@ class PlatformSubpageActivity : AppCompatActivity() {
     }
 
     private fun renderEditor() {
+        // 深链/独立子页可能绕过 PlatformUiState 初始化；流程编辑器依赖选项注册表。
+        AppletOptionFactory.preloadIfNeeded()
+        if (routeId == null) {
+            renderNewTaskEditor()
+            return
+        }
         reset(R.string.autotask_route_editor, R.string.autotask_editor_intro)
         val loading = addLoading()
         lifecycleScope.launch {
@@ -620,6 +635,201 @@ class PlatformSubpageActivity : AppCompatActivity() {
                 if (xt != null) openEditor(xt, readonly = true)
             }
             addButton(R.string.autotask_subpage_detail_back_tasks) { finish() }
+        }
+    }
+
+    /**
+     * V03: 平台内新建任务必须先创建真实 [XTask.Metadata]，再进入平台流程编辑器；
+     * 不再借用旧版 TaskCreatorDialog 的“编辑任务信息”弹窗。
+     */
+    private fun renderNewTaskEditor() {
+        reset(R.string.autotask_editor_new_title, R.string.autotask_editor_new_intro)
+        findViewById<MaterialToolbar>(R.id.autotask_subpage_toolbar).title =
+            getString(R.string.autotask_editor_new_title)
+
+        val titleInput = TextInputEditText(this).apply {
+            inputType = InputType.TYPE_CLASS_TEXT
+            setTextAppearance(R.style.AutoTask_Text_Body)
+        }
+        val titleLayout = formField(R.string.task_name, titleInput)
+        content.addView(titleLayout)
+
+        content.addView(TextView(this).apply {
+            setTextAppearance(R.style.AutoTask_Text_H3)
+            text = getString(R.string.autotask_editor_new_type)
+            setPadding(0, 16.dp(), 0, 4.dp())
+        })
+        val residentId = View.generateViewId()
+        val oneshotId = View.generateViewId()
+        val typeGroup = MaterialButtonToggleGroup(this).apply {
+            isSingleSelection = true
+            orientation = LinearLayout.HORIZONTAL
+        }
+        fun typeButton(id: Int, textRes: Int, endMargin: Int): MaterialButton =
+            MaterialButton(this).apply {
+                this.id = id
+                text = getString(textRes)
+                isAllCaps = false
+                isCheckable = true
+                cornerRadius = 12.dp()
+                minHeight = 44.dp()
+                layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+                    .apply { marginEnd = endMargin.dp() }
+            }
+        val residentButton = typeButton(residentId, R.string.resident_task, 8)
+        val oneshotButton = typeButton(oneshotId, R.string.oneshot_task, 0)
+        typeGroup.addView(residentButton)
+        typeGroup.addView(oneshotButton)
+        fun paintTypeButtons() {
+            listOf(residentButton to residentId, oneshotButton to oneshotId).forEach { (button, id) ->
+                val checked = typeGroup.checkedButtonId == id
+                button.backgroundTintList = android.content.res.ColorStateList.valueOf(
+                    ContextCompat.getColor(
+                        this,
+                        if (checked) R.color.autotask_accent else R.color.autotask_surface
+                    )
+                )
+                button.setTextColor(
+                    ContextCompat.getColor(
+                        this,
+                        if (checked) R.color.autotask_accent_on else R.color.autotask_text_2
+                    )
+                )
+            }
+        }
+        typeGroup.addOnButtonCheckedListener { _, _, _ -> paintTypeButtons() }
+        typeGroup.check(residentId)
+        paintTypeButtons()
+        content.addView(
+            typeGroup,
+            LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            ).apply { topMargin = 8.dp() }
+        )
+
+        val descInput = TextInputEditText(this).apply {
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE
+            gravity = Gravity.TOP
+            minLines = 3
+            setTextAppearance(R.style.AutoTask_Text_Body)
+        }
+        content.addView(formField(R.string.task_desc, descInput))
+
+        val groupInput = MaterialAutoCompleteTextView(this).apply {
+            inputType = InputType.TYPE_CLASS_TEXT
+            setTextAppearance(R.style.AutoTask_Text_Body)
+            val groups = TaskStorage.getAllTasks()
+                .mapNotNull { it.metadata.group }
+                .distinct()
+                .sorted()
+            setAdapter(
+                ArrayAdapter(
+                    this@PlatformSubpageActivity,
+                    android.R.layout.simple_list_item_1,
+                    groups
+                )
+            )
+            threshold = 1
+        }
+        content.addView(formField(R.string.task_group, groupInput))
+
+        val signalsInput = TextInputEditText(this).apply {
+            inputType = InputType.TYPE_CLASS_TEXT
+            setTextAppearance(R.style.AutoTask_Text_Body)
+        }
+        content.addView(formField(R.string.signal_subscribed_signals, signalsInput))
+
+        addPrimaryButton(R.string.autotask_editor_new_action) {
+            val title = titleInput.text?.toString()?.trim().orEmpty()
+            if (title.isEmpty()) {
+                titleLayout.error = getString(R.string.error_empty_input)
+                titleInput.requestFocus()
+                return@addPrimaryButton
+            }
+            val type = if (typeGroup.checkedButtonId == oneshotId) {
+                XTask.TYPE_ONESHOT
+            } else {
+                XTask.TYPE_RESIDENT
+            }
+            val metadata = XTask.Metadata(title, type).apply {
+                description = descInput.text?.toString()?.trim()?.ifEmpty { null }
+                group = groupInput.text?.toString()?.trim()?.ifEmpty { null }
+                signals = signalsInput.text?.toString()?.let { raw ->
+                    if (raw.isBlank()) {
+                        null
+                    } else {
+                        raw.split(',', '，').map { it.trim() }.filter { it.isNotEmpty() }
+                    }
+                }
+                version = BuildConfig.VERSION_CODE
+                creationTimestamp = System.currentTimeMillis()
+            }
+            openNewTaskEditor(XTask().apply { this.metadata = metadata })
+        }
+        addButton(R.string.autotask_action_cancel) { finish() }
+    }
+
+    private fun formField(@StringRes hintRes: Int, input: View): TextInputLayout =
+        TextInputLayout(this).apply {
+            hint = getString(hintRes)
+            boxBackgroundMode = TextInputLayout.BOX_BACKGROUND_OUTLINE
+            addView(
+                input,
+                LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT
+                )
+            )
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            ).apply { topMargin = 8.dp() }
+        }
+
+    private fun openNewTaskEditor(task: XTask) {
+        runCatching {
+            FlowEditorDialog()
+                .initBase(task, false)
+                .doOnTaskEdited {
+                    lifecycleScope.launch {
+                        val result = runCatching {
+                            withContext(Dispatchers.IO) {
+                                TaskCommandController.importTasks(listOf(task))
+                            }
+                        }
+                        result.onFailure {
+                            AppLogger.e("PlatformEditor", "persist new task failed", it)
+                            toast(
+                                getString(
+                                    R.string.autotask_editor_create_failed,
+                                    it.localizedMessage ?: "?"
+                                )
+                            )
+                            return@launch
+                        }
+                        val added = result.getOrNull()?.succeeded?.firstOrNull()
+                        if (added == null) {
+                            toast(R.string.autotask_editor_duplicate)
+                            return@launch
+                        }
+                        routeIdOverride = added.metadata.identifier
+                        intent?.putExtra(PlatformDeepLinks.EXTRA_ID, routeIdOverride)
+                        route = PlatformRoute.DETAIL
+                        intent?.putExtra(PlatformDeepLinks.EXTRA_ROUTE, PlatformRoute.DETAIL.key)
+                        toast(R.string.autotask_editor_created)
+                        installShell(scrollY = 0)
+                    }
+                }
+                .show(supportFragmentManager, "flow-editor")
+        }.onFailure {
+            AppLogger.e("PlatformEditor", "open new task editor failed", it)
+            toast(
+                getString(
+                    R.string.autotask_editor_create_failed,
+                    it.localizedMessage ?: "?"
+                )
+            )
         }
     }
 

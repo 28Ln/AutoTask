@@ -59,7 +59,6 @@ import top.xjunz.tasker.ui.platform.data.RunItem
 import top.xjunz.tasker.ui.platform.data.TaskItem
 import top.xjunz.tasker.ui.platform.data.TaskType
 import top.xjunz.tasker.ui.platform.navigation.PlatformRoute
-import top.xjunz.tasker.ui.task.showcase.TaskCreatorDialog
 import java.util.Locale
 
 /**
@@ -250,7 +249,7 @@ class PlatformTaskListSection(
             backgroundTintList = ColorStateList.valueOf(Color.TRANSPARENT)
             contentDescription = ctx.getString(R.string.autotask_action_new_task)
             setOnClickListener {
-                TaskCreatorDialog().show(fragment.parentFragmentManager, "task-creator")
+                PlatformSubpageActivity.start(ctx, PlatformRoute.EDITOR)
             }
         }
         header.addView(newButton, LayoutParams(48.dp(), 48.dp()))
@@ -780,7 +779,7 @@ class PlatformTaskListSection(
             })
         } else {
             content.addView(outlineButton(R.string.autotask_action_new_task) {
-                TaskCreatorDialog().show(fragment.parentFragmentManager, "task-creator")
+                PlatformSubpageActivity.start(ctx, PlatformRoute.EDITOR)
             })
             content.addView(outlineButton(R.string.autotask_templates) {
                 onBrowseTemplates()

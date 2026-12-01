@@ -362,7 +362,7 @@ class PlatformPageFragment : Fragment() {
         if (!isAdded) return
         when (mode) {
             PlatformWorkbenchSection.QUICK_NEW -> {
-                TaskCreatorDialog().show(parentFragmentManager, "task-creator")
+                PlatformSubpageActivity.start(requireContext(), PlatformRoute.EDITOR)
             }
             PlatformWorkbenchSection.QUICK_GESTURE -> {
                 openQuickFlow(

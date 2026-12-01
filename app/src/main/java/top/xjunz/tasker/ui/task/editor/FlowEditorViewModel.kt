@@ -391,8 +391,15 @@ class FlowEditorViewModel(states: SavedStateHandle) : FlowViewModel(states) {
                     whenFlow.add(factory.eventRegistry.contentChanged.yield())
                     root.add(whenFlow)
                 }
-                root.add(factory.flowRegistry.ifFlow.yield())
-                root.add(factory.flowRegistry.doFlow.yield())
+                // A new task must be saveable before the user edits it. An empty If/Do
+                // fails staticCheck and blocks the editor's confirm action, so seed a
+                // benign placeholder action inside Do instead.
+                val doFlow = factory.flowRegistry.doFlow.yield() as Do
+                val placeholder =
+                    factory.controlActionRegistry.suspension.yieldWithFirstValue(200)
+                placeholder.comment = R.string.autotask_editor_default_action_comment.str
+                doFlow.add(placeholder)
+                root.add(doFlow)
             }
         }
         return root
