@@ -12,7 +12,7 @@
 - **UI 蓝图**：4 个一级入口 + 14 个路由；设计基准 `design/final/autotask-ui-final-v2.html`，规格 `design/final/UI_SPEC.md`，状态矩阵 `design/final/UI_STATE_MATRIX.md`。
 - **总进度**：仓库卫生 15/15 done；UI 任务图 34/34 done、0 doing、0 todo；但“任务 done”不等于当前 APK 交付完成，设备复验仍发现 P0/P1 缺口。债务 9 活跃 / 31 已关闭；评分 4.03/5 为旧收口口径。
 - **当前 Gate**：G5 原 PASS 结论降级为“条件通过 / 复验中”；`AT-UI-033` 已修复子页骨架泄漏，V03/V04 已复验关闭；V01/V06 与执行/信号/LLM/证据链仍开放。
-- **测试**：app 91 + engine 14 = 105 唯一用例，0 失败；lint 0 error / 609 warning；`check_presets` / `check_repo` / `check_repo_hygiene` 全 PASS。
+- **测试**：app 91 + engine 14 = 105 唯一用例，0 失败；lint 0 error / 606 warning；`check_presets` / `check_repo` / `check_repo_hygiene` 全 PASS。
 - **交叉矩阵**：90 条，48 PASS / 42 ENV-BLOCKED / 0 FAIL；新增 21 条因 `emulator-5554` 被 `com.ln28.platformcore_server_app` 抢前台标 ENV-BLOCKED，见 `docs/audit/cross-matrix-notes.md`。
 - **分支与交付**：`main`；交付 tag `delivery-2026-12-01` → `ece5f52`；APK `build/release/autotask-2.2.1-debug.apk`；bundle `docs/exports/autotask-delivery-2026-12-01.bundle`；基线 tag `pre-seal-2026-11-29` → `d7e5211`。
 - **blocked**：D01/D02/D03 需 arm64 真机；D17/D18/D20/D22/D23/D26 仍开放；远端推送已实测 `Permission denied`。
@@ -51,7 +51,7 @@
 |---|---|---|
 | 构建 | PASS | `assembleDebug`；APK 53,605,239 B，SHA256 `A6D6E26173A52F8B7E668776BE7A5BF29CD925C0A4D676DCEA356CF38FD260C4` |
 | JVM | PASS | app 91 + engine 14 = 105 唯一，0 失败 |
-| Lint | PASS | 0 error / 609 warning |
+| Lint | PASS | 0 error / 606 warning |
 | 门禁 | PASS | `check_presets` / `check_repo` / `check_repo_hygiene` |
 | 交叉矩阵 | 条件通过 | 90 条：48 PASS / 42 ENV-BLOCKED / 0 FAIL |
 | 证据 | 完成 | 11 段链路 + `docs/audit/evidence/`；设计包 80 entries |

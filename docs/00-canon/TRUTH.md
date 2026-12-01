@@ -1,7 +1,7 @@
 # AutoTask Truth
 
 > 只写**已验证**的事实。推断、计划、评分、愿景一律不写在这里。
-> 最后验证：2026-12-01（交付收口：18 条债务关闭；app 91 + engine 14 = 105 唯一 JVM 用例 0 失败；lint 0 error / 609 warning；交叉矩阵 90 条 / 48 PASS / 42 ENV-BLOCKED / 0 FAIL；四门禁 PASS；交付 tag `delivery-2026-12-01` 与本地完整历史 bundle 已生成）。
+> 最后验证：2026-12-02（V03/V04 复验关闭；app 91 + engine 14 = 105 唯一 JVM 用例 0 失败；lint 0 error / 606 warning；四门禁 PASS；本地提交 `b5d3cd6` / `d5feb02`；远端推送仍 `Permission denied`，交付 tag `delivery-2026-12-01` 与历史 bundle 保留）。
 
 ## 1. 仓库与版本
 
