@@ -45,5 +45,5 @@
 ## 6. 未完成 / 后续
 
 - **D01/D02/D03**：arm64 真机 `ui-tree.txt`、币安自定义键盘金额校验、端到端 5U 模拟单；当前只能 ENV-BLOCKED。
-- **D17/D18/D20/D21/D22/D23/D26**：checkRisk 去重、引擎过热阈值语义、底栏 IA、文档同步、release 强制签名、Gradle 9 清理、engine 纯 JVM 化。
+- **D17/D18/D20/D22/D23/D26**：checkRisk 去重、引擎过热阈值语义、底栏 IA、release 强制签名、Gradle 9 清理、engine 纯 JVM 化。
 - **UI 回归**：`ui_platform_v2` 开/关各 5 次、旧 5 tab 原样截图、当前构建逐页截图。
