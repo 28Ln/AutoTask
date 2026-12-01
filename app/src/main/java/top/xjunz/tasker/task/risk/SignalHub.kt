@@ -252,25 +252,19 @@ object SignalHub {
     fun checkRisk(group: String): RiskDecision {
         val config = GroupRiskConfig.load(group)
         val now = System.currentTimeMillis()
-        if (config.cooldownSec > 0) {
-            val last = lastExecAt[group] ?: 0L
-            val remainMs = config.cooldownSec * 1000L - (now - last)
-            if (remainMs > 0) {
-                return RiskDecision(false, 429, "冷却中，剩余 ${remainMs / 1000 + 1}s")
-            }
+        val window = execWindow[group]?.toList().orEmpty()
+        val result = RiskPolicy().evaluate(
+            RiskPolicy.Config(config.cooldownSec, config.budgetPerHour, config.confirmRequired),
+            lastExecAt[group],
+            window,
+            now,
+            BUDGET_WINDOW_MS,
+        )
+        return when (result) {
+            is RiskPolicy.Result.Allow -> RiskDecision(true, 200)
+            is RiskPolicy.Result.Queued -> RiskDecision(true, 200)
+            is RiskPolicy.Result.Deny -> RiskDecision(false, 429, result.reason)
         }
-        if (config.budgetPerHour > 0) {
-            val window = execWindow.getOrPut(group) { ArrayDeque() }
-            while (window.isNotEmpty() && now - window.first() > BUDGET_WINDOW_MS) {
-                window.removeFirst()
-            }
-            if (window.size >= config.budgetPerHour) {
-                return RiskDecision(
-                    false, 429, "超出每小时执行预算(${config.budgetPerHour})"
-                )
-            }
-        }
-        return RiskDecision(true, 200)
     }
 
     /** 记录一次实际执行（冷却窗口与每小时预算的计数点） */
