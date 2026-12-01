@@ -69,7 +69,7 @@
 | D21 | `CHANGELOG` 补 `2.2.1`；`REPORT` 更新 4.03；Standby 注释改 `specialUse` | `CHANGELOG.md`、`docs/audit/REPORT.md`、`StandbyForegroundService.kt:28` |
 | D24 | `SignalStateStore` 持久化 `lastSignalByGroup` | 提交 `119c872`；编译通过 |
 | D25 | `PendingRecoveryStore` 保存待确认快照；`SignalHub` 启动按 taskId 重建 | 提交 `119c872`；编译通过 |
-| D27 | 证据迁入 `docs/audit/evidence/`；QA 54 张、交叉矩阵 90 条；`INDEX.md` 定义保留策略 | 提交 `a497ca0`；`cross-matrix.csv` 65 PASS/25 ENV-BLOCKED/0 FAIL |
+| D27 | 证据迁入 `docs/audit/evidence/`；QA 54 张、交叉矩阵 90 条；`INDEX.md` 定义保留策略 | 提交 `a497ca0`；`cross-matrix.csv` 48 PASS/42 ENV-BLOCKED/0 FAIL |
 | D28 | `AT-UI-030/031/032/027/028` 全部 done；边界态、横竖屏、展开补齐 | `workflow/ui-platform-v2-tasks.json`；G0–G5 PASS |
 
 > 残留：D24/D25 的重启恢复尚无设备级 E3；D28 的截图证据在 `docs/audit/evidence/ui-qa/` 与 `docs/audit/evidence/ui-states/`，PNG 按 `.gitignore` 本地保留、不入库。
