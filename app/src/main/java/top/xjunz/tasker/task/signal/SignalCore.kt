@@ -138,6 +138,80 @@ object SignalPayload {
  *
  * 这里用常量入参而不是 `Event` 对象，是为了能在 JVM 单测里直接覆盖全部 24 个分支。
  */
+/**
+ * HTTP 请求体边界判定（审计 D06）。
+ *
+ * 原实现对 Content-Length 直接 `toIntOrNull() ?: 0`，随后按声明长度
+ * `CharArray(contentLength)` 分配；一个 email 级请求就能让服务 OOM。
+ * 这里把「缺省 / 非法 / 超限 / 合法」做成纯函数，Socket 层只照结果执行。
+ */
+object SignalHttp {
+
+    enum class BodyCheck {
+        /** Content-Length 缺省（空 body）或合法且未超限 */
+        OK,
+
+        /** 有 Content-Length 但不是非负整数 */
+        INVALID,
+
+        /** 声明长度超过上限 */
+        TOO_LARGE,
+    }
+
+    fun checkContentLength(contentLength: String?, maxBytes: Int): BodyCheck {
+        if (contentLength == null) return BodyCheck.OK
+        val n = contentLength.toIntOrNull() ?: return BodyCheck.INVALID
+        if (n < 0) return BodyCheck.INVALID
+        if (n > maxBytes) return BodyCheck.TOO_LARGE
+        return BodyCheck.OK
+    }
+
+    /** 实际读出的 UTF-8 字节数也要再校验一次，防止声明值与实际值不一致。 */
+    fun checkBodyBytes(body: String, maxBytes: Int): BodyCheck =
+        if (body.toByteArray(Charsets.UTF_8).size > maxBytes) BodyCheck.TOO_LARGE else BodyCheck.OK
+
+    fun responseFor(check: BodyCheck): Pair<Int, String> = when (check) {
+        BodyCheck.OK -> 200 to ""
+        BodyCheck.INVALID -> 400 to """{"ok":false,"error":"invalid Content-Length"}"""
+        BodyCheck.TOO_LARGE -> 413 to """{"ok":false,"error":"body too large"}"""
+    }
+}
+
+/**
+ * 同组同信号派发闸门（审计 D05）。
+ *
+ * 同一分组在一次信号到达时可能匹配多个任务；若逐任务 launch，一次信号会
+ * 下单 N 次。这里在派发入口按 (group, signal) 做**同步**幂等：
+ * - 同一批内第二次出现直接拒绝；
+ * - 进程内短窗口（默认 800ms）内跨批重复也拒绝；
+ * - 先占用再执行，避免异步 launch 抢先前风控尚未记账。
+ */
+class GroupSignalGate(
+    private val windowMs: Long = 800L,
+    private val clock: () -> Long = System::currentTimeMillis,
+) {
+    private val seen = HashMap<String, Long>()
+
+    @Synchronized
+    fun tryAcquire(group: String, signal: String): Boolean {
+        val now = clock()
+        val key = "$group\u0000$signal"
+        val last = seen[key]
+        if (last != null && now - last < windowMs) return false
+        seen[key] = now
+        if (seen.size > 512) {
+            seen.entries.removeIf { now - it.value >= windowMs }
+            if (seen.size > 512) {
+                seen.entries.minByOrNull { it.value }?.let { seen.remove(it.key) }
+            }
+        }
+        return true
+    }
+
+    @Synchronized
+    fun clear() = seen.clear()
+}
+
 object SignalEventNames {
 
     const val EVENT_UNDEFINED = -1

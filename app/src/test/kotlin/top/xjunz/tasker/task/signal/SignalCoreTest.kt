@@ -127,8 +127,67 @@ class IdempotencyCacheTest {
     }
 }
 
-class SignalPayloadTest {
+class SignalHttpTest {
 
+    /** D06：缺省 Content-Length 允许空 body。 */
+    @Test
+    fun `missing content length is allowed`() {
+        assertEquals(SignalHttp.BodyCheck.OK, SignalHttp.checkContentLength(null, 64 * 1024))
+    }
+
+    /** D06：声明 64KB 是边界内，64KB+1 必须拒绝。 */
+    @Test
+    fun `size boundary is enforced`() {
+        assertEquals(SignalHttp.BodyCheck.OK, SignalHttp.checkContentLength("65536", 65536))
+        assertEquals(SignalHttp.BodyCheck.TOO_LARGE, SignalHttp.checkContentLength("65537", 65536))
+    }
+
+    /** D06：非法/负数 Content-Length 直接 400，不能按 0 静默继续。 */
+    @Test
+    fun `invalid content length is rejected`() {
+        assertEquals(SignalHttp.BodyCheck.INVALID, SignalHttp.checkContentLength("abc", 65536))
+        assertEquals(SignalHttp.BodyCheck.INVALID, SignalHttp.checkContentLength("-1", 65536))
+    }
+
+    /** D06：实际 UTF-8 字节数也要校验，防止声明值与多字节 body 不一致。 */
+    @Test
+    fun `actual utf8 bytes are checked`() {
+        assertEquals(SignalHttp.BodyCheck.OK, SignalHttp.checkBodyBytes("abc", 3))
+        assertEquals(SignalHttp.BodyCheck.TOO_LARGE, SignalHttp.checkBodyBytes("中文", 3))
+    }
+}
+
+class GroupSignalGateTest {
+
+    /** D05：同批同组同信号第二次必须被拦截。 */
+    @Test
+    fun `same group and signal only once in window`() {
+        val gate = GroupSignalGate(windowMs = 800, clock = { 100L })
+        assertTrue(gate.tryAcquire("binance", "UP"))
+        assertFalse("同组同信号第二次应被幂等闸门拦截", gate.tryAcquire("binance", "UP"))
+    }
+
+    /** 不同组/不同信号互不影响。 */
+    @Test
+    fun `different group or signal is independent`() {
+        val gate = GroupSignalGate(windowMs = 800, clock = { 100L })
+        assertTrue(gate.tryAcquire("binance", "UP"))
+        assertTrue(gate.tryAcquire("binance", "DOWN"))
+        assertTrue(gate.tryAcquire("okx", "UP"))
+    }
+
+    /** 窗口过期后允许再次执行，避免永久封死。 */
+    @Test
+    fun `window expiry allows next signal`() {
+        var now = 100L
+        val gate = GroupSignalGate(windowMs = 800, clock = { now })
+        assertTrue(gate.tryAcquire("binance", "UP"))
+        now = 901L
+        assertTrue(gate.tryAcquire("binance", "UP"))
+    }
+}
+
+class SignalPayloadTest {
     /** 基本解析：signal 字段可读。 */
     @Test
     fun `reads signal name`() {

@@ -231,7 +231,7 @@ object SignalHub {
         // 头部
         var token: String? = null
         var clientVersion: String? = null
-        var contentLength = 0
+        var contentLength: String? = null
         while (true) {
             val line = reader.readLine() ?: break
             if (line.isEmpty()) break
@@ -242,21 +242,40 @@ object SignalHub {
             when (name) {
                 "x-token" -> token = value
                 "x-client-version" -> clientVersion = value
-                "content-length" -> contentLength = value.toIntOrNull() ?: 0
+                "content-length" -> contentLength = value
             }
         }
 
-        // body（仅 POST 有）
-        val body = if (method == "POST" && contentLength > 0) {
-            val buf = CharArray(contentLength)
+        // D06：先按声明的 Content-Length 做边界判定，再决定是否分配/读取 body。
+        val bodyCheck = SignalHttp.checkContentLength(
+            contentLength, AppConfig.Signal.MAX_BODY_BYTES
+        )
+        if (bodyCheck != SignalHttp.BodyCheck.OK) {
+            val (code, error) = SignalHttp.responseFor(bodyCheck)
+            respond(socket, code, error)
+            return
+        }
+        val declaredLength = contentLength?.toIntOrNull() ?: 0
+
+        // body（仅 POST 有）；声明值已保证 ≤64KB，分配有界。
+        val body = if (method == "POST" && declaredLength > 0) {
+            val buf = CharArray(declaredLength)
             var read = 0
-            while (read < contentLength) {
-                val n = reader.read(buf, read, contentLength - read)
+            while (read < declaredLength) {
+                val n = reader.read(buf, read, declaredLength - read)
                 if (n < 0) break
                 read += n
             }
             String(buf, 0, read)
         } else ""
+        if (method == "POST") {
+            val actualCheck = SignalHttp.checkBodyBytes(body, AppConfig.Signal.MAX_BODY_BYTES)
+            if (actualCheck != SignalHttp.BodyCheck.OK) {
+                val (code, error) = SignalHttp.responseFor(actualCheck)
+                respond(socket, code, error)
+                return
+            }
+        }
 
         // 版本协商（预留）：带 X-Client-Version 时仅要求非空
         if (clientVersion != null && clientVersion.isBlank()) {
@@ -291,6 +310,7 @@ object SignalHub {
             400 -> "Bad Request"
             401 -> "Unauthorized"
             404 -> "Not Found"
+            413 -> "Payload Too Large"
             429 -> "Too Many Requests"
             else -> "Error"
         }
@@ -374,6 +394,7 @@ object SignalHub {
             dispatched.queuedForConfirm > 0 -> "pending_confirm"
             dispatched.denied > 0 -> "denied"
             dispatched.droppedBusy > 0 -> "dropped_busy"
+            dispatched.deduped > 0 -> "deduped"
             else -> "no_task"
         }
         respond(
@@ -382,7 +403,8 @@ object SignalHub {
                 """"status":"$status",""" +
                 """"queued":${dispatched.queuedForConfirm},""" +
                 """"denied":${dispatched.denied},""" +
-                """"dropped_busy":${dispatched.droppedBusy}}"""
+                """"dropped_busy":${dispatched.droppedBusy},""" +
+                """"deduped":${dispatched.deduped}}"""
         )
     }
 

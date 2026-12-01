@@ -70,9 +70,14 @@ class ResidentTaskScheduler(private val taskManager: TaskManager<*, *>) : EventD
         val denied: Int,
         /** 因任务正在执行且无 WaitFor 可注入而被丢弃的任务数（审计 N1） */
         val droppedBusy: Int,
+        /** 同组同信号被幂等闸门拦截的任务数（审计 D05） */
+        val deduped: Int = 0,
     ) {
-        val total get() = admitted + queuedForConfirm + denied + droppedBusy
+        val total get() = admitted + queuedForConfirm + denied + droppedBusy + deduped
     }
+
+    /** D05：同组同信号只允许一次派发；跨批短窗口也拦截。 */
+    private val dispatchGate = top.xjunz.tasker.task.signal.GroupSignalGate()
 
     /**
      * 事件驱动的常驻任务派发。
@@ -90,10 +95,12 @@ class ResidentTaskScheduler(private val taskManager: TaskManager<*, *>) : EventD
         if (isSuppressed) return DispatchResult(0, 0, 0, 0)
         val registry = ValueRegistry()
         val signal = top.xjunz.tasker.task.risk.SignalHub.signalNameOf(arg)
+        val isSignalDispatch = arg.any { it.type == Event.EVENT_SIGNAL_RECEIVED }
         var admitted = 0
         var queued = 0
         var denied = 0
         var droppedBusy = 0
+        var deduped = 0
         for (task in tasks) {
             // 跳过类型不符的任务，而不是抛异常中断整批派发：
             // 一个混入的一次性任务不应让同批的常驻任务全部丢失（审计 P0-2）。
@@ -121,6 +128,14 @@ class ResidentTaskScheduler(private val taskManager: TaskManager<*, *>) : EventD
                 continue
             }
 
+            // D05：同组同信号只放行一次。必须在 admit 之前拦截，否则第二条
+            // 信号会把冷却/预算账本再消耗一次，且后续任务仍会 launch。
+            if (isSignalDispatch && !dispatchGate.tryAcquire(group, signal)) {
+                logcat("$TAG dedupe signal $signal for group $group (${task.title})")
+                deduped++
+                continue
+            }
+
             // fusion：信号路由前的分组风控闸门（冷却/预算/确认），拒绝时内部已审计(risk_deny)并记录信号
             when (top.xjunz.tasker.task.risk.SignalHub.admit(group, signal, task, arg)) {
                 top.xjunz.tasker.task.risk.SignalHub.AdmitResult.DENY -> {
@@ -140,14 +155,16 @@ class ResidentTaskScheduler(private val taskManager: TaskManager<*, *>) : EventD
                 continue
             }
             admitted++
+            // D05：同步记账后再异步 launch；原实现把 notifyExecuted 放在 launch
+            // 内，同批第二个任务在记账前就通过了 admit。
+            top.xjunz.tasker.task.risk.SignalHub.notifyExecuted(group)
             launch {
                 task.previousArgumentHash = argHash
                 task.setStateListener(listener)
-                top.xjunz.tasker.task.risk.SignalHub.notifyExecuted(group)
                 task.launch(obtainTaskRuntime(task, registry, arg))
             }
         }
-        return DispatchResult(admitted, queued, denied, droppedBusy)
+        return DispatchResult(admitted, queued, denied, droppedBusy, deduped)
     }
 
     /**
