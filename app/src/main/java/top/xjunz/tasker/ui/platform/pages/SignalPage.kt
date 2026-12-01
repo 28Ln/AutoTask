@@ -131,6 +131,16 @@ class SignalPage(
             host.reload()
         }, kit.cardParams(8))
 
+        // D12：运行计数面板（只显示进程内累计，不伪造持久化）。
+        val metrics = SignalHub.metricsSnapshot()
+        addView(kit.card("运行计数", "RECEIVED / HIT / DENIED / DROPPED") {
+            addView(kit.body(
+                "接收 ${metrics.received} · 命中 ${metrics.hit} · 拒绝 ${metrics.denied} · " +
+                    "忙丢弃 ${metrics.droppedBusy} · 队列丢弃 ${metrics.droppedQueue} · " +
+                    "确认 ${metrics.confirmed} · 执行器不可用 ${metrics.executorDown}"
+            ))
+        }, kit.cardParams(8))
+
         // 最近信号。
         addView(kit.sectionTitle(R.string.autotask_sig_recent, "LAST 10"), kit.cardParams(6))
         val records = s?.signal?.recent.orEmpty()

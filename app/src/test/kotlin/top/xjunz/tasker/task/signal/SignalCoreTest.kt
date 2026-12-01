@@ -127,6 +127,33 @@ class IdempotencyCacheTest {
     }
 }
 
+class SignalMetricsTest {
+
+    @Test
+    fun `counters expose received hit denied dropped confirmed`() {
+        SignalMetrics.reset()
+        SignalMetrics.onReceived()
+        SignalMetrics.onHit()
+        SignalMetrics.onDenied()
+        SignalMetrics.onDroppedBusy()
+        SignalMetrics.onDroppedQueue()
+        SignalMetrics.onDuplicate()
+        SignalMetrics.onConfirmed()
+        SignalMetrics.onExecutorDown()
+
+        val s = SignalMetrics.snapshot()
+        assertEquals(1, s.received)
+        assertEquals(1, s.hit)
+        assertEquals(1, s.denied)
+        assertEquals(1, s.droppedBusy)
+        assertEquals(1, s.droppedQueue)
+        assertEquals(1, s.duplicate)
+        assertEquals(1, s.confirmed)
+        assertEquals(1, s.executorDown)
+        SignalMetrics.reset()
+    }
+}
+
 class SignalHttpTest {
 
     /** D06：缺省 Content-Length 允许空 body。 */

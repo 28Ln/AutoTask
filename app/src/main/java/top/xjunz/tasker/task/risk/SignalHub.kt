@@ -59,6 +59,7 @@ object SignalHub {
         val group: String,
         val hit: Boolean,
         val detail: String? = null,
+        val signalId: String? = null,
     )
 
     /** 风控判定结果：放行与否、HTTP 语义状态码（200 放行 / 429 拒绝）、拒绝原因 */
@@ -130,12 +131,23 @@ object SignalHub {
 
     /** 记录一条信号到 ring buffer */
     @Synchronized
-    fun record(signal: String, group: String, hit: Boolean, detail: String? = null) {
-        records.addLast(SignalRecord(System.currentTimeMillis(), signal, group, hit, detail))
+    fun record(
+        signal: String,
+        group: String,
+        hit: Boolean,
+        detail: String? = null,
+        signalId: String? = null,
+    ) {
+        records.addLast(SignalRecord(System.currentTimeMillis(), signal, group, hit, detail, signalId))
         while (records.size > MAX_RECORDS) {
             records.removeFirst()
         }
     }
+
+    /** 按外部 signal_id 查最近记录（D12 可观测性；无 id 的旧客户端返回空）。 */
+    @Synchronized
+    fun recordsForSignalId(signalId: String): List<SignalRecord> =
+        records.filter { it.signalId == signalId }.toList()
 
     /** 取某分组最近 [limit] 条信号（最新在前） */
     @Synchronized
@@ -267,6 +279,7 @@ object SignalHub {
         // 先同步记账，再交给执行器：同一批后续 admit 立刻看到冷却/预算已消耗。
         notifyExecuted(pending.group)
         record(pending.signal, pending.group, true, "${pending.task.title}（已确认放行）")
+        top.xjunz.tasker.task.signal.SignalMetrics.onConfirmed()
         launcher.invoke(pending.task, pending.events)
         return true
     }

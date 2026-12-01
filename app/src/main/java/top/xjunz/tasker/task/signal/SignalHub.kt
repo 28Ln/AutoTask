@@ -22,6 +22,7 @@ import top.xjunz.tasker.ktx.format
 import top.xjunz.tasker.ktx.str
 import top.xjunz.tasker.service.currentService
 import top.xjunz.tasker.service.serviceController
+import top.xjunz.tasker.service.A11yAutomatorService
 import top.xjunz.tasker.task.llm.SafetyPolicy
 import top.xjunz.tasker.task.runtime.LocalTaskManager
 import java.io.BufferedReader
@@ -128,6 +129,9 @@ object SignalHub {
     private class Waiter(val latch: CountDownLatch, @Volatile var delivered: String? = null)
 
     val isRunning: Boolean get() = running.get()
+
+    /** D12：平台页与 /healthz 共用同一份进程内计数。 */
+    fun metricsSnapshot(): SignalMetrics.Snapshot = SignalMetrics.snapshot()
 
     /** 当前已出现信号任务的分组列表（供 /healthz 与通知展示） */
     val knownGroups: List<String>
@@ -318,6 +322,7 @@ object SignalHub {
             404 -> "Not Found"
             413 -> "Payload Too Large"
             429 -> "Too Many Requests"
+            503 -> "Service Unavailable"
             else -> "Error"
         }
         val bytes = body.toByteArray(Charsets.UTF_8)
@@ -362,6 +367,7 @@ object SignalHub {
         // 幂等去重（审计 P0-5）：同一 signal_id 在 TTL 窗口内只受理一次。
         // 外部系统的网络重试会重复 POST，不拦就是重复下单。
         if (!signal.signal_id.isNullOrBlank() && isDuplicate(signal.signal_id)) {
+            SignalMetrics.onDuplicate()
             logcat("$TAG: duplicate signal_id=${signal.signal_id}, ignored")
             SafetyPolicy.audit("signal_duplicate", pkg = signal.group, action = signal.signal)
             respond(socket, 200, """{"ok":true,"duplicate":true,"dispatched":0}""")
@@ -369,6 +375,7 @@ object SignalHub {
         }
         // 限流（每 group 60s/30 次）
         rateCheck(signal.group)?.let {
+            SignalMetrics.onDenied()
             respond(socket, 429, """{"ok":false,"error":"rate_limited: $it"}""")
             return
         }
@@ -381,14 +388,27 @@ object SignalHub {
         val riskDecision =
             top.xjunz.tasker.task.risk.SignalHub.checkRisk(signal.group)
         if (!riskDecision.allowed) {
+            SignalMetrics.onDenied()
             top.xjunz.tasker.task.risk.SignalHub.record(
-                signal.signal, signal.group, false, riskDecision.reason
+                signal.signal, signal.group, false, riskDecision.reason, signal.signal_id
             )
             SafetyPolicy.audit(
                 "risk_deny", pkg = signal.group, action = signal.signal,
                 reason = "${riskDecision.reason}(429)"
             )
             respond(socket, 429, """{"ok":false,"error":"risk_deny: ${riskDecision.reason}"}""")
+            return
+        }
+        // D14：只判断 Service 存活不够；A11y 连接可能已断，而 serviceController
+        // 仍为 true。这里要求 instance 与 A11y 自动化器都在，否则明确 503，
+        // 让上游知道“执行器不可用”，不要误读成“没有任务”。
+        if (!serviceController.isServiceRunning || A11yAutomatorService.get() == null) {
+            SignalMetrics.onExecutorDown()
+            logcat("$TAG: executor unavailable, reject signal ${signal.group}/${signal.signal}")
+            respond(
+                socket, 503,
+                """{"ok":false,"error":"executor_down","status":"executor_down"}"""
+            )
             return
         }
         val dispatched = onSignal(signal)
@@ -443,7 +463,7 @@ object SignalHub {
         val authorized = expected.isNotEmpty() && token == expected
         val body = if (authorized) {
             val groups = knownGroups.joinToString(",") { '"' + it + '"' }
-            """{"ok":true,"groups":[$groups]}"""
+            """{"ok":true,"groups":[$groups],"metrics":${SignalMetrics.snapshot().asJson()}}"""
         } else {
             """{"ok":true}"""
         }
@@ -458,6 +478,7 @@ object SignalHub {
      * 信号入口。返回路由到的任务数。/poll 挂起的等待者也会被唤醒。
      */
     fun onSignal(signal: IncomingSignal): top.xjunz.tasker.task.runtime.ResidentTaskScheduler.DispatchResult {
+        SignalMetrics.onReceived()
         // 1) 参数注入最小实现：缓存整条信号 JSON 供「最新信号参数」规则读取
         val fullJson = buildString {
             append("""{"group":""").append(JsonPrimitive(signal.group).toString())
@@ -488,6 +509,7 @@ object SignalHub {
         }
         if (!deliveredToWaiter) {
             pendingSignals.offer(signal.group, fullJson)?.let {
+                SignalMetrics.onDroppedQueue()
                 logcat("$TAG: pending queue for ${signal.group} overflow, dropped oldest")
             }
         }
@@ -511,14 +533,34 @@ object SignalHub {
             logcat("$TAG: automator service not running, skip signal dispatch")
             top.xjunz.tasker.task.runtime.ResidentTaskScheduler.DispatchResult(0, 0, 0, 0)
         }
-        if (dispatched.total == 0) {
-            logcat("$TAG: signal ${signal.group}/${signal.signal} hit no task")
-        } else if (dispatched.droppedBusy > 0) {
+        if (dispatched.admitted > 0) {
+            SignalMetrics.onHit()
+            top.xjunz.tasker.task.risk.SignalHub.record(
+                signal.signal, signal.group, true, "已执行", signal.signal_id
+            )
+        }
+        if (dispatched.denied > 0) {
+            SignalMetrics.onDenied()
+        }
+        if (dispatched.droppedBusy > 0) {
+            SignalMetrics.onDroppedBusy()
             // 这一条以前被记成 admitted，接口报成功但任务根本没收到（审计 N1）
             logcat(
                 "$TAG: ${dispatched.droppedBusy} task(s) busy without WaitFor, " +
                     "signal ${signal.group}/${signal.signal} dropped"
             )
+        }
+        if (dispatched.queuedForConfirm > 0) {
+            top.xjunz.tasker.task.risk.SignalHub.record(
+                signal.signal, signal.group, true, "待确认", signal.signal_id
+            )
+        } else if (dispatched.total == 0) {
+            top.xjunz.tasker.task.risk.SignalHub.record(
+                signal.signal, signal.group, false, "no_task", signal.signal_id
+            )
+        }
+        if (dispatched.total == 0) {
+            logcat("$TAG: signal ${signal.group}/${signal.signal} hit no task")
         }
         return dispatched
     }
