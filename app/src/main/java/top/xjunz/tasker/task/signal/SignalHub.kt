@@ -130,12 +130,28 @@ object SignalHub {
 
     val isRunning: Boolean get() = running.get()
 
+    /** D24：首次读取时从磁盘恢复最近信号；之后只写内存并异步落盘。 */
+    private val stateLoaded = AtomicBoolean(false)
+
+    private fun ensureStateLoaded() {
+        if (!stateLoaded.compareAndSet(false, true)) return
+        runCatching { lastSignalByGroup.putAll(SignalStateStore.load()) }
+    }
+
+    private fun persistLastSignals() {
+        runCatching {
+            val snapshot = synchronized(lastSignalByGroup) { HashMap(lastSignalByGroup) }
+            SignalStateStore.save(snapshot)
+        }
+    }
+
     /** D12：平台页与 /healthz 共用同一份进程内计数。 */
     fun metricsSnapshot(): SignalMetrics.Snapshot = SignalMetrics.snapshot()
 
     /** 当前已出现信号任务的分组列表（供 /healthz 与通知展示） */
     val knownGroups: List<String>
         get() {
+            ensureStateLoaded()
             val fromTasks = LocalTaskManager.getEnabledResidentTasks()
                 .mapNotNull { it.metadata.group }
             val fromSignals = synchronized(lastSignalByGroup) { lastSignalByGroup.keys.toList() }
@@ -153,6 +169,7 @@ object SignalHub {
     @Synchronized
     fun start(context: Context) {
         if (running.get()) return
+        ensureStateLoaded()
         val port = Preferences.signalPort
         try {
             val socket = ServerSocket()
@@ -479,6 +496,7 @@ object SignalHub {
      */
     fun onSignal(signal: IncomingSignal): top.xjunz.tasker.task.runtime.ResidentTaskScheduler.DispatchResult {
         SignalMetrics.onReceived()
+        ensureStateLoaded()
         // 1) 参数注入最小实现：缓存整条信号 JSON 供「最新信号参数」规则读取
         val fullJson = buildString {
             append("""{"group":""").append(JsonPrimitive(signal.group).toString())
@@ -489,6 +507,7 @@ object SignalHub {
             append("}")
         }
         lastSignalByGroup[signal.group] = fullJson
+        persistLastSignals()
 
         // 2) 投递给 /poll：有挂起的等待者就直接唤醒，否则压入消费队列（有界 FIFO）
         var deliveredToWaiter = false

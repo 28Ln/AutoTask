@@ -18,6 +18,8 @@ import top.xjunz.tasker.engine.task.XTask
 import top.xjunz.tasker.ktx.format
 import top.xjunz.tasker.ktx.str
 import top.xjunz.tasker.task.llm.SafetyPolicy
+import top.xjunz.tasker.task.runtime.LocalTaskManager
+import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * 信号中枢（GraceMachine 风控最小移植版）：
@@ -122,6 +124,58 @@ object SignalHub {
     /** 已发通知的 id，用于过期/淘汰时精确撤下对应通知 */
     private val notifiedPendingIds = linkedSetOf<Long>()
 
+    /** D25：只在本进程第一次访问待确认队列时恢复一次。 */
+    private val recoveredPending = AtomicBoolean(false)
+
+    @Synchronized
+    private fun restorePendingOnce() {
+        if (!recoveredPending.compareAndSet(false, true)) return
+        val saved = PendingRecoveryStore.load()
+        if (saved.isEmpty()) return
+        val tasks = LocalTaskManager.getEnabledResidentTasks()
+            .associateBy { it.metadata.identifier }
+        saved.forEach { snapshot ->
+            val task = tasks[snapshot.taskId]
+            if (task == null) {
+                record(
+                    snapshot.signal,
+                    snapshot.group,
+                    false,
+                    "recovered_task_missing:${snapshot.taskId}",
+                )
+                return@forEach
+            }
+            val event = Event.obtain(Event.EVENT_SIGNAL_RECEIVED)
+            event.putExtra(Event.EXTRA_SIGNAL_NAME, snapshot.signal)
+            event.putExtra(
+                Event.EXTRA_SIGNAL_PARAMS,
+                top.xjunz.tasker.task.signal.SignalHub.lastSignalByGroup[snapshot.group]
+                    ?: """{"group":"${snapshot.group}","signal":"${snapshot.signal}"}"""
+            )
+            val offer = confirmQueue.add(
+                snapshot.group,
+                PendingPayload(snapshot.group, snapshot.signal, task, arrayOf(event)),
+            )
+            offer.evicted?.let { cancelConfirmNotification(it.id) }
+            postConfirmNotification(offer.entry)
+        }
+        persistPendingQueue()
+    }
+
+    @Synchronized
+    private fun persistPendingQueue() {
+        val snapshots = confirmQueue.snapshot().map { entry ->
+            PendingRecoveryStore.Snapshot(
+                group = entry.value.group,
+                signal = entry.value.signal,
+                taskId = entry.value.task.metadata.identifier,
+                queuedAt = entry.queuedAt,
+                payload = null,
+            )
+        }
+        runCatching { PendingRecoveryStore.save(snapshots) }
+    }
+
     /**
      * 确认放行后的任务执行器，由 AutomatorService 在 initEventDispatcher 时接线到
      * ResidentTaskScheduler.launchConfirmedTask；服务未运行时为 null。
@@ -163,6 +217,7 @@ object SignalHub {
      */
     @Synchronized
     fun pendingConfirmations(): List<PendingExecution> {
+        restorePendingOnce()
         val active = confirmQueue.snapshot().map { entry ->
             PendingExecution(
                 id = entry.id,
@@ -177,6 +232,7 @@ object SignalHub {
         val stale = notifiedPendingIds.filterNot { it in activeIds }
         stale.forEach { cancelConfirmNotification(it) }
         notifiedPendingIds.removeAll(stale.toSet())
+        persistPendingQueue()
         return active
     }
 
@@ -254,9 +310,11 @@ object SignalHub {
 
     /** 将执行挂起进入待确认队列，并发出**仅对应这一条**的确认通知 */
     private fun queueConfirm(group: String, signal: String, task: XTask, events: Array<Event>) {
+        restorePendingOnce()
         val offer = confirmQueue.add(group, PendingPayload(group, signal, task, events))
         offer.evicted?.let { cancelConfirmNotification(it.id) }
         postConfirmNotification(offer.entry)
+        persistPendingQueue()
     }
 
     /**
@@ -270,6 +328,7 @@ object SignalHub {
         val entry = confirmQueue.remove(pendingId) ?: return false
         cancelConfirmNotification(pendingId)
         notifiedPendingIds.remove(pendingId)
+        persistPendingQueue()
         val pending = entry.value
         val launcher = executionLauncher
         if (launcher == null) {

@@ -25,6 +25,7 @@ object AppConfig {
         const val MAX_PENDING_PER_GROUP = 32
         const val IDEMPOTENCY_TTL_MS = 10 * 60 * 1000L
         const val MAX_BODY_BYTES = 64 * 1024
+        const val MAX_LAST_SIGNAL_GROUPS = 32
     }
 
     object Platform {
