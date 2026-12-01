@@ -73,8 +73,8 @@ shared-library/    # 日志/通用 ktx
 
 - 当前 Wave：**交付收口（条件可交付）**
 - 分支：**`main`**（交付 tag `delivery-2026-12-01` → `ece5f52`；基线 tag `pre-seal-2026-11-29` → `d7e5211`）
-- UI 重构：**33/33 done，G0–G5 全 PASS**；14 路由、亮暗、状态层、展开/横屏均有实现与证据
-- 交付验证：JVM **105 唯一（app 91 + engine 14）0 失败**；lint 0 error；交叉矩阵 **90 条 / 48 PASS / 42 ENV-BLOCKED / 0 FAIL**；四门禁 PASS；评分 **4.03/5**
+- UI 重构：**任务图 34/34 done**；G0–G5 为任务/Gate 口径 PASS，交付结论为**条件通过 / 复验中**；14 路由、亮暗、状态层、展开/横屏均有实现与证据
+- 交付验证：JVM **105 唯一（app 91 + engine 14）0 失败**；lint 0 error；交叉矩阵 **90 条 / 48 PASS / 42 ENV-BLOCKED / 0 FAIL**；四门禁 PASS；评分 **4.03/5 为旧收口口径**，不作为当前交付结论
 - 债务：**9 活跃 / 31 已关闭**；D01/D02/D03 为 arm64 真机业务阻塞，D17/D18/D20/D22/D23/D26 仍开放
 - 产品口径：**任务包 + 运行时契约**是核心；目标信息架构 Build / Run / Platform 见 `BLUEPRINT.md` §8，当前 4 tab 由 D20 收敛
 - 任务口径：AI-native，按 Gate 和证据推进；**不做工时估算、不写人工排期**

@@ -99,7 +99,7 @@ node tools/check_repo_hygiene.js
 - **H4 基线**：PASS；构建、`check_*` 全过。JVM 实际 **105 个唯一用例（app 91 + engine 14，0 失败，0 跳过）**；历史 42/49/50/51/63/64 口径不复用。
 - **分支**：`main`；交付 tag `delivery-2026-12-01`；基线 tag `pre-seal-2026-11-29` → `d7e5211`。每轮改动当轮提交。
 - **阶段 3（交付审计）**：已完成，结论 **条件可交付**；D01/D02/D03 因无 arm64 真机仍开放，D17/D18/D20/D22/D23/D26 仍开放。
-- **UI 全量重构**：33/33 done，G0–G5 全 PASS；`ui_platform_v2=false` 时旧 5 tab 完整回滚。
+- **UI 全量重构**：任务图 34/34 done；G0–G5 为任务/Gate 口径 PASS，交付结论为“条件通过 / 复验中”；`ui_platform_v2=false` 时旧 5 tab 完整回滚。
 - **产品口径**：任务包契约 / 执行契约 / 证据契约为核心；目标 IA 为 Build / Run / Platform，当前 4 tab 由 D20 收敛。详见 `docs/00-canon/BLUEPRINT.md` §8。
 - **事实源**：进度/真值/台账/蓝图只认 `docs/00-canon/`；旧报告、旧截图、历史 JVM 口径不得当当前结论。
 - 任何 UI 改动先看 `docs/00-canon/PROGRESS.md` 的 Gate；任务图 READY 不等于 Gate 已批。

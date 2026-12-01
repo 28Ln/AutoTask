@@ -10,7 +10,7 @@
 - **设备复验**：任务详情加载完成后无骨架（`docs/audit/evidence/ui-states/2026-12-01-detail-loaded.png`）；流程编辑器加载完成后无骨架（`docs/audit/evidence/ui-states/2026-12-01-editor-loaded.png`）；任务库 4 条 PK-01 任务正常（`docs/audit/evidence/ui-states/2026-12-01-tasks-imported.png`）。
 - **构建/测试**：`:app:testDebugUnitTest` 91/91 通过，`:tasker-engine:test` 14/14 通过，`:app:assembleDebug` 成功；`check_repo` / `check_repo_hygiene` / `check_presets` 全 PASS。
 - **启动复测**：卸载 `com.ln28.platformcore_server*` / `com.ln28.android_native` watchdog 后，冷启动 `TotalTime 9124ms`、温启动 `1824ms`，未再出现本轮 ANR；这是环境清理后的数据，仍不能替代 arm64 真机结论。
-- **仍未关闭**：V01（9.1s 冷启动仍偏慢，真机未测）、V03（`+` 仍走旧版弹窗）、V04（二次启动隐私正文空白）、V06（仅 arm64 APK）；执行/触发/SignalHub/LLM/证据链未跑通。
+- **仍未关闭**：V01（9.1s 冷启动仍偏慢，真机未测）、V06（仅 arm64 APK）；执行/触发/SignalHub/LLM/证据链未跑通。V03/V04 已于 2026-12-02 复验关闭，见 §10。
 
 ## 1. 本轮实测环境
 
@@ -192,8 +192,8 @@ content.removeView(loading)         // 217 / 582
 |---|---|---|---|
 | V01 | P0 | 冷启动 20.4s + ANR；温启动 14s | logcat / `home.png` |
 | V02 | P0 | 任务详情/编辑器永久骨架 | `PlatformSubpageActivity.kt:798`；`task-detail3.png` |
-| V03 | P1 | `+` 新建/编辑回退旧版元数据弹窗 | `PlatformPageFragment.kt:358`；`editor-resident.png` |
-| V04 | P1 | 二次启动隐私正文空白 | `u10-warm2.png` |
+| V03 | P1 | `+` 新建/编辑回退旧版元数据弹窗；**2026-12-02 已关闭**：入口切平台 `EDITOR`，表单→编辑器→保存→详情已通 | `docs/audit/evidence/ui-states/2026-12-02-v03-task-created.png` |
+| V04 | P1 | 二次启动隐私正文空白；**2026-12-02 已关闭**：WebView 改 `0dp` + 上下约束，首次/旋转正文可见 | `docs/audit/evidence/ui-states/2026-12-02-v04-privacy-policy.png` |
 | V05 | P1 | `com.ln28.*` watchdog 抢前台/停用 AutoTask，污染 E2E | `pm list packages -d`；topResumedActivity |
 | V06 | P1 | 仅 arm64 APK，x86_64 模拟器只能翻译运行 | `app/build.gradle` abiFilters；APK `lib/` |
 
@@ -230,3 +230,19 @@ content.removeView(loading)         // 217 / 582
 | `build/device-check/relaunch6.png` | 启动服务面板（Shizuku / 辅助功能） |
 | `build/device-check/u10-warm2.png` | 二次启动隐私正文空白 |
 | `build/device-check/u10-tasks-imported.png` | 隔离用户 ANR |
+
+## 10. 2026-12-02 复验补记（V03 / V04）
+
+**V03 平台新建任务闭环**
+
+- `PlatformTaskListSection` 的 `+`、空态“新建任务”以及 `PlatformPageFragment` 的 `QUICK_NEW` 均改为 `PlatformSubpageActivity.start(ctx, PlatformRoute.EDITOR)`，不再打开旧版 `TaskCreatorDialog`。
+- `PlatformSubpageActivity.renderNewTaskEditor()` 提供名称、常驻/单次、描述、分组、订阅信号；`openNewTaskEditor()` 通过 `FlowEditorDialog.initBase(task, false)` 进入真实流程编辑器，完成后 `TaskCommandController.importTasks()` 持久化并路由到详情。
+- 修复默认流程不可保存：`generateDefaultFlow()` 非快速新建路径原先生成空 `If` + 空 `Do`，`performStaticCheck()` 报“请在该规则内部添加子规则”。现改为 `When(contentChanged)` + `Do(等待 200ms 占位)`，占位动作带“请替换为实际操作”说明，任务可直接保存后再编辑。
+- 设备复验（`emulator-5558`，新装 Debug APK）：新建任务 `V03Loop` → 编辑器显示默认流程 → 点击完成 → 详情页出现 `V03Loop`，流程为 `contentChanged` + 占位动作。证据：`docs/audit/evidence/ui-states/2026-12-02-v03-new-task-form.png`、`2026-12-02-v03-new-task-editor.png`、`2026-12-02-v03-task-created.png`。
+
+**V04 隐私政策正文**
+
+- `dialog_privacy_policy.xml` 的 WebView 由 `wrap_content` + `layout_constrainedHeight` 改为 `0dp` 高，顶部/底部约束到 `btn_ack`，保留上下 16dp 边距。
+- 设备复验（`emulator-5558`，首次启动）：隐私正文完整可见；旋转横屏后正文仍可见。证据：`docs/audit/evidence/ui-states/2026-12-02-v04-privacy-policy.png`。
+
+**结论**：V03/V04 从设备复验清单关闭；V01（启动性能/真机）、V05（watchdog 环境）、V06（arm64 ABI）与执行/触发/SignalHub/LLM/证据链 E2E 仍未关闭。

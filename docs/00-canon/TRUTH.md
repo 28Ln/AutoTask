@@ -122,6 +122,7 @@
 | 任务/Gate 收口（2026-11-30） | PASS | `ui-platform-v2-tasks.json` 33/33 done 0 todo；`ui-platform-v2.yaml` G0–G5 status PASS；tag `g4-pass-2026-11-30` `g5-pass-2026-11-30` |
 | 回滚（2026-11-30） | PASS | `UI_PLATFORM_V2_DEFAULT=false` 新装进旧 `MainActivity`（evidence/release/old-shell-fresh-install.png）；About/设置可切回新壳 |
 | 设计包（2026-11-30） | PASS | `design/final/autotask-ui-kit.zip` 73 entries SHA256 559db7b2…；`MANIFEST.json` 逐文件校验；解压 73 文件一致 |
+| V03/V04 复验构建（2026-12-02） | PASS | `:app:assembleDebug` BUILD SUCCESSFUL；APK 53,605,239 bytes，SHA256 `666A53DEBAC1FC674C68EDFD32F9E0C9329699EE2B3F3E00BF61919497D9316A`；`emulator-5558` 新建 `V03Loop` 保存成功并进入详情；隐私正文首次/旋转可见 |
 | `.\gradlew.bat :app:testDebugUnitTest :tasker-engine:test`（G0） | PASS（2026-11-28，1m08s） | 42 个 JVM 用例（app 28 + engine 14），0 失败 |
 | `.\gradlew.bat :app:testDebugUnitTest`（027 数据契约） | PASS（2026-11-28，1m14s） | app 33 个用例，0 失败；新增 Repository 映射 / 运行快照 / TTL / 状态计数 / 模板可用性 |
 | `grep mock/fake`（`ui/platform`） | PASS | 仅命中注释“不引入 mock 行”，无 mock 数据源 |
@@ -154,7 +155,7 @@
 
 ## 6. 已知限制
 
-- **当前交付态（2026-12-01）**：UI 33/33 done、G0–G5 PASS；JVM 105 唯一 0 失败；lint 0 error；交叉矩阵 48 PASS / 42 ENV-BLOCKED / 0 FAIL；综合评分 4.03/5。D01/D02/D03 因无 arm64 真机仍开放；D17/D18/D20/D22/D23/D26 仍开放。
+- **当前交付态（2026-12-02）**：UI 任务图 **34/34 done**；G0–G5 为任务/Gate 口径 PASS，交付结论为 **条件通过 / 复验中**；JVM 105 唯一 0 失败；lint 0 error；交叉矩阵 48 PASS / 42 ENV-BLOCKED / 0 FAIL；4.03/5 为旧收口评分。V03（平台新建任务入口）与 V04（隐私正文空白）已复验关闭；D01/D02/D03 因无 arm64 真机仍开放，D17/D18/D20/D22/D23/D26 仍开放。
 - G1 `AT-UI-026` 已落地 14 路由与 10 子页；工作台、任务、模板、工具、详情、编辑器、日志、运行、设置、权限、SignalHub、LLM、系统均有真实数据或明确空态；`AT-UI-017` 设计规范页已独立实现，六块 token 全量资源化，旧 `SYSTEM` token 摘要已被替换。
 - `AT-UI-017` 的 token 值以 `design/final/tokens.json` 为准修正：display 30sp / h1 24 / h2 18 / h3 16 / body 14 / bodySmall 12 / label 12 / mono 12 / micro 10；radius xs4 / sm6 / md8 / lg12 / xl14 / card18 / sheet24 / pill999。旧页面写的 28/22/16/14/12sp 与 8/12/16dp 是错误值。
 - `AT-UI-017` 的 29 个颜色、11 个间距、8 个圆角、8 个动效 token 直接读 `@color` / `@dimen` / `@integer`；带 alpha 的颜色显示 `#AARRGGBB`，不再把 `#1F5EEAD4` 误写成 `#5EEAD4`。

@@ -2,7 +2,7 @@
 
 > 唯一进度看板。只允许 orchestrator 更新。
 > 不写工时、不写日期排期；只写 Wave / Gate / 任务状态 / 阻塞。
-> 最后更新：2026-12-01（`AT-UI-033` 骨架泄漏修复并设备复验；UI 任务图 34/34 done，但交付结论仍为“条件通过 / 复验中”）
+> 最后更新：2026-12-02（V03 平台新建任务闭环、V04 隐私正文复验；UI 任务图 34/34 done，交付结论仍为“条件通过 / 复验中”）
 > 设备复验：2026-12-01，发现 V01/V02 P0；UI Gate 交付结论降级为“条件通过 / 复验中”，见 `docs/audit/2026-12-01-device-verification.md`。
 
 ## 目标与蓝图
@@ -11,7 +11,7 @@
 - **架构蓝图**：`docs/00-canon/BLUEPRINT.md` 的七层 + 2026-12-01 补充的**任务包契约 / 执行契约 / 证据契约**；目标信息架构为 Build / Run / Platform，当前 4 tab 保留由 D20 收敛。
 - **UI 蓝图**：4 个一级入口 + 14 个路由；设计基准 `design/final/autotask-ui-final-v2.html`，规格 `design/final/UI_SPEC.md`，状态矩阵 `design/final/UI_STATE_MATRIX.md`。
 - **总进度**：仓库卫生 15/15 done；UI 任务图 34/34 done、0 doing、0 todo；但“任务 done”不等于当前 APK 交付完成，设备复验仍发现 P0/P1 缺口。债务 9 活跃 / 31 已关闭；评分 4.03/5 为旧收口口径。
-- **当前 Gate**：G5 原 PASS 结论降级为“条件通过 / 复验中”；`AT-UI-033` 已修复子页骨架泄漏，V01/V03/V04/V06 与执行/信号/LLM/证据链仍开放。
+- **当前 Gate**：G5 原 PASS 结论降级为“条件通过 / 复验中”；`AT-UI-033` 已修复子页骨架泄漏，V03/V04 已复验关闭；V01/V06 与执行/信号/LLM/证据链仍开放。
 - **测试**：app 91 + engine 14 = 105 唯一用例，0 失败；lint 0 error / 609 warning；`check_presets` / `check_repo` / `check_repo_hygiene` 全 PASS。
 - **交叉矩阵**：90 条，48 PASS / 42 ENV-BLOCKED / 0 FAIL；新增 21 条因 `emulator-5554` 被 `com.ln28.platformcore_server_app` 抢前台标 ENV-BLOCKED，见 `docs/audit/cross-matrix-notes.md`。
 - **分支与交付**：`main`；交付 tag `delivery-2026-12-01` → `ece5f52`；APK `build/release/autotask-2.2.1-debug.apk`；bundle `docs/exports/autotask-delivery-2026-12-01.bundle`；基线 tag `pre-seal-2026-11-29` → `d7e5211`。
@@ -20,7 +20,7 @@
 ## 当前状态
 
 - **Wave**：交付收口（条件可交付）
-- **Gate**：G0–G5 全 PASS；H4 PASS
+- **Gate**：G0–G5 任务/Gate 口径 PASS；H4 PASS；交付结论“条件通过 / 复验中”
 - **状态**：`AT-UI-000`…`033` 共 34 条全部 done（34/34），0 doing / 0 todo；D01–D03 为业务阻塞，D17/D18/D20/D22/D23/D26 为后续债务。任务状态是计划口径，当前 APK 仍按设备复验结论“条件通过 / 复验中”。
 - **UI 重构**：新壳 + 旧 5 tab 回滚均保留；`emulator-5554` 可安装启动，但 `com.ln28.*` 抢前台，E2 截图以 `ui-qa` 基线为准
 
@@ -28,13 +28,20 @@
 
 - **结论**：当前 APK 不是“UI 全完成 / 功能逻辑全完成”；全链路 E2E 未闭环。
 - **三维评分（10 分制）**：原型完整度 **8.6/10（86%）**；实际实现度 **5.2/10（52%）**；原型↔实际 1:1 **6.4/10（64%）**；加权综合 **6.5/10（65%）**。
-- **P0 / P1**：V01 冷启动 20.4s + ANR、温启动 14s（原环境含 `com.ln28.*` watchdog）；V02 任务详情/编辑器永久骨架（`PlatformSubpageActivity.kt:798`）；V03 `+` 回退旧版“编辑任务信息”弹窗；V04 二次启动隐私正文空白；V05 `com.ln28.*` watchdog 抢前台/停用 AutoTask；V06 仅 arm64 APK，x86_64 模拟器只能翻译运行。
+- **P0 / P1**：V01 冷启动 20.4s + ANR、温启动 14s（原环境含 `com.ln28.*` watchdog）；V02 任务详情/编辑器永久骨架（`PlatformSubpageActivity.kt:798`）；V03 `+` 回退旧版“编辑任务信息”弹窗（2026-12-02 已关闭）；V04 二次启动隐私正文空白（2026-12-02 已关闭）；V05 `com.ln28.*` watchdog 抢前台/停用 AutoTask；V06 仅 arm64 APK，x86_64 模拟器只能翻译运行。
 - **AT-UI-033 已修复并复验**：`addLoading()` 改为返回同时包含 skeleton 与加载文案的容器，调用方 `removeView(loading)` 一次移除；任务详情、流程编辑器加载完成后均无永久骨架。证据：`docs/audit/evidence/ui-states/2026-12-01-detail-loaded.png`、`2026-12-01-editor-loaded.png`。
 - **环境清理后启动复测**：卸载 `com.ln28.platformcore_server*` / `com.ln28.android_native` 后，冷启动 `TotalTime 9124ms`、温启动 `1824ms`，未再出现 ANR；仍不能替代 arm64 真机结论。
 - **已实测通过**：4 个主 Tab、工作台真实数据、模板 3 包 9 任务、PK-01 导入 4 任务、任务库启停、任务详情、流程编辑器入口、工具页/服务启动面板。
 - **未实测通过**：引擎启动、任务执行、触发、风控收件箱、SignalHub、LLM、运行日志/证据、导出/分享、暗色/横屏/动效。
 - **环境限制**：`emulator-5554` 为 `x86_64`，APK 仅 `arm64-v8a`；启动 ANR 不能直接外推为 arm64 真机结论，但 D01–D03 仍不能关闭，不能把模拟器“能打开”当 E3。
 - **详细证据**：`docs/audit/2026-12-01-device-verification.md`；截图与 logcat 在 `build/device-check/`。
+
+## 2026-12-02 V03 / V04 复验
+
+- **V03 已关闭**：`PlatformTaskListSection` 的 `+`、空态“新建任务”和 `PlatformPageFragment` 的 `QUICK_NEW` 统一切到 `PlatformRoute.EDITOR`；`PlatformSubpageActivity` 新建表单 → `FlowEditorDialog` → `TaskCommandController.importTasks()` → 详情页已跑通。默认流程由空 `If` + 空 `Do` 改为 `When(contentChanged)` + `Do(200ms 占位动作)`，避免静态检查“请在该规则内部添加子规则”阻塞保存。设备：`emulator-5558`，新建 `V03Loop` 成功，详情显示 `2 STEPS`。
+- **V04 已关闭**：`dialog_privacy_policy.xml` WebView 改 `0dp` 高 + 上下约束；首次启动正文完整，旋转横屏正文仍可见。
+- **证据**：`docs/audit/evidence/ui-states/2026-12-02-v03-new-task-form.png`、`2026-12-02-v03-new-task-editor.png`、`2026-12-02-v03-task-created.png`、`2026-12-02-v04-privacy-policy.png`。
+- **仍未关闭**：V01 启动性能/arm64 真机、V05 `com.ln28.*` watchdog、V06 仅 arm64 APK；执行/触发/SignalHub/LLM/证据链 E2E 仍为 0 样本。
 
 > 下方“2026-12-01 最终交付收口”保留为历史记录；其中“UI 33/33 done / G0–G5 全 PASS”是任务/Gate 口径，不代表当前 APK 的 1:1 交付状态。
 
