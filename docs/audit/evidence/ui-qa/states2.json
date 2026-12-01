@@ -1,0 +1,761 @@
+{
+  "out": [
+    {
+      "id": "home",
+      "state": "normal",
+      "layer": false,
+      "kind": "",
+      "stateOn": false,
+      "long": false,
+      "visible": false
+    },
+    {
+      "id": "home",
+      "state": "empty",
+      "layer": true,
+      "kind": "empty",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "home",
+      "state": "loading",
+      "layer": true,
+      "kind": "loading",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "home",
+      "state": "error",
+      "layer": true,
+      "kind": "error",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "home",
+      "state": "denied",
+      "layer": true,
+      "kind": "denied",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "home",
+      "state": "long",
+      "layer": false,
+      "kind": "",
+      "stateOn": false,
+      "long": false,
+      "visible": false
+    },
+    {
+      "id": "tasks",
+      "state": "normal",
+      "layer": false,
+      "kind": "",
+      "stateOn": false,
+      "long": false,
+      "visible": false
+    },
+    {
+      "id": "tasks",
+      "state": "empty",
+      "layer": true,
+      "kind": "empty",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "tasks",
+      "state": "loading",
+      "layer": true,
+      "kind": "loading",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "tasks",
+      "state": "error",
+      "layer": true,
+      "kind": "error",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "tasks",
+      "state": "denied",
+      "layer": true,
+      "kind": "denied",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "tasks",
+      "state": "long",
+      "layer": false,
+      "kind": "",
+      "stateOn": false,
+      "long": true,
+      "visible": false
+    },
+    {
+      "id": "templates",
+      "state": "normal",
+      "layer": false,
+      "kind": "",
+      "stateOn": false,
+      "long": false,
+      "visible": false
+    },
+    {
+      "id": "templates",
+      "state": "empty",
+      "layer": true,
+      "kind": "empty",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "templates",
+      "state": "loading",
+      "layer": true,
+      "kind": "loading",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "templates",
+      "state": "error",
+      "layer": true,
+      "kind": "error",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "templates",
+      "state": "denied",
+      "layer": true,
+      "kind": "denied",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "templates",
+      "state": "long",
+      "layer": false,
+      "kind": "",
+      "stateOn": false,
+      "long": false,
+      "visible": false
+    },
+    {
+      "id": "tools",
+      "state": "normal",
+      "layer": false,
+      "kind": "",
+      "stateOn": false,
+      "long": false,
+      "visible": false
+    },
+    {
+      "id": "tools",
+      "state": "empty",
+      "layer": true,
+      "kind": "empty",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "tools",
+      "state": "loading",
+      "layer": true,
+      "kind": "loading",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "tools",
+      "state": "error",
+      "layer": true,
+      "kind": "error",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "tools",
+      "state": "denied",
+      "layer": true,
+      "kind": "denied",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "tools",
+      "state": "long",
+      "layer": false,
+      "kind": "",
+      "stateOn": false,
+      "long": false,
+      "visible": false
+    },
+    {
+      "id": "detail",
+      "state": "normal",
+      "layer": false,
+      "kind": "",
+      "stateOn": false,
+      "long": false,
+      "visible": false
+    },
+    {
+      "id": "detail",
+      "state": "empty",
+      "layer": true,
+      "kind": "empty",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "detail",
+      "state": "loading",
+      "layer": true,
+      "kind": "loading",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "detail",
+      "state": "error",
+      "layer": true,
+      "kind": "error",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "detail",
+      "state": "denied",
+      "layer": true,
+      "kind": "denied",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "detail",
+      "state": "long",
+      "layer": false,
+      "kind": "",
+      "stateOn": false,
+      "long": false,
+      "visible": false
+    },
+    {
+      "id": "editor",
+      "state": "normal",
+      "layer": false,
+      "kind": "",
+      "stateOn": false,
+      "long": false,
+      "visible": false
+    },
+    {
+      "id": "editor",
+      "state": "empty",
+      "layer": true,
+      "kind": "empty",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "editor",
+      "state": "loading",
+      "layer": true,
+      "kind": "loading",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "editor",
+      "state": "error",
+      "layer": true,
+      "kind": "error",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "editor",
+      "state": "denied",
+      "layer": true,
+      "kind": "denied",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "editor",
+      "state": "long",
+      "layer": false,
+      "kind": "",
+      "stateOn": false,
+      "long": false,
+      "visible": false
+    },
+    {
+      "id": "inbox",
+      "state": "normal",
+      "layer": false,
+      "kind": "",
+      "stateOn": false,
+      "long": false,
+      "visible": false
+    },
+    {
+      "id": "inbox",
+      "state": "empty",
+      "layer": true,
+      "kind": "empty",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "inbox",
+      "state": "loading",
+      "layer": true,
+      "kind": "loading",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "inbox",
+      "state": "error",
+      "layer": true,
+      "kind": "error",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "inbox",
+      "state": "denied",
+      "layer": true,
+      "kind": "denied",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "inbox",
+      "state": "long",
+      "layer": false,
+      "kind": "",
+      "stateOn": false,
+      "long": false,
+      "visible": false
+    },
+    {
+      "id": "logs",
+      "state": "normal",
+      "layer": false,
+      "kind": "",
+      "stateOn": false,
+      "long": false,
+      "visible": false
+    },
+    {
+      "id": "logs",
+      "state": "empty",
+      "layer": true,
+      "kind": "empty",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "logs",
+      "state": "loading",
+      "layer": true,
+      "kind": "loading",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "logs",
+      "state": "error",
+      "layer": true,
+      "kind": "error",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "logs",
+      "state": "denied",
+      "layer": true,
+      "kind": "denied",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "logs",
+      "state": "long",
+      "layer": false,
+      "kind": "",
+      "stateOn": false,
+      "long": true,
+      "visible": false
+    },
+    {
+      "id": "run",
+      "state": "normal",
+      "layer": false,
+      "kind": "",
+      "stateOn": false,
+      "long": false,
+      "visible": false
+    },
+    {
+      "id": "run",
+      "state": "empty",
+      "layer": true,
+      "kind": "empty",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "run",
+      "state": "loading",
+      "layer": true,
+      "kind": "loading",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "run",
+      "state": "error",
+      "layer": true,
+      "kind": "error",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "run",
+      "state": "denied",
+      "layer": true,
+      "kind": "denied",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "run",
+      "state": "long",
+      "layer": false,
+      "kind": "",
+      "stateOn": false,
+      "long": false,
+      "visible": false
+    },
+    {
+      "id": "settings",
+      "state": "normal",
+      "layer": false,
+      "kind": "",
+      "stateOn": false,
+      "long": false,
+      "visible": false
+    },
+    {
+      "id": "settings",
+      "state": "empty",
+      "layer": true,
+      "kind": "empty",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "settings",
+      "state": "loading",
+      "layer": true,
+      "kind": "loading",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "settings",
+      "state": "error",
+      "layer": true,
+      "kind": "error",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "settings",
+      "state": "denied",
+      "layer": true,
+      "kind": "denied",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "settings",
+      "state": "long",
+      "layer": false,
+      "kind": "",
+      "stateOn": false,
+      "long": false,
+      "visible": false
+    },
+    {
+      "id": "permissions",
+      "state": "normal",
+      "layer": false,
+      "kind": "",
+      "stateOn": false,
+      "long": false,
+      "visible": false
+    },
+    {
+      "id": "permissions",
+      "state": "empty",
+      "layer": true,
+      "kind": "empty",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "permissions",
+      "state": "loading",
+      "layer": true,
+      "kind": "loading",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "permissions",
+      "state": "error",
+      "layer": true,
+      "kind": "error",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "permissions",
+      "state": "denied",
+      "layer": true,
+      "kind": "denied",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "permissions",
+      "state": "long",
+      "layer": false,
+      "kind": "",
+      "stateOn": false,
+      "long": false,
+      "visible": false
+    },
+    {
+      "id": "signal",
+      "state": "normal",
+      "layer": false,
+      "kind": "",
+      "stateOn": false,
+      "long": false,
+      "visible": false
+    },
+    {
+      "id": "signal",
+      "state": "empty",
+      "layer": true,
+      "kind": "empty",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "signal",
+      "state": "loading",
+      "layer": true,
+      "kind": "loading",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "signal",
+      "state": "error",
+      "layer": true,
+      "kind": "error",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "signal",
+      "state": "denied",
+      "layer": true,
+      "kind": "denied",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "signal",
+      "state": "long",
+      "layer": false,
+      "kind": "",
+      "stateOn": false,
+      "long": false,
+      "visible": false
+    },
+    {
+      "id": "llm",
+      "state": "normal",
+      "layer": false,
+      "kind": "",
+      "stateOn": false,
+      "long": false,
+      "visible": false
+    },
+    {
+      "id": "llm",
+      "state": "empty",
+      "layer": true,
+      "kind": "empty",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "llm",
+      "state": "loading",
+      "layer": true,
+      "kind": "loading",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "llm",
+      "state": "error",
+      "layer": true,
+      "kind": "error",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "llm",
+      "state": "denied",
+      "layer": true,
+      "kind": "denied",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "llm",
+      "state": "long",
+      "layer": false,
+      "kind": "",
+      "stateOn": false,
+      "long": false,
+      "visible": false
+    },
+    {
+      "id": "system",
+      "state": "normal",
+      "layer": false,
+      "kind": "",
+      "stateOn": false,
+      "long": false,
+      "visible": false
+    },
+    {
+      "id": "system",
+      "state": "empty",
+      "layer": true,
+      "kind": "empty",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "system",
+      "state": "loading",
+      "layer": true,
+      "kind": "loading",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "system",
+      "state": "error",
+      "layer": true,
+      "kind": "error",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "system",
+      "state": "denied",
+      "layer": true,
+      "kind": "denied",
+      "stateOn": true,
+      "long": false,
+      "visible": true
+    },
+    {
+      "id": "system",
+      "state": "long",
+      "layer": false,
+      "kind": "",
+      "stateOn": false,
+      "long": false,
+      "visible": false
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,644 @@
+{
+  "audit": [
+    {
+      "id": "home",
+      "active": true,
+      "scrollH": 915,
+      "clientH": 653,
+      "docOverflow": 0,
+      "btnCount": 9,
+      "dead": [],
+      "tiny": [
+        {
+          "t": "切换亮暗主题",
+          "w": 32,
+          "h": 32
+        },
+        {
+          "t": "2",
+          "w": 32,
+          "h": 32
+        },
+        {
+          "t": "去开启 →",
+          "w": 28,
+          "h": 10
+        },
+        {
+          "t": "暂停",
+          "w": 23,
+          "h": 16
+        },
+        {
+          "t": "查看",
+          "w": 23,
+          "h": 16
+        }
+      ],
+      "over": [
+        {
+          "tag": "DIV",
+          "cls": "brandright",
+          "sw": 74,
+          "cw": 70
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "iconbtn",
+          "sw": 35,
+          "cw": 30
+        }
+      ]
+    },
+    {
+      "id": "tasks",
+      "active": true,
+      "scrollH": 989,
+      "clientH": 710,
+      "docOverflow": 0,
+      "btnCount": 8,
+      "dead": [],
+      "tiny": [
+        {
+          "t": "管理任务",
+          "w": 32,
+          "h": 32
+        },
+        {
+          "t": "新建任务",
+          "w": 32,
+          "h": 32
+        },
+        {
+          "t": "全部 48",
+          "w": 47,
+          "h": 22
+        },
+        {
+          "t": "常驻 37",
+          "w": 47,
+          "h": 22
+        },
+        {
+          "t": "一次性 11",
+          "w": 55,
+          "h": 22
+        },
+        {
+          "t": "异常 2",
+          "w": 42,
+          "h": 22
+        },
+        {
+          "t": "已停用 5",
+          "w": 50,
+          "h": 22
+        },
+        {
+          "t": "加载更多 · 还有 34 个",
+          "w": 358,
+          "h": 32
+        }
+      ],
+      "over": []
+    },
+    {
+      "id": "templates",
+      "active": true,
+      "scrollH": 742,
+      "clientH": 710,
+      "docOverflow": 0,
+      "btnCount": 8,
+      "dead": [],
+      "tiny": [
+        {
+          "t": "导入",
+          "w": 32,
+          "h": 32
+        },
+        {
+          "t": "全部 3",
+          "w": 42,
+          "h": 22
+        },
+        {
+          "t": "效率",
+          "w": 35,
+          "h": 22
+        },
+        {
+          "t": "微信",
+          "w": 35,
+          "h": 22
+        },
+        {
+          "t": "场景包",
+          "w": 44,
+          "h": 22
+        },
+        {
+          "t": "IMPORT →",
+          "w": 55,
+          "h": 26
+        },
+        {
+          "t": "IMPORT →",
+          "w": 55,
+          "h": 26
+        },
+        {
+          "t": "INBOX →",
+          "w": 50,
+          "h": 26
+        }
+      ],
+      "over": []
+    },
+    {
+      "id": "tools",
+      "active": true,
+      "scrollH": 746,
+      "clientH": 710,
+      "docOverflow": 0,
+      "btnCount": 7,
+      "dead": [],
+      "tiny": [
+        {
+          "t": "设置",
+          "w": 32,
+          "h": 32
+        }
+      ],
+      "over": []
+    },
+    {
+      "id": "detail",
+      "active": true,
+      "scrollH": 957,
+      "clientH": 752,
+      "docOverflow": 0,
+      "btnCount": 5,
+      "dead": [],
+      "tiny": [
+        {
+          "t": "返回",
+          "w": 30,
+          "h": 30
+        },
+        {
+          "t": "更多",
+          "w": 30,
+          "h": 30
+        },
+        {
+          "t": "立即运行",
+          "w": 116,
+          "h": 32
+        },
+        {
+          "t": "编辑流程",
+          "w": 116,
+          "h": 32
+        },
+        {
+          "t": "分享",
+          "w": 116,
+          "h": 32
+        }
+      ],
+      "over": []
+    },
+    {
+      "id": "editor",
+      "active": true,
+      "scrollH": 752,
+      "clientH": 752,
+      "docOverflow": 0,
+      "btnCount": 6,
+      "dead": [],
+      "tiny": [
+        {
+          "t": "返回",
+          "w": 30,
+          "h": 30
+        },
+        {
+          "t": "保存",
+          "w": 30,
+          "h": 30
+        },
+        {
+          "t": "＋ 添加 Applet · 183 AVAILABLE",
+          "w": 358,
+          "h": 32
+        },
+        {
+          "t": "试运行",
+          "w": 116,
+          "h": 32
+        },
+        {
+          "t": "保存",
+          "w": 116,
+          "h": 32
+        }
+      ],
+      "over": []
+    },
+    {
+      "id": "inbox",
+      "active": true,
+      "scrollH": 752,
+      "clientH": 752,
+      "docOverflow": 0,
+      "btnCount": 2,
+      "dead": [],
+      "tiny": [
+        {
+          "t": "返回",
+          "w": 30,
+          "h": 30
+        },
+        {
+          "t": "CONFIRM 2 ITEMS",
+          "w": 358,
+          "h": 32
+        }
+      ],
+      "over": []
+    },
+    {
+      "id": "logs",
+      "active": true,
+      "scrollH": 752,
+      "clientH": 752,
+      "docOverflow": 0,
+      "btnCount": 9,
+      "dead": [],
+      "tiny": [
+        {
+          "t": "返回",
+          "w": 30,
+          "h": 30
+        },
+        {
+          "t": "导出",
+          "w": 30,
+          "h": 30
+        },
+        {
+          "t": "调整保留策略 →",
+          "w": 47,
+          "h": 10
+        },
+        {
+          "t": "全部 48",
+          "w": 37,
+          "h": 19
+        },
+        {
+          "t": "失败 2",
+          "w": 33,
+          "h": 19
+        },
+        {
+          "t": "常驻 31",
+          "w": 36,
+          "h": 19
+        },
+        {
+          "t": "一次性 17",
+          "w": 42,
+          "h": 19
+        },
+        {
+          "t": "慢运行 3",
+          "w": 39,
+          "h": 19
+        },
+        {
+          "t": "加载更多 · 还有 38 条",
+          "w": 358,
+          "h": 32
+        }
+      ],
+      "over": []
+    },
+    {
+      "id": "run",
+      "active": true,
+      "scrollH": 912,
+      "clientH": 752,
+      "docOverflow": 0,
+      "btnCount": 5,
+      "dead": [],
+      "tiny": [
+        {
+          "t": "返回",
+          "w": 30,
+          "h": 30
+        },
+        {
+          "t": "导出",
+          "w": 30,
+          "h": 30
+        },
+        {
+          "t": "重新运行",
+          "w": 116,
+          "h": 32
+        },
+        {
+          "t": "编辑流程",
+          "w": 116,
+          "h": 32
+        },
+        {
+          "t": "导出",
+          "w": 116,
+          "h": 32
+        }
+      ],
+      "over": []
+    },
+    {
+      "id": "settings",
+      "active": true,
+      "scrollH": 787,
+      "clientH": 752,
+      "docOverflow": 0,
+      "btnCount": 6,
+      "dead": [],
+      "tiny": [
+        {
+          "t": "返回",
+          "w": 30,
+          "h": 30
+        },
+        {
+          "t": "跟随系统",
+          "w": 109,
+          "h": 21
+        },
+        {
+          "t": "亮色",
+          "w": 109,
+          "h": 21
+        },
+        {
+          "t": "暗色",
+          "w": 109,
+          "h": 21
+        },
+        {
+          "t": "舒适",
+          "w": 48,
+          "h": 21
+        },
+        {
+          "t": "紧凑",
+          "w": 48,
+          "h": 21
+        }
+      ],
+      "over": []
+    },
+    {
+      "id": "permissions",
+      "active": true,
+      "scrollH": 752,
+      "clientH": 752,
+      "docOverflow": 0,
+      "btnCount": 7,
+      "dead": [],
+      "tiny": [
+        {
+          "t": "返回",
+          "w": 30,
+          "h": 30
+        },
+        {
+          "t": "去开启 →",
+          "w": 28,
+          "h": 10
+        },
+        {
+          "t": "已开启 · 管理",
+          "w": 74,
+          "h": 32
+        },
+        {
+          "t": "去开启",
+          "w": 46,
+          "h": 32
+        },
+        {
+          "t": "已忽略 · 复查",
+          "w": 74,
+          "h": 32
+        },
+        {
+          "t": "未连接 · 配置",
+          "w": 74,
+          "h": 32
+        },
+        {
+          "t": "重新检测",
+          "w": 358,
+          "h": 32
+        }
+      ],
+      "over": []
+    },
+    {
+      "id": "signal",
+      "active": true,
+      "scrollH": 752,
+      "clientH": 752,
+      "docOverflow": 0,
+      "btnCount": 4,
+      "dead": [],
+      "tiny": [
+        {
+          "t": "返回",
+          "w": 30,
+          "h": 30
+        },
+        {
+          "t": "复制地址",
+          "w": 54,
+          "h": 32
+        },
+        {
+          "t": "发送测试",
+          "w": 54,
+          "h": 32
+        },
+        {
+          "t": "复制",
+          "w": 38,
+          "h": 32
+        }
+      ],
+      "over": []
+    },
+    {
+      "id": "llm",
+      "active": true,
+      "scrollH": 752,
+      "clientH": 752,
+      "docOverflow": 0,
+      "btnCount": 3,
+      "dead": [],
+      "tiny": [
+        {
+          "t": "返回",
+          "w": 30,
+          "h": 30
+        },
+        {
+          "t": "测试连接",
+          "w": 334,
+          "h": 32
+        },
+        {
+          "t": "保存配置",
+          "w": 358,
+          "h": 32
+        }
+      ],
+      "over": []
+    },
+    {
+      "id": "system",
+      "active": true,
+      "scrollH": 1221,
+      "clientH": 752,
+      "docOverflow": 0,
+      "btnCount": 5,
+      "dead": [
+        "已停用"
+      ],
+      "tiny": [
+        {
+          "t": "返回",
+          "w": 30,
+          "h": 30
+        },
+        {
+          "t": "立即运行",
+          "w": 54,
+          "h": 32
+        },
+        {
+          "t": "已停用",
+          "w": 46,
+          "h": 32
+        },
+        {
+          "t": "新建任务",
+          "w": 54,
+          "h": 32
+        },
+        {
+          "t": "查看详情",
+          "w": 26,
+          "h": 10
+        }
+      ],
+      "over": []
+    }
+  ],
+  "sheets": [
+    {
+      "name": "create",
+      "show": true,
+      "h": 348,
+      "w": 390,
+      "top": 496,
+      "bodyH": 270,
+      "scrollH": 270,
+      "buttons": 0,
+      "text": "新建任务"
+    },
+    {
+      "name": "pack-daily",
+      "show": true,
+      "h": 443,
+      "w": 390,
+      "top": 408,
+      "bodyH": 364,
+      "scrollH": 364,
+      "buttons": 2,
+      "text": "日常效率"
+    },
+    {
+      "name": "pack-trade",
+      "show": true,
+      "h": 398,
+      "w": 390,
+      "top": 450,
+      "bodyH": 319,
+      "scrollH": 319,
+      "buttons": 2,
+      "text": "事件合约"
+    },
+    {
+      "name": "task-more",
+      "show": true,
+      "h": 258,
+      "w": 390,
+      "top": 589,
+      "bodyH": 180,
+      "scrollH": 180,
+      "buttons": 0,
+      "text": "任务操作"
+    },
+    {
+      "name": "confirm",
+      "show": true,
+      "h": 133,
+      "w": 390,
+      "top": 711,
+      "bodyH": 55,
+      "scrollH": 55,
+      "buttons": 2,
+      "text": "删除任务"
+    },
+    {
+      "name": "signal-test",
+      "show": true,
+      "h": 285,
+      "w": 390,
+      "top": 561,
+      "bodyH": 207,
+      "scrollH": 207,
+      "buttons": 1,
+      "text": "发送测试信号"
+    }
+  ],
+  "railBefore": {
+    "w": 252,
+    "left": -266,
+    "open": false
+  },
+  "railAfter": {
+    "w": 252,
+    "left": 14,
+    "open": true
+  },
+  "css": {
+    "--bg": "#070C10",
+    "--surface": "#0D151A",
+    "--text": "#E8F4F1",
+    "--text-2": "#9DB2AE",
+    "--text-3": "#708783",
+    "--accent": "#5EEAD4",
+    "--red": "#FF8A80",
+    "--amber": "#FFB86B",
+    "--green": "#7EE2B8",
+    "--line": "#1E2F35"
+  },
+  "exceptions": [],
+  "logs": []
+}

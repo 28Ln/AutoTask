@@ -1,0 +1,615 @@
+{
+  "sizes": [
+    {
+      "label": "360x800",
+      "w": 360,
+      "h": 800,
+      "rows": [
+        {
+          "id": "home",
+          "w": 360,
+          "h": 666,
+          "scrollH": 931,
+          "clientH": 609,
+          "docW": 360,
+          "innerW": 360,
+          "overflow": 0
+        },
+        {
+          "id": "tasks",
+          "w": 360,
+          "h": 666,
+          "scrollH": 989,
+          "clientH": 666,
+          "docW": 360,
+          "innerW": 360,
+          "overflow": 0
+        },
+        {
+          "id": "templates",
+          "w": 360,
+          "h": 666,
+          "scrollH": 742,
+          "clientH": 666,
+          "docW": 360,
+          "innerW": 360,
+          "overflow": 0
+        },
+        {
+          "id": "tools",
+          "w": 360,
+          "h": 666,
+          "scrollH": 746,
+          "clientH": 666,
+          "docW": 360,
+          "innerW": 360,
+          "overflow": 0
+        },
+        {
+          "id": "detail",
+          "w": 360,
+          "h": 758,
+          "scrollH": 982,
+          "clientH": 708,
+          "docW": 360,
+          "innerW": 360,
+          "overflow": 0
+        },
+        {
+          "id": "editor",
+          "w": 360,
+          "h": 758,
+          "scrollH": 708,
+          "clientH": 708,
+          "docW": 360,
+          "innerW": 360,
+          "overflow": 0
+        },
+        {
+          "id": "inbox",
+          "w": 360,
+          "h": 758,
+          "scrollH": 708,
+          "clientH": 708,
+          "docW": 360,
+          "innerW": 360,
+          "overflow": 0
+        },
+        {
+          "id": "logs",
+          "w": 360,
+          "h": 758,
+          "scrollH": 708,
+          "clientH": 708,
+          "docW": 360,
+          "innerW": 360,
+          "overflow": 0
+        },
+        {
+          "id": "run",
+          "w": 360,
+          "h": 758,
+          "scrollH": 912,
+          "clientH": 708,
+          "docW": 360,
+          "innerW": 360,
+          "overflow": 0
+        },
+        {
+          "id": "settings",
+          "w": 360,
+          "h": 758,
+          "scrollH": 787,
+          "clientH": 708,
+          "docW": 360,
+          "innerW": 360,
+          "overflow": 0
+        },
+        {
+          "id": "permissions",
+          "w": 360,
+          "h": 758,
+          "scrollH": 708,
+          "clientH": 708,
+          "docW": 360,
+          "innerW": 360,
+          "overflow": 0
+        },
+        {
+          "id": "signal",
+          "w": 360,
+          "h": 758,
+          "scrollH": 708,
+          "clientH": 708,
+          "docW": 360,
+          "innerW": 360,
+          "overflow": 0
+        },
+        {
+          "id": "llm",
+          "w": 360,
+          "h": 758,
+          "scrollH": 708,
+          "clientH": 708,
+          "docW": 360,
+          "innerW": 360,
+          "overflow": 0
+        },
+        {
+          "id": "system",
+          "w": 360,
+          "h": 758,
+          "scrollH": 1221,
+          "clientH": 708,
+          "docW": 360,
+          "innerW": 360,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "label": "420x900",
+      "w": 420,
+      "h": 900,
+      "rows": [
+        {
+          "id": "home",
+          "w": 420,
+          "h": 766,
+          "scrollH": 915,
+          "clientH": 709,
+          "docW": 420,
+          "innerW": 420,
+          "overflow": 0
+        },
+        {
+          "id": "tasks",
+          "w": 420,
+          "h": 766,
+          "scrollH": 989,
+          "clientH": 766,
+          "docW": 420,
+          "innerW": 420,
+          "overflow": 0
+        },
+        {
+          "id": "templates",
+          "w": 420,
+          "h": 766,
+          "scrollH": 766,
+          "clientH": 766,
+          "docW": 420,
+          "innerW": 420,
+          "overflow": 0
+        },
+        {
+          "id": "tools",
+          "w": 420,
+          "h": 766,
+          "scrollH": 766,
+          "clientH": 766,
+          "docW": 420,
+          "innerW": 420,
+          "overflow": 0
+        },
+        {
+          "id": "detail",
+          "w": 420,
+          "h": 858,
+          "scrollH": 957,
+          "clientH": 808,
+          "docW": 420,
+          "innerW": 420,
+          "overflow": 0
+        },
+        {
+          "id": "editor",
+          "w": 420,
+          "h": 858,
+          "scrollH": 808,
+          "clientH": 808,
+          "docW": 420,
+          "innerW": 420,
+          "overflow": 0
+        },
+        {
+          "id": "inbox",
+          "w": 420,
+          "h": 858,
+          "scrollH": 808,
+          "clientH": 808,
+          "docW": 420,
+          "innerW": 420,
+          "overflow": 0
+        },
+        {
+          "id": "logs",
+          "w": 420,
+          "h": 858,
+          "scrollH": 808,
+          "clientH": 808,
+          "docW": 420,
+          "innerW": 420,
+          "overflow": 0
+        },
+        {
+          "id": "run",
+          "w": 420,
+          "h": 858,
+          "scrollH": 912,
+          "clientH": 808,
+          "docW": 420,
+          "innerW": 420,
+          "overflow": 0
+        },
+        {
+          "id": "settings",
+          "w": 420,
+          "h": 858,
+          "scrollH": 808,
+          "clientH": 808,
+          "docW": 420,
+          "innerW": 420,
+          "overflow": 0
+        },
+        {
+          "id": "permissions",
+          "w": 420,
+          "h": 858,
+          "scrollH": 808,
+          "clientH": 808,
+          "docW": 420,
+          "innerW": 420,
+          "overflow": 0
+        },
+        {
+          "id": "signal",
+          "w": 420,
+          "h": 858,
+          "scrollH": 808,
+          "clientH": 808,
+          "docW": 420,
+          "innerW": 420,
+          "overflow": 0
+        },
+        {
+          "id": "llm",
+          "w": 420,
+          "h": 858,
+          "scrollH": 808,
+          "clientH": 808,
+          "docW": 420,
+          "innerW": 420,
+          "overflow": 0
+        },
+        {
+          "id": "system",
+          "w": 420,
+          "h": 858,
+          "scrollH": 1221,
+          "clientH": 808,
+          "docW": 420,
+          "innerW": 420,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "label": "844x390",
+      "w": 844,
+      "h": 390,
+      "rows": [
+        {
+          "id": "home",
+          "w": 844,
+          "h": 256,
+          "scrollH": 855,
+          "clientH": 199,
+          "docW": 844,
+          "innerW": 844,
+          "overflow": 0
+        },
+        {
+          "id": "tasks",
+          "w": 844,
+          "h": 256,
+          "scrollH": 968,
+          "clientH": 256,
+          "docW": 844,
+          "innerW": 844,
+          "overflow": 0
+        },
+        {
+          "id": "templates",
+          "w": 844,
+          "h": 256,
+          "scrollH": 734,
+          "clientH": 256,
+          "docW": 844,
+          "innerW": 844,
+          "overflow": 0
+        },
+        {
+          "id": "tools",
+          "w": 844,
+          "h": 256,
+          "scrollH": 738,
+          "clientH": 256,
+          "docW": 844,
+          "innerW": 844,
+          "overflow": 0
+        },
+        {
+          "id": "detail",
+          "w": 844,
+          "h": 348,
+          "scrollH": 953,
+          "clientH": 298,
+          "docW": 844,
+          "innerW": 844,
+          "overflow": 0
+        },
+        {
+          "id": "editor",
+          "w": 844,
+          "h": 348,
+          "scrollH": 646,
+          "clientH": 298,
+          "docW": 844,
+          "innerW": 844,
+          "overflow": 0
+        },
+        {
+          "id": "inbox",
+          "w": 844,
+          "h": 348,
+          "scrollH": 535,
+          "clientH": 298,
+          "docW": 844,
+          "innerW": 844,
+          "overflow": 0
+        },
+        {
+          "id": "logs",
+          "w": 844,
+          "h": 348,
+          "scrollH": 571,
+          "clientH": 298,
+          "docW": 844,
+          "innerW": 844,
+          "overflow": 0
+        },
+        {
+          "id": "run",
+          "w": 844,
+          "h": 348,
+          "scrollH": 896,
+          "clientH": 298,
+          "docW": 844,
+          "innerW": 844,
+          "overflow": 0
+        },
+        {
+          "id": "settings",
+          "w": 844,
+          "h": 348,
+          "scrollH": 783,
+          "clientH": 298,
+          "docW": 844,
+          "innerW": 844,
+          "overflow": 0
+        },
+        {
+          "id": "permissions",
+          "w": 844,
+          "h": 348,
+          "scrollH": 604,
+          "clientH": 298,
+          "docW": 844,
+          "innerW": 844,
+          "overflow": 0
+        },
+        {
+          "id": "signal",
+          "w": 844,
+          "h": 348,
+          "scrollH": 606,
+          "clientH": 298,
+          "docW": 844,
+          "innerW": 844,
+          "overflow": 0
+        },
+        {
+          "id": "llm",
+          "w": 844,
+          "h": 348,
+          "scrollH": 590,
+          "clientH": 298,
+          "docW": 844,
+          "innerW": 844,
+          "overflow": 0
+        },
+        {
+          "id": "system",
+          "w": 844,
+          "h": 348,
+          "scrollH": 1205,
+          "clientH": 298,
+          "docW": 844,
+          "innerW": 844,
+          "overflow": 0
+        }
+      ]
+    }
+  ],
+  "fontScan": {
+    "home": {
+      "7.0": 26,
+      "6.0": 9,
+      "6.5": 3,
+      "9.5": 6,
+      "8.0": 2,
+      "11.5": 4,
+      "7.5": 10,
+      "7.8": 1,
+      "7.2": 6,
+      "5.5": 2
+    },
+    "tasks": {
+      "6.5": 1,
+      "10.0": 1,
+      "5.5": 1,
+      "8.5": 5,
+      "7.0": 23,
+      "6.0": 14,
+      "10.5": 14,
+      "7.5": 14,
+      "8.0": 15,
+      "7.8": 1
+    },
+    "templates": {
+      "6.5": 2,
+      "8.0": 2,
+      "8.5": 4,
+      "9.5": 3,
+      "7.8": 5,
+      "5.5": 8,
+      "6.0": 11,
+      "7.0": 10,
+      "10.0": 1,
+      "11.5": 1,
+      "7.5": 1,
+      "9.0": 2
+    },
+    "tools": {
+      "6.5": 2,
+      "10.0": 1,
+      "5.5": 6,
+      "7.0": 4,
+      "8.0": 1,
+      "11.5": 3,
+      "7.5": 3,
+      "9.5": 11,
+      "7.8": 11
+    },
+    "detail": {
+      "9.0": 1,
+      "5.5": 23,
+      "6.5": 2,
+      "6.0": 10,
+      "7.8": 3,
+      "7.2": 3,
+      "8.0": 9,
+      "11.5": 4,
+      "7.5": 10,
+      "8.5": 6,
+      "7.0": 12,
+      "5.0": 3
+    },
+    "editor": {
+      "9.0": 1,
+      "5.5": 19,
+      "6.5": 1,
+      "6.0": 1,
+      "7.0": 12,
+      "8.5": 6,
+      "8.0": 8,
+      "5.0": 7,
+      "7.8": 1,
+      "11.5": 1,
+      "7.5": 1
+    },
+    "inbox": {
+      "9.0": 8,
+      "5.5": 10,
+      "6.0": 9,
+      "7.8": 2,
+      "8.0": 2,
+      "6.5": 7,
+      "7.0": 9,
+      "11.5": 1,
+      "7.5": 1
+    },
+    "logs": {
+      "9.0": 11,
+      "5.5": 21,
+      "8.0": 3,
+      "6.5": 2,
+      "6.0": 5,
+      "7.0": 11,
+      "10.0": 1
+    },
+    "run": {
+      "9.0": 1,
+      "5.5": 11,
+      "6.5": 8,
+      "6.0": 14,
+      "7.8": 3,
+      "7.2": 3,
+      "11.5": 3,
+      "7.5": 3,
+      "8.5": 6,
+      "7.0": 8,
+      "8.0": 8
+    },
+    "settings": {
+      "9.0": 1,
+      "5.5": 14,
+      "11.5": 1,
+      "7.5": 1,
+      "9.5": 13,
+      "8.0": 5,
+      "6.5": 12,
+      "7.8": 1
+    },
+    "permissions": {
+      "9.0": 1,
+      "5.5": 1,
+      "6.0": 1,
+      "6.5": 7,
+      "7.0": 1,
+      "8.0": 6,
+      "9.5": 4,
+      "7.8": 4,
+      "7.5": 2
+    },
+    "signal": {
+      "9.0": 2,
+      "5.5": 13,
+      "6.0": 4,
+      "8.0": 4,
+      "6.5": 2,
+      "11.5": 3,
+      "7.5": 4,
+      "7.0": 8,
+      "9.5": 3,
+      "7.8": 3
+    },
+    "llm": {
+      "9.0": 1,
+      "5.5": 7,
+      "6.0": 1,
+      "8.0": 3,
+      "6.5": 1,
+      "7.0": 3,
+      "11.5": 2,
+      "7.5": 3,
+      "9.5": 2,
+      "7.8": 2
+    },
+    "system": {
+      "9.0": 1,
+      "5.5": 19,
+      "6.0": 22,
+      "6.5": 16,
+      "7.0": 2,
+      "11.5": 6,
+      "7.5": 6,
+      "5.0": 5,
+      "11.0": 1,
+      "8.0": 5,
+      "10.0": 1,
+      "7.8": 1
+    }
+  }
+}

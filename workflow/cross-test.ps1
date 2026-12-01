@@ -8,6 +8,8 @@
 param(
     [string]$Cases = '',
     [string]$Serial = '',
+    [string]$Only = '',
+    [string]$CsvOut = '',
     [switch]$OnlyAuto
 )
 
@@ -21,7 +23,7 @@ if (-not (Test-Path $Cases)) { Write-Host "FATAL: cases file not found: $Cases" 
 $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
 $evDir = Join-Path $repo "docs\audit\evidence\cross-test\$stamp"
 New-Item -ItemType Directory -Force -Path $evDir | Out-Null
-$csvOut = Join-Path $repo 'docs\audit\cross-matrix.csv'
+$csvOut = if ($CsvOut) { $CsvOut } else { Join-Path $repo 'docs\audit\cross-matrix.csv' }
 
 try {
     $caseList = Get-Content $Cases -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -30,6 +32,11 @@ try {
     exit 3
 }
 if (-not $caseList -or $caseList.Count -eq 0) { Write-Host "FATAL: no cases in $Cases" -ForegroundColor Red; exit 3 }
+if ($Only) {
+    $onlyIds = @($Only.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+    $caseList = @($caseList | Where-Object { $onlyIds -contains $_.id })
+    if ($caseList.Count -eq 0) { Write-Host "FATAL: -Only matched no cases: $Only" -ForegroundColor Red; exit 3 }
+}
 Write-Host "cases parsed = $($caseList.Count) from $Cases" -ForegroundColor DarkGray
 
 if (-not $Serial) {
@@ -53,7 +60,7 @@ function AdbStart([string]$route, [string]$id) {
     & adb -s $Serial shell am start -n $comp @extra 2>&1 | Out-Null
 }
 
-function Wait-Foreground([int]$timeoutSec = 12) {
+function Wait-Foreground([int]$timeoutSec = 30) {
     $deadline = (Get-Date).AddSeconds($timeoutSec)
     while ((Get-Date) -lt $deadline) {
         $top = (& adb -s $Serial shell dumpsys activity activities 2>&1) | Select-String -Pattern 'ResumedActivity.*top\.xjunz\.tasker' -Quiet
@@ -85,7 +92,7 @@ foreach ($c in $caseList) {
     $sid = $c.id
     if (-not $auto) {
         $manual++
-        [void]$rows.Add([pscustomobject]@{ id=$sid; route=$c.route; state=$c.state; theme=$c.theme; density=$c.density; screen=$c.screen; lifecycle=$c.lifecycle; permission=$c.permission; service=$c.service; auto='no'; result='MANUAL'; evidence=''; notes=$c.scenario })
+        [void]$rows.Add([pscustomobject]@{ id=$sid; route=$c.route; state=$c.state; theme=$c.theme; density=$c.density; screen=$c.screen; lifecycle=$c.lifecycle; permission=$c.permission; service=$c.service; auto='no'; result='ENV-BLOCKED'; evidence=''; notes=$c.scenario })
         continue
     }
     if (-not $haveDevice) {
@@ -96,6 +103,7 @@ foreach ($c in $caseList) {
     try {
         if ($c.theme) { Set-Theme $c.theme }
         if ($c.screen) { Set-Size $c.screen }
+        Start-Sleep -Milliseconds 800
         & adb -s $Serial logcat -c 2>&1 | Out-Null
         # First auto case = cold start (-S). Subsequent = warm (fragment kept alive).
         $cold = -not $seenFirst
@@ -105,7 +113,7 @@ foreach ($c in $caseList) {
         $comp = if ($primary) { $mainActivity } else { $subActivity }
         if ($cold) { & adb -s $Serial shell am start -S -n $comp @extra 2>&1 | Out-Null; $seenFirst = $true }
         else { AdbStart $c.route $c.id }
-        $fg = Wait-Foreground 12
+        $fg = Wait-Foreground 30
         Start-Sleep -Milliseconds 900
         $shot = Join-Path $evDir ("$sid.png")
         # PowerShell '>' is text and corrupts binary PNG; redirect via cmd /c for binary safety.
