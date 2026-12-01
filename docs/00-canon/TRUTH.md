@@ -1,7 +1,7 @@
 # AutoTask Truth
 
 > 只写**已验证**的事实。推断、计划、评分、愿景一律不写在这里。
-> 最后验证：2026-12-01（安全/可靠性收口：17 条债务关闭；app 91 + engine 14 = 105 唯一 JVM 用例 0 失败；lint 0 error；交叉矩阵 90 条 / 48 PASS / 42 ENV-BLOCKED / 0 FAIL；四门禁 PASS）。
+> 最后验证：2026-12-01（交付收口：18 条债务关闭；app 91 + engine 14 = 105 唯一 JVM 用例 0 失败；lint 0 error / 609 warning；交叉矩阵 90 条 / 48 PASS / 42 ENV-BLOCKED / 0 FAIL；四门禁 PASS；交付 tag `delivery-2026-12-01` 与本地完整历史 bundle 已生成）。
 
 ## 1. 仓库与版本
 
@@ -9,8 +9,8 @@
 |---|---|---|
 | 仓库 | `<repo>`（本机路径不入库） | 本机路径 |
 | 当前分支 | `main`（2026-11-29 封板；2026-12-01 收口提交继续追加） | `git branch --show-current` |
-| 当前 HEAD | 见 §5（2026-12-01 收口提交） | `git log -1` |
-| tag | `pre-seal-2026-11-29` / `fusion-v2.1.0` / `g4-pass-2026-11-30` / `g5-pass-2026-11-30`；2026-12-01 未打新 tag | `git tag` |
+| 当前 HEAD | 交付基线 `ece5f52`；2026-12-01 canon 回填提交在其后继续追加，精确值见 `git log -1` | `git log -1` |
+| tag | `pre-seal-2026-11-29` / `fusion-v2.1.0` / `g4-pass-2026-11-30` / `g5-pass-2026-11-30` / `delivery-2026-12-01`（交付基线） | `git tag` |
 | 版本 | `2.1.0-fusion` / `versionCode 19` | `app/build.gradle` |
 | minSdk / targetSdk / compileSdk | 24 / 36 / 36 | `app/build.gradle` / root `build.gradle` |
 | ABI | 仅 `arm64-v8a` | `app/build.gradle` |
@@ -138,18 +138,23 @@
 | 2026-12-01 交叉矩阵 | 48 PASS / 42 ENV-BLOCKED / 0 FAIL | 90 条；新增 21 条因 `com.ln28.platformcore_server_app` 抢前台标 ENV-BLOCKED，`cross-matrix-notes.md` |
 | 2026-12-01 真机/模拟器 | PARTIAL | `emulator-5554` x86_64；SignalHub 当前构建亮色可绘制（`ui-states/signal-light-390.png`）；无 arm64 真机，D01/D02/D03 未关闭 |
 | 2026-12-01 评分 | 4.03 / 5.00 | `scorecard.csv` 85 格；signal/llm 功能/交互 E2，健壮/维护补测试 |
+| 2026-12-01 交付 APK | PASS | `build/release/autotask-2.2.1-debug.apk` 53,605,239 B；SHA256 `A6D6E26173A52F8B7E668776BE7A5BF29CD925C0A4D676DCEA356CF38FD260C4` |
+| 2026-12-01 交付 tag | PASS | `delivery-2026-12-01` → `ece5f52`；bundle `docs/exports/autotask-delivery-2026-12-01.bundle` 为 complete history，SHA256 见同目录 `.sha256` |
+| 2026-12-01 设计包 | PASS | `design/final/autotask-ui-kit.zip` 80 entries；SHA256 `c3ee94479c8aac8e1669fd69c332f8ba26a407e72126b4f7653342a73dcd1b19`；解压 80 文件与 MANIFEST 一致 |
 
 > 构建回填后，必须把“待回填”替换为 `PASS` / `FAIL` 与时间；不得保留占位。
 
 ## 5. 当前 Git 状态（2026-12-01 收口）
 
 - 分支 `main`；封板基线 tag `pre-seal-2026-11-29` → `d7e5211`。
-- 2026-12-01 已提交（按顺序）：`f3c814e` D04 → `235aaf3` D05/D06 → `dfdc637` D07 → `9c4490e` D10/D11 → `5a5a36a` D12/D13/D14 → `119c872` D24/D25 → `70cea64` D02 → `801a77b` D08 → `3b2ed06` D15/D16/D20/D23 → `a497ca0` 交叉矩阵/CI/QA 证据；文档提交随后追加。
+- 2026-12-01 已提交（按顺序）：`f3c814e` D04 → `235aaf3` D05/D06 → `dfdc637` D07 → `9c4490e` D10/D11 → `5a5a36a` D12/D13/D14 → `119c872` D24/D25 → `70cea64` D02 → `801a77b` D08 → `3b2ed06` D15/D16/D20/D23 → `a497ca0` 交叉矩阵/CI/QA 证据 → `5379a7f` 审计/评分/11 段链路 → `ece5f52` 交付基线 tag `delivery-2026-12-01`；之后为 canon 回填提交（蓝图 `cb92e99` 起）。
 - 回滚：禁止对未推送历史 `reset --hard`；单次撤销用 `git revert <sha>`。
+- 交付归档：`build/release/autotask-2.2.1-debug.apk`、`docs/exports/autotask-delivery-2026-12-01.bundle`（完整历史，sidecar 记 SHA256）。
 - 远端：`origin` 推送无写权限，本地提交/bundle 为准。
 
 ## 6. 已知限制
 
+- **当前交付态（2026-12-01）**：UI 33/33 done、G0–G5 PASS；JVM 105 唯一 0 失败；lint 0 error；交叉矩阵 48 PASS / 42 ENV-BLOCKED / 0 FAIL；综合评分 4.03/5。D01/D02/D03 因无 arm64 真机仍开放；D17/D18/D20/D22/D23/D26 仍开放。
 - G1 `AT-UI-026` 已落地 14 路由与 10 子页；工作台、任务、模板、工具、详情、编辑器、日志、运行、设置、权限、SignalHub、LLM、系统均有真实数据或明确空态；`AT-UI-017` 设计规范页已独立实现，六块 token 全量资源化，旧 `SYSTEM` token 摘要已被替换。
 - `AT-UI-017` 的 token 值以 `design/final/tokens.json` 为准修正：display 30sp / h1 24 / h2 18 / h3 16 / body 14 / bodySmall 12 / label 12 / mono 12 / micro 10；radius xs4 / sm6 / md8 / lg12 / xl14 / card18 / sheet24 / pill999。旧页面写的 28/22/16/14/12sp 与 8/12/16dp 是错误值。
 - `AT-UI-017` 的 29 个颜色、11 个间距、8 个圆角、8 个动效 token 直接读 `@color` / `@dimen` / `@integer`；带 alpha 的颜色显示 `#AARRGGBB`，不再把 `#1F5EEAD4` 误写成 `#5EEAD4`。
