@@ -14,7 +14,7 @@
 - **测试**：app 91 + engine 14 = 105 唯一用例，0 失败；lint 0 error / 609 warning；`check_presets` / `check_repo` / `check_repo_hygiene` 全 PASS。
 - **交叉矩阵**：90 条，48 PASS / 42 ENV-BLOCKED / 0 FAIL；新增 21 条因 `emulator-5554` 被 `com.ln28.platformcore_server_app` 抢前台标 ENV-BLOCKED，见 `docs/audit/cross-matrix-notes.md`。
 - **分支与交付**：`main`；交付 tag `delivery-2026-12-01` → `ece5f52`；APK `build/release/autotask-2.2.1-debug.apk`；bundle `docs/exports/autotask-delivery-2026-12-01.bundle`；基线 tag `pre-seal-2026-11-29` → `d7e5211`。
-- **blocked**：D01/D02/D03 需 arm64 真机；D17/D18/D20/D22/D23/D26 仍开放；远端推送权限仍未确认。
+- **blocked**：D01/D02/D03 需 arm64 真机；D17/D18/D20/D22/D23/D26 仍开放；远端推送已实测 `Permission denied`。
 
 ## 当前状态
 
@@ -35,7 +35,7 @@
 | 证据 | 完成 | 11 段链路 + `docs/audit/evidence/`；设计包 80 entries |
 | 交付 | 完成 | tag `delivery-2026-12-01`；APK + 完整历史 bundle |
 | 业务 E3 | 未完成 | D01/D02/D03 需 arm64 真机 + 币安 |
-| 推送 | 未确认 | `origin` 写权限待验证 |
+| 推送 | 失败（已实测） | `git push origin main --tags` → `Permission denied`（28Ln 非协作者） |
 
 ## 已完成
 
@@ -233,6 +233,7 @@
 | 2026-11-30 | 任务图扩展为 33 条（G4 新增 030/031/032）；输出全量交付 Prompt；设计包重打为 71 entries | `workflow/AUTOTASK_CLAUDE_CODE_FULL_DELIVERY_PROMPT.md`；`design/final/MANIFEST.json` |
 
 | 2026-12-01 | 安全/可靠性收口：D04–D08、D10–D16、D19、D21、D24/D25、D27/D28 共 18 条关闭 | `LEDGER.md` §2.1；app 91 + engine 14 = 105 唯一用例 0 失败；lint 0 error；交叉矩阵 90 条 / 48 PASS / 42 ENV-BLOCKED / 0 FAIL；评分 4.03 |
+
 
 
 
