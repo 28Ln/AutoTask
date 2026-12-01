@@ -20,7 +20,9 @@ data class InboxItem(
     val signal: String,
     val amount: String?,
     val queuedAt: Long,
-    val expiresAt: Long
+    val expiresAt: Long,
+    /** 风控待确认队列中的单条 id；确认时必须用它逐条放行（D04）。 */
+    val pendingId: Long = 0L,
 ) {
     fun isExpired(now: Long = System.currentTimeMillis()): Boolean = now >= expiresAt
 
@@ -34,19 +36,21 @@ data class InboxItem(
 class InboxRepository {
 
     fun load(now: Long = System.currentTimeMillis()): List<InboxItem> {
-        return RiskSignalHub.pendingConfirmations(now).map { pending ->
+        return RiskSignalHub.pendingConfirmations().map { pending ->
             val amount = amountOf(pending.group)
             InboxItem(
-                id = "${pending.group}:${pending.ts}:${pending.signal}",
+                // 逐条 id 必须稳定且唯一；不再用 group/ts/signal 拼串（同秒同信号会撞）。
+                id = pending.id.toString(),
                 taskId = pending.task.metadata.identifier,
                 taskTitle = pending.task.title,
                 group = RiskSignalHub.displayGroup(pending.group),
                 signal = pending.signal,
                 amount = amount,
                 queuedAt = pending.ts,
-                expiresAt = pending.ts + AppConfig.Inbox.PENDING_TTL_MS
+                expiresAt = pending.ts + AppConfig.Inbox.PENDING_TTL_MS,
+                pendingId = pending.id,
             )
-        }.sortedBy { it.queuedAt }
+        }.filter { it.expiresAt > now }.sortedBy { it.queuedAt }
     }
 
     private fun amountOf(group: String): String? {

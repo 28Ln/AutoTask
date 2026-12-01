@@ -17,6 +17,7 @@ import android.widget.TextView
 import com.google.android.material.button.MaterialButton
 import kotlinx.coroutines.launch
 import top.xjunz.tasker.R
+import top.xjunz.tasker.task.risk.SignalHub as RiskSignalHub
 import top.xjunz.tasker.ui.platform.PlatformUiState
 import top.xjunz.tasker.ui.platform.data.InboxItem
 import top.xjunz.tasker.ui.platform.inbox.InboxConfirmController
@@ -345,10 +346,19 @@ class InboxPage(
             renderReload()
             return
         }
+        // D04：逐条调用真实风控确认；只放行被勾选的 pendingId，
+        // 不再出现“页面显示确认 N 条、后台整组放行”的分裂语义。
+        val confirmed = toCommit.filter { item ->
+            item.pendingId > 0L && RiskSignalHub.onUserConfirmed(item.pendingId)
+        }
         controller.markSettled(toCommit)
         if (::overlay.isInitialized) removeView(overlay)
-        host.toast(host.hostContext().getString(R.string.autotask_inbox_confirmed_toast, toCommit.size))
-        // 提交只针对被选中的条目；本页不改风控执行语义，交由宿主刷新真实队列。
+        val msg = if (confirmed.size == toCommit.size) {
+            host.hostContext().getString(R.string.autotask_inbox_confirmed_toast, confirmed.size)
+        } else {
+            "已执行 ${confirmed.size} 条，${toCommit.size - confirmed.size} 条已过期或服务未运行"
+        }
+        host.toast(msg)
         host.reload()
     }
 

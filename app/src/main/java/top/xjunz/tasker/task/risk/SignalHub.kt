@@ -35,8 +35,11 @@ object SignalHub {
     /** 未分组任务的默认分组键（存储值），展示时用 [displayGroup] 转为本地化名称 */
     const val GROUP_DEFAULT = "default"
 
-    /** 确认通知携带的分组 extra key */
+    /** 确认通知携带的分组 extra key（仅展示/兼容，不允许按组整队放行） */
     const val EXTRA_GROUP = "risk_confirm_group"
+
+    /** 确认通知携带的单条待确认 id（D04：confirm 只放行这一条） */
+    const val EXTRA_PENDING_ID = "risk_confirm_pending_id"
 
     /** 确认放行广播 action */
     const val ACTION_CONFIRM = "top.xjunz.tasker.action.RISK_CONFIRM"
@@ -78,13 +81,21 @@ object SignalHub {
         QUEUED_CONFIRM,
     }
 
-    /** 等待用户确认的挂起执行 */
+    /** 等待用户确认的挂起执行（id 与通知/requestCode 一一对应） */
     data class PendingExecution(
+        val id: Long,
         val group: String,
         val signal: String,
         val task: XTask,
         val events: Array<Event>,
         val ts: Long,
+    )
+
+    private data class PendingPayload(
+        val group: String,
+        val signal: String,
+        val task: XTask,
+        val events: Array<Event>,
     )
 
     /** 信号记录 ring buffer（最旧在首） */
@@ -96,8 +107,19 @@ object SignalHub {
     /** 各分组执行时间滑动窗口（每小时预算用） */
     private val execWindow = HashMap<String, ArrayDeque<Long>>()
 
-    /** 各分组等待用户确认的挂起执行队列 */
-    private val pendingConfirm = HashMap<String, ArrayDeque<PendingExecution>>()
+    /**
+     * 各分组等待用户确认的挂起执行队列（D04）。
+     *
+     * 关键：每条信号拥有独立 id；通知与 PendingIntent 都用这个 id，
+     * 不再用 group.hashCode()，因此后到信号不会覆盖前一条。
+     */
+    private val confirmQueue = ConfirmQueue<PendingPayload>(
+        capacity = MAX_PENDING_PER_GROUP,
+        ttlMs = AppConfig.Inbox.PENDING_TTL_MS,
+    )
+
+    /** 已发通知的 id，用于过期/淘汰时精确撤下对应通知 */
+    private val notifiedPendingIds = linkedSetOf<Long>()
 
     /**
      * 确认放行后的任务执行器，由 AutomatorService 在 initEventDispatcher 时接线到
@@ -124,27 +146,26 @@ object SignalHub {
     /**
      * 只读快照：当前等待用户确认的挂起执行。
      *
-     * 读取时顺手清掉超过 [AppConfig.Inbox.PENDING_TTL_MS] 的条目；这样 UI 的
-     * 收件箱 TTL 与真实队列一致，不会出现“页面显示已过期、后台仍可确认”的分裂。
+     * 读取时由 [ConfirmQueue] 清理超过 [AppConfig.Inbox.PENDING_TTL_MS] 的条目；
+     * 同时撤下已过期/已淘汰条目的通知，避免“页面已过期、通知仍可点”。
      */
     @Synchronized
-    fun pendingConfirmations(now: Long = System.currentTimeMillis()): List<PendingExecution> {
-        val expiredGroups = mutableListOf<String>()
-        val ttl = AppConfig.Inbox.PENDING_TTL_MS
-        val iterator = pendingConfirm.iterator()
-        while (iterator.hasNext()) {
-            val entry = iterator.next()
-            val deque = entry.value
-            while (deque.isNotEmpty() && now - deque.first().ts >= ttl) {
-                deque.removeFirst()
-            }
-            if (deque.isEmpty()) {
-                expiredGroups.add(entry.key)
-                iterator.remove()
-            }
+    fun pendingConfirmations(): List<PendingExecution> {
+        val active = confirmQueue.snapshot().map { entry ->
+            PendingExecution(
+                id = entry.id,
+                group = entry.value.group,
+                signal = entry.value.signal,
+                task = entry.value.task,
+                events = entry.value.events,
+                ts = entry.queuedAt,
+            )
         }
-        expiredGroups.forEach { cancelConfirmNotification(it) }
-        return pendingConfirm.values.flatMap { it.toList() }
+        val activeIds = active.mapTo(HashSet()) { it.id }
+        val stale = notifiedPendingIds.filterNot { it in activeIds }
+        stale.forEach { cancelConfirmNotification(it) }
+        notifiedPendingIds.removeAll(stale.toSet())
+        return active
     }
 
     /**
@@ -219,39 +240,38 @@ object SignalHub {
         return AdmitResult.ALLOW
     }
 
-    /** 将执行挂起进入待确认队列，并发出确认通知 */
+    /** 将执行挂起进入待确认队列，并发出**仅对应这一条**的确认通知 */
     private fun queueConfirm(group: String, signal: String, task: XTask, events: Array<Event>) {
-        synchronized(this) {
-            val deque = pendingConfirm.getOrPut(group) { ArrayDeque() }
-            deque.addLast(
-                PendingExecution(group, signal, task, events, System.currentTimeMillis())
-            )
-            while (deque.size > MAX_PENDING_PER_GROUP) {
-                deque.removeFirst()
-            }
-        }
-        postConfirmNotification(group, signal)
+        val offer = confirmQueue.add(group, PendingPayload(group, signal, task, events))
+        offer.evicted?.let { cancelConfirmNotification(it.id) }
+        postConfirmNotification(offer.entry)
     }
 
-    /** 用户点击通知「放行」后回调：清空该分组挂起队列并执行 */
+    /**
+     * 用户点击某条确认通知/收件箱某一条后回调。
+     *
+     * D04：只执行 [pendingId] 对应的那一条；找不到（已过期/被淘汰/已确认）
+     * 返回 false，不会误放行同组其它信号。
+     */
     @Synchronized
-    fun onUserConfirmed(group: String) {
-        val deque = pendingConfirm.remove(group) ?: return
+    fun onUserConfirmed(pendingId: Long): Boolean {
+        val entry = confirmQueue.remove(pendingId) ?: return false
+        cancelConfirmNotification(pendingId)
+        notifiedPendingIds.remove(pendingId)
+        val pending = entry.value
         val launcher = executionLauncher
-        cancelConfirmNotification(group)
-        while (deque.isNotEmpty()) {
-            val pending = deque.removeFirst()
-            if (launcher == null) {
-                record(pending.signal, group, false, "确认放行失败：服务未运行")
-                continue
-            }
-            record(pending.signal, group, true, "${pending.task.title}（已确认放行）")
-            launcher.invoke(pending.task, pending.events)
-            notifyExecuted(group)
+        if (launcher == null) {
+            record(pending.signal, pending.group, false, "确认放行失败：服务未运行")
+            return false
         }
+        // 先同步记账，再交给执行器：同一批后续 admit 立刻看到冷却/预算已消耗。
+        notifyExecuted(pending.group)
+        record(pending.signal, pending.group, true, "${pending.task.title}（已确认放行）")
+        launcher.invoke(pending.task, pending.events)
+        return true
     }
 
-    private fun postConfirmNotification(group: String, signal: String) {
+    private fun postConfirmNotification(entry: ConfirmQueue.Entry<PendingPayload>) {
         runCatching {
             val context = app
             val nm = context.getSystemService(NotificationManager::class.java)
@@ -264,12 +284,15 @@ object SignalHub {
                 channel.description = R.string.risk_confirm_channel_desc.str
                 nm.createNotificationChannel(channel)
             }
+            val pending = entry.value
             val intent = Intent(context, RiskConfirmReceiver::class.java)
                 .setAction(ACTION_CONFIRM)
-                .putExtra(EXTRA_GROUP, group)
+                .putExtra(EXTRA_GROUP, pending.group)
+                .putExtra(EXTRA_PENDING_ID, entry.id)
+            val requestCode = entry.id.toInt()
             val pendingIntent = PendingIntent.getBroadcast(
                 context,
-                group.hashCode(),
+                requestCode,
                 intent,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
@@ -282,19 +305,24 @@ object SignalHub {
             val notification = builder
                 .setSmallIcon(R.drawable.ic_baseline_auto_awesome_24)
                 .setContentTitle(R.string.risk_confirm_title.str)
-                .setContentText(R.string.format_risk_confirm_msg.format(group, signal))
+                .setContentText(
+                    R.string.format_risk_confirm_msg.format(
+                        displayGroup(pending.group), pending.signal
+                    )
+                )
                 .setContentIntent(pendingIntent)
                 .addAction(0, R.string.risk_allow_action.str, pendingIntent)
                 .setAutoCancel(true)
                 .build()
-            nm.notify(group.hashCode(), notification)
+            nm.notify(requestCode, notification)
+            notifiedPendingIds.add(entry.id)
         }
     }
 
-    private fun cancelConfirmNotification(group: String) {
+    private fun cancelConfirmNotification(pendingId: Long) {
         runCatching {
             val nm = app.getSystemService(NotificationManager::class.java)
-            nm.cancel(group.hashCode())
+            nm.cancel(pendingId.toInt())
         }
     }
 
