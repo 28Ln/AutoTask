@@ -39,6 +39,8 @@ const ID = {
 
     contains: aid(0x60, 'containsUiObject'),
     textEquals: aid(0x16, 'textEquals'),
+    textContains: aid(0x16, 'textContains'),
+    contentDesc: aid(0x16, 'contentDesc'),
     isClickable: aid(0x16, 'isClickable'),
     isEditable: aid(0x16, 'isEditable'),
 
@@ -239,6 +241,13 @@ function tradeTask(direction, signal, refName, amount) {
                     amountField('金额输入框'),
                     setTextRef('金额输入框', amount),
                     pause(600),
+                    // D02：setText 对自定义数字键盘未必生效；必须先回读金额与目标完全一致，
+                    // 不一致时后续 REL_AND 点击不会执行，避免用旧金额/空金额下单。
+                    contains('金额回读校验', [
+                        { id: ID.textEquals, vs: { '0': amount } },
+                        { id: ID.isEditable },
+                    ]),
+                    logcat(`BN_AMOUNT_VERIFIED_${amount}`),
                     directionButton(refName, direction),
                     clickRef(refName),
                     // 成功提示放在最后：任一前置步骤失败，后续 REL_AND 兄弟会被跳过，
@@ -255,7 +264,7 @@ function tradeTask(direction, signal, refName, amount) {
         meta(
             `BN-${signal}信号下单(${amount}U)`,
             `真实点击任务。收到 ${signal} 信号时：校验在事件合约页 → 向金额输入框填 ${amount} → ` +
-            `定位并点击「${direction}」。不在该页面时只告警，绝不点击。` +
+            `回读金额必须完全一致 → 定位并点击「${direction}」。不在该页面或回读不一致时只告警，绝不点击。` +
             `执行前提：币安已登录、语言为中文、当前停留在事件合约页。` +
             `首次使用请先运行「BN-导出控件树」确认金额输入框能否被 setText 写入（币安金额键盘为自定义键盘）。`,
             { ty: 0, g: 'binance', sig: [signal] }
