@@ -154,7 +154,13 @@ object SignalHub {
             val socket = ServerSocket()
             // 复用地址，快速重启不报 Address already in use
             socket.reuseAddress = true
-            socket.bind(java.net.InetSocketAddress(port))
+            // D07：只绑定回环，局域网/热点内其他设备无法直连；
+            // 需要跨设备时走 `adb reverse tcp:<port> tcp:<port>`。
+            socket.bind(
+                java.net.InetSocketAddress(
+                    java.net.InetAddress.getLoopbackAddress(), port
+                )
+            )
             serverSocket = socket
             workerPool = Executors.newCachedThreadPool { r ->
                 Thread(r, "SignalHub-worker").apply { isDaemon = true }

@@ -7,6 +7,8 @@ package top.xjunz.tasker
 import android.content.SharedPreferences
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.edit
+import androidx.security.crypto.EncryptedSharedPreferences
+import androidx.security.crypto.MasterKeys
 import top.xjunz.tasker.core.AppConfig
 import top.xjunz.tasker.service.OperatingMode
 import kotlin.properties.ReadWriteProperty
@@ -20,6 +22,27 @@ object Preferences {
 
     private val global by lazy {
         app.sharedPrefsOf("global")
+    }
+
+    /**
+     * D07：信号 token 属于高价值凭据，不能继续明文写 `global`。
+     * EncryptedSharedPreferences 的 key 由 Android Keystore 保护；迁移时只读取
+     * 一次旧值并立即删除明文，之后所有读写都走加密容器。
+     *
+     * 若设备 Keystore 不可用（极端情况），返回 null，getter 不再回退明文，
+     * 服务端会因 token 为空拒绝所有外部信号——安全失败，不静默降级。
+     */
+    private val secureGlobal by lazy {
+        runCatching {
+            val masterKey = MasterKeys.getOrCreate(MasterKeys.AES256_GCM_SPEC)
+            EncryptedSharedPreferences.create(
+                "secure_global",
+                masterKey,
+                app,
+                EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
+                EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM,
+            )
+        }.getOrNull()
     }
 
     var operatingMode by global.primitive("operating_mode", OperatingMode.Privilege.VALUE)
@@ -75,7 +98,32 @@ object Preferences {
      * 平台信号中心访问令牌（fusion 新增）：为空时拒绝所有外部信号请求并告警，
      * 避免未鉴权的任意应用触发本机任务。
      */
-    var signalToken by global.string("signal_token", "")
+    /**
+     * 平台信号中心访问令牌（fusion 新增）：为空时拒绝所有外部信号请求并告警。
+     * D07：优先读 EncryptedSharedPreferences；旧明文只用于一次性迁移。
+     */
+    var signalToken: String
+        get() {
+            val secure = secureGlobal
+            if (secure != null) {
+                val encrypted = secure.getString("signal_token", "").orEmpty()
+                if (encrypted.isNotEmpty()) return encrypted
+                val legacy = global.getString("signal_token", "").orEmpty()
+                if (legacy.isNotEmpty()) {
+                    secure.edit { putString("signal_token", legacy) }
+                    global.edit { remove("signal_token") }
+                }
+                return legacy
+            }
+            return ""
+        }
+        set(value) {
+            val secure = secureGlobal
+            if (secure != null) {
+                secure.edit { putString("signal_token", value) }
+                global.edit { remove("signal_token") }
+            }
+        }
 
     private fun SharedPreferences.string(
         name: String,

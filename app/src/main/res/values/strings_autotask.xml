@@ -614,7 +614,7 @@
     <string name="autotask_sig_recent">最近信号</string>
     <string name="autotask_sig_recent_none">最近没有信号。POST /signal 后会出现在这里。</string>
     <string name="autotask_sig_boundary">安全边界</string>
-    <string name="autotask_sig_boundary_body">默认只监听回环地址；如需要局域网访问，必须显式开启并设置 token。不要把端口暴露到公网。信号只负责触发任务，不绕过交易组风控与逐条确认。</string>
+    <string name="autotask_sig_boundary_body">只监听回环地址；跨设备调试请用 `adb reverse tcp:8765 tcp:8765`。token 使用 Android Keystore 加密存储，不再明文落盘。信号只负责触发任务，不绕过交易组风控与逐条确认。</string>
     <string name="autotask_sig_api">接口</string>
     <string name="autotask_sig_api_signal">POST /signal</string>
     <string name="autotask_sig_api_signal_desc">事件体 / 分组 / 幂等键</string>
@@ -628,7 +628,7 @@
     <string name="autotask_sig_running">RUNNING</string>
     <string name="autotask_sig_stopped">STOPPED</string>
     <string name="autotask_sig_toggle">开启 / 关闭 SignalHub</string>
-    <string name="autotask_sig_lan_hint">局域网访问需显式开启并设置 token；默认仅回环。</string>
+    <string name="autotask_sig_lan_hint">仅回环；跨设备请用 adb reverse。token 已加密存储。</string>
     <string name="autotask_sig_no_token">未设置 token</string>
 
     <!-- ===== G3 LLM AT-UI-016 ===== -->
