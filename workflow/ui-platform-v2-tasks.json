@@ -7,7 +7,7 @@
     "spec": "design/final/UI_SPEC.md",
     "workflow": "workflow/ui-platform-v2.yaml",
     "platform": "Android / Material3 Views / DataBinding / ViewPager2 / Fragment",
-    "totalTasks": 33,
+    "totalTasks": 34,
     "fullWorkflow": "design/final/IMPLEMENTATION_PLAN.md"
   },
   "statusValues": [
@@ -1091,6 +1091,40 @@
         "Espresso/Robolectric 展开状态测试",
         "截图：detail/logs/editor expanded",
         "TalkBack 走查"
+      ]
+    },
+    {
+      "id": "AT-UI-033",
+      "phase": "P0",
+      "priority": "P0",
+      "title": "修复子页加载骨架泄漏（详情/编辑器）",
+      "owner": "android+qa",
+      "depends_on": [
+        "AT-UI-006",
+        "AT-UI-007",
+        "AT-UI-030"
+      ],
+      "parallel_group": "qa",
+      "status": "done",
+      "files": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformSubpageActivity.kt",
+        "docs/audit/evidence/ui-states/"
+      ],
+      "acceptance": [
+        "任务详情/编辑器加载时显示骨架；数据到达后骨架与加载文案一起移除，首屏不再保留空白块",
+        "加载失败时显示错误文案，骨架同样移除，不出现“加载中”与错误叠加",
+        "不改变 14 路由、数据加载与详情/编辑器操作按钮行为",
+        "设备截图：任务详情顶部无永久骨架；编辑器顶部无永久骨架"
+      ],
+      "verify": [
+        ".\\\\gradlew.bat :app:testDebugUnitTest :app:assembleDebug",
+        "adb install -r build/outputs/apk/debug/app-debug.apk",
+        "截图：detail / editor loading -> loaded"
+      ],
+      "evidence": [
+        "docs/audit/evidence/ui-states/2026-12-01-detail-loaded.png",
+        "docs/audit/evidence/ui-states/2026-12-01-editor-loaded.png",
+        "docs/audit/evidence/ui-states/2026-12-01-tasks-imported.png"
       ]
     }
   ]

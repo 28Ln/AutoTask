@@ -4,11 +4,19 @@
 >
 > 结论一句话：**原型静态完整度较高，但当前 APK 不是“全链路完成”；关键子页有永久骨架回归，冷启动触发 ANR，执行/信号/LLM/证据链未跑通。**
 
+## 0. 追加：AT-UI-033 已修复并复验
+
+- **修复**：`PlatformSubpageActivity.addLoading()` 原先把 skeleton 与“加载中”TextView 分别加入 `content`，调用方只移除 TextView，skeleton 永久残留。现改为返回一个同时包含 skeleton 与文案的容器，调用方原有 `removeView(loading)` 一次移除。
+- **设备复验**：任务详情加载完成后无骨架（`docs/audit/evidence/ui-states/2026-12-01-detail-loaded.png`）；流程编辑器加载完成后无骨架（`docs/audit/evidence/ui-states/2026-12-01-editor-loaded.png`）；任务库 4 条 PK-01 任务正常（`docs/audit/evidence/ui-states/2026-12-01-tasks-imported.png`）。
+- **构建/测试**：`:app:testDebugUnitTest` 91/91 通过，`:tasker-engine:test` 14/14 通过，`:app:assembleDebug` 成功；`check_repo` / `check_repo_hygiene` / `check_presets` 全 PASS。
+- **启动复测**：卸载 `com.ln28.platformcore_server*` / `com.ln28.android_native` watchdog 后，冷启动 `TotalTime 9124ms`、温启动 `1824ms`，未再出现本轮 ANR；这是环境清理后的数据，仍不能替代 arm64 真机结论。
+- **仍未关闭**：V01（9.1s 冷启动仍偏慢，真机未测）、V03（`+` 仍走旧版弹窗）、V04（二次启动隐私正文空白）、V06（仅 arm64 APK）；执行/触发/SignalHub/LLM/证据链未跑通。
+
 ## 1. 本轮实测环境
 
 | 项 | 值 |
 |---|---|
-| 仓库 | `C:\Users\Administrator\Desktop\automation\repos\autotask` |
+| 仓库 | 仓库根目录（相对路径） |
 | 分支 / 测试基线 HEAD | `main` / `9473334` |
 | 交付 tag | `delivery-2026-12-01` → `ece5f52` |
 | 测试 APK | `build/release/autotask-2.2.1-debug.apk` |

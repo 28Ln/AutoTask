@@ -792,15 +792,30 @@ class PlatformSubpageActivity : AppCompatActivity() {
         })
     }
 
-    private fun addLoading(): TextView {
-        // AT-UI-030: skeleton instead of a bare "loading" text - subpages take seconds to draw,
-        // so an empty background reads as broken. Skeleton honours reduced-motion (no pulse).
-        content.addView(PlatformPageKit(this).skeleton())
-        return TextView(this).apply {
-            setTextAppearance(R.style.AutoTask_Text_Micro)
-            text = getString(R.string.autotask_subpage_loading)
-            setPadding(0, 12.dp(), 0, 12.dp())
-        }.also { content.addView(it) }
+    private fun addLoading(): View {
+        // AT-UI-030: 骨架和“加载中”文案必须作为同一个可移除容器返回；
+        // 否则调用方只 remove 文案，骨架会永久留在页面上。
+        val loading = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            )
+            addView(
+                PlatformPageKit(this@PlatformSubpageActivity).skeleton(),
+                LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT
+                )
+            )
+            addView(TextView(this@PlatformSubpageActivity).apply {
+                setTextAppearance(R.style.AutoTask_Text_Micro)
+                text = getString(R.string.autotask_subpage_loading)
+                setPadding(0, 12.dp(), 0, 12.dp())
+            })
+        }
+        content.addView(loading)
+        return loading
     }
 
     private fun bodyText(@StringRes textRes: Int): TextView = bodyText(getString(textRes))
