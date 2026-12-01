@@ -20,6 +20,14 @@ import kotlinx.serialization.json.Json
  */
 object ActionExecutor {
 
+    /** D11：模型只能输出这些原语；open_app/find_tap 不再给模型默认权限。 */
+    val ALLOWED_ACTIONS = setOf(
+        "tap", "long_press", "swipe", "text", "back", "home"
+    )
+
+    /** 允许切换包名的动作；其它动作必须停留在决策时的前台包。 */
+    private val PACKAGE_SWITCH_ACTIONS = setOf("open_app", "home")
+
     @Serializable
     data class LlmAction(
         val type: String,
@@ -64,16 +72,24 @@ object ActionExecutor {
     suspend fun execute(plan: LlmPlan, env: ActionEnv): ExecResult {
         var executed = 0; var blocked = 0; var failed = 0
         var lastError: String? = null
+        val initialPkg = env.foregroundPackage()
         for (action in plan.actions) {
+            val type = action.type.lowercase()
             val pkg = env.foregroundPackage()
-            val reason = SafetyPolicy.gate(env.callerKey, pkg, env.screenTextSnapshot(), action.type)
+            val policyReason = actionPolicyReason(action, type, initialPkg, env, pkg)
+            if (policyReason != null) {
+                blocked++
+                SafetyPolicy.audit("deny_llm_action", pkg, type, policyReason)
+                break
+            }
+            val reason = SafetyPolicy.gate(env.callerKey, pkg, env.screenTextSnapshot(), type)
             if (reason != null) {
                 blocked++
-                SafetyPolicy.audit("deny_sensitive_write", pkg, action.type, reason)
+                SafetyPolicy.audit("deny_sensitive_write", pkg, type, reason)
                 break // 安全拒绝：立即停止，不给"绕过探测"留空间
             }
             runCatching {
-                when (action.type.lowercase()) {
+                when (type) {
                     "tap" -> env.tap(checkNotNull(action.x), checkNotNull(action.y))
                     "long_press" -> env.longPress(checkNotNull(action.x), checkNotNull(action.y))
                     "swipe" -> env.swipe(
@@ -85,23 +101,64 @@ object ActionExecutor {
                     "home" -> env.home()
                     "open_app" -> env.openApp(checkNotNull(action.text))
                     "find_tap" -> env.findAndTap(checkNotNull(action.text))
-                    else -> throw IllegalArgumentException("Unknown action: ${action.type}")
+                    else -> throw IllegalArgumentException("Unknown action: $type")
                 }
             }.onSuccess {
                 executed++
-                SafetyPolicy.audit("task", pkg, action.type)
+                SafetyPolicy.audit("task", pkg, type)
             }.onFailure {
                 failed++
-                lastError = "${action.type}: ${it.message}"
-                SafetyPolicy.audit("task_error", pkg, action.type, it.message)
+                lastError = "$type: ${it.message}"
+                SafetyPolicy.audit("task_error", pkg, type, it.message)
             }
         }
         return ExecResult(executed, blocked, failed, lastError)
     }
 
+    /**
+     * D11 动作策略：
+     * 1. 白名单之外一律拒绝；
+     * 2. open_app 默认不授权，即使启用也必须是显式目标包且不在金融包名单；
+     * 3. 除 home/open_app 外，动作前后前台包必须一致，防止模型把操作带到别的 App。
+     */
+    private fun actionPolicyReason(
+        action: LlmAction,
+        type: String,
+        initialPkg: String?,
+        env: ActionEnv,
+        currentPkg: String?,
+    ): String? {
+        if (type !in ALLOWED_ACTIONS && type !in PACKAGE_SWITCH_ACTIONS) {
+            return "action_not_allowed: $type"
+        }
+        if (type == "open_app") {
+            val target = action.text
+            if (!env.allowOpenApp) return "open_app_not_authorized"
+            if (target.isNullOrBlank()) return "open_app_target_missing"
+            if (env.allowedPackages.isNotEmpty() && target !in env.allowedPackages) {
+                return "open_app_target_not_allowed: $target"
+            }
+            if (SafetyPolicy.isSensitivePackage(target)) {
+                return "open_app_sensitive_target: $target"
+            }
+        }
+        if (type !in PACKAGE_SWITCH_ACTIONS && initialPkg != null &&
+            currentPkg != null && currentPkg != initialPkg
+        ) {
+            return "package_changed: $initialPkg -> $currentPkg"
+        }
+        return null
+    }
+
     /** 动作原语环境。实现方将 LLM 意图映射到 coroutine-ui-automator / AssistsCore API。 */
     interface ActionEnv {
         val callerKey: String
+
+        /** D11：默认不允许模型切 App；需要时由调用方显式开启并限定包。 */
+        val allowOpenApp: Boolean get() = false
+
+        /** D11：允许 open_app 的目标包；空集表示不额外限定，但仍受敏感包名单约束。 */
+        val allowedPackages: Set<String> get() = emptySet()
 
         /** 当前前台包名（IME 排除后的最优窗口） */
         fun foregroundPackage(): String?

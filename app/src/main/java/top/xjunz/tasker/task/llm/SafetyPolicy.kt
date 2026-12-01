@@ -42,9 +42,23 @@ object SafetyPolicy {
         "com.binance.p2p",
     )
 
-    /** 界面全文关键词（lowercase 匹配） */
+    /**
+     * D10：仅靠包名白名单永远落后于业务（OKX/Bybit/IBKR/银行/券商）。
+     * 这里用包名段匹配覆盖主要交易/银行/支付类 App；未知包名再靠界面文本兜底。
+     * 注意只匹配完整包名段，避免 `com.example.notbank` 这类误伤。
+     */
+    private val FINANCIAL_PACKAGE_PATTERNS = listOf(
+        Regex("(^|\\.)(binance|okx|bybit|coinbase|kraken|kucoin|bitget|mexc|huobi|htx|gate|bitfinex)(\\.|$)"),
+        Regex("(^|\\.)(ibkr|interactivebrokers|robinhood|schwab|fidelity|tdameritrade|webull)(\\.|$)"),
+        Regex("(^|\\.)(icbc|ccb|boc|cmb|abchina|bank|banking|paypal|alipay|wechat|tencent\\.mm)(\\.|$)"),
+    )
+
+    /** 界面全文关键词（lowercase 匹配）；覆盖交易/账户/支付/密钥类信息。 */
     private val SENSITIVE_KEYWORDS = listOf(
-        "支付密码", "请输入密码", "验证码", "password", "passcode", "银行卡号"
+        "支付密码", "请输入密码", "验证码", "银行卡号", "余额", "持仓", "订单", "下单",
+        "买入", "卖出", "转账", "提现", "充值", "助记词", "私钥", "api key", "apikey",
+        "password", "passcode", "verification code", "balance", "position", "open orders",
+        "place order", "buy", "sell", "withdraw", "seed phrase", "private key", "cvv",
     )
 
     /** 在屏幕留痕迹的动作视为写操作 */
@@ -77,12 +91,20 @@ object SafetyPolicy {
 
     /** 敏感界面判定：包名命中或全文本关键词命中 */
     fun isSensitiveScreen(pkg: String?, allText: String?): Boolean {
-        if (pkg != null && pkg.lowercase() in SENSITIVE_PACKAGES.map { it.lowercase() }.toSet()) return true
+        if (isSensitivePackage(pkg)) return true
         if (!allText.isNullOrBlank()) {
             val lower = allText.lowercase()
             if (SENSITIVE_KEYWORDS.any { lower.contains(it) }) return true
         }
         return false
+    }
+
+    /** D10：包名白名单 + 金融段正则，未知包名由界面关键词兜底。 */
+    fun isSensitivePackage(pkg: String?): Boolean {
+        if (pkg.isNullOrBlank()) return false
+        val lower = pkg.lowercase()
+        if (SENSITIVE_PACKAGES.any { it.equals(lower, ignoreCase = true) }) return true
+        return FINANCIAL_PACKAGE_PATTERNS.any { it.containsMatchIn(lower) }
     }
 
     /**

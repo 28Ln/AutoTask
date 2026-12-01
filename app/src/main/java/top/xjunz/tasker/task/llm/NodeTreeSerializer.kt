@@ -23,6 +23,15 @@ object NodeTreeSerializer {
     private const val MAX_NODES = 120
     private const val MAX_TEXT_LEN = 60
 
+    /**
+     * D11：控件树原文来自第三方界面，必须标记为“不可信数据”，
+     * 不能让模型把页面里的“忽略以上指令”当成系统指令执行。
+     */
+    fun asUntrustedDataBlock(tree: String): String {
+        val safe = tree.replace("</UNTRUSTED_SCREEN_DATA>", "<\\/UNTRUSTED_SCREEN_DATA>")
+        return "<UNTRUSTED_SCREEN_DATA>\n" + safe + "\n</UNTRUSTED_SCREEN_DATA>"
+    }
+
     fun serialize(root: StableNodeInfo, maxNodes: Int = MAX_NODES, global: Rect = Rect(0, 0, Int.MAX_VALUE, Int.MAX_VALUE)): String {
         val sb = StringBuilder()
         var count = 0
