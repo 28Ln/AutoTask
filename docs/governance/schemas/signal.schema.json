@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://autotask.local/schemas/signal.schema.json",
+  "title": "AutoTask SignalHub HTTP Contract",
+  "description": "SignalHub 三个接口的线上契约。服务只绑定回环地址，除 /healthz 的最小响应外都需要 X-Token。错误体统一为 {\"ok\":false,\"error\":\"...\"}；执行器不可用时额外带 status=executor_down。",
+  "x-endpoints": [
+    {
+      "method": "POST",
+      "path": "/signal",
+      "request": "#/$defs/request",
+      "responses": {
+        "200": ["#/$defs/success", "#/$defs/duplicate"],
+        "400": "#/$defs/error",
+        "401": "#/$defs/error",
+        "413": "#/$defs/error",
+        "429": "#/$defs/error",
+        "503": "#/$defs/executorDown"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/poll?group={group}&timeout={seconds}",
+      "responses": {
+        "200": "#/$defs/poll",
+        "400": "#/$defs/error",
+        "401": "#/$defs/error"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/healthz",
+      "responses": {
+        "200": "#/$defs/healthz"
+      }
+    }
+  ],
+  "$defs": {
+    "request": {
+      "type": "object",
+      "required": ["group", "signal"],
+      "properties": {
+        "group": {
+          "type": "string",
+          "minLength": 1,
+          "description": "信号分组，例如 binance / okx / test"
+        },
+        "signal": {
+          "type": "string",
+          "minLength": 1,
+          "description": "信号名，例如 UP / DOWN / TEST"
+        },
+        "params": {
+          "type": "object",
+          "description": "可选参数对象，原样透传给任务判定"
+        },
+        "signal_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "幂等键；同一 id 在 TTL 内只受理一次，缺省表示不参与去重"
+        }
+      },
+      "additionalProperties": true,
+      "examples": [
+        {
+          "group": "binance",
+          "signal": "UP",
+          "params": { "symbol": "BTCUSDT", "price": 68000 },
+          "signal_id": "evt-20261202-0001"
+        },
+        { "group": "test", "signal": "TEST" }
+      ]
+    },
+    "success": {
+      "type": "object",
+      "required": ["ok", "dispatched", "status", "queued", "denied", "dropped_busy", "deduped"],
+      "properties": {
+        "ok": { "const": true },
+        "dispatched": { "type": "integer", "minimum": 0 },
+        "status": {
+          "type": "string",
+          "enum": ["executing", "pending_confirm", "denied", "dropped_busy", "deduped", "no_task"]
+        },
+        "queued": { "type": "integer", "minimum": 0 },
+        "denied": { "type": "integer", "minimum": 0 },
+        "dropped_busy": { "type": "integer", "minimum": 0 },
+        "deduped": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "duplicate": {
+      "type": "object",
+      "required": ["ok", "duplicate", "dispatched"],
+      "properties": {
+        "ok": { "const": true },
+        "duplicate": { "const": true },
+        "dispatched": { "const": 0 }
+      },
+      "additionalProperties": false
+    },
+    "error": {
+      "type": "object",
+      "required": ["ok", "error"],
+      "properties": {
+        "ok": { "const": false },
+        "error": { "type": "string", "minLength": 1 },
+        "status": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "executorDown": {
+      "type": "object",
+      "required": ["ok", "error", "status"],
+      "properties": {
+        "ok": { "const": false },
+        "error": { "const": "executor_down" },
+        "status": { "const": "executor_down" }
+      },
+      "additionalProperties": false
+    },
+    "poll": {
+      "type": "object",
+      "required": ["signal"],
+      "properties": {
+        "signal": {
+          "oneOf": [
+            { "type": "null" },
+            { "$ref": "#/$defs/request" }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "healthz": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["ok"],
+          "properties": { "ok": { "const": true } },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["ok", "groups", "metrics"],
+          "properties": {
+            "ok": { "const": true },
+            "groups": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "metrics": {
+              "type": "object",
+              "required": ["received", "hit", "denied", "dropped_busy", "dropped_queue", "duplicate", "confirmed", "executor_down"],
+              "properties": {
+                "received": { "type": "integer", "minimum": 0 },
+                "hit": { "type": "integer", "minimum": 0 },
+                "denied": { "type": "integer", "minimum": 0 },
+                "dropped_busy": { "type": "integer", "minimum": 0 },
+                "dropped_queue": { "type": "integer", "minimum": 0 },
+                "duplicate": { "type": "integer", "minimum": 0 },
+                "confirmed": { "type": "integer", "minimum": 0 },
+                "executor_down": { "type": "integer", "minimum": 0 }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

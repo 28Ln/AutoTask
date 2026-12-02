@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "PRJ-AUTOTASK-001",
+  "generated_at": "2026-12-02",
+  "source": "app/src/main/java/top/xjunz/tasker/task/signal/SignalHub.kt",
+  "apis": [
+    {
+      "api_id": "API-AUTOTASK-SIGNAL-001",
+      "name": "SignalHub push",
+      "method": "POST",
+      "path": "/signal",
+      "auth": {
+        "type": "header",
+        "header": "X-Token",
+        "required": true,
+        "note": "token not configured => 401 for all external requests"
+      },
+      "request_schema": {
+        "type": "object",
+        "required": ["group", "signal"],
+        "properties": {
+          "group": {"type": "string", "minLength": 1},
+          "signal": {"type": "string", "minLength": 1},
+          "params": {"type": "object", "additionalProperties": true},
+          "signal_id": {"type": "string", "description": "optional idempotency key, TTL 10 min"}
+        }
+      },
+      "response_schema": {
+        "type": "object",
+        "required": ["ok", "dispatched", "status"],
+        "properties": {
+          "ok": {"type": "boolean"},
+          "dispatched": {"type": "integer", "minimum": 0},
+          "status": {"type": "string", "enum": ["executing", "pending_confirm", "denied", "dropped_busy", "deduped", "no_task"]},
+          "queued": {"type": "integer", "minimum": 0},
+          "denied": {"type": "integer", "minimum": 0},
+          "dropped_busy": {"type": "integer", "minimum": 0},
+          "deduped": {"type": "integer", "minimum": 0},
+          "duplicate": {"type": "boolean"}
+        }
+      },
+      "error_codes": {
+        "400": "bad json / missing group or signal",
+        "401": "token not configured / invalid token",
+        "429": "rate_limited (60s/30 per group) / risk_deny",
+        "503": "executor_down"
+      },
+      "limits": {
+        "rate_window_ms": 60000,
+        "rate_limit_per_group": 30,
+        "pending_per_group": 32,
+        "idempotency_ttl_ms": 600000
+      },
+      "implementation": "app/src/main/java/top/xjunz/tasker/task/signal/SignalHub.kt handlePostSignal",
+      "contract_status": "PASS",
+      "version": "1.0.0",
+      "note": "Contract: docs/governance/schemas/signal.schema.json; tests: SignalContractTest.kt."
+    },
+    {
+      "api_id": "API-AUTOTASK-POLL-002",
+      "name": "SignalHub poll",
+      "method": "GET",
+      "path": "/poll",
+      "auth": {
+        "type": "header",
+        "header": "X-Token",
+        "required": true
+      },
+      "request_schema": {
+        "type": "object",
+        "required": ["group"],
+        "properties": {
+          "group": {"type": "string", "minLength": 1},
+          "timeout": {"type": "integer", "minimum": 1, "maximum": 60, "default": 10}
+        }
+      },
+      "response_schema": {
+        "type": "object",
+        "required": ["signal"],
+        "properties": {
+          "signal": {
+            "oneOf": [
+              {"type": "null"},
+              {"type": "object", "additionalProperties": true}
+            ]
+          }
+        }
+      },
+      "error_codes": {
+        "400": "group is required",
+        "401": "unauthorized"
+      },
+      "implementation": "app/src/main/java/top/xjunz/tasker/task/signal/SignalHub.kt handlePoll",
+      "contract_status": "PASS",
+      "version": "1.0.0",
+      "note": "Consumptive FIFO: one signal is delivered to at most one poll. Contract: signal.schema.json."
+    },
+    {
+      "api_id": "API-AUTOTASK-HEALTH-003",
+      "name": "SignalHub health",
+      "method": "GET",
+      "path": "/healthz",
+      "auth": {
+        "type": "header",
+        "header": "X-Token",
+        "required": false,
+        "note": "without a valid token, only {ok:true} is returned; groups and metrics require token"
+      },
+      "request_schema": {
+        "type": "object",
+        "properties": {}
+      },
+      "response_schema": {
+        "type": "object",
+        "required": ["ok"],
+        "properties": {
+          "ok": {"type": "boolean"},
+          "groups": {"type": "array", "items": {"type": "string"}},
+          "metrics": {"type": "object", "additionalProperties": true}
+        }
+      },
+      "error_codes": {},
+      "implementation": "app/src/main/java/top/xjunz/tasker/task/signal/SignalHub.kt handleHealthz",
+      "contract_status": "PASS",
+      "version": "1.0.0",
+      "note": "No error body; unauthorized callers get a minimal 200 response. Contract: signal.schema.json."
+    }
+  ],
+  "notes": [
+    "Only the inbound SignalHub HTTP surface is registered. Outbound LLM calls are configuration, not a project API contract.",
+    "Standalone JSON Schema: docs/governance/schemas/signal.schema.json; contract tests: app/src/test/kotlin/top/xjunz/tasker/task/signal/SignalContractTest.kt."
+  ]
+}

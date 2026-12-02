@@ -1,0 +1,778 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "PRJ-AUTOTASK-001",
+  "generated_by": "tools/governance/build_registry.js",
+  "generated_at": "2026-12-02T15:16:53.329Z",
+  "source_root": "design/final",
+  "assets": [
+    {
+      "asset_id": "AST-AUTOTASK-PROTOTYPE-001",
+      "asset_type": "prototype",
+      "filename": "autotask-ui-final-v2.html",
+      "source_path": "design/final/autotask-ui-final-v2.html",
+      "file_hash": "4f885f2630cb8f97829699a282b569a7c4ff5faad14f6e5539d3ca424b6bcf21",
+      "bytes": 191868,
+      "format": "html",
+      "dimensions": null,
+      "version": "1.0.0",
+      "source": "AutoTask design baseline",
+      "license": "project-internal",
+      "usage_pages": [
+        "all"
+      ],
+      "usage_components": [],
+      "status": "active",
+      "note": "Single approved prototype; no second HTML."
+    },
+    {
+      "asset_id": "AST-AUTOTASK-TOKENS-001",
+      "asset_type": "tokens",
+      "filename": "tokens.json",
+      "source_path": "design/final/tokens.json",
+      "file_hash": "4917f5bf570915b18c7c85b8841f3083191091323b34361ccb520baca90d75e6",
+      "bytes": 7491,
+      "format": "json",
+      "dimensions": null,
+      "version": "1.0.0",
+      "source": "AutoTask design baseline",
+      "license": "project-internal",
+      "usage_pages": [
+        "all"
+      ],
+      "usage_components": [],
+      "status": "active",
+      "note": "Authoritative token source."
+    },
+    {
+      "asset_id": "AST-AUTOTASK-SPEC-001",
+      "asset_type": "spec",
+      "filename": "UI_SPEC.md",
+      "source_path": "design/final/UI_SPEC.md",
+      "file_hash": "5427f335e7eaf099f77e4156170709872975cf51508f64835d344a9d9d6461df",
+      "bytes": 38379,
+      "format": "md",
+      "dimensions": null,
+      "version": "1.0.0",
+      "source": "AutoTask design baseline",
+      "license": "project-internal",
+      "usage_pages": [
+        "all"
+      ],
+      "usage_components": [],
+      "status": "active",
+      "note": "IA, page specs, Android mapping."
+    },
+    {
+      "asset_id": "AST-AUTOTASK-SPEC-002",
+      "asset_type": "spec",
+      "filename": "UI_STATE_MATRIX.md",
+      "source_path": "design/final/UI_STATE_MATRIX.md",
+      "file_hash": "8f7680b8c49ac8be2c4447c548110260e34025509716d5decf611cfda7a007f4",
+      "bytes": 11813,
+      "format": "md",
+      "dimensions": null,
+      "version": "1.0.0",
+      "source": "AutoTask design baseline",
+      "license": "project-internal",
+      "usage_pages": [
+        "all"
+      ],
+      "usage_components": [],
+      "status": "active",
+      "note": "14x6 state coverage matrix."
+    },
+    {
+      "asset_id": "AST-AUTOTASK-SPEC-003",
+      "asset_type": "spec",
+      "filename": "ANDROID_1TO1_COMPOSITION.md",
+      "source_path": "design/final/ANDROID_1TO1_COMPOSITION.md",
+      "file_hash": "9dd08d8fbcf48cb49c107afc5b7223545e68ea043bf231461eff0db5aea9e725",
+      "bytes": 6798,
+      "format": "md",
+      "dimensions": null,
+      "version": "1.0.0",
+      "source": "AutoTask design baseline",
+      "license": "project-internal",
+      "usage_pages": [
+        "all"
+      ],
+      "usage_components": [],
+      "status": "active",
+      "note": "390dp composition contract."
+    },
+    {
+      "asset_id": "AST-AUTOTASK-SPEC-004",
+      "asset_type": "spec",
+      "filename": "PROTOTYPE_INDEX.md",
+      "source_path": "design/final/PROTOTYPE_INDEX.md",
+      "file_hash": "49831f5b7838c67af1a7f7f3e084986e4c3450435db2a4fb5d77a62c5c06232d",
+      "bytes": 3313,
+      "format": "md",
+      "dimensions": null,
+      "version": "1.0.0",
+      "source": "AutoTask design baseline",
+      "license": "project-internal",
+      "usage_pages": [
+        "all"
+      ],
+      "usage_components": [],
+      "status": "active",
+      "note": "Page URLs and screenshot reproduction."
+    },
+    {
+      "asset_id": "AST-AUTOTASK-SPEC-005",
+      "asset_type": "spec",
+      "filename": "ICON_MAP.md",
+      "source_path": "design/final/ICON_MAP.md",
+      "file_hash": "45a3329ff714671c5eda8cc66177be04eb1151f1bbbb279e9ed0c3ecf5cd37de",
+      "bytes": 675,
+      "format": "md",
+      "dimensions": null,
+      "version": "1.0.0",
+      "source": "AutoTask design baseline",
+      "license": "project-internal",
+      "usage_pages": [
+        "all"
+      ],
+      "usage_components": [],
+      "status": "active",
+      "note": "Icon map; currently 4 nav icons only."
+    },
+    {
+      "asset_id": "AST-AUTOTASK-STARTER-001",
+      "asset_type": "starter-bundle",
+      "filename": "design/final/android/res",
+      "source_path": "design/final/android/res",
+      "file_hash": "7b2eb0b72602ae870d62590ce381711ada0dd4f70ed88db68c97efb0a9e63f8e",
+      "bytes": 27963,
+      "format": "xml-bundle",
+      "dimensions": null,
+      "version": "1.0.0",
+      "source": "AutoTask design baseline",
+      "license": "project-internal",
+      "usage_pages": [
+        "all"
+      ],
+      "usage_components": [
+        "CMP-AUTOTASK-LIVEBAR-001",
+        "CMP-AUTOTASK-BOTTOMNAV-001"
+      ],
+      "status": "active",
+      "files": [
+        {
+          "path": "design/final/android/res/color/autotask_nav_item.xml",
+          "bytes": 366,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "2dcf2498569a1efafe10a41bb1f20a2005e67cea44a9a838449df20bedabcc03"
+        },
+        {
+          "path": "design/final/android/res/drawable/bg_autotask_dot.xml",
+          "bytes": 311,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "90a1a0ae2e3129dd3585a887e3ac44f038f2581c690868caaca38b3bf420b78a"
+        },
+        {
+          "path": "design/final/android/res/drawable/bg_autotask_task_row.xml",
+          "bytes": 472,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "5aceb288a046ea9c8ba9b265e8a8f8c793a21f5fd5159a46a06769847066416b"
+        },
+        {
+          "path": "design/final/android/res/drawable/ic_autotask_bell.xml",
+          "bytes": 502,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "633e1e4a80c40516bf4bb737bc56629102d6ba379961bfca176067e5368a4b9a"
+        },
+        {
+          "path": "design/final/android/res/drawable/ic_autotask_home.xml",
+          "bytes": 866,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "04697319da689ee3475c07a6d10ae639d3cb78795b9ace3b81a6b0e46a221424"
+        },
+        {
+          "path": "design/final/android/res/drawable/ic_autotask_plus.xml",
+          "bytes": 407,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "8e34be1c70c853b818d013999c2424b6c75ab4a2a16a4c730bab7af202a532ff"
+        },
+        {
+          "path": "design/final/android/res/drawable/ic_autotask_tasks.xml",
+          "bytes": 521,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "2b3cc191a6f467f32b475132934253af009333f901c07d7ab46efc321176a83e"
+        },
+        {
+          "path": "design/final/android/res/drawable/ic_autotask_templates.xml",
+          "bytes": 676,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "f4e49a4042a2e5514a9aceb9ef023705a5ea0dcc4f8cf0fbcd58cdb645d5c5ca"
+        },
+        {
+          "path": "design/final/android/res/drawable/ic_autotask_tools.xml",
+          "bytes": 655,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "f5a012f63321521a42be3eda92ae45de9868617a3c1096f3fd3c2ea9aa6f4e2a"
+        },
+        {
+          "path": "design/final/android/res/layout/activity_autotask_shell.xml",
+          "bytes": 1455,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "895cc7fe3bfd02c2deb194c1901c07ee3faf99c0f657332db278e57c5a1962bb"
+        },
+        {
+          "path": "design/final/android/res/layout/item_task_row.xml",
+          "bytes": 3087,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "2c12323ba001d9b21289b15a6681a6f043bf1ceac45590cc9cabe072e7b398e1"
+        },
+        {
+          "path": "design/final/android/res/layout/view_autotask_livebar.xml",
+          "bytes": 2600,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "15aae222902348cc8b0eb5407f797de21748c9e5ed28c8d4f4a82fa0c791d856"
+        },
+        {
+          "path": "design/final/android/res/menu/menu_autotask_bottom.xml",
+          "bytes": 614,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "dc20f072d14a65166b5ed25eeebb88be1236adcc034525406bd167a03e183e2a"
+        },
+        {
+          "path": "design/final/android/res/values/colors_autotask.xml",
+          "bytes": 1647,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "e747c0ec0ceef88172a8176a62b2b782a3402919c0f9f8b5e9fc26782128472f"
+        },
+        {
+          "path": "design/final/android/res/values/dimens_autotask.xml",
+          "bytes": 2531,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "ef00679181cc07057c28731e9e48d4241a257bdbbca7e7b96738f82e6de479ab"
+        },
+        {
+          "path": "design/final/android/res/values/motion_autotask.xml",
+          "bytes": 588,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "cb8608f5861cb32212e87981bf6e5ca7e11b186f4740ffc10b1a535c86e2bfd0"
+        },
+        {
+          "path": "design/final/android/res/values/strings_autotask.xml",
+          "bytes": 3099,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "59d15e8969d08c029c3d6ca3e1053becc7b62c648891d367decafc1e6b2f9983"
+        },
+        {
+          "path": "design/final/android/res/values/styles_autotask.xml",
+          "bytes": 5896,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "31eb1f3f0aba0e6dee96e1955dbf4356b8c38de4c871d5c17db7b3e89b353be0"
+        },
+        {
+          "path": "design/final/android/res/values-night/colors_autotask.xml",
+          "bytes": 1670,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "f84daf2ae99aa2a76285640872a7284a0ebed4952c6ad1ae090b3fecc6330494"
+        }
+      ],
+      "note": "19 starter files; 14 byte-identical with app, 5 differ."
+    },
+    {
+      "asset_id": "AST-AUTOTASK-PREVIEW-001",
+      "asset_type": "preview-bundle",
+      "filename": "design/final/previews",
+      "source_path": "design/final/previews",
+      "file_hash": "416be8d2a15d61ebf1757ff8c29d71a12763b762dd5bf2e8907d608436b4c12a",
+      "bytes": 5447026,
+      "format": "png-bundle",
+      "dimensions": null,
+      "version": "1.0.0",
+      "source": "AutoTask design baseline",
+      "license": "project-internal",
+      "usage_pages": [
+        "all"
+      ],
+      "usage_components": [],
+      "status": "active",
+      "files": [
+        {
+          "path": "design/final/previews/01-home-dark.png",
+          "bytes": 218786,
+          "format": "png",
+          "dimensions": {
+            "width": 600,
+            "height": 960
+          },
+          "sha256": "787156b8c267eb010c2ed5d2aed9bae03fd5912a53c76dc0049c2eef0f22a4bc"
+        },
+        {
+          "path": "design/final/previews/01-home-light.png",
+          "bytes": 224783,
+          "format": "png",
+          "dimensions": {
+            "width": 600,
+            "height": 960
+          },
+          "sha256": "1755ecc33361a236bf6d0e5721f3dac92766cf72d31e9097ede75bed7479eb1d"
+        },
+        {
+          "path": "design/final/previews/02-tasks-dark.png",
+          "bytes": 207541,
+          "format": "png",
+          "dimensions": {
+            "width": 600,
+            "height": 960
+          },
+          "sha256": "cefcbeb45aa443e33393e82e720de4d33d63c5e04e35149ba55171a6d5f2a700"
+        },
+        {
+          "path": "design/final/previews/02-tasks-light.png",
+          "bytes": 210826,
+          "format": "png",
+          "dimensions": {
+            "width": 600,
+            "height": 960
+          },
+          "sha256": "4806d77886815bab331afee24a40cfc70be211adb40691b7f4d52bed3107d85e"
+        },
+        {
+          "path": "design/final/previews/03-detail-dark.png",
+          "bytes": 210593,
+          "format": "png",
+          "dimensions": {
+            "width": 600,
+            "height": 960
+          },
+          "sha256": "2901d19edd1067fffab88a937c19ea4cf37ba1e7d5618c5d65f44b8ddf46eb92"
+        },
+        {
+          "path": "design/final/previews/03-detail-light.png",
+          "bytes": 214231,
+          "format": "png",
+          "dimensions": {
+            "width": 600,
+            "height": 960
+          },
+          "sha256": "e64c51783d2c41771ba1b87a0dd924f4eb5b3f56c09ceb67c4db636fe069f0ad"
+        },
+        {
+          "path": "design/final/previews/04-editor-dark.png",
+          "bytes": 186042,
+          "format": "png",
+          "dimensions": {
+            "width": 600,
+            "height": 960
+          },
+          "sha256": "4eeaabc7687013f6c6747a4164c7eb232fb5c81a547ad443aaba5bd02c5667fa"
+        },
+        {
+          "path": "design/final/previews/04-editor-light.png",
+          "bytes": 187649,
+          "format": "png",
+          "dimensions": {
+            "width": 600,
+            "height": 960
+          },
+          "sha256": "8a3b8adb9c8c1bff1df889c0cc68ae1da90dcb4f93d602f9c68843a20bdc2441"
+        },
+        {
+          "path": "design/final/previews/05-templates-dark.png",
+          "bytes": 209361,
+          "format": "png",
+          "dimensions": {
+            "width": 600,
+            "height": 960
+          },
+          "sha256": "a27954f1398fa5477c286048c3e95b016724a3ce8c06050dc993575056c8c1b1"
+        },
+        {
+          "path": "design/final/previews/05-templates-light.png",
+          "bytes": 213252,
+          "format": "png",
+          "dimensions": {
+            "width": 600,
+            "height": 960
+          },
+          "sha256": "52e9bdb9bbb5c62bc02f2f4d834c4657c70a7cca04914999d90b6018697c65a1"
+        },
+        {
+          "path": "design/final/previews/06-tools-dark.png",
+          "bytes": 195126,
+          "format": "png",
+          "dimensions": {
+            "width": 600,
+            "height": 960
+          },
+          "sha256": "aa9b6deac62b892cac5c838339995df7b9a4412e25b991a9dfd9f906219f2da9"
+        },
+        {
+          "path": "design/final/previews/06-tools-light.png",
+          "bytes": 199154,
+          "format": "png",
+          "dimensions": {
+            "width": 600,
+            "height": 960
+          },
+          "sha256": "f25254e586da1270d38b624209fe3b363468175b2e8b325ffb3f96c03a898610"
+        },
+        {
+          "path": "design/final/previews/07-inbox-dark.png",
+          "bytes": 180484,
+          "format": "png",
+          "dimensions": {
+            "width": 600,
+            "height": 960
+          },
+          "sha256": "9be3f64d4a40cd35343573c7bbed987e8c892dfc4b410325f7883a4c22a11f92"
+        },
+        {
+          "path": "design/final/previews/07-inbox-light.png",
+          "bytes": 181792,
+          "format": "png",
+          "dimensions": {
+            "width": 600,
+            "height": 960
+          },
+          "sha256": "40e8a82cf7f56c0827e7c1d4491b26b4cda009573a52c921bb3ed0a42ab00821"
+        },
+        {
+          "path": "design/final/previews/08-logs-dark.png",
+          "bytes": 174496,
+          "format": "png",
+          "dimensions": {
+            "width": 600,
+            "height": 960
+          },
+          "sha256": "953686fee6733037a8f054db38749158e96cab987b1de297c8ecb2ba329ee5a5"
+        },
+        {
+          "path": "design/final/previews/08-logs-light.png",
+          "bytes": 175188,
+          "format": "png",
+          "dimensions": {
+            "width": 600,
+            "height": 960
+          },
+          "sha256": "e6168fa1ba2abd73f5669694cd120fdd59733a015ec2b77531258e6aa91c3a08"
+        },
+        {
+          "path": "design/final/previews/09-run-dark.png",
+          "bytes": 212287,
+          "format": "png",
+          "dimensions": {
+            "width": 600,
+            "height": 960
+          },
+          "sha256": "ad22580582dede8b006d2cd35579637a9f2b8f841d2b0f42344e3b0b2d347d1b"
+        },
+        {
+          "path": "design/final/previews/09-run-light.png",
+          "bytes": 215265,
+          "format": "png",
+          "dimensions": {
+            "width": 600,
+            "height": 960
+          },
+          "sha256": "8664c924eddd82c19e5b790d0cb431ba0705eb9ac75d2be459dcabf4ed458555"
+        },
+        {
+          "path": "design/final/previews/10-settings-dark.png",
+          "bytes": 172696,
+          "format": "png",
+          "dimensions": {
+            "width": 600,
+            "height": 960
+          },
+          "sha256": "a6b2c7d315355d687b9162c5a75431e9f01c8b32a52f1e6870f5941005c36e73"
+        },
+        {
+          "path": "design/final/previews/10-settings-light.png",
+          "bytes": 176207,
+          "format": "png",
+          "dimensions": {
+            "width": 600,
+            "height": 960
+          },
+          "sha256": "c6881b569a0e75a1731d86fe16ddbe9d25988f925179f3bc970586ad2890708d"
+        },
+        {
+          "path": "design/final/previews/11-permissions-dark.png",
+          "bytes": 194197,
+          "format": "png",
+          "dimensions": {
+            "width": 600,
+            "height": 960
+          },
+          "sha256": "53790d56d5a1667bd457b5c34d58ed05249053c0b941c36fcfe16188ab21ff12"
+        },
+        {
+          "path": "design/final/previews/11-permissions-light.png",
+          "bytes": 195250,
+          "format": "png",
+          "dimensions": {
+            "width": 600,
+            "height": 960
+          },
+          "sha256": "9847c0fd30428b5d422e224fa8c958383e719c6979b4b5585e098769d648ef36"
+        },
+        {
+          "path": "design/final/previews/12-signal-dark.png",
+          "bytes": 178998,
+          "format": "png",
+          "dimensions": {
+            "width": 600,
+            "height": 960
+          },
+          "sha256": "f26ef8b2ebe119ae1f27fec85a7770f12a93878f69e96116ede3c7471907579f"
+        },
+        {
+          "path": "design/final/previews/12-signal-light.png",
+          "bytes": 179442,
+          "format": "png",
+          "dimensions": {
+            "width": 600,
+            "height": 960
+          },
+          "sha256": "dc9b99f71b4451edd6ba2c3cb4f41fff575f2acf19466f75719c590906b44eae"
+        },
+        {
+          "path": "design/final/previews/13-llm-dark.png",
+          "bytes": 168951,
+          "format": "png",
+          "dimensions": {
+            "width": 600,
+            "height": 960
+          },
+          "sha256": "591ef47990a5890f6aa8f5bf5f1b8e8d0efd9fb375aea69a83c44495568adf31"
+        },
+        {
+          "path": "design/final/previews/13-llm-light.png",
+          "bytes": 168790,
+          "format": "png",
+          "dimensions": {
+            "width": 600,
+            "height": 960
+          },
+          "sha256": "444cdf899d9109a8bff9d53308d4899ed365523b53b3ba225cdef42b243485eb"
+        },
+        {
+          "path": "design/final/previews/14-system-dark.png",
+          "bytes": 197451,
+          "format": "png",
+          "dimensions": {
+            "width": 600,
+            "height": 960
+          },
+          "sha256": "4ab020364876f6e26373a141f1734211c3dcf9b1804a36b076f641652a3626c8"
+        },
+        {
+          "path": "design/final/previews/14-system-light.png",
+          "bytes": 198188,
+          "format": "png",
+          "dimensions": {
+            "width": 600,
+            "height": 960
+          },
+          "sha256": "df030ef1ea1fd1da70c29b5c895fc3ee39e37e88599c98dcab36e1232c442aee"
+        }
+      ],
+      "note": "28 static previews: 14 pages x light/dark."
+    },
+    {
+      "asset_id": "AST-AUTOTASK-ICON-001",
+      "asset_type": "icon",
+      "filename": "ic_autotask_bell.xml",
+      "source_path": "design/final/android/res/drawable/ic_autotask_bell.xml",
+      "file_hash": "633e1e4a80c40516bf4bb737bc56629102d6ba379961bfca176067e5368a4b9a",
+      "bytes": 502,
+      "format": "xml",
+      "dimensions": null,
+      "version": "1.0.0",
+      "source": "AutoTask design baseline",
+      "license": "project-internal",
+      "usage_pages": [
+        "home",
+        "tasks",
+        "templates",
+        "tools",
+        "system"
+      ],
+      "usage_components": [],
+      "status": "active",
+      "note": "Design starter icon."
+    },
+    {
+      "asset_id": "AST-AUTOTASK-ICON-002",
+      "asset_type": "icon",
+      "filename": "ic_autotask_home.xml",
+      "source_path": "design/final/android/res/drawable/ic_autotask_home.xml",
+      "file_hash": "04697319da689ee3475c07a6d10ae639d3cb78795b9ace3b81a6b0e46a221424",
+      "bytes": 866,
+      "format": "xml",
+      "dimensions": null,
+      "version": "1.0.0",
+      "source": "AutoTask design baseline",
+      "license": "project-internal",
+      "usage_pages": [
+        "home",
+        "tasks",
+        "templates",
+        "tools",
+        "system"
+      ],
+      "usage_components": [],
+      "status": "active",
+      "note": "Design starter icon."
+    },
+    {
+      "asset_id": "AST-AUTOTASK-ICON-003",
+      "asset_type": "icon",
+      "filename": "ic_autotask_plus.xml",
+      "source_path": "design/final/android/res/drawable/ic_autotask_plus.xml",
+      "file_hash": "8e34be1c70c853b818d013999c2424b6c75ab4a2a16a4c730bab7af202a532ff",
+      "bytes": 407,
+      "format": "xml",
+      "dimensions": null,
+      "version": "1.0.0",
+      "source": "AutoTask design baseline",
+      "license": "project-internal",
+      "usage_pages": [
+        "home",
+        "tasks",
+        "templates",
+        "tools",
+        "system"
+      ],
+      "usage_components": [],
+      "status": "active",
+      "note": "Design starter icon."
+    },
+    {
+      "asset_id": "AST-AUTOTASK-ICON-004",
+      "asset_type": "icon",
+      "filename": "ic_autotask_tasks.xml",
+      "source_path": "design/final/android/res/drawable/ic_autotask_tasks.xml",
+      "file_hash": "2b3cc191a6f467f32b475132934253af009333f901c07d7ab46efc321176a83e",
+      "bytes": 521,
+      "format": "xml",
+      "dimensions": null,
+      "version": "1.0.0",
+      "source": "AutoTask design baseline",
+      "license": "project-internal",
+      "usage_pages": [
+        "home",
+        "tasks",
+        "templates",
+        "tools",
+        "system"
+      ],
+      "usage_components": [],
+      "status": "active",
+      "note": "Design starter icon."
+    },
+    {
+      "asset_id": "AST-AUTOTASK-ICON-005",
+      "asset_type": "icon",
+      "filename": "ic_autotask_templates.xml",
+      "source_path": "design/final/android/res/drawable/ic_autotask_templates.xml",
+      "file_hash": "f4e49a4042a2e5514a9aceb9ef023705a5ea0dcc4f8cf0fbcd58cdb645d5c5ca",
+      "bytes": 676,
+      "format": "xml",
+      "dimensions": null,
+      "version": "1.0.0",
+      "source": "AutoTask design baseline",
+      "license": "project-internal",
+      "usage_pages": [
+        "home",
+        "tasks",
+        "templates",
+        "tools",
+        "system"
+      ],
+      "usage_components": [],
+      "status": "active",
+      "note": "Design starter icon."
+    },
+    {
+      "asset_id": "AST-AUTOTASK-ICON-006",
+      "asset_type": "icon",
+      "filename": "ic_autotask_tools.xml",
+      "source_path": "design/final/android/res/drawable/ic_autotask_tools.xml",
+      "file_hash": "f5a012f63321521a42be3eda92ae45de9868617a3c1096f3fd3c2ea9aa6f4e2a",
+      "bytes": 655,
+      "format": "xml",
+      "dimensions": null,
+      "version": "1.0.0",
+      "source": "AutoTask design baseline",
+      "license": "project-internal",
+      "usage_pages": [
+        "home",
+        "tasks",
+        "templates",
+        "tools",
+        "system"
+      ],
+      "usage_components": [],
+      "status": "active",
+      "note": "Design starter icon."
+    },
+    {
+      "asset_id": "AST-AUTOTASK-APPICON-001",
+      "asset_type": "app-icon",
+      "filename": "ic_autotask_theme.xml",
+      "source_path": "app/src/main/res/drawable/ic_autotask_theme.xml",
+      "file_hash": "1a83142011b1fabe4049d14447d18e5063621f6d0550fa09c0749b34dfd0baad",
+      "bytes": 758,
+      "format": "xml",
+      "dimensions": null,
+      "version": "1.0.0",
+      "source": "AutoTask design baseline",
+      "license": "project-internal",
+      "usage_pages": [
+        "home",
+        "settings",
+        "system"
+      ],
+      "usage_components": [],
+      "status": "active",
+      "note": "App-only theme icon; not present in design starter."
+    },
+    {
+      "asset_id": "AST-AUTOTASK-FONT-001",
+      "asset_type": "font",
+      "filename": null,
+      "source_path": null,
+      "file_hash": null,
+      "bytes": 0,
+      "format": "none",
+      "dimensions": null,
+      "version": "1.0.0",
+      "source": "system font",
+      "license": "n/a",
+      "usage_pages": [
+        "all"
+      ],
+      "usage_components": [],
+      "status": "not_applicable",
+      "note": "No @font-face and no bundled font; Android uses the system font."
+    }
+  ]
+}

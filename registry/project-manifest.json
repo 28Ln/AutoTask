@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "PRJ-AUTOTASK-001",
+  "project_name": "AutoTask",
+  "project_slug": "autotask",
+  "project_type": "android-automation-platform",
+  "project_version": "2.1.0-fusion",
+  "project_status": "active",
+  "project_owner": "autotask-owner",
+  "project_owner_type": "human",
+  "project_root": ".",
+  "project_entry": "app/src/main/java/top/xjunz/tasker/ui/EntryRouterActivity.kt",
+  "project_description": "Android automation platform: define a task once, then trigger, execute and reuse it. Event contract is one high-risk template pack, not the platform core.",
+  "project_created_at": "2022-09-22",
+  "project_updated_at": "2026-12-02",
+  "governance_version": "1.0.0",
+  "governance_standard": "AI 多项目统一工程治理标准 V1.0",
+  "governance_adopted_at": "2026-12-02",
+  "governance_status": "PARTIAL",
+  "canonical_sources": {
+    "canon_index": "docs/00-canon/INDEX.md",
+    "blueprint": "docs/00-canon/BLUEPRINT.md",
+    "truth": "docs/00-canon/TRUTH.md",
+    "ledger": "docs/00-canon/LEDGER.md",
+    "progress": "docs/00-canon/PROGRESS.md",
+    "prototype": "design/final/autotask-ui-final-v2.html",
+    "design_tokens": "design/final/tokens.json",
+    "task_graphs": [
+      "workflow/repo-consolidation-tasks.json",
+      "workflow/ui-1to1-closeout-tasks.json"
+    ],
+    "progress_state": "workflow/progress-state.json"
+  },
+  "git": {
+    "branch": "main",
+    "head": "879fef9f5c92e230bc88acf442906bd65ad8daf0",
+    "head_short": "879fef9",
+    "head_date": "2026-12-02",
+    "remote": "ssh://git@ssh.github.com:443/28Ln/AutoTask.git",
+    "latest_tag": "consolidation-2026-12-02",
+    "latest_tag_commit": "593220e310ca38872847c1efcc391f402dd45c2b"
+  },
+  "build": {
+    "application_id": "top.xjunz.tasker",
+    "version_code": 19,
+    "version_name": "2.1.0-fusion",
+    "min_sdk": 24,
+    "target_sdk": 36,
+    "modules": 10
+  },
+  "governance_files": {
+    "index": "docs/governance/README.md",
+    "audit": "docs/governance/AUDIT-REPORT.md",
+    "gap_analysis": "docs/governance/GAP-ANALYSIS.md",
+    "implementation_plan": "docs/governance/IMPLEMENTATION-PLAN.md",
+    "project_registry": "registry/project-manifest.json",
+    "agent_registry": "registry/agent-registry.json",
+    "module_registry": "registry/module-registry.json",
+    "component_registry": "registry/component-registry.json",
+    "api_registry": "registry/api-registry.json",
+    "task_registry": "registry/task-registry.json",
+    "prototype_manifest": "manifests/prototype-manifest.json",
+    "asset_manifest": "manifests/asset-manifest.json",
+    "design_to_code_map": "manifests/design-to-code-map.json",
+    "design_tokens_manifest": "manifests/design-tokens.json",
+    "governance_check": "tools/governance/check_governance.js",
+    "registry_builder": "tools/governance/build_registry.js"
+  },
+  "notes": [
+    "project_id is assigned once and stays stable across renames.",
+    "governance_status is PARTIAL because P0 registries exist, while P1-P4 data contracts, visual regression, backup and release version binding are still open.",
+    "No global project registry exists; this is a project-local registry prepared for later global registration."
+  ]
+}

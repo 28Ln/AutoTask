@@ -35,7 +35,8 @@ autotask-ui-final-v2.html?screen=run&theme=dark
 | `tokens.json` | 亮/暗 token、字号、间距、圆角、动效、密度 |
 | `UI_SPEC.md` | 设计规范 + 逐页规格 + Android 映射 + QA |
 | `ANDROID_1TO1_COMPOSITION.md` | Android 1:1 构图、字阶、触控、断点裁决 |
-| `IMPLEMENTATION_PLAN.md` | 架构、Gate、风险；不写工时/日期排期 |
+| `../../docs/governance/IMPLEMENTATION-PLAN.md` | 唯一当前治理计划（P0–P4、Gate、风险）；旧 30 任务 UI 计划已归档 |
+| `../../workflow/ui-1to1-closeout.yaml` | 唯一当前 UI 1:1 任务图（22 条 `AT-1TO1-*`） |
 | `PROTOTYPE_INDEX.md` | 逐页 URL、状态、截图复现命令 |
 | `ICON_MAP.md` | 原型图标到 Android 资源的映射 |
 | `android/` | Material3 Views starter 资源（不覆盖 app） |

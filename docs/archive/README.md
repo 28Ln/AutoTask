@@ -2,7 +2,12 @@
 
 本目录只读，不作为事实源。
 
-旧审计报告、旧全链路证据、旧 UI 封板材料的正文已从工作树移除，历史保留在 git 提交与 tag 中。需要当前结论时，只读：
+旧审计报告、旧全链路证据、旧 UI 封板材料的正文已从工作树移除，历史保留在 git 提交与 tag 中。2026-12-02 最终收敛时，以下两份过渡文档从活跃树移入本目录：
+
+- `IMPLEMENTATION_PLAN-ui-v2.md` — 旧 30 任务 / `AT-UI-*` 计划，已被 `docs/governance/IMPLEMENTATION-PLAN.md` 与 `workflow/ui-1to1-closeout-tasks.json` 取代。
+- `RELEASE_UI_PLATFORM_V2.md` — 旧 `AT-UI-029` UI v2 灰度说明，当前发布流程见 `docs/RELEASE.md`。
+
+需要当前结论时，只读：
 
 - `docs/00-canon/TRUTH.md`
 - `docs/00-canon/LEDGER.md`

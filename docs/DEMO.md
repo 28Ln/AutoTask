@@ -2,24 +2,27 @@
 
 > 目标：照着走完，不临场改代码。演示「定义 → 触发 → 执行 → 复用」。
 > 前置：`ui_platform_v2=true`（新 4 tab 壳）；设备已装 debug APK；A11Y 权限按需授予。
-> 每步后可用 `workflow/device-cycle.ps1` 复位设备。证据截图存 `docs/audit/evidence/demo/`。
+> 每步后可用 `adb shell am force-stop top.xjunz.tasker` 复位应用。证据截图存 `docs/audit/evidence/demo/`。
 
 ## 0. 准备（1 分钟）
 
 ```powershell
 # 装最新 debug 包并冷启动
-.\workflow\device-cycle.ps1 -CaptureSeconds 8
+adb install -r app\build\outputs\apk\debug\app-debug.apk
+adb shell am force-stop top.xjunz.tasker
+adb shell monkey -p top.xjunz.tasker 1
 # 确认落在工作台、无 FATAL
+adb logcat -d | Select-String 'FATAL EXCEPTION|ANR in top.xjunz.tasker'
 ```
 
 ## 1. 冷启动 → 工作台（1 分钟）
 
-1. 冷启动落 **工作台**：顶部 Live Bar 显示 A11Y / ENGINE / SIGNAL / QUEUE / UPTIME。
+1. 冷启动落 **工作台**：顶部 Live Bar 显示 A11Y / ENGINE / SIGNAL / QUEUE 四段。
 2. 四指标：任务数 / 运行中 / 待确认 / 今日运行。
 3. 「正在执行」区块 + 「快速开始」+ 「收件箱」+ 「最近运行」+ 「平台检查」。
 4. 点 Live Bar `A11Y` → 权限页；返回回平台壳。
 
-- 证据：`home` 首屏截图；Live Bar 五项可点。
+- 证据：`home` 首屏截图；Live Bar 四段可点。
 
 ## 2. 任务库 → 详情 → 建任务（2 分钟）
 
@@ -32,7 +35,7 @@
 ## 3. 运行一次（2 分钟）
 
 1. 详情点「运行」→ 进入 `ServiceStarterDialog` 或任务助手；确认运行。
-2. 回 **工作台**：正在执行区块出现该运行，UPTIME/QUEUE 更新。
+2. 回 **工作台**：正在执行区块出现该运行，QUEUE 更新。
 3. 切 **日志**：按任务/状态筛选，看到本次运行行；点行 → **运行详情**（结果卡 + 步时间线 + Trace ID）。
 
 - 证据：运行中计时、日志行、运行详情截图。
@@ -64,7 +67,7 @@
 ## 7. 收尾（0.5 分钟）
 
 - 切 `ui_platform_v2=false` → 冷启动回旧 5 tab，功能可用（回滚演示）。
-- 展示 `docs/audit/scorecard.csv` 综合分与 `cross-matrix.csv` 覆盖。
+- 展示 `docs/PROJECT_STATUS.html` 的任务图、Gate 与 1:1 得分；旧 `scorecard.csv` / `cross-matrix.csv` 只作历史，不作当前结论。
 
 ## 失败兜底
 

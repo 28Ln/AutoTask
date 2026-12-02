@@ -365,6 +365,48 @@
         "docs/audit/2026-12-02-consolidation-verification.md"
       ],
       "note": "tag 在第四批提交后创建并推送；1:1 仍 0/14 达标。"
+    },
+    {
+      "id": "RC-014",
+      "phase": "C5",
+      "title": "最终收敛：唯一真值、分支、清理、提交推送",
+      "owner": "orchestrator",
+      "depends_on": [
+        "RC-013"
+      ],
+      "status": "doing",
+      "files": [
+        "AGENTS.md",
+        "README.md",
+        "docs/00-canon/",
+        "docs/governance/",
+        "docs/archive/",
+        "design/final/README.md",
+        "workflow/"
+      ],
+      "acceptance": [
+        "main 已包含 master；本地 master 删除",
+        "旧 30 任务 UI 计划与 UI v2 发布说明移出活跃树，归档到 docs/archive",
+        "canon + governance + 两张活跃任务图是唯一当前真值",
+        "P1 完成、JVM 122、治理检查 23 项写入文档",
+        "所有门禁 PASS，提交并推送 origin/main"
+      ],
+      "verify": [
+        "git branch --merged main",
+        "node tools/governance/check_governance.js",
+        "node tools/check_repo.js",
+        "node tools/check_repo_hygiene.js",
+        "node tools/progress.js --check",
+        "node tools/validate-dashboard.js",
+        ".\\workflow\\validate-workflow.ps1 -TasksFile .\\workflow\\repo-consolidation-tasks.json",
+        ".\\workflow\\validate-workflow.ps1 -TasksFile .\\workflow\\ui-1to1-closeout-tasks.json",
+        "git status --short",
+        "git ls-remote origin refs/heads/main"
+      ],
+      "evidence": [
+        "docs/audit/2026-12-02-final-convergence.md"
+      ],
+      "note": "最后一次收敛；不改 tasker-engine 语义，不删除审计证据，不把 1:1 写成已完成。"
     }
   ]
 }

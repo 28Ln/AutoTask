@@ -1,20 +1,20 @@
 {
   "schema": "autotask.progress/v1",
   "source": {
-    "head": "62d6207215512e3d07830ce4199f4191f83beb01",
-    "shortHead": "62d6207",
+    "head": "879fef9f5c92e230bc88acf442906bd65ad8daf0",
+    "shortHead": "879fef9",
     "branch": "main",
     "tag": "consolidation-2026-12-02",
     "tagCommit": "593220e310ca38872847c1efcc391f402dd45c2b",
-    "tracked": 1165
+    "tracked": 1197
   },
   "taskGraphs": [
     {
       "name": "repo-consolidation",
       "file": "workflow/repo-consolidation-tasks.json",
-      "total": 13,
+      "total": 14,
       "done": 13,
-      "doing": 0,
+      "doing": 1,
       "todo": 0,
       "blocked": 0,
       "other": 0
@@ -58,11 +58,11 @@
   "dashboard": {
     "csv": "docs/exports/AutoTask-progress-2026-12-02.csv",
     "metrics": {
-      "repo_tracked_files": "1165",
+      "repo_tracked_files": "1197",
       "design_single_source": "1",
       "active_task_graphs": "2",
       "build_pass": "100",
-      "jvm_tests": "105",
+      "jvm_tests": "122",
       "jvm_failures": "0",
       "lint_errors": "0",
       "lint_warnings": "607",

@@ -1,24 +1,24 @@
 # AutoTask Truth
 
 > 只写**已验证**的事实。推断、计划、评分、愿景一律不写在这里。
-> 最后验证：2026-12-02（仓库收口 C0–C4：唯一版本、生产切片、canon/看板、构建/JVM/lint、四批提交与 tag；1:1 仍 0/14 达标）
-> 当前版本口径：`main` 收口提交链 `fc15a6c` → `484d075` → `48af897` → `24858c5` → `593220e` → `319d5de`；tag `consolidation-2026-12-02` 指向 `593220e`。精确 HEAD 以 `git log -1` 为准。
+> 最后验证：2026-12-02（仓库收口 C0–C4 + 治理 P1-01–05 + C5 最终收敛；1:1 仍 0/14 达标）
+> 当前版本口径：`main`；精确 HEAD 以 `git log -1` 为准；tag `consolidation-2026-12-02` 指向 `593220e`。
 
 ## 0. 2026-12-02 仓库收口事实
 
 | 项 | 值 | 证据 |
 |---|---|---|
-| 受控文件 | 1165（清理前 1258，净减 93；含 `tools/progress.js` / `workflow/progress-state.json`） | `git ls-files` |
+| 受控文件 | **1197**（C4 时点 1165；P1 治理与最终收敛新增 32） | `git ls-files` |
 | 根目录受控文件 | 11（`.gitignore` / `AGENTS.md` / `CHANGELOG.md` / `CONTRIBUTING.md` / `LICENSE` / `README.md` / Gradle 5 件） | `git ls-files` |
 | 唯一原型 | `design/final/autotask-ui-final-v2.html` | `node tools/check_repo_hygiene.js` |
-| 活跃任务图 | `repo-consolidation-tasks.json`（13）+ `ui-1to1-closeout-tasks.json`（22） | `git ls-files workflow` |
+| 活跃任务图 | `repo-consolidation-tasks.json`（14，13 done / 1 doing）+ `ui-1to1-closeout-tasks.json`（22） | `git ls-files workflow` |
 | 旧版本 | v1 / A/B/C 变体 / 设计 zip / MANIFEST / `ui-platform-v2` / `repo-hygiene` / `delivery-state.json` / 三份旧 Prompt 均已从工作树移除 | git 历史 |
 | 模板包详情 | 已改用 `PlatformSheet` 底部弹层，不再 `MaterialAlertDialogBuilder` | `TemplatesPage.kt` |
 | sheet 证据 | 390×844 暗/亮 | `docs/audit/evidence/consolidation/template-sheet-dark-390x844.png`、`template-sheet-light-390x844.png` |
 | 构建 | `assembleDebug` PASS（最终 x86_64 APK 37s；JVM 同批 1m20s） | 本轮命令输出 |
 | APK | 118,647,256 B；SHA256 `2739E7F0C68AFC28AD70649AC4A8360FDE79358CDF2275762F944A44EFB6AE71` | `Get-FileHash`；包内 `lib/arm64-v8a` + `lib/x86_64` |
 | ABI | release `arm64-v8a`；debug `arm64-v8a` + `x86_64` | `app/build.gradle`；APK zip 列表 |
-| JVM | app 91 + engine 14 = 105，0 失败、0 跳过 | `app/build/test-results/testDebugUnitTest`、`tasker-engine/build/test-results/testDebugUnitTest` |
+| JVM（C4 时点） | app 91 + engine 14 = 105，0 失败、0 跳过；P1 后为 **122**，见 §0.1 | `app/build/test-results/testDebugUnitTest`、`tasker-engine/build/test-results/testDebugUnitTest` |
 | Lint | `0 errors / 607 warnings`，BUILD SUCCESSFUL | `build/consolidation/lint.log` |
 | 仓库门禁 | `check_presets` / `check_repo` / `check_repo_hygiene` / `validate-dashboard` / 两张 workflow validator PASS | 命令输出 |
 | 交付提交 | `fc15a6c` 清理、`484d075` 生产切片、`48af897` canon/看板、`24858c5` C4 记录、`593220e` 加权公式修正、`319d5de` 进度机器源 + x86_64 debug | `git log --oneline` |
@@ -26,7 +26,36 @@
 | 收口 tag | `consolidation-2026-12-02`（指向 C4 最终提交） | `git tag --points-at HEAD` |
 | 远端 | `ssh://git@ssh.github.com:443/28Ln/AutoTask.git` | `git remote -v` |
 
-## 1. 仓库与版本
+## 0.1 2026-12-02 治理 P1-01 / P1-02 事实
+
+| 项 | 值 | 证据 |
+|---|---|---|
+| 任务包结构 | `docs/governance/schemas/task-package.schema.json` + `xtsk.schema.json` + `xtsks.schema.json` | 文件存在；`check_governance` 第 19 项 |
+| v1 legacy 验证 | `presets.xtsks` 5 个 `.xtsk` 全部通过结构 + checksum | `node tools/governance/validate_xtsk.js app/src/main/assets/presets.xtsks --self-test` |
+| v2 bundle 验证 | 同一 5 个任务自动生成 `manifest.json` 后通过文件哈希/任务条目校验 | 同上；产物 `build/governance/xtsk-v2-selftest/presets-v2.xtsks` |
+| v2 单任务验证 | 首个任务加 `pkg` 后通过 `xtsk.schema.json` | 同上；`single-with-pkg.xtsk` |
+| 负向验证 | 改坏 `manifest.files[0].sha256` 后退出码 1 | 同上；`bad-hash.xtsks` |
+| SignalHub 契约 | `docs/governance/schemas/signal.schema.json` + `SignalContract.kt` + `SignalContractTest.kt` | 文件存在；`check_governance` 第 20 项 |
+| SignalHub 响应构造 | `SignalHub.kt` 的 401/400/429/503/200、`/poll`、`/healthz` 均改为调用 `SignalContract` | `grep SignalContract. SignalHub.kt` |
+| P1-02 测试 | 17 例：请求解析 8 + 响应/状态码 9 | `app/build/test-results/testDebugUnitTest` |
+| 当前 JVM | app 108 + engine 14 = 122，0 失败、0 跳过 | `.\gradlew.bat :app:testDebugUnitTest :tasker-engine:test` |
+| Agent 调用记录 | `docs/governance/AGENT-INVOCATION.md` + `registry/invocation-log.jsonl`，3 条记录 | `check_governance` 的 `agent invocation log` |
+| 兼容矩阵 | `docs/governance/COMPATIBILITY.md`：v1/v2 × App 2.1.0-fusion；v2 manifest 未被 App 读取 | `check_governance` 的 `compatibility matrix` |
+| 证据契约 | `docs/governance/EVIDENCE-CONTRACT.md` + `schemas/evidence.schema.json` + `examples/evidence-sample.json` | `check_governance` 的 `evidence contract`；样例为合成数据 |
+| 治理检查 | `PASS 23 / WARNING 0 / FAIL 0` | `node tools/governance/check_governance.js` |
+
+## 0.2 2026-12-02 C5 最终收敛事实
+
+| 项 | 值 | 证据 |
+|---|---|---|
+| 分支收敛 | `master` 是 `main` 祖先（`main` 领先 92 / `master` 领先 0），已删除本地 `master` | `git merge-base --is-ancestor master main`、`git rev-list --left-right --count main...master` |
+| 唯一真值 | `docs/00-canon/` + `docs/governance/` + 两张活跃任务图 + 唯一原型 + `docs/PROJECT_STATUS.html` | `check_governance` 唯一性检查 |
+| 旧计划归档 | `IMPLEMENTATION_PLAN-ui-v2.md`、`RELEASE_UI_PLATFORM_V2.md` 已移入 `docs/archive/` | `git ls-files docs/archive` |
+| 最终门禁 | `assembleDebug` PASS；JVM 122 / 0 失败；lint 0 error / 607 warnings；治理 23 PASS | `docs/audit/2026-12-02-final-convergence.md` |
+| 边界 | 1:1 仍 0/14；真实 E2E 0 样本；`manifest.json` 未被 App 读取 | `ui-1to1-closeout-tasks.json`、`TRUTH.md` §6 |
+| 边界 | 未改 `tasker-engine`；`SignalPage.kt` 仅因 `IncomingSignal` 上移改一处类型引用，无 UI 行为变化；5 个预置任务仍是 v1 | `git diff -- tasker-engine` 空；`git diff -- SignalPage.kt` |
+
+
 
 | 项 | 值 | 证据 |
 |---|---|---|
@@ -88,7 +117,7 @@
 - 预置任务门禁：`node tools/check_presets.js app/src/main/assets/presets.xtsks`。
 - 仓库门禁：`node tools/check_repo.js`。
 - `tasker-engine` 当前是 **Android library**（`com.android.library`），依赖 `appcompat` 与 `:ui-automator`；它是“可在 JVM 跑测试的引擎核心”，不是纯 JVM 模块。
-- 历史审计记录：42 个 JVM 用例（app 28 + engine 14），0 失败；后续文档曾记录 47/48/49/50/51/65，但统计口径不一致；2026-11-29 G3 后实测为 **63 个唯一用例**（app 49 + engine 14，0 失败）；2026-11-30 阶段 3 为 **64 唯一（app 50 + engine 14）**，共 **78 次执行**。**2026-12-01 当前实测 105 唯一（app 91 + engine 14），0 失败、0 跳过；engine debug/release 双跑。** 历史计数不可复现，D08 已由 `RiskPolicyTest` 等补齐并关闭。
+- 历史审计记录：42 个 JVM 用例（app 28 + engine 14），0 失败；后续文档曾记录 47/48/49/50/51/65，但统计口径不一致；2026-11-29 G3 后实测为 **63 个唯一用例**（app 49 + engine 14，0 失败）；2026-11-30 阶段 3 为 **64 唯一（app 50 + engine 14）**，共 **78 次执行**。**2026-12-01 实测 105 唯一（app 91 + engine 14）；2026-12-02 P1-02 后当前为 122 唯一（app 108 + engine 14），见 §0.1。** engine debug/release 双跑。历史计数不可复现，D08 已由 `RiskPolicyTest` 等补齐并关闭。
 - 2026-12-02 仓库收口重跑：`assembleDebug` + `app:testDebugUnitTest` + `tasker-engine:test` PASS；app 91、engine debug 14、engine release 14，全部 0 失败 0 跳过；APK SHA256 见 §0。
 - 2026-12-02 `lintDebug`：`0 errors / 607 warnings`，BUILD SUCCESSFUL；结果见 `docs/audit/2026-12-02-consolidation-verification.md`，不以旧 606 warning 口径冒充当前结果。
 - androidTest 仅 3 个旧用例，未跑。
@@ -183,11 +212,11 @@
 
 ## 6. 已知限制
 
-- **当前交付态（2026-12-02）**：旧 `ui-platform-v2` 34 条图已移除；当前 UI 1:1 图 22 条为 **3 done / 1 doing / 18 todo**，14 页 1:1 **0/14 达标**（审计基线均值 51%），真实 E2E **0 样本**。G0 PASS、G1 DOING；JVM 105 唯一 0 失败；lint 0 error / 607 warnings；交叉矩阵 48 PASS / 42 ENV-BLOCKED / 0 FAIL；4.03/5 为旧收口评分。V03/V04 已复验关闭；D01/D02/D03 因无 arm64 真机仍开放，D17/D18/D20/D22/D23/D26 仍开放。
+- **当前交付态（2026-12-02）**：旧 `ui-platform-v2` 34 条图已移除；当前 UI 1:1 图 22 条为 **3 done / 1 doing / 18 todo**，14 页 1:1 **0/14 达标**（审计基线均值 51%），真实 E2E **0 样本**。G0 PASS、G1 DOING；JVM 122 唯一 0 失败；lint 0 error / 607 warnings；交叉矩阵 48 PASS / 42 ENV-BLOCKED / 0 FAIL；4.03/5 为旧收口评分。V03/V04 已复验关闭；D01/D02/D03 因无 arm64 真机仍开放，D17/D18/D20/D22/D23/D26 仍开放。
 - G1 `AT-UI-026` 已落地 14 路由与 10 子页；工作台、任务、模板、工具、详情、编辑器、日志、运行、设置、权限、SignalHub、LLM、系统均有真实数据或明确空态；`AT-UI-017` 设计规范页已独立实现，六块 token 全量资源化，旧 `SYSTEM` token 摘要已被替换。
 - `AT-UI-017` 的 token 值以 `design/final/tokens.json` 为准修正：display 30sp / h1 24 / h2 18 / h3 16 / body 14 / bodySmall 12 / label 12 / mono 12 / micro 10；radius xs4 / sm6 / md8 / lg12 / xl14 / card18 / sheet24 / pill999。旧页面写的 28/22/16/14/12sp 与 8/12/16dp 是错误值。
 - `AT-UI-017` 的 29 个颜色、11 个间距、8 个圆角、8 个动效 token 直接读 `@color` / `@dimen` / `@integer`；带 alpha 的颜色显示 `#AARRGGBB`，不再把 `#1F5EEAD4` 误写成 `#5EEAD4`。
-- G1 Gate PASS（owner 已批准）；系统 `uiMode` 切换重建 Activity 的缺口已修复。`PlatformMainActivity` / `PlatformSubpageActivity` 均声明 `android:configChanges="uiMode"`，在 `onConfigurationChanged` 中重建内容树；主壳按 tab 保存/恢复 `ScrollView` 滚动位置，子页恢复 `scrollY`。实测设计页窗口 id `8a4a4b8`、主壳 `2f1378d` 在 `cmd uimode night yes/no` 前后不变，ActivityRecord 未变。
+- G0 PASS；G1 DOING（004 doing；005 / 006 / 007 仍 todo，005 / 007 为 READY）。系统 `uiMode` 切换重建 Activity 的缺口已修复，属共享壳证据，不等于 G1 整体通过。`PlatformMainActivity` / `PlatformSubpageActivity` 均声明 `android:configChanges="uiMode"`，在 `onConfigurationChanged` 中重建内容树；主壳按 tab 保存/恢复 `ScrollView` 滚动位置，子页恢复 `scrollY`。实测设计页窗口 id `8a4a4b8`、主壳 `2f1378d` 在 `cmd uimode night yes/no` 前后不变，ActivityRecord 未变。
 - `AT-UI-004` 工作台首版已接真实 `PlatformUiState`：4 指标、正在执行/STOPPED、快速开始、收件箱、最近运行、平台检查；`RunItem` 增加 `completedSteps/totalSteps/currentStep`；真实 running run 与错误态未验；debug-only `DebugStateFixtures` 提供 `g2-004-sim-running-A/B.png`（01:51→02:07 单调递增）与 `g2-004-sim-{empty,idle,error}.png`，均标 SIMULATED，`g2-004-sim-error.png` 只显示加载占位，不能当错误态证据。
 - `AT-UI-005` 任务库首版已落地：真实任务分组、200ms 搜索防抖、筛选计数、分页、分组折叠与二次确认、行状态/健康度/常驻快启、批量启用/停用/删除与删除二次确认；截图 `build/ui-evidence/g2-005-*.png`（含亮色 `g2-005-light3.png`、无结果空态 `g2-005-empty.png`）。48 条/6 分组与 `>200` 条 Paging3 只有 debug fixture `tasks48/tasks220`，`g2-005-sim-tasks48.png` / `g2-005-sim-tasks220.png` 实际为权限弹窗，不是任务库截图。
 - `AT-UI-006` 详情页已重写为真实 `PlatformUiState + TaskStorage` 数据：状态卡、元数据、触发方式、6 步 `FlowSteps`、最近运行、失败快照、底部运行/编辑/分享/启停；真实首屏 `g2-006-detail-top.png` 有值，修复后的分区标题与占位符截图未取到。
@@ -199,7 +228,7 @@
 - `TaskCommandController` 已抽出并被旧壳导入/导出/分享/启停/删除入口调用，新壳工具页调用导入/导出，任务页调用运行/启停/分享/删除；单次任务的“运行”进入 `ServiceStarterDialog` 或任务助手。
 - `AT-UI-003` / `AT-UI-026` 验收文案已按“新壳 `PlatformMainActivity` 4 tab、旧 `MainActivity` 保留 5 tab 回滚”修正；任务 JSON 与 `UI_SPEC §10.4` 一致。
 - `AT-UI-026` 的“筛选状态保留”依赖 `AT-UI-005`，当前任务页无筛选 UI，只验证了滚动位置保留；不得把该条写成已实测。
-- 当前 JVM 用例实际 **105 个唯一（app 91 + engine 14），0 失败，0 跳过**；engine `:tasker-engine:test` 同时跑 debug/release，执行次数高于唯一数。历史 65（app 37 + engine 28）、37、42/49/50/51/63/64 口径均不复用。
+- 当前 JVM 用例实际 **122 个唯一（app 108 + engine 14），0 失败，0 跳过**；engine `:tasker-engine:test` 同时跑 debug/release，执行次数高于唯一数。历史 105（app 91 + engine 14）、65（app 37 + engine 28）、37、42/49/50/51/63/64 口径均不复用。
 - 设计包的 starter 资源已复制进 `app/src/main/res` 并通过编译；`design/final/android/` 仍保留为设计源。
 - `docs/archive/2026-11-audit/AUDIT_REPORT.md` 中的 52/100 是过期评分，不得作为当前结论。
 - 当前仓库已有 GitHub Actions（`.github/workflows/android.yml`），跑 JVM/lint/node 门禁；远端尚未实际触发，本地等价命令已全过。

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://autotask.local/schemas/xtsk.schema.json",
+  "title": "AutoTask .xtsk single task package",
+  "description": "A single task JSON. v1 is {f,m}; v2 may add a top-level pkg manifest. Unknown top-level keys are ignored by the Kotlin reader, so pkg is backward-compatible.",
+  "type": "object",
+  "required": ["f", "m"],
+  "properties": {
+    "f": { "$ref": "task-package.schema.json#/$defs/applet" },
+    "m": { "$ref": "task-package.schema.json#/$defs/metadata" },
+    "pkg": {
+      "allOf": [
+        { "$ref": "task-package.schema.json#/$defs/manifest" },
+        {
+          "type": "object",
+          "properties": {
+            "format": { "const": "autotask.xtsk" }
+          }
+        }
+      ]
+    }
+  },
+  "additionalProperties": true
+}

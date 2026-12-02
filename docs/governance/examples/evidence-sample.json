@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "RUN-20261202-112000-A1B2",
+  "trace_id": "TRC-0123456789abcdef",
+  "task_id": "AT-1TO1-005",
+  "signal_id": "SIG-20261202-0001",
+  "status": "succeeded",
+  "started_at": "2026-12-02T11:20:00+08:00",
+  "finished_at": "2026-12-02T11:20:04+08:00",
+  "artifacts": ["docs/audit/2026-12-02-full-inventory.md"],
+  "checksum": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "app_version": "2.1.0-fusion",
+  "engine_version": 1,
+  "metrics": { "steps": 4, "failed_steps": 0 },
+  "note": "synthetic example; not a real run"
+}

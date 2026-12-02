@@ -1,0 +1,239 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "PRJ-AUTOTASK-001",
+  "generated_at": "2026-12-02",
+  "source": "AGENTS.md §0-§7 + workflow task owner fields",
+  "agents": [
+    {
+      "agent_id": "AGT-AUTOTASK-ORCH-001",
+      "agent_name": "Orchestrator",
+      "role": "orchestrator",
+      "responsibilities": [
+        "Maintain the two active task graphs and Gate order",
+        "Keep workflow/progress-state.json and docs/00-canon/PROGRESS.md in sync",
+        "Assign READY tasks to one writer and resolve file ownership",
+        "Stop the line on build, test, gate or tasker-engine semantic failure",
+        "Produce the five-section project report"
+      ],
+      "not_responsible_for": [
+        "Writing product code unless the task owner is orchestrator",
+        "Editing design source or visual baseline",
+        "Changing tasker-engine semantics"
+      ],
+      "capabilities": [
+        "task graph validation",
+        "progress regeneration",
+        "gate and evidence audit",
+        "cross-agent coordination"
+      ],
+      "permissions": {
+        "read": ["*"],
+        "write": [
+          "workflow/",
+          "docs/00-canon/PROGRESS.md",
+          "docs/governance/",
+          "docs/audit/"
+        ],
+        "forbidden": [
+          "design/final/autotask-ui-final-v2.html",
+          "app/src/main/",
+          "tasker-engine/src/main/"
+        ]
+      },
+      "input_schema": "task-graph-task",
+      "output_schema": "progress-state-and-report",
+      "invocation_method": "AGENTS.md §0.2 read order + workflow/*.yaml; human-invoked AI session",
+      "dependencies": ["AGT-AUTOTASK-FOUND-001", "AGT-AUTOTASK-DESIGN-001", "AGT-AUTOTASK-QA-001", "AGT-AUTOTASK-REL-001"],
+      "execution_mode": "ai-assisted",
+      "timeout": "n/a",
+      "retry_policy": "stop-the-line",
+      "status": "active"
+    },
+    {
+      "agent_id": "AGT-AUTOTASK-FOUND-001",
+      "agent_name": "Foundation",
+      "role": "foundation",
+      "responsibilities": [
+        "Own shared app shell, resources, data layer and platform components",
+        "Implement UI tasks only inside the task's file set",
+        "Keep tasker-engine boundaries intact",
+        "Provide reproducible build and test evidence"
+      ],
+      "not_responsible_for": [
+        "Changing the approved prototype or design tokens",
+        "Editing workflow state or canon",
+        "Release signing and tag creation"
+      ],
+      "capabilities": [
+        "Kotlin and Android Views",
+        "Material3 resources",
+        "platform routing and state",
+        "unit-testable data contracts"
+      ],
+      "permissions": {
+        "read": ["*"],
+        "write": [
+          "app/src/main/",
+          "shared-library/",
+          "tasker-engine/src/main/ (only with an explicit engine task)"
+        ],
+        "forbidden": [
+          "design/final/autotask-ui-final-v2.html",
+          "docs/00-canon/",
+          "workflow/"
+        ]
+      },
+      "input_schema": "task-graph-task",
+      "output_schema": "code-diff-and-evidence",
+      "invocation_method": "task owner field foundation; one writer per file set",
+      "dependencies": ["AGT-AUTOTASK-DESIGN-001", "AGT-AUTOTASK-QA-001"],
+      "execution_mode": "ai-assisted",
+      "timeout": "n/a",
+      "retry_policy": "stop-the-line",
+      "status": "active"
+    },
+    {
+      "agent_id": "AGT-AUTOTASK-DESIGN-001",
+      "agent_name": "Design",
+      "role": "design",
+      "responsibilities": [
+        "Own the single prototype, tokens, UI specs and composition contract",
+        "Maintain prototype manifest and design-to-code map inputs",
+        "Run visual audit and record page-level 1:1 evidence",
+        "Reject duplicate prototypes or unapproved visual variants"
+      ],
+      "not_responsible_for": [
+        "Writing production Kotlin",
+        "Changing task graph status",
+        "Releasing APK or tags"
+      ],
+      "capabilities": [
+        "HTML/CSS prototype",
+        "design tokens",
+        "responsive and state coverage",
+        "visual comparison"
+      ],
+      "permissions": {
+        "read": ["*"],
+        "write": [
+          "design/final/",
+          "docs/audit/ (visual evidence)",
+          "manifests/prototype-manifest.json",
+          "manifests/design-to-code-map.json"
+        ],
+        "forbidden": [
+          "app/src/main/",
+          "tasker-engine/",
+          "workflow/"
+        ]
+      },
+      "input_schema": "design-change-request",
+      "output_schema": "prototype-and-visual-evidence",
+      "invocation_method": "design owner field or design+foundation task; human review before approval",
+      "dependencies": ["AGT-AUTOTASK-QA-001"],
+      "execution_mode": "ai-assisted",
+      "timeout": "n/a",
+      "retry_policy": "review-before-approve",
+      "status": "active"
+    },
+    {
+      "agent_id": "AGT-AUTOTASK-QA-001",
+      "agent_name": "QA",
+      "role": "qa",
+      "responsibilities": [
+        "Own JVM tests, acceptance checks and evidence records",
+        "Verify task acceptance one by one; no partial pass",
+        "Maintain audit evidence index",
+        "Report FAIL/BLOCKED instead of inflating status"
+      ],
+      "not_responsible_for": [
+        "Writing production features",
+        "Changing design baseline",
+        "Approving scope changes"
+      ],
+      "capabilities": [
+        "JVM unit tests",
+        "workflow validation",
+        "evidence audit",
+        "defect reproduction"
+      ],
+      "permissions": {
+        "read": ["*"],
+        "write": [
+          "app/src/test/",
+          "tasker-engine/src/test/",
+          "docs/audit/",
+          "docs/exports/"
+        ],
+        "forbidden": [
+          "app/src/main/ (except test-only hooks approved by a task)",
+          "design/final/autotask-ui-final-v2.html",
+          "workflow/"
+        ]
+      },
+      "input_schema": "acceptance-criteria",
+      "output_schema": "test-report-and-evidence",
+      "invocation_method": "qa owner field; independent verification after Foundation completes",
+      "dependencies": ["AGT-AUTOTASK-FOUND-001", "AGT-AUTOTASK-DESIGN-001"],
+      "execution_mode": "ai-assisted",
+      "timeout": "n/a",
+      "retry_policy": "fail-closed",
+      "status": "active"
+    },
+    {
+      "agent_id": "AGT-AUTOTASK-REL-001",
+      "agent_name": "Release",
+      "role": "release",
+      "responsibilities": [
+        "Own CI workflow, APK artifacts, tags and release records",
+        "Bind code commit, design version and asset manifest version in each release",
+        "Keep release signing and backup policy explicit",
+        "Refuse release when P0/P1 gates are open"
+      ],
+      "not_responsible_for": [
+        "Product feature implementation",
+        "Design decisions",
+        "Changing canon conclusions"
+      ],
+      "capabilities": [
+        "GitHub Actions",
+        "Gradle build",
+        "artifact hashing",
+        "tag and release notes"
+      ],
+      "permissions": {
+        "read": ["*"],
+        "write": [
+          ".github/",
+          "docs/RELEASE.md",
+          "docs/exports/",
+          "build/ (generated artifacts only)"
+        ],
+        "forbidden": [
+          "app/src/main/",
+          "design/final/autotask-ui-final-v2.html",
+          "docs/00-canon/"
+        ]
+      },
+      "input_schema": "release-request",
+      "output_schema": "release-record-and-artifact",
+      "invocation_method": "release owner field; only after QA PASS and user approval",
+      "dependencies": ["AGT-AUTOTASK-QA-001", "AGT-AUTOTASK-ORCH-001"],
+      "execution_mode": "ai-assisted",
+      "timeout": "n/a",
+      "retry_policy": "fail-closed",
+      "status": "active"
+    }
+  ],
+  "workstream_labels": {
+    "runtime": "Domain workstream under Foundation: resident scheduling, execution, recovery.",
+    "service-flow": "Domain workstream under Foundation: services, permissions, SignalHub, LLM bridges.",
+    "task-flow": "Domain workstream under Foundation: task list, detail, editor, import/export.",
+    "ui": "Domain workstream under Foundation + Design: platform shell and page implementation."
+  },
+  "notes": [
+    "These are project roles, not separate autonomous processes. They are invoked by a human-started AI session and the task owner field.",
+    "Domain labels runtime/service-flow/task-flow/ui are workstreams, not additional agents.",
+    "No agent may write outside its permission list; one task has one writer."
+  ]
+}

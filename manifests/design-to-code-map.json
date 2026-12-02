@@ -1,0 +1,330 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "PRJ-AUTOTASK-001",
+  "source": "design/final/autotask-ui-final-v2.html + design/final/UI_SPEC.md + app/src/main/java/top/xjunz/tasker/ui/platform/",
+  "generated_at": "2026-12-02",
+  "pages": [
+    {
+      "ui_page_id": "UI-AUTOTASK-HOME-001",
+      "route": "home",
+      "prototype_section": "#home",
+      "android_entry": "PlatformMainActivity",
+      "android_files": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformMainActivity.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformPageFragment.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/home/PlatformWorkbenchSection.kt",
+        "app/src/main/res/layout/fragment_workbench.xml"
+      ],
+      "design_sources": ["design/final/autotask-ui-final-v2.html#home", "design/final/UI_SPEC.md §4.1"],
+      "asset_ids": ["AST-AUTOTASK-PROTOTYPE-001", "AST-AUTOTASK-TOKENS-001", "AST-AUTOTASK-PREVIEW-001"],
+      "tests": [
+        "app/src/test/java/top/xjunz/tasker/ui/platform/FeatureFlagsTest.kt",
+        "app/src/test/java/top/xjunz/tasker/ui/platform/PlatformDataContractTest.kt"
+      ],
+      "function_score": 85,
+      "state_score": 60,
+      "one_to_one_score": 45,
+      "implementation_status": "PARTIAL",
+      "visual_status": "FAIL",
+      "acceptance_status": "FAIL",
+      "evidence": ["docs/audit/2026-12-02-prototype-1to1-audit.md"],
+      "note": "1:1 0/10; empty state hides Hero/metrics against UI_SPEC."
+    },
+    {
+      "ui_page_id": "UI-AUTOTASK-TASKS-002",
+      "route": "tasks",
+      "prototype_section": "#tasks",
+      "android_entry": "PlatformMainActivity",
+      "android_files": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformPageFragment.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt"
+      ],
+      "design_sources": ["design/final/autotask-ui-final-v2.html#tasks", "design/final/UI_SPEC.md §4.2"],
+      "asset_ids": ["AST-AUTOTASK-PROTOTYPE-001", "AST-AUTOTASK-TOKENS-001", "AST-AUTOTASK-PREVIEW-001"],
+      "tests": ["app/src/test/java/top/xjunz/tasker/ui/platform/PlatformDataContractTest.kt"],
+      "function_score": 95,
+      "state_score": 85,
+      "one_to_one_score": 58,
+      "implementation_status": "PARTIAL",
+      "visual_status": "FAIL",
+      "acceptance_status": "FAIL",
+      "evidence": ["docs/audit/2026-12-02-prototype-1to1-audit.md"],
+      "note": "1:1 0/10; task rows are Kotlin-built, not item_task_row.xml."
+    },
+    {
+      "ui_page_id": "UI-AUTOTASK-TEMPLATES-003",
+      "route": "templates",
+      "prototype_section": "#templates",
+      "android_entry": "PlatformMainActivity",
+      "android_files": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformPageFragment.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/templates/PlatformTemplateListSection.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/sheet/PlatformSheet.kt"
+      ],
+      "design_sources": ["design/final/autotask-ui-final-v2.html#templates", "design/final/UI_SPEC.md §4.5"],
+      "asset_ids": ["AST-AUTOTASK-PROTOTYPE-001", "AST-AUTOTASK-TOKENS-001", "AST-AUTOTASK-PREVIEW-001"],
+      "tests": ["app/src/test/java/top/xjunz/tasker/ui/platform/PlatformDataContractTest.kt"],
+      "function_score": 85,
+      "state_score": 50,
+      "one_to_one_score": 50,
+      "implementation_status": "PARTIAL",
+      "visual_status": "FAIL",
+      "acceptance_status": "FAIL",
+      "evidence": ["docs/audit/2026-12-02-prototype-1to1-audit.md"],
+      "note": "1:1 0/10; pack detail uses PlatformSheet, filter/empty/loading still weak."
+    },
+    {
+      "ui_page_id": "UI-AUTOTASK-TOOLS-004",
+      "route": "tools",
+      "prototype_section": "#tools",
+      "android_entry": "PlatformMainActivity",
+      "android_files": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformPageFragment.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/ToolsPage.kt"
+      ],
+      "design_sources": ["design/final/autotask-ui-final-v2.html#tools", "design/final/UI_SPEC.md §4.6"],
+      "asset_ids": ["AST-AUTOTASK-PROTOTYPE-001", "AST-AUTOTASK-TOKENS-001", "AST-AUTOTASK-PREVIEW-001"],
+      "tests": ["app/src/test/java/top/xjunz/tasker/ui/platform/FeatureFlagsTest.kt"],
+      "function_score": 85,
+      "state_score": 40,
+      "one_to_one_score": 55,
+      "implementation_status": "PARTIAL",
+      "visual_status": "FAIL",
+      "acceptance_status": "FAIL",
+      "evidence": ["docs/audit/2026-12-02-prototype-1to1-audit.md"],
+      "note": "1:1 0/10; no diagnostic bundle export; no empty/loading."
+    },
+    {
+      "ui_page_id": "UI-AUTOTASK-DETAIL-005",
+      "route": "detail",
+      "prototype_section": "#detail",
+      "android_entry": "PlatformSubpageActivity",
+      "android_files": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformSubpageActivity.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/PlatformPageHost.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/PlatformPageKit.kt"
+      ],
+      "design_sources": ["design/final/autotask-ui-final-v2.html#detail", "design/final/UI_SPEC.md §4.3"],
+      "asset_ids": ["AST-AUTOTASK-PROTOTYPE-001", "AST-AUTOTASK-TOKENS-001", "AST-AUTOTASK-PREVIEW-001"],
+      "tests": ["app/src/test/java/top/xjunz/tasker/ui/platform/navigation/PlatformRouteTest.kt"],
+      "function_score": 80,
+      "state_score": 60,
+      "one_to_one_score": 52,
+      "implementation_status": "PARTIAL",
+      "visual_status": "FAIL",
+      "acceptance_status": "FAIL",
+      "evidence": ["docs/audit/2026-12-02-prototype-1to1-audit.md"],
+      "note": "1:1 0/10; no hero/action row/snapshot thumbnail."
+    },
+    {
+      "ui_page_id": "UI-AUTOTASK-EDITOR-006",
+      "route": "editor",
+      "prototype_section": "#editor",
+      "android_entry": "PlatformSubpageActivity",
+      "android_files": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformSubpageActivity.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/PlatformPageHost.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/PlatformPageKit.kt"
+      ],
+      "design_sources": ["design/final/autotask-ui-final-v2.html#editor", "design/final/UI_SPEC.md §4.4"],
+      "asset_ids": ["AST-AUTOTASK-PROTOTYPE-001", "AST-AUTOTASK-TOKENS-001", "AST-AUTOTASK-PREVIEW-001"],
+      "tests": [],
+      "function_score": 55,
+      "state_score": 30,
+      "one_to_one_score": 25,
+      "implementation_status": "PARTIAL",
+      "visual_status": "FAIL",
+      "acceptance_status": "FAIL",
+      "evidence": ["docs/audit/2026-12-02-prototype-1to1-audit.md"],
+      "note": "1:1 0/10; no in-page tree/palette/drag."
+    },
+    {
+      "ui_page_id": "UI-AUTOTASK-INBOX-007",
+      "route": "inbox",
+      "prototype_section": "#inbox",
+      "android_entry": "PlatformSubpageActivity",
+      "android_files": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformSubpageActivity.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/InboxPage.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/data/InboxRepository.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/inbox/InboxConfirmController.kt"
+      ],
+      "design_sources": ["design/final/autotask-ui-final-v2.html#inbox", "design/final/UI_SPEC.md §4.7"],
+      "asset_ids": ["AST-AUTOTASK-PROTOTYPE-001", "AST-AUTOTASK-TOKENS-001", "AST-AUTOTASK-PREVIEW-001"],
+      "tests": ["app/src/test/java/top/xjunz/tasker/ui/platform/inbox/InboxConfirmControllerTest.kt"],
+      "function_score": 75,
+      "state_score": 50,
+      "one_to_one_score": 48,
+      "implementation_status": "PARTIAL",
+      "visual_status": "FAIL",
+      "acceptance_status": "FAIL",
+      "evidence": ["docs/audit/2026-12-02-prototype-1to1-audit.md"],
+      "note": "1:1 0/10; empty state is three lines; no skeleton."
+    },
+    {
+      "ui_page_id": "UI-AUTOTASK-LOGS-008",
+      "route": "logs",
+      "prototype_section": "#logs",
+      "android_entry": "PlatformSubpageActivity",
+      "android_files": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformSubpageActivity.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/LogsPage.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/data/RunRepository.kt"
+      ],
+      "design_sources": ["design/final/autotask-ui-final-v2.html#logs", "design/final/UI_SPEC.md §4.8"],
+      "asset_ids": ["AST-AUTOTASK-PROTOTYPE-001", "AST-AUTOTASK-TOKENS-001", "AST-AUTOTASK-PREVIEW-001"],
+      "tests": ["app/src/test/java/top/xjunz/tasker/ui/platform/PlatformDataContractTest.kt"],
+      "function_score": 75,
+      "state_score": 55,
+      "one_to_one_score": 55,
+      "implementation_status": "PARTIAL",
+      "visual_status": "FAIL",
+      "acceptance_status": "FAIL",
+      "evidence": ["docs/audit/2026-12-02-prototype-1to1-audit.md"],
+      "note": "1:1 0/10; no in-page step expansion; no skeleton."
+    },
+    {
+      "ui_page_id": "UI-AUTOTASK-RUN-009",
+      "route": "run",
+      "prototype_section": "#run",
+      "android_entry": "PlatformSubpageActivity",
+      "android_files": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformSubpageActivity.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/RunPage.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/data/RunRepository.kt"
+      ],
+      "design_sources": ["design/final/autotask-ui-final-v2.html#run", "design/final/UI_SPEC.md §4.9"],
+      "asset_ids": ["AST-AUTOTASK-PROTOTYPE-001", "AST-AUTOTASK-TOKENS-001", "AST-AUTOTASK-PREVIEW-001"],
+      "tests": [
+        "app/src/test/java/top/xjunz/tasker/ui/platform/states/RunLivenessTest.kt",
+        "app/src/test/java/top/xjunz/tasker/ui/platform/PlatformDataContractTest.kt"
+      ],
+      "function_score": 60,
+      "state_score": 50,
+      "one_to_one_score": 45,
+      "implementation_status": "PARTIAL",
+      "visual_status": "FAIL",
+      "acceptance_status": "FAIL",
+      "evidence": ["docs/audit/2026-12-02-prototype-1to1-audit.md"],
+      "note": "1:1 0/10; no real run sample; no skeleton."
+    },
+    {
+      "ui_page_id": "UI-AUTOTASK-SETTINGS-010",
+      "route": "settings",
+      "prototype_section": "#settings",
+      "android_entry": "PlatformSubpageActivity",
+      "android_files": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformSubpageActivity.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/SettingsPage.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/FeatureFlags.kt",
+        "app/src/main/java/top/xjunz/tasker/core/AppConfig.kt"
+      ],
+      "design_sources": ["design/final/autotask-ui-final-v2.html#settings", "design/final/UI_SPEC.md §4.10"],
+      "asset_ids": ["AST-AUTOTASK-PROTOTYPE-001", "AST-AUTOTASK-TOKENS-001", "AST-AUTOTASK-PREVIEW-001"],
+      "tests": ["app/src/test/java/top/xjunz/tasker/ui/platform/FeatureFlagsTest.kt"],
+      "function_score": 90,
+      "state_score": 40,
+      "one_to_one_score": 60,
+      "implementation_status": "PARTIAL",
+      "visual_status": "FAIL",
+      "acceptance_status": "FAIL",
+      "evidence": ["docs/audit/2026-12-02-prototype-1to1-audit.md"],
+      "note": "1:1 0/10; foreground service toggle is a Toast placeholder."
+    },
+    {
+      "ui_page_id": "UI-AUTOTASK-PERMISSIONS-011",
+      "route": "permissions",
+      "prototype_section": "#permissions",
+      "android_entry": "PlatformSubpageActivity",
+      "android_files": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformSubpageActivity.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/PermissionsPage.kt"
+      ],
+      "design_sources": ["design/final/autotask-ui-final-v2.html#permissions", "design/final/UI_SPEC.md §4.11"],
+      "asset_ids": ["AST-AUTOTASK-PROTOTYPE-001", "AST-AUTOTASK-TOKENS-001", "AST-AUTOTASK-PREVIEW-001"],
+      "tests": [],
+      "function_score": 85,
+      "state_score": 50,
+      "one_to_one_score": 55,
+      "implementation_status": "PARTIAL",
+      "visual_status": "FAIL",
+      "acceptance_status": "FAIL",
+      "evidence": ["docs/audit/2026-12-02-prototype-1to1-audit.md"],
+      "note": "1:1 0/10; no skeleton; denied layer incomplete."
+    },
+    {
+      "ui_page_id": "UI-AUTOTASK-SIGNAL-012",
+      "route": "signal",
+      "prototype_section": "#signal",
+      "android_entry": "PlatformSubpageActivity",
+      "android_files": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformSubpageActivity.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/SignalPage.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/data/SignalRepository.kt"
+      ],
+      "design_sources": ["design/final/autotask-ui-final-v2.html#signal", "design/final/UI_SPEC.md §4.12"],
+      "asset_ids": ["AST-AUTOTASK-PROTOTYPE-001", "AST-AUTOTASK-TOKENS-001", "AST-AUTOTASK-PREVIEW-001"],
+      "tests": ["app/src/test/kotlin/top/xjunz/tasker/task/signal/SignalCoreTest.kt"],
+      "function_score": 75,
+      "state_score": 45,
+      "one_to_one_score": 55,
+      "implementation_status": "PARTIAL",
+      "visual_status": "FAIL",
+      "acceptance_status": "FAIL",
+      "evidence": ["docs/audit/2026-12-02-prototype-1to1-audit.md"],
+      "note": "1:1 0/10; no external signal E2E sample."
+    },
+    {
+      "ui_page_id": "UI-AUTOTASK-LLM-013",
+      "route": "llm",
+      "prototype_section": "#llm",
+      "android_entry": "PlatformSubpageActivity",
+      "android_files": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformSubpageActivity.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/LlmPage.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/data/LlmRepository.kt"
+      ],
+      "design_sources": ["design/final/autotask-ui-final-v2.html#llm", "design/final/UI_SPEC.md §4.13"],
+      "asset_ids": ["AST-AUTOTASK-PROTOTYPE-001", "AST-AUTOTASK-TOKENS-001", "AST-AUTOTASK-PREVIEW-001"],
+      "tests": [
+        "app/src/test/java/top/xjunz/tasker/task/llm/SafetyPolicyTest.kt",
+        "app/src/test/java/top/xjunz/tasker/task/llm/ActionExecutorTest.kt"
+      ],
+      "function_score": 70,
+      "state_score": 45,
+      "one_to_one_score": 55,
+      "implementation_status": "PARTIAL",
+      "visual_status": "FAIL",
+      "acceptance_status": "FAIL",
+      "evidence": ["docs/audit/2026-12-02-prototype-1to1-audit.md"],
+      "note": "1:1 0/10; no real LLM call inside a task."
+    },
+    {
+      "ui_page_id": "UI-AUTOTASK-SYSTEM-014",
+      "route": "system",
+      "prototype_section": "#system",
+      "android_entry": "PlatformSubpageActivity",
+      "android_files": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformSubpageActivity.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/PlatformPageKit.kt"
+      ],
+      "design_sources": ["design/final/autotask-ui-final-v2.html#system", "design/final/UI_SPEC.md §4.14", "design/final/ICON_MAP.md"],
+      "asset_ids": ["AST-AUTOTASK-PROTOTYPE-001", "AST-AUTOTASK-TOKENS-001", "AST-AUTOTASK-PREVIEW-001", "AST-AUTOTASK-SPEC-003"],
+      "tests": [],
+      "function_score": 95,
+      "state_score": 0,
+      "one_to_one_score": 60,
+      "implementation_status": "PARTIAL",
+      "visual_status": "FAIL",
+      "acceptance_status": "FAIL",
+      "evidence": ["docs/audit/2026-12-02-prototype-1to1-audit.md"],
+      "note": "1:1 0/10; spec page; state score is N/A in the audit and stored as 0."
+    }
+  ],
+  "notes": [
+    "Every page has a route and a prototype section. Every Android file listed here exists.",
+    "Visual status is FAIL for all 14 pages because 0/14 reach 10/10; this is not a functional score.",
+    "Component-level mapping and test-to-page mapping are first pass; P2 will deepen them."
+  ]
+}

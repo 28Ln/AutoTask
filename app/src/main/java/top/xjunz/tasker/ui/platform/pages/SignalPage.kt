@@ -22,6 +22,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import top.xjunz.tasker.Preferences
 import top.xjunz.tasker.R
+import top.xjunz.tasker.task.signal.IncomingSignal
 import top.xjunz.tasker.task.signal.SignalHub
 import top.xjunz.tasker.task.signal.SignalPayload
 import top.xjunz.tasker.ui.platform.PlatformUiState
@@ -240,7 +241,7 @@ class SignalPage(
                     // 测试信号固定 signal=TEST，进入真实队列；binance 组在 confirmRequired 时
                     // 只会排队等待人工确认，绝不绕过确认直接下单。
                     SignalHub.onSignal(
-                        SignalHub.IncomingSignal(
+                        IncomingSignal(
                             group = group,
                             signal = "TEST",
                             params = SignalPayload.parse("{\"params\":{\"note\":\"ui-test-signal\"}}")

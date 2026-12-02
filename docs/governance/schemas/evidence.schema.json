@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://autotask.local/schemas/evidence.schema.json",
+  "title": "AutoTask Evidence Contract",
+  "description": "一次执行尝试的证据记录。四元组 run_id/trace_id/task_id/signal_id 必须可追；样例见 docs/governance/examples/evidence-sample.json。",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "run_id",
+    "trace_id",
+    "task_id",
+    "signal_id",
+    "status",
+    "started_at",
+    "finished_at",
+    "artifacts",
+    "checksum"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "run_id": {
+      "type": "string",
+      "pattern": "^RUN-[0-9]{8}-[0-9]{6}-[A-Z0-9]{4}$"
+    },
+    "trace_id": {
+      "type": "string",
+      "pattern": "^TRC-[a-f0-9]{16}$"
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]+$"
+    },
+    "signal_id": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]+$"
+        }
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["running", "succeeded", "failed", "blocked", "cancelled"]
+    },
+    "started_at": { "type": "string", "format": "date-time" },
+    "finished_at": { "type": "string", "format": "date-time" },
+    "artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "checksum": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "app_version": { "type": "string" },
+    "engine_version": { "type": "integer", "minimum": 1 },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "error": { "type": "string" },
+    "note": { "type": "string" }
+  },
+  "additionalProperties": true
+}

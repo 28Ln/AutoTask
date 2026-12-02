@@ -8,9 +8,6 @@ import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
-import kotlinx.serialization.Serializable
-import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import top.xjunz.shared.trace.logcat
 import top.xjunz.tasker.Preferences
@@ -105,26 +102,12 @@ object SignalHub {
 
     private const val IDEMPOTENCY_TTL_MS = AppConfig.Signal.IDEMPOTENCY_TTL_MS
 
-    private val json = Json { encodeDefaults = false }
-
     private val rateBuckets = HashMap<String, ArrayDeque<Long>>()
 
     private val running = AtomicBoolean(false)
     private var serverSocket: ServerSocket? = null
     private var acceptThread: Thread? = null
     private var workerPool: java.util.concurrent.ExecutorService? = null
-
-    @Serializable
-    data class IncomingSignal(
-        val group: String,
-        val signal: String,
-        val params: JsonObject? = null,
-        /**
-         * 幂等键（审计 P0-5）。外部系统重试同一笔信号时必须携带相同的 id，
-         * 服务端在 TTL 窗口内去重。缺省为 null 表示不参与去重（兼容旧客户端）。
-         */
-        val signal_id: String? = null
-    )
 
     private class Waiter(val latch: CountDownLatch, @Volatile var delivered: String? = null)
 
@@ -363,23 +346,24 @@ object SignalHub {
         val expected = Preferences.signalToken
         if (expected.isEmpty()) {
             logcat("$TAG: rejected signal — token not configured (see Preferences.signalToken)")
-            respond(socket, 401, """{"ok":false,"error":"token not configured"}""")
+            respond(socket, 401, SignalContract.errorBody("token not configured"))
             return
         }
         if (token != expected) {
             SafetyPolicy.audit("signal_auth_fail", action = "POST /signal")
-            respond(socket, 401, """{"ok":false,"error":"invalid token"}""")
+            respond(socket, 401, SignalContract.errorBody("invalid token"))
             return
         }
-        val signal = try {
-            json.decodeFromString(IncomingSignal.serializer(), body)
-        } catch (t: Throwable) {
-            respond(socket, 400, """{"ok":false,"error":"bad json: ${t.message?.take(120)}"}""")
-            return
-        }
-        if (signal.group.isBlank() || signal.signal.isBlank()) {
-            respond(socket, 400, """{"ok":false,"error":"group and signal are required"}""")
-            return
+        val signal = when (val parsed = SignalContract.parseRequest(body)) {
+            is SignalContract.ParseResult.Ok -> parsed.signal
+            is SignalContract.ParseResult.BadJson -> {
+                respond(socket, 400, SignalContract.errorBody("bad json: ${parsed.detail}"))
+                return
+            }
+            is SignalContract.ParseResult.MissingFields -> {
+                respond(socket, 400, SignalContract.errorBody(parsed.detail))
+                return
+            }
         }
         // 幂等去重（审计 P0-5）：同一 signal_id 在 TTL 窗口内只受理一次。
         // 外部系统的网络重试会重复 POST，不拦就是重复下单。
@@ -387,13 +371,13 @@ object SignalHub {
             SignalMetrics.onDuplicate()
             logcat("$TAG: duplicate signal_id=${signal.signal_id}, ignored")
             SafetyPolicy.audit("signal_duplicate", pkg = signal.group, action = signal.signal)
-            respond(socket, 200, """{"ok":true,"duplicate":true,"dispatched":0}""")
+            respond(socket, 200, SignalContract.duplicateBody())
             return
         }
         // 限流（每 group 60s/30 次）
         rateCheck(signal.group)?.let {
             SignalMetrics.onDenied()
-            respond(socket, 429, """{"ok":false,"error":"rate_limited: $it"}""")
+            respond(socket, 429, SignalContract.errorBody("rate_limited: $it"))
             return
         }
         // fusion：分组风控闸门（冷却窗口/每小时预算，GraceMachine 最小移植）。
@@ -413,7 +397,7 @@ object SignalHub {
                 "risk_deny", pkg = signal.group, action = signal.signal,
                 reason = "${riskDecision.reason}(429)"
             )
-            respond(socket, 429, """{"ok":false,"error":"risk_deny: ${riskDecision.reason}"}""")
+            respond(socket, 429, SignalContract.errorBody("risk_deny: ${riskDecision.reason}"))
             return
         }
         // D14：只判断 Service 存活不够；A11y 连接可能已断，而 serviceController
@@ -424,7 +408,7 @@ object SignalHub {
             logcat("$TAG: executor unavailable, reject signal ${signal.group}/${signal.signal}")
             respond(
                 socket, 503,
-                """{"ok":false,"error":"executor_down","status":"executor_down"}"""
+                SignalContract.executorDownBody()
             )
             return
         }
@@ -432,42 +416,32 @@ object SignalHub {
         // 审计 N4：把「执行了 / 待确认 / 没命中」三态如实回报。
         // 此前只报 dispatched 一个数字，开启「执行前确认」时是 0，
         // 与「信号没命中任何任务」无法区分，运维会误判为配置错误并重发。
-        val status = when {
-            dispatched.admitted > 0 -> "executing"
-            dispatched.queuedForConfirm > 0 -> "pending_confirm"
-            dispatched.denied > 0 -> "denied"
-            dispatched.droppedBusy > 0 -> "dropped_busy"
-            dispatched.deduped > 0 -> "deduped"
-            else -> "no_task"
-        }
         respond(
             socket, 200,
-            """{"ok":true,"dispatched":${dispatched.admitted},""" +
-                """"status":"$status",""" +
-                """"queued":${dispatched.queuedForConfirm},""" +
-                """"denied":${dispatched.denied},""" +
-                """"dropped_busy":${dispatched.droppedBusy},""" +
-                """"deduped":${dispatched.deduped}}"""
+            SignalContract.dispatchBody(
+                admitted = dispatched.admitted,
+                queuedForConfirm = dispatched.queuedForConfirm,
+                denied = dispatched.denied,
+                droppedBusy = dispatched.droppedBusy,
+                deduped = dispatched.deduped
+            )
         )
     }
 
     private fun handlePoll(socket: Socket, token: String?, query: Map<String, String>) {
         val expected = Preferences.signalToken
         if (expected.isEmpty() || token != expected) {
-            respond(socket, 401, """{"ok":false,"error":"unauthorized"}""")
+            respond(socket, 401, SignalContract.errorBody("unauthorized"))
             return
         }
         val group = query["group"].orEmpty()
         if (group.isEmpty()) {
-            respond(socket, 400, """{"ok":false,"error":"group is required"}""")
+            respond(socket, 400, SignalContract.errorBody("group is required"))
             return
         }
         val timeout = (query["timeout"]?.toLongOrNull() ?: 10L).coerceIn(1, MAX_POLL_TIMEOUT_S)
         val signal = poll(group, timeout)
-        respond(
-            socket, 200,
-            if (signal == null) """{"signal":null}""" else """{"signal":$signal}"""
-        )
+        respond(socket, 200, SignalContract.pollBody(signal))
     }
 
     /**
@@ -478,12 +452,11 @@ object SignalHub {
     private fun handleHealthz(socket: Socket, token: String?) {
         val expected = Preferences.signalToken
         val authorized = expected.isNotEmpty() && token == expected
-        val body = if (authorized) {
-            val groups = knownGroups.joinToString(",") { '"' + it + '"' }
-            """{"ok":true,"groups":[$groups],"metrics":${SignalMetrics.snapshot().asJson()}}"""
-        } else {
-            """{"ok":true}"""
-        }
+        val body = SignalContract.healthzBody(
+            authorized = authorized,
+            groups = knownGroups,
+            metricsJson = SignalMetrics.snapshot().asJson()
+        )
         respond(socket, 200, body)
     }
 

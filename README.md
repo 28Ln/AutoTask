@@ -354,16 +354,21 @@ autotask/
 
 ### 单元测试
 
-当前实测 **105 个唯一 JVM 用例**（app 91 + engine 14），0 失败、0 跳过。下表是信号链路的 20 个纯逻辑用例：
+当前实测 **122 个唯一 JVM 用例**（app 108 + engine 14），0 失败、0 跳过。下表是信号链路的 45 个纯逻辑用例：
 
-`app/src/test/kotlin/top/xjunz/tasker/task/signal/` — 20 个用例，覆盖信号链路全部纯逻辑：
+`app/src/test/kotlin/top/xjunz/tasker/task/signal/` — 45 个用例，覆盖信号链路全部纯逻辑与 HTTP 契约：
 
 | 测试类 | 用例 | 覆盖 |
 |---|---:|---|
 | `PendingSignalQueueTest` | 6 | 消费式读取 / FIFO / 分组隔离 / 超容量丢最旧 / 空队列 |
 | `IdempotencyCacheTest` | 5 | 首见放行 / 重复拦截 / 独立 id / TTL 过期 / 容量有界 |
+| `SignalHttpTest` | 4 | 鉴权 / 方法 / 路径 / 健康检查 |
+| `GroupSignalGateTest` | 3 | 冷却 / 预算 / 确认队列 |
+| `SignalMetricsTest` | 1 | 计数快照 |
 | `SignalPayloadTest` | 6 | signal 名 / params 后接字段 / 嵌套 / 无 params / 非法 JSON / 非对象 params |
 | `SignalEventNamesTest` | 3 | 全部 24 类事件均有名 / 24 号映射 / 未知类型占位 |
+| `SignalRequestContractTest` | 8 | 请求字段、必填、类型、错误码 |
+| `SignalResponseContractTest` | 9 | 200/400/401/429/503、错误体、healthz/poll |
 
 ### 预置任务门禁
 
@@ -394,9 +399,9 @@ node tools/check_presets.js app/src/main/assets/presets.xtsks
 | **业务锚点未在真机校准** | 预置的币安任务选择器基于资源表静态逆向，尚未在真实币安 App 上验证 |
 | **自定义数字键盘** | 币安金额输入使用 `id/kitNumKeyboard`，`ACTION_SET_TEXT` 是否生效待真机确认 |
 | **单一 `UiAutomation`** | 与其他基于 `UiAutomation` 的工具互斥 |
-| **仅 arm64-v8a** | `abiFilters` 限定，x86 模拟器无法安装 |
+| **仅 release 为 arm64-v8a** | `abiFilters` 限定；debug 已含 arm64-v8a + x86_64，x86 模拟器可装 debug |
 | **信号服务为明文 HTTP** | 未启用 TLS，应仅在可信内网使用 |
-| **`/signal` 无重放保护** | 幂等依赖 `signal_id`，客户端不传则不去重 |
+| **`/signal` 幂等依赖 `signal_id`** | 不传 `signal_id` 则不去重；无请求签名/重放时间窗 |
 
 校准方法：在真机上打开目标页面，运行「BN-导出控件树」，取回 `Android/data/top.xjunz.tasker/files/probe/ui-tree.txt`，据此修正选择器。
 

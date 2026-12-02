@@ -2,8 +2,8 @@
 
 <!-- progress:auto:begin -->
 > **自动进度（唯一机器源）**：`workflow/progress-state.json`；生成 `node tools/progress.js`；校验 `node tools/progress.js --check`。
-> HEAD `62d6207`（生成锚点）· tag `consolidation-2026-12-02` · TRACKED `1165`
-> 任务图：`repo-consolidation` 13/13 done, 0 doing, 0 todo；`ui-1to1-closeout` 3/22 done, 1 doing, 18 todo
+> HEAD `879fef9`（生成锚点）· tag `consolidation-2026-12-02` · TRACKED `1197`
+> 任务图：`repo-consolidation` 13/14 done, 1 doing, 0 todo；`ui-1to1-closeout` 3/22 done, 1 doing, 18 todo
 > Gate：G0 PASS / G1 DOING / G2 TODO / G3 TODO / G4 TODO / G5 TODO
 > 证据：8/8 存在；缺失 0
 <!-- progress:auto:end -->
@@ -18,31 +18,54 @@
 - **产品目标**：平台级自动化应用，核心是任务的定义 → 触发 → 执行 → 复用；事件合约只是高风险模板包，不占首页主叙事。
 - **架构蓝图**：`docs/00-canon/BLUEPRINT.md` 的七层 + 任务包契约 / 执行契约 / 证据契约；目标信息架构为 Build / Run / Platform，当前 4 tab 由 D20 收敛。
 - **UI 蓝图**：4 个一级入口 + 14 个路由；唯一设计基准 `design/final/autotask-ui-final-v2.html`，规格 `design/final/UI_SPEC.md`，构图契约 `design/final/ANDROID_1TO1_COMPOSITION.md`。
-- **总进度**：仓库收口 13 条中 13 done / 0 doing / 0 todo；UI 1:1 22 条中 3 done / 1 doing / 18 todo。旧 34 条任务图已从工作树移除，历史在 git，不再作为当前口径。
-- **当前 Gate**：仓库收口 C0/PASS、C1/PASS、C2/PASS、C3/PASS、C4/PASS。UI 1:1 G0 PASS，G1 DOING（004 doing，模板包 sheet 切片已落地；005/007 READY）。
-- **测试**：app 91 + engine 14 = 105 唯一用例，0 失败、0 跳过；`assembleDebug` PASS；lint `0 errors / 607 warnings`。`check_presets` / `check_repo` / `check_repo_hygiene` / `validate-dashboard` / 两张 workflow validator 全 PASS。
-- **分支与交付**：`main`；远端 `ssh://git@ssh.github.com:443/28Ln/AutoTask.git`；收口提交链 `fc15a6c` → `484d075` → `48af897` → `24858c5` → `593220e` → `319d5de`，tag `consolidation-2026-12-02` 指向 `593220e`。旧 `delivery-2026-12-01` tag 保留为历史，不代表当前 1:1 结论。
+- **总进度**：仓库收口 14 条中 13 done / 1 doing / 0 todo；UI 1:1 22 条中 3 done / 1 doing / 18 todo。旧 34 条任务图已从工作树移除，历史在 git，不再作为当前口径。
+- **当前 Gate**：仓库收口 C0/C1/C2/C3/C4 PASS，C5 最终收敛 doing。UI 1:1 G0 PASS，G1 DOING（004 doing，模板包 sheet 切片已落地；005 / 006 / 007 todo）。
+- **测试**：app 108 + engine 14 = 122 唯一用例，0 失败、0 跳过；`assembleDebug` PASS；lint `0 errors / 607 warnings`。`check_presets` / `check_repo` / `check_repo_hygiene` / `validate-dashboard` / 两张 workflow validator 全 PASS。
+- **分支与交付**：`main`；远端 `ssh://git@ssh.github.com:443/28Ln/AutoTask.git`；精确 HEAD 以 `git log -1` 为准，tag `consolidation-2026-12-02` 指向 `593220e`。旧 `delivery-2026-12-01` tag 保留为历史，不代表当前 1:1 结论。
 - **blocked**：D01/D02/D03 需 arm64 真机；D17/D18/D20/D22/D23/D26 仍开放；1:1 逐页达标 0/14。
 
 ## 当前状态
 
-- **Wave**：仓库收口 / 唯一版本（C0–C4 PASS）
-- **Gate**：C0–C4 PASS；UI 1:1 G0 PASS、G1 DOING
-- **任务图**：`workflow/repo-consolidation-tasks.json`（13 条）与 `workflow/ui-1to1-closeout-tasks.json`（22 条）是仅有的两张活跃图
-- **仓库**：`TRACKED: 1165`（清理前 1258，净减 93；含进度工具 2 个）；根目录只保留 Gradle/README/AGENTS/CHANGELOG/CONTRIBUTING/LICENSE 入口
+- **Wave**：仓库收口 / 唯一版本（C0–C4 PASS；C5 最终收敛 doing）
+- **Gate**：C0–C4 PASS、C5 doing；UI 1:1 G0 PASS、G1 DOING
+- **任务图**：`workflow/repo-consolidation-tasks.json`（14 条）与 `workflow/ui-1to1-closeout-tasks.json`（22 条）是仅有的两张活跃图
+- **仓库**：`TRACKED: 1197`（C4 时点 1165；P1 治理与最终收敛新增 32）；根目录只保留 Gradle/README/AGENTS/CHANGELOG/CONTRIBUTING/LICENSE 入口
 - **唯一设计**：`design/final/autotask-ui-final-v2.html`；旧 v1、A/B/C 变体、设计 zip、MANIFEST 已移除
 - **可视化看板**：`docs/PROJECT_STATUS.html`；机器快照 `docs/exports/AutoTask-progress-2026-12-02.csv`；`node tools/validate-dashboard.js` 保证两边数字一致
 - **生产对齐**：模板包详情已从 `MaterialAlertDialog` 改为 `PlatformSheet`，390×844 亮/暗截图见 `docs/audit/evidence/consolidation/`
+- **治理**：P0 身份/注册/唯一性、P0.5 文档漂移、P1-01–05 数据/接口/证据契约已完成；P2 设计深化、P3 视觉回归、P4 发布/备份仍开放
 
 ## 2026-12-02 进度单一源（新增，优先于下方手工数字）
 
 - **机器状态**：`workflow/progress-state.json`，由 `node tools/progress.js` 从两张活跃任务图、`ui-1to1-closeout-state.json`、Git HEAD/tag、证据路径和看板 CSV 生成。
 - **人读进度**：本文件；自动块由同一脚本维护，`node tools/progress.js --check` 发现状态/任务数/证据/HEAD 漂移即失败。
-- **口径**：仓库收口 13/13、UI 1:1 3 done / 1 doing / 18 todo、G0 PASS / G1 DOING；1:1 0/14、真实 E2E 0 不变。
+- **口径**：仓库收口 14 条（13 done / 1 doing / 0 todo）、UI 1:1 3 done / 1 doing / 18 todo、G0 PASS / G1 DOING；1:1 0/14、真实 E2E 0 不变。
 - **旧 59% 全链路作废**：不再把估算的 E2E 38% 写成已验证结果；真实 E2E 仍为 0 样本。
 - **落地提交**：`319d5de`（进度机器源 + x86_64 debug）；`origin/main` 已同步。
 
-## 2026-12-02 debug ABI 解阻（新增）
+## 2026-12-02 治理 P1-01（新增）
+
+- **任务包结构**：`.xtsk` v2 可选顶层 `pkg`；`.xtsks` v2 可选 `manifest.json`；字段覆盖包 ID、包版本、最低/目标 App 版本、兼容区间、参数声明、权限、风险、签名位。
+- **校验器**：`node tools/governance/validate_xtsk.js app/src/main/assets/presets.xtsks --self-test`；现有 5 个预置任务按 legacy v1 通过，自动生成 v2 bundle 与单任务 `pkg` 各通过；负向改坏 `files[0].sha256` 时退出码 1。
+- **治理检查**：`check_governance` 新增第 19 项，`PASS 19 / WARNING 0 / FAIL 0`。
+- **边界**：未改 App 导入/导出行为，未改 `tasker-engine` 语义；v2 清单读取接入在 P1-04 / P2。现有 5 个预置任务仍是 legacy v1，不因为本任务变成 v2。
+
+## 2026-12-02 治理 P1-02（新增）
+
+- **契约**：`docs/governance/schemas/signal.schema.json` 定义 `POST /signal`、`GET /poll`、`GET /healthz` 的请求/响应/错误码；`SignalContract.kt` 提供纯 Kotlin 的解析与响应构造，不依赖 Android。
+- **生产接线**：`SignalHub.kt` 的 401/400/429/503/200、poll、healthz 全部改为调用 `SignalContract`，契约测试覆盖的是生产同一份构造逻辑，不是平行实现。
+- **测试**：`SignalContractTest.kt` 17 例；全量 JVM app 108 + engine 14 = 122，0 失败、0 跳过。
+- **治理检查**：`check_governance` 新增第 20 项 `signal contract`，`PASS 20 / WARNING 0 / FAIL 0`。
+- **边界**：未改 `tasker-engine`；`SignalPage.kt` 仅因 `IncomingSignal` 上移改一处类型引用，无 UI 行为变化。
+- **仍未完成**：`.xtsks` v2 清单尚未被 App 读取。
+
+## 2026-12-02 治理 P1-03 / P1-04 / P1-05（新增）
+
+- **P1-03 Agent 调用记录**：`docs/governance/AGENT-INVOCATION.md` 定义 request_id/task_id/caller/target/status/artifacts/evidence；`registry/invocation-log.jsonl` 已写 P1-01、P1-02、P1-03/04/05 三条真实委派；`check_governance` 第 21 项校验必填字段、唯一 request_id、artifact 存在。
+- **P1-04 兼容矩阵**：`docs/governance/COMPATIBILITY.md` 记录 `.xtsk/.xtsks` v1/v2 × App `2.1.0-fusion` 的读取/写入/回滚；明确 `.xtsks` v2 的 `manifest.json` 仍未被 App 读取，签名只有结构位；`check_governance` 第 22 项校验。
+- **P1-05 证据契约**：`docs/governance/EVIDENCE-CONTRACT.md` 定义 runId/traceId/taskId/signalId 四元组；`schemas/evidence.schema.json` + `examples/evidence-sample.json` 提供可校验样例；样例是合成的，真实执行链仍 0 样本；`check_governance` 第 23 项校验。
+- **门禁**：`check_governance` `PASS 23 / WARNING 0 / FAIL 0`；`assembleDebug` PASS；JVM 122 用例 0 失败；`check_presets` / `check_repo` / `check_repo_hygiene` / `progress --check` / `validate-dashboard` / 两张任务图校验全 PASS。
+- **P1 结论**：数据/接口/证据契约层完成；运行接入（runId/traceId、v2 清单读取）进入 P2/P3，不把契约写成已运行。
 
 - **改动**：`app/build.gradle` 的 debug 变体在 `arm64-v8a` 之外加入 `x86_64`；release 仍只打 `arm64-v8a`。
 - **实测**：`assembleDebug` PASS；APK `app/build/outputs/apk/debug/app-debug.apk`，118,647,256 B，SHA256 `2739E7F0C68AFC28AD70649AC4A8360FDE79358CDF2275762F944A44EFB6AE71`；包内已确认 `lib/arm64-v8a/*` 与 `lib/x86_64/*` 同时存在；JVM 强制重跑 app 91 + engine 14（debug/release 共 119 次执行）0 失败、0 跳过。
@@ -56,10 +79,19 @@
 - **C2 canon/看板**：唯一 canon 五件套同步；`docs/PROJECT_STATUS.html` + `docs/exports/AutoTask-progress-2026-12-02.csv` 上线，`node tools/validate-dashboard.js` 对齐 12 项指标与 14 行页面。
 - **C3 真实验收**：`assembleDebug`、app/engine JVM、`lintDebug` 全 PASS；`0 errors / 607 warnings`；全部门禁 PASS。
 - **C4 分批交付**：`fc15a6c` 清理、`484d075` 生产切片、`48af897` canon/看板、`24858c5` C4 记录、`593220e` 加权公式修正；`origin/main` 同步，tag `consolidation-2026-12-02` 指向 `593220e`。
-- **门禁**：`node tools/check_repo_hygiene.js` PASS（新增唯一原型、唯一任务图、禁止旧变体检查）；`node tools/check_repo.js` PASS；`repo-consolidation` validator PASS（13 任务、0 重复、0 依赖缺失、0 环）。
+- **门禁**：`node tools/check_repo_hygiene.js` PASS（新增唯一原型、唯一任务图、禁止旧变体检查）；`node tools/check_repo.js` PASS；`repo-consolidation` validator PASS（14 任务、0 重复、0 依赖缺失、0 环）。
 - **C4 历史构建**：`assembleDebug` PASS（3m40s）；APK 53,605,319 B，SHA256 `045B7A49...D5383`（C4 时点；x86_64 debug 后的当前包见上节）。
-- **测试**：app 91 + engine 14 = 105，0 失败、0 跳过；engine release 14 也 0 失败。
+- **测试**：app 91 + engine 14 = 105（C4 时点；P1 后 app 108 + engine 14 = 122），0 失败、0 跳过；engine release 14 也 0 失败。
 - **未完成（产品）**：UI 1:1 只完成模板包详情一个切片，004 仍 doing；005/007 未做；14 页 1:1 仍 0/14 达标（审计基线 51%）。仓库收口已完成，不等于产品完成。
+
+## 2026-12-02 C5 最终收敛（新增）
+
+- **分支**：`master` 经 `git merge-base --is-ancestor master main` 确认是 `main` 祖先；`main` 领先 92、`master` 领先 0；无需合并，已删除本地 `master`。
+- **唯一真值**：`docs/00-canon/` + `docs/governance/` + 两张活跃任务图 + 唯一原型 + `docs/PROJECT_STATUS.html` 是当前口径；旧 30 任务 UI 计划与 UI v2 发布说明移入 `docs/archive/`。
+- **文档同步**：P1 完成、JVM 122、治理 23 项、TRACKED 1197、C5 状态写入 canon / governance / README / dashboard；`master` 删除后不再作为分支候选。
+- **门禁**：`assembleDebug` PASS；JVM 122（app 108 + engine 14）0 失败；lint 0 error / 607 warnings；`check_presets` / `validate_xtsk` / `check_repo` / `check_repo_hygiene` / `check_governance` / `progress --check` / `validate-dashboard` / 两张任务图 validator 全 PASS。
+- **证据**：`docs/audit/2026-12-02-final-convergence.md`。
+- **边界**：1:1 仍 0/14、真实 E2E 0 样本；C5 只证明仓库收敛，不证明产品“能生产”。
 
 
 ## 2026-12-01 设备复验（历史记录，不是当前 Gate）
@@ -243,7 +275,7 @@
 
 - [x] **AT-UI-023 资源落地**：design/final/android/README.md 逐文件映射；ICON_MAP 4 icon 一致；Material3 组件全用
 - [x] **AT-UI-024 回归与回滚**：JVM 78 唯一 0 失败；connected 5 测试 0 失败；默认 false 新装即旧 5 tab（old-shell-fresh-install.png）
-- [x] **AT-UI-029 灰度/监控/回滚**：FeatureFlags(override>本地>默认) + PlatformMetrics + RELEASE_UI_PLATFORM_V2.md 四阶段回滚
+- [x] **AT-UI-029 灰度/监控/回滚**：FeatureFlags(override>本地>默认) + PlatformMetrics + `docs/archive/RELEASE_UI_PLATFORM_V2.md` 四阶段回滚（历史）
 - [x] **G5 Gate PASS**：build/test/lint/四门禁 PASS；33/33 done — 2026-11-30
 
 ## 阶段 3 · 交付审计 + RSI（已完成，条件可交付）

@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "PRJ-AUTOTASK-001",
+  "authoritative_source": "design/final/tokens.json",
+  "source_format": "json",
+  "version": "1.0.0",
+  "last_updated": "2026-11-28",
+  "sha256": "4917f5bf570915b18c7c85b8841f3083191091323b34361ccb520baca90d75e6",
+  "counts": {
+    "color_dark": 29,
+    "color_light": 29,
+    "semantic_roles": 10,
+    "typography_levels": 9,
+    "space_keys": 8,
+    "radius_keys": 8,
+    "motion_tokens": 12
+  },
+  "notes": [
+    "This file is a pointer manifest, not a second token source. Do not copy token values here.",
+    "Android values are in dp/sp and are the implementation source of truth; the HTML is a 390 CSS-px design canvas.",
+    "Changing design/final/tokens.json requires updating this hash and running tools/governance/check_governance.js."
+  ]
+}

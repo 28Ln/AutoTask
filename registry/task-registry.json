@@ -1,0 +1,600 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "PRJ-AUTOTASK-001",
+  "generated_by": "tools/governance/build_registry.js",
+  "generated_at": "2026-12-02T15:16:53.336Z",
+  "source_head": "879fef9f5c92e230bc88acf442906bd65ad8daf0",
+  "source_graphs": [
+    "workflow/repo-consolidation-tasks.json",
+    "workflow/ui-1to1-closeout-tasks.json"
+  ],
+  "summary": {
+    "total": 36,
+    "done": 16,
+    "doing": 2,
+    "todo": 18,
+    "blocked": 0
+  },
+  "graphs": [
+    {
+      "source": "workflow/repo-consolidation-tasks.json",
+      "meta": {
+        "name": "autotask-repo-consolidation",
+        "version": "1.0.0",
+        "objective": "One final design/prototype, one active workflow per domain, one canon, one dashboard; clean old variants and prove percentages with real tests.",
+        "baseRef": "1a259bb",
+        "branch": "main",
+        "policy": "AI-native; gate + evidence only; no effort estimates."
+      },
+      "total": 14,
+      "done": 13,
+      "doing": 1,
+      "todo": 0,
+      "blocked": 0
+    },
+    {
+      "source": "workflow/ui-1to1-closeout-tasks.json",
+      "meta": {
+        "project": "AutoTask 1:1 Closeout & Delivery",
+        "version": "1.0.0",
+        "date": "2026-12-02",
+        "sourceDesign": "design/final/autotask-ui-final-v2.html",
+        "composition": "design/final/ANDROID_1TO1_COMPOSITION.md",
+        "audit": "docs/audit/2026-12-02-prototype-1to1-audit.md",
+        "workflow": "workflow/ui-1to1-closeout.yaml",
+        "baselineScore": "6.9/10",
+        "acceptance": "10.0/10 per page; 14/14 pages; E2E closed",
+        "totalTasks": 22
+      },
+      "total": 22,
+      "done": 3,
+      "doing": 1,
+      "todo": 18,
+      "blocked": 0
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "RC-001",
+      "graph": "workflow/repo-consolidation-tasks.json",
+      "phase": "C0",
+      "gate": null,
+      "status": "done",
+      "owner": "orchestrator",
+      "title": "仓库盘点与唯一版本规则",
+      "priority": null,
+      "depends_on": [],
+      "evidence_count": 1
+    },
+    {
+      "task_id": "RC-002",
+      "graph": "workflow/repo-consolidation-tasks.json",
+      "phase": "C0",
+      "gate": null,
+      "status": "done",
+      "owner": "foundation",
+      "title": "设计目录唯一化",
+      "priority": null,
+      "depends_on": [
+        "RC-001"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "task_id": "RC-003",
+      "graph": "workflow/repo-consolidation-tasks.json",
+      "phase": "C0",
+      "gate": null,
+      "status": "done",
+      "owner": "foundation",
+      "title": "工作流唯一化",
+      "priority": null,
+      "depends_on": [
+        "RC-001"
+      ],
+      "evidence_count": 1
+    },
+    {
+      "task_id": "RC-004",
+      "graph": "workflow/repo-consolidation-tasks.json",
+      "phase": "C0",
+      "gate": null,
+      "status": "done",
+      "owner": "foundation",
+      "title": "文档与导出收敛",
+      "priority": null,
+      "depends_on": [
+        "RC-001"
+      ],
+      "evidence_count": 1
+    },
+    {
+      "task_id": "RC-005",
+      "graph": "workflow/repo-consolidation-tasks.json",
+      "phase": "C0",
+      "gate": null,
+      "status": "done",
+      "owner": "foundation",
+      "title": "证据去重与保留最新",
+      "priority": null,
+      "depends_on": [
+        "RC-001"
+      ],
+      "evidence_count": 1
+    },
+    {
+      "task_id": "RC-006",
+      "graph": "workflow/repo-consolidation-tasks.json",
+      "phase": "C0",
+      "gate": null,
+      "status": "done",
+      "owner": "foundation",
+      "title": "卫生门禁升级为唯一版本门禁",
+      "priority": null,
+      "depends_on": [
+        "RC-002",
+        "RC-003"
+      ],
+      "evidence_count": 1
+    },
+    {
+      "task_id": "RC-007",
+      "graph": "workflow/repo-consolidation-tasks.json",
+      "phase": "C0",
+      "gate": null,
+      "status": "done",
+      "owner": "foundation",
+      "title": "根目录与目录结构收口",
+      "priority": null,
+      "depends_on": [
+        "RC-001"
+      ],
+      "evidence_count": 1
+    },
+    {
+      "task_id": "RC-008",
+      "graph": "workflow/repo-consolidation-tasks.json",
+      "phase": "C1",
+      "gate": null,
+      "status": "done",
+      "owner": "ui",
+      "title": "模板包详情改用 PlatformSheet",
+      "priority": null,
+      "depends_on": [
+        "RC-006"
+      ],
+      "evidence_count": 1
+    },
+    {
+      "task_id": "RC-009",
+      "graph": "workflow/repo-consolidation-tasks.json",
+      "phase": "C2",
+      "gate": null,
+      "status": "done",
+      "owner": "orchestrator",
+      "title": "canon 四件套同步",
+      "priority": null,
+      "depends_on": [
+        "RC-008"
+      ],
+      "evidence_count": 1
+    },
+    {
+      "task_id": "RC-010",
+      "graph": "workflow/repo-consolidation-tasks.json",
+      "phase": "C2",
+      "gate": null,
+      "status": "done",
+      "owner": "orchestrator",
+      "title": "可视化进度看板与百分比快照",
+      "priority": null,
+      "depends_on": [
+        "RC-009"
+      ],
+      "evidence_count": 1
+    },
+    {
+      "task_id": "RC-011",
+      "graph": "workflow/repo-consolidation-tasks.json",
+      "phase": "C3",
+      "gate": null,
+      "status": "done",
+      "owner": "qa",
+      "title": "真实构建、测试、lint 与门禁",
+      "priority": null,
+      "depends_on": [
+        "RC-010"
+      ],
+      "evidence_count": 1
+    },
+    {
+      "task_id": "RC-012",
+      "graph": "workflow/repo-consolidation-tasks.json",
+      "phase": "C4",
+      "gate": null,
+      "status": "done",
+      "owner": "release",
+      "title": "分批次提交并推送",
+      "priority": null,
+      "depends_on": [
+        "RC-011"
+      ],
+      "evidence_count": 6
+    },
+    {
+      "task_id": "RC-013",
+      "graph": "workflow/repo-consolidation-tasks.json",
+      "phase": "C4",
+      "gate": null,
+      "status": "done",
+      "owner": "release",
+      "title": "收口 tag 与交付记录",
+      "priority": null,
+      "depends_on": [
+        "RC-012"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "task_id": "RC-014",
+      "graph": "workflow/repo-consolidation-tasks.json",
+      "phase": "C5",
+      "gate": null,
+      "status": "doing",
+      "owner": "orchestrator",
+      "title": "最终收敛：唯一真值、分支、清理、提交推送",
+      "priority": null,
+      "depends_on": [
+        "RC-013"
+      ],
+      "evidence_count": 1
+    },
+    {
+      "task_id": "AT-1TO1-001",
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "phase": "G0",
+      "gate": "G0",
+      "status": "done",
+      "owner": "design+foundation",
+      "title": "冻结 390dp Android 1:1 构图契约",
+      "priority": "P0",
+      "depends_on": [],
+      "evidence_count": 1
+    },
+    {
+      "task_id": "AT-1TO1-002",
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "phase": "G0",
+      "gate": "G0",
+      "status": "done",
+      "owner": "foundation",
+      "title": "全局壳、Livebar、4 指标与 bottom nav 构图修复",
+      "priority": "P0",
+      "depends_on": [
+        "AT-1TO1-001"
+      ],
+      "evidence_count": 4
+    },
+    {
+      "task_id": "AT-1TO1-003",
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "phase": "G0",
+      "gate": "G0",
+      "status": "done",
+      "owner": "foundation",
+      "title": "字阶与 micro 语义纠偏",
+      "priority": "P0",
+      "depends_on": [
+        "AT-1TO1-001"
+      ],
+      "evidence_count": 3
+    },
+    {
+      "task_id": "AT-1TO1-004",
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "phase": "G1",
+      "gate": "G1",
+      "status": "doing",
+      "owner": "foundation",
+      "title": "AutoTask Sheet/Dialog 组件替换默认 Material 弹窗",
+      "priority": "P0",
+      "depends_on": [
+        "AT-1TO1-002",
+        "AT-1TO1-003"
+      ],
+      "evidence_count": 1
+    },
+    {
+      "task_id": "AT-1TO1-005",
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "phase": "G1",
+      "gate": "G1",
+      "status": "todo",
+      "owner": "foundation",
+      "title": "统一筛选 chips 与下拉选择组件",
+      "priority": "P1",
+      "depends_on": [
+        "AT-1TO1-002",
+        "AT-1TO1-003"
+      ],
+      "evidence_count": 1
+    },
+    {
+      "task_id": "AT-1TO1-006",
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "phase": "G1",
+      "gate": "G1",
+      "status": "todo",
+      "owner": "foundation",
+      "title": "8 个 keyframes 与 Motion API 接线",
+      "priority": "P0",
+      "depends_on": [
+        "AT-1TO1-004",
+        "AT-1TO1-005"
+      ],
+      "evidence_count": 1
+    },
+    {
+      "task_id": "AT-1TO1-007",
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "phase": "G1",
+      "gate": "G1",
+      "status": "todo",
+      "owner": "foundation",
+      "title": "39 个原型图标使用点映射",
+      "priority": "P1",
+      "depends_on": [
+        "AT-1TO1-002",
+        "AT-1TO1-003"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "task_id": "AT-1TO1-008",
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "phase": "G2",
+      "gate": "G2",
+      "status": "todo",
+      "owner": "task-flow",
+      "title": "Home 工作台 1:1",
+      "priority": "P0",
+      "depends_on": [
+        "AT-1TO1-002",
+        "AT-1TO1-003",
+        "AT-1TO1-004",
+        "AT-1TO1-005",
+        "AT-1TO1-006",
+        "AT-1TO1-007"
+      ],
+      "evidence_count": 1
+    },
+    {
+      "task_id": "AT-1TO1-009",
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "phase": "G2",
+      "gate": "G2",
+      "status": "todo",
+      "owner": "task-flow",
+      "title": "Tasks 任务库 1:1 与 item_task_row 资源化",
+      "priority": "P0",
+      "depends_on": [
+        "AT-1TO1-002",
+        "AT-1TO1-003",
+        "AT-1TO1-005",
+        "AT-1TO1-006",
+        "AT-1TO1-007"
+      ],
+      "evidence_count": 1
+    },
+    {
+      "task_id": "AT-1TO1-010",
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "phase": "G2",
+      "gate": "G2",
+      "status": "todo",
+      "owner": "service-flow",
+      "title": "Templates / Tools 1:1",
+      "priority": "P0",
+      "depends_on": [
+        "AT-1TO1-004",
+        "AT-1TO1-005",
+        "AT-1TO1-007"
+      ],
+      "evidence_count": 1
+    },
+    {
+      "task_id": "AT-1TO1-011",
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "phase": "G2",
+      "gate": "G2",
+      "status": "todo",
+      "owner": "task-flow",
+      "title": "Detail 任务详情 1:1",
+      "priority": "P0",
+      "depends_on": [
+        "AT-1TO1-004",
+        "AT-1TO1-006",
+        "AT-1TO1-007"
+      ],
+      "evidence_count": 1
+    },
+    {
+      "task_id": "AT-1TO1-012",
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "phase": "G2",
+      "gate": "G2",
+      "status": "todo",
+      "owner": "task-flow",
+      "title": "Editor 流程编辑器页内真实树",
+      "priority": "P0",
+      "depends_on": [
+        "AT-1TO1-006",
+        "AT-1TO1-007",
+        "AT-1TO1-011"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "task_id": "AT-1TO1-013",
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "phase": "G2",
+      "gate": "G2",
+      "status": "todo",
+      "owner": "service-flow",
+      "title": "Inbox / Logs / Run 1:1",
+      "priority": "P1",
+      "depends_on": [
+        "AT-1TO1-004",
+        "AT-1TO1-005",
+        "AT-1TO1-006"
+      ],
+      "evidence_count": 1
+    },
+    {
+      "task_id": "AT-1TO1-014",
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "phase": "G2",
+      "gate": "G2",
+      "status": "todo",
+      "owner": "service-flow",
+      "title": "Settings / Permissions / Signal / LLM / System 1:1",
+      "priority": "P1",
+      "depends_on": [
+        "AT-1TO1-004",
+        "AT-1TO1-005",
+        "AT-1TO1-007"
+      ],
+      "evidence_count": 1
+    },
+    {
+      "task_id": "AT-1TO1-015",
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "phase": "G3",
+      "gate": "G3",
+      "status": "todo",
+      "owner": "qa",
+      "title": "14 页六态补齐：骨架/空/错/权限/长内容",
+      "priority": "P0",
+      "depends_on": [
+        "AT-1TO1-008",
+        "AT-1TO1-009",
+        "AT-1TO1-010",
+        "AT-1TO1-011",
+        "AT-1TO1-012",
+        "AT-1TO1-013",
+        "AT-1TO1-014"
+      ],
+      "evidence_count": 2
+    },
+    {
+      "task_id": "AT-1TO1-016",
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "phase": "G3",
+      "gate": "G3",
+      "status": "todo",
+      "owner": "qa",
+      "title": "360/390/420 与横屏逐页适配",
+      "priority": "P0",
+      "depends_on": [
+        "AT-1TO1-008",
+        "AT-1TO1-009",
+        "AT-1TO1-010",
+        "AT-1TO1-011",
+        "AT-1TO1-012",
+        "AT-1TO1-013",
+        "AT-1TO1-014"
+      ],
+      "evidence_count": 1
+    },
+    {
+      "task_id": "AT-1TO1-017",
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "phase": "G3",
+      "gate": "G3",
+      "status": "todo",
+      "owner": "qa",
+      "title": "原型↔实际 1:1 截图回归工具",
+      "priority": "P0",
+      "depends_on": [
+        "AT-1TO1-015",
+        "AT-1TO1-016"
+      ],
+      "evidence_count": 1
+    },
+    {
+      "task_id": "AT-1TO1-018",
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "phase": "G4",
+      "gate": "G4",
+      "status": "todo",
+      "owner": "runtime",
+      "title": "引擎执行/触发真实 E2E",
+      "priority": "P0",
+      "depends_on": [
+        "AT-1TO1-009",
+        "AT-1TO1-011",
+        "AT-1TO1-015"
+      ],
+      "evidence_count": 1
+    },
+    {
+      "task_id": "AT-1TO1-019",
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "phase": "G4",
+      "gate": "G4",
+      "status": "todo",
+      "owner": "runtime",
+      "title": "SignalHub 与 LLM 安全 E2E",
+      "priority": "P0",
+      "depends_on": [
+        "AT-1TO1-014",
+        "AT-1TO1-018"
+      ],
+      "evidence_count": 1
+    },
+    {
+      "task_id": "AT-1TO1-020",
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "phase": "G4",
+      "gate": "G4",
+      "status": "todo",
+      "owner": "runtime",
+      "title": "证据链、快照、导出/分享闭环",
+      "priority": "P1",
+      "depends_on": [
+        "AT-1TO1-018",
+        "AT-1TO1-019"
+      ],
+      "evidence_count": 1
+    },
+    {
+      "task_id": "AT-1TO1-021",
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "phase": "G5",
+      "gate": "G5",
+      "status": "todo",
+      "owner": "qa+design",
+      "title": "10/10 逐页验收与独立复核",
+      "priority": "P0",
+      "depends_on": [
+        "AT-1TO1-017",
+        "AT-1TO1-020"
+      ],
+      "evidence_count": 1
+    },
+    {
+      "task_id": "AT-1TO1-022",
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "phase": "G5",
+      "gate": "G5",
+      "status": "todo",
+      "owner": "release",
+      "title": "交付包、标签与记录",
+      "priority": "P0",
+      "depends_on": [
+        "AT-1TO1-021"
+      ],
+      "evidence_count": 2
+    }
+  ]
+}

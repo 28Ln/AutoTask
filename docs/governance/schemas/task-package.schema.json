@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://autotask.local/schemas/task-package.schema.json",
+  "title": "AutoTask task package shared definitions",
+  "description": "Shared definitions for .xtsk (single task) and .xtsks (bundle manifest). This file is the single source of package structure; xtsk.schema.json and xtsks.schema.json are thin entry points.",
+  "$defs": {
+    "applet": {
+      "type": "object",
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "integer", "minimum": 0 },
+        "r": { "type": "integer", "enum": [0, 1, 2] },
+        "en": { "type": "boolean" },
+        "i": { "type": "boolean" },
+        "v": { "type": "string" },
+        "c": { "type": "string" },
+        "vs": { "$ref": "#/$defs/stringMap" },
+        "rft": { "$ref": "#/$defs/stringMap" },
+        "rfc": { "$ref": "#/$defs/stringMap" },
+        "e": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/applet" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "stringMap": {
+      "type": "object",
+      "patternProperties": {
+        "^[0-9]+$": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "metadata": {
+      "type": "object",
+      "required": ["ti", "s"],
+      "properties": {
+        "ti": { "type": "string", "minLength": 1 },
+        "ty": { "type": "integer", "enum": [0, 1] },
+        "d": { "type": ["string", "null"] },
+        "c": { "type": "integer" },
+        "m": { "type": "integer" },
+        "s": { "type": "integer", "minimum": -1 },
+        "a": { "type": ["string", "null"] },
+        "p": { "type": "boolean" },
+        "v": { "type": "integer", "minimum": 0 },
+        "g": { "type": ["string", "null"] },
+        "sig": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": true
+    },
+    "parameter": {
+      "type": "object",
+      "required": ["name", "type", "required"],
+      "properties": {
+        "name": { "type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$" },
+        "type": { "type": "string", "enum": ["string", "int", "bool", "float", "enum"] },
+        "required": { "type": "boolean" },
+        "default": {},
+        "description": { "type": "string" },
+        "values": { "type": "array", "items": { "type": "string" } },
+        "min": { "type": "number" },
+        "max": { "type": "number" }
+      },
+      "additionalProperties": true
+    },
+    "signature": {
+      "type": "object",
+      "required": ["algorithm", "key_id", "value"],
+      "properties": {
+        "algorithm": { "type": "string", "enum": ["none", "sha256", "ed25519"] },
+        "key_id": { "type": "string" },
+        "value": { "type": "string" },
+        "signed_at": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "compatibility": {
+      "type": "object",
+      "required": ["min_engine_version", "max_engine_version", "backward_compatible"],
+      "properties": {
+        "min_engine_version": { "type": "integer", "minimum": 1 },
+        "max_engine_version": { "type": "integer", "minimum": 1 },
+        "backward_compatible": { "type": "boolean" },
+        "notes": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "risk": {
+      "type": "object",
+      "required": ["level", "requires_confirmation"],
+      "properties": {
+        "level": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+        "requires_confirmation": { "type": "boolean" },
+        "notes": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "fileEntry": {
+      "type": "object",
+      "required": ["name", "sha256", "size"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "size": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": true
+    },
+    "taskEntry": {
+      "type": "object",
+      "required": ["file", "title", "task_type", "checksum"],
+      "properties": {
+        "file": { "type": "string", "pattern": "^[^/\\\\]+\\.xtsk$" },
+        "title": { "type": "string", "minLength": 1 },
+        "task_type": { "type": "integer", "enum": [0, 1] },
+        "checksum": { "type": "integer", "minimum": 0 },
+        "risk": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+        "parameters": { "type": "array", "items": { "$ref": "#/$defs/parameter" } }
+      },
+      "additionalProperties": true
+    },
+    "manifest": {
+      "type": "object",
+      "required": [
+        "format",
+        "format_version",
+        "package_id",
+        "package_version",
+        "min_app_version",
+        "target_app_version",
+        "created_at",
+        "compatibility",
+        "signature"
+      ],
+      "properties": {
+        "format": { "type": "string", "enum": ["autotask.xtsk", "autotask.xtsks"] },
+        "format_version": { "type": "integer", "minimum": 1 },
+        "package_id": { "type": "string", "pattern": "^[A-Za-z0-9._:-]{3,128}$" },
+        "package_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+([-+][0-9A-Za-z.-]+)?$" },
+        "min_app_version": { "type": "integer", "minimum": 1 },
+        "target_app_version": { "type": "integer", "minimum": 1 },
+        "created_at": { "type": "string", "minLength": 1 },
+        "author": { "type": "string" },
+        "source": { "type": "string" },
+        "license": { "type": "string" },
+        "compatibility": { "$ref": "#/$defs/compatibility" },
+        "parameters": { "type": "array", "items": { "$ref": "#/$defs/parameter" } },
+        "permissions": { "type": "array", "items": { "type": "string" } },
+        "risk": { "$ref": "#/$defs/risk" },
+        "signature": { "$ref": "#/$defs/signature" },
+        "files": { "type": "array", "items": { "$ref": "#/$defs/fileEntry" } },
+        "tasks": { "type": "array", "items": { "$ref": "#/$defs/taskEntry" } }
+      },
+      "additionalProperties": true
+    }
+  }
+}

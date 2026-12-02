@@ -27,3 +27,4 @@ jobs:
         run: |
           node tools/check_repo.js
           node tools/check_repo_hygiene.js
+          node tools/governance/check_governance.js

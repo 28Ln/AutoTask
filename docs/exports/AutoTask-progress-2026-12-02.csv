@@ -1,9 +1,9 @@
 metric,label,value,unit,source,note
-repo_tracked_files,受控文件,1165,files,git ls-files,清理前 1258；净减 93；含进度工具 2 个
+repo_tracked_files,受控文件,1197,files,git ls-files,C4 时点 1165；P1 治理与最终收敛新增 32
 design_single_source,唯一原型,1,count,check_repo_hygiene,design/final/autotask-ui-final-v2.html
 active_task_graphs,活跃任务图,2,count,git ls-files workflow,repo-consolidation + ui-1to1-closeout
 build_pass,构建,100,percent,gradle assembleDebug,PASS 3m40s
-jvm_tests,JVM 用例,105,cases,test-results,app 91 + engine 14
+jvm_tests,JVM 用例,122,cases,test-results,app 108 + engine 14
 jvm_failures,JVM 失败,0,cases,test-results,0 failed / 0 skipped
 lint_errors,lint error,0,count,lint-results-debug.txt,0 errors
 lint_warnings,lint warning,607,count,lint-results-debug.txt,不阻塞构建，保留为债务

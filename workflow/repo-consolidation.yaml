@@ -53,7 +53,7 @@ execution:
 agents:
   - id: orchestrator
     role: owns task order, canon, dashboard, final gate
-    tasks: [RC-001, RC-009, RC-010, RC-013]
+    tasks: [RC-001, RC-009, RC-010, RC-013, RC-014]
   - id: foundation
     role: owns design/workflow/docs cleanup and hygiene gate
     tasks: [RC-002, RC-003, RC-004, RC-005, RC-006, RC-007]
@@ -140,7 +140,27 @@ stages:
         - remote main matches local
         - tag points to the consolidation commit
 
+  - id: C5
+    name: Final convergence
+    goal: make governance foundation plus its follow-up the only truth, remove transitional docs from the active tree, and deliver the final commit
+    tasks: [RC-014]
+    depends_on_gate: C4
+    gate:
+      commands:
+        - git branch --merged main
+        - node tools/governance/check_governance.js
+        - node tools/check_repo.js
+        - node tools/check_repo_hygiene.js
+        - node tools/progress.js --check
+        - node tools/validate-dashboard.js
+      criteria:
+        - main contains master; local master removed
+        - only canon, governance and the two active task graphs are current truth
+        - old 30-task UI plan and UI v2 release note are archived out of the active tree
+        - all gates PASS and origin/main matches local
+
 ready_policy:
   - "READY = all depends_on done and the previous Gate PASS"
   - "Do not start C2 until C1 compile passes"
   - "Do not claim a percentage without a command output or tracked evidence"
+  - "C5 is the final convergence gate; do not reopen C0-C4 after it passes"

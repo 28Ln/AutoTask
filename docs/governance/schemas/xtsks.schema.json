@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://autotask.local/schemas/xtsks.schema.json",
+  "title": "AutoTask .xtsks bundle manifest",
+  "description": "Manifest entry (manifest.json) inside a .xtsks zip. A bundle without manifest.json is legacy v1 and remains importable.",
+  "allOf": [
+    { "$ref": "task-package.schema.json#/$defs/manifest" },
+    {
+      "type": "object",
+      "required": ["tasks", "files"],
+      "properties": {
+        "format": { "const": "autotask.xtsks" },
+        "tasks": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "task-package.schema.json#/$defs/taskEntry" }
+        },
+        "files": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "task-package.schema.json#/$defs/fileEntry" }
+        }
+      }
+    }
+  ]
+}

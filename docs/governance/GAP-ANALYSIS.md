@@ -1,0 +1,151 @@
+# AutoTask 标准差距分析（Phase 1）
+
+> 标准：`AI 多项目统一工程治理标准 V1.0`
+> 项目：`PRJ-AUTOTASK-001`
+> 基线：`main` @ `879fef9`，2026-12-02
+> 方法：当前对象 → 标准对象 → 当前状态 → 差距 → 改造动作 → 优先级。
+> 状态只使用 `PASS / PARTIAL / FAIL / BLOCKED / NOT_APPLICABLE`，不用百分比代替结论。
+
+## 0. 总览
+
+| 状态 | 数量 | 含义 |
+|---|---:|---|
+| PASS | 25 | 有实际证据，当前可用 |
+| PARTIAL | 24 | 有基础，但有明确未完成项 |
+| FAIL | 4 | 机制缺失或不可验证 |
+| BLOCKED | 1 | 受外部条件限制 |
+| NOT_APPLICABLE | 0 | 当前无确认不适用项 |
+
+**结论：`PARTIAL`。** P0 身份/注册/唯一性、P0.5 文档漂移、P1-01–05 数据/接口/证据契约已落地；P1 的 runId/traceId 运行接入、P2 设计与素材深化、P3 自动化、P4 发布/备份仍开放。
+
+## A. 项目治理
+
+| # | 标准要求 | 当前状态 | 状态 | 差距 / 动作 | 优先级 |
+|---|---|---|---|---|---|
+| A1 | project_id 唯一 | `PRJ-AUTOTASK-001`，登记于 project-manifest | PASS | 保持稳定；改名不改 ID | P0 |
+| A2 | 项目注册信息完整 | 名称/类型/版本/入口/root/git/canon 入口齐全 | PASS | 无 | P0 |
+| A3 | 命名规范统一 | 项目/模块/Agent/页面/组件/API/素材/任务 ID 已分配 | PARTIAL | 旧文件名→新 ID 映射未全量登记 | P0 |
+| A4 | 模块可查询 | 10 个 Gradle 模块登记，路径存在 | PASS | 依赖图仍是逻辑声明，不是 Gradle 解析图 | P1 |
+| A5 | 项目入口有效 | `EntryRouterActivity.kt` 存在；默认旧壳、新壳需开关 | PASS | 入口有效，但“默认可交付面”未定 | P1 |
+| A6 | 文档与实际架构一致 | canon 唯一；6 处漂移已收口；治理检查 no known drift | PASS | 保持每次改动后跑治理检查 | P0 |
+
+## B. Agent 治理
+
+| # | 标准要求 | 当前状态 | 状态 | 差距 / 动作 | 优先级 |
+|---|---|---|---|---|---|
+| B1 | agent_id 唯一 | 5 个角色：ORCH/FOUND/DESIGN/QA/REL | PASS | 无 | P0 |
+| B2 | 职责清晰 | 每个角色有 responsibilities / not_responsible_for | PASS | 无 | P0 |
+| B3 | 权限明确 | 每个角色有 read/write/forbidden | PASS | 权限是约定，不是运行时强制 | P1 |
+| B4 | 调用协议明确 | AGENTS.md + task owner 字段 | PARTIAL | 无 request_id/task_id/caller/target 的机器调用记录 | P1 |
+| B5 | 输入输出符合 Schema | input_schema/output_schema 是名称级 | PARTIAL | 未落 JSON Schema；无调用样例 | P1 |
+| B6 | 调用日志可追踪 | 无项目级 Agent 调用日志 | FAIL | 增加 invocation log 或复用 task evidence | P1 |
+
+## C. 数据治理
+
+| # | 标准要求 | 当前状态 | 状态 | 差距 / 动作 | 优先级 |
+|---|---|---|---|---|---|
+| C1 | 数据契约明确 | `.xtsk/.xtsks` v2 schema + Blueprint §8.2 + SignalHub schema + API 内联 schema | PASS | 任务包结构、SignalHub 三接口契约均已建；后续只随字段变更维护 | P1 |
+| C2 | 接口可验证 | `registry/api-registry.json` 记录 3 个 API；`SignalContractTest` 17 例 | PASS | 200/400/401/413/429/503、幂等重放、poll、healthz 已覆盖 | P1 |
+| C3 | 版本可追踪 | API version 1.0.0；任务包 v2 `package_version` 已定义 | PARTIAL | v1 旧包无版本；App 读取 v2 清单未接 | P1 |
+| C4 | 兼容性有记录 | `docs/governance/COMPATIBILITY.md`：v1/v2 × App 2.1.0-fusion、升级/回滚、签名边界 | PASS | 记录已建；v2 App 导入仍需测试 | P1 |
+
+## D. 设计治理
+
+| # | 标准要求 | 当前状态 | 状态 | 差距 / 动作 | 优先级 |
+|---|---|---|---|---|---|
+| D1 | 每个页面有唯一 ID | 14 个 `UI-AUTOTASK-*` | PASS | 无 | P0 |
+| D2 | 正式原型源明确 | 唯一 HTML | PASS | 无 | P0 |
+| D3 | 正式版本明确 | design v2.2.0，APPROVED | PASS | 与 app 2.1.0-fusion 分开记录 | P0 |
+| D4 | 设计系统完整 | token 全；组件登记首版 | PARTIAL | 组件 props/styles/states 未全量 | P2 |
+| D5 | 组件可查询 | 8 个共享组件 | PARTIAL | 只覆盖平台共享组件，不是全部 | P2 |
+| D6 | 设计 Token 唯一 | `design/final/tokens.json` + 指针哈希 | PASS | 无第二份 token | P0 |
+| D7 | 原型历史可追溯 | git 历史；无设计 changelog | PARTIAL | 增加 `DESIGN-CHANGELOG` | P1 |
+
+## E. 素材治理
+
+| # | 标准要求 | 当前状态 | 状态 | 差距 / 动作 | 优先级 |
+|---|---|---|---|---|---|
+| E1 | 素材有唯一 ID | 17 个 `AST-AUTOTASK-*` | PASS | 无 | P0 |
+| E2 | 素材清单完整 | 61 个文件：原型/token/规范/starter/preview/icon | PARTIAL | 48 个 inline symbol 未逐项拆 ID | P2 |
+| E3 | 文件路径有效 | 检查逐项存在 | PASS | 无 | P0 |
+| E4 | 哈希可验证 | 单文件 + bundle SHA-256 | PASS | 无 | P0 |
+| E5 | 图片完整 | 28 张预览；原型无位图 | PARTIAL | 无 14 页×6 态全量截图 | P3 |
+| E6 | 字体完整 | 无 `@font-face`，系统字体 | PASS | 明确标记 not_applicable | P0 |
+| E7 | 图标完整 | 48 symbol / 41 唯一引用；design 6 + app 7 | PARTIAL | `ICON_MAP` 仅 4 行；39 个使用点未映射 | P2 |
+| E8 | 引用关系明确 | 页面 asset_ids 已登记 | PARTIAL | 组件级引用未全量 | P2 |
+| E9 | 来源及许可已记录 | 项目内部；Material Symbols 许可未逐项核 | PARTIAL | 补图标来源/许可清单 | P2 |
+
+## F. 前端实现
+
+| # | 标准要求 | 当前状态 | 状态 | 差距 / 动作 | 优先级 |
+|---|---|---|---|---|---|
+| F1 | 原型与代码映射完整 | 14 页→42 个代码文件/测试 | PARTIAL | 组件级映射未全量；测试映射粗 | P2 |
+| F2 | 页面结构一致 | 1:1 均值 51% | PARTIAL | 0/14 达 10/10 | P2 |
+| F3 | 样式一致 | token 有；22 处 Material 弹窗、Motion 1 调用 | PARTIAL | 默认弹窗/动效未收 | P1 |
+| F4 | 素材一致 | 19 starter；14 一致、5 差异 | PARTIAL | 5 个差异需裁决 | P2 |
+| F5 | 交互实现 | 状态/交互均值 51% | PARTIAL | 14 页交互不完整 | P2 |
+| F6 | 响应式实现 | 360/390/420 + 横屏；long 2/14 | PARTIAL | 全页长内容/横屏证据不足 | P3 |
+| F7 | 动态状态完整 | 72/84 状态覆盖 | PARTIAL | long 只 2/14；状态截图 22/84 | P3 |
+
+## G. 视觉与功能验收
+
+| # | 标准要求 | 当前状态 | 状态 | 差距 / 动作 | 优先级 |
+|---|---|---|---|---|---|
+| G1 | 原型版本正确 | v2.2.0 APPROVED | PASS | 无 | P0 |
+| G2 | 程序截图已生成 | 28 张预览 + 22 张状态截图 | PARTIAL | 不是 84 组全量 | P3 |
+| G3 | 视觉差异已检查 | 人工 1:1 审计 | FAIL | 无自动 diff/阈值/报告 | P3 |
+| G4 | 功能测试通过 | JVM 105 唯一 0 失败 | PARTIAL | 真实 E2E 0；androidTest 未跑 | P3 |
+| G5 | 响应式测试通过 | 部分截图 | PARTIAL | 未按 14×3 档逐页验收 | P3 |
+| G6 | 未解决问题已登记 | LEDGER 32 closed / 10 active | PASS | 无 | P0 |
+| G7 | 验收证据已归档 | docs/audit + evidence | PARTIAL | 缺 14 页 10/10 逐页证据 | P3 |
+
+## H. 发布与持续维护
+
+| # | 标准要求 | 当前状态 | 状态 | 差距 / 动作 | 优先级 |
+|---|---|---|---|---|---|
+| H1 | 代码版本明确 | `main` @ `879fef9`；tag `consolidation-2026-12-02` | PASS | 无 | P0 |
+| H2 | 原型版本明确 | design v2.2.0 | PASS | 无 | P0 |
+| H3 | 素材版本明确 | asset manifest 1.0.0 + hash | PASS | 无 | P0 |
+| H4 | 设计变更可追踪 | 无独立 changelog | FAIL | 增加 `DESIGN-CHANGELOG` | P1 |
+| H5 | 发布记录完整 | `RELEASE.md` 有记录；bundle 缺失；未绑定设计/素材版本 | PARTIAL | 增加 release manifest | P4 |
+| H6 | 备份可恢复 | 无备份/恢复策略 | FAIL | 增加 backup/restore policy + 演练 | P4 |
+| H7 | 全局治理版本明确 | 1.0.0 | PASS | 无 | P0 |
+
+## I. 外部阻塞
+
+| # | 事项 | 现状 | 状态 | 影响 |
+|---|---|---|---|---|
+| I1 | arm64 真机 + 币安测试账号 | 缺 | BLOCKED | D01/D02/D03、事件合约真机 E2E、真实下单不能验收 |
+
+## 2. 最关键的 10 个差距
+
+1. **数据契约还差“读”与“兼容”**：`.xtsk/.xtsks` v2 结构、5 个预置任务 legacy + v2 自测、SignalHub 三接口契约测试均已 PASS；App 读取 v2 清单未接，`.xtsk` 版本兼容矩阵仍缺。
+2. **真实执行链 0 样本**：触发→执行→失败/重启→运行记录没有一条真实 run。
+3. **1:1 0/14**：14 页均值 51%，editor 25%、home 45%、run 45%、inbox 48%。
+4. **G1 共享组件未收**：15 个 sheet 只接 1 个，41 个唯一图标只映射 4 个，8 类动效只落地 1 个，骨架 3/14。
+5. **新壳默认关闭**：干净安装进旧 5 tab，新壳靠开关/深链。
+6. **视觉回归缺失**：只有人工审计，没有自动截图 diff 和阈值。
+7. **设计变更日志缺失**：原型改了没有 CHG/影响分析/同步任务。
+8. **发布未绑定设计/素材版本**：release 只记代码版本，不能复现对应界面。
+9. **备份/恢复缺失**：设计源、token、素材清单没有恢复演练。
+10. **6 处文档漂移**：同一份文档给两个结论，违反“单一事实源”。
+
+## 3. 不可验证项
+
+| 项 | 原因 | 处理 |
+|---|---|---|
+| 干净机器按 README 启动 | 未复验 | 列入 P1 验收 |
+| 远端 CI 实跑 | 未取到运行记录 | 列入 P3 |
+| 真实任务执行/证据链 | 0 run | 列入 P1/P3 |
+| 事件合约真机链路 | 缺 arm64 + 账号 | BLOCKED，等用户提供 |
+| 设计素材许可 | 未逐项核 | 列入 P2 |
+
+## 4. 结论
+
+- P0 身份/注册/唯一性：**已落地**，可以作为后续治理的底座。
+- P1 数据契约/Agent 调用：**未开始**，是“能生产”的第 1 优先级。
+- P2 设计系统/素材/映射：**首版有，深度不足**，与 UI 1:1 同步推进。
+- P3 自动化/视觉回归：**未开始**，是 1:1 验收的前提。
+- P4 发布/备份：**未开始**，是交货前的最后一道门。
+
+下一步按 `docs/governance/IMPLEMENTATION-PLAN.md` 的 P0.5 → P1 → P2 顺序执行；P3/P4 不抢跑。

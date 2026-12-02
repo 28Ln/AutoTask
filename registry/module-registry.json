@@ -1,0 +1,157 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "PRJ-AUTOTASK-001",
+  "source": "settings.gradle + docs/00-canon/BLUEPRINT.md §3.1",
+  "generated_at": "2026-12-02",
+  "modules": [
+    {
+      "module_id": "MOD-AUTOTASK-APP-001",
+      "name": "app",
+      "path": "app",
+      "type": "android-application",
+      "logical_group": "platform",
+      "role": "Android shell, UI, platform service orchestration",
+      "declared_dependencies": [
+        "tasker-engine",
+        "shared-library",
+        "ui-automator",
+        "coroutine-ui-automator",
+        "hidden-apis",
+        "assists",
+        "assists-log",
+        "assists-mp",
+        "assists-opcv"
+      ],
+      "dependency_source": "logical grouping from BLUEPRINT §3.1, not a Gradle dependency graph",
+      "status": "active"
+    },
+    {
+      "module_id": "MOD-AUTOTASK-ENGINE-002",
+      "name": "tasker-engine",
+      "path": "tasker-engine",
+      "type": "android-library",
+      "logical_group": "engine",
+      "role": "Applet tree, runtime and serialization; no app UI or Service dependency",
+      "declared_dependencies": [
+        "shared-library",
+        "ui-automator (to converge)"
+      ],
+      "dependency_source": "BLUEPRINT §3.1; the ui-automator dependency is a registered convergence item",
+      "status": "active"
+    },
+    {
+      "module_id": "MOD-AUTOTASK-UI-AUTO-003",
+      "name": "ui-automator",
+      "path": "ui-automator",
+      "type": "android-library",
+      "logical_group": "automation",
+      "role": "UI operation primitives",
+      "declared_dependencies": ["hidden-apis"],
+      "dependency_source": "BLUEPRINT §3.1",
+      "status": "active"
+    },
+    {
+      "module_id": "MOD-AUTOTASK-COROUTINE-004",
+      "name": "coroutine-ui-automator",
+      "path": "coroutine-ui-automator",
+      "type": "android-library",
+      "logical_group": "automation",
+      "role": "Coroutine wrapper for UI automation",
+      "declared_dependencies": ["ui-automator"],
+      "dependency_source": "BLUEPRINT §3.1",
+      "status": "active"
+    },
+    {
+      "module_id": "MOD-AUTOTASK-HIDDEN-005",
+      "name": "hidden-apis",
+      "path": "hidden-apis",
+      "type": "android-library",
+      "logical_group": "automation",
+      "role": "Hidden Android API access",
+      "declared_dependencies": [],
+      "dependency_source": "BLUEPRINT §3.1",
+      "status": "active"
+    },
+    {
+      "module_id": "MOD-AUTOTASK-ASSISTS-006",
+      "name": "assists",
+      "path": "assists",
+      "type": "android-library",
+      "logical_group": "assists",
+      "role": "Screenshot and assist services",
+      "declared_dependencies": ["shared-library"],
+      "dependency_source": "BLUEPRINT §3.1",
+      "status": "active"
+    },
+    {
+      "module_id": "MOD-AUTOTASK-ASSISTS-LOG-007",
+      "name": "assists-log",
+      "path": "assists-log",
+      "type": "android-library",
+      "logical_group": "assists",
+      "role": "Log assist",
+      "declared_dependencies": ["shared-library"],
+      "dependency_source": "BLUEPRINT §3.1",
+      "status": "active"
+    },
+    {
+      "module_id": "MOD-AUTOTASK-ASSISTS-MP-008",
+      "name": "assists-mp",
+      "path": "assists-mp",
+      "type": "android-library",
+      "logical_group": "assists",
+      "role": "Multi-process assist",
+      "declared_dependencies": ["shared-library"],
+      "dependency_source": "BLUEPRINT §3.1",
+      "status": "active"
+    },
+    {
+      "module_id": "MOD-AUTOTASK-ASSISTS-OPCV-009",
+      "name": "assists-opcv",
+      "path": "assists-opcv",
+      "type": "android-library",
+      "logical_group": "assists",
+      "role": "OpenCV assist",
+      "declared_dependencies": ["shared-library"],
+      "dependency_source": "BLUEPRINT §3.1",
+      "status": "active"
+    },
+    {
+      "module_id": "MOD-AUTOTASK-SHARED-010",
+      "name": "shared-library",
+      "path": "shared-library",
+      "type": "android-library",
+      "logical_group": "shared",
+      "role": "Trace, common ktx, exception utilities",
+      "declared_dependencies": [],
+      "dependency_source": "BLUEPRINT §3.1",
+      "status": "active"
+    }
+  ],
+  "non_gradle_roots": [
+    {
+      "path": "tools",
+      "role": "reproducible build/check/import-export scripts",
+      "status": "active"
+    },
+    {
+      "path": "workflow",
+      "role": "active task graphs and validators",
+      "status": "active"
+    },
+    {
+      "path": "design/final",
+      "role": "single prototype, specs, tokens, Android starter, previews",
+      "status": "active"
+    },
+    {
+      "path": "docs",
+      "role": "canon, audit, governance, exports, archive",
+      "status": "active"
+    }
+  ],
+  "notes": [
+    "The dependency list is a logical grouping for governance, not a Gradle dependency graph. A later task will replace it with a verified graph.",
+    "No module may add an app UI/Service dependency to tasker-engine."
+  ]
+}

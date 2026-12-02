@@ -1,0 +1,267 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "PRJ-AUTOTASK-001",
+  "prototype_source": "design/final/autotask-ui-final-v2.html",
+  "design_version": "2.2.0",
+  "design_tokens_version": "1.0.0",
+  "generated_at": "2026-12-02",
+  "pages": [
+    {
+      "ui_page_id": "UI-AUTOTASK-HOME-001",
+      "page_name": "工作台",
+      "route": "home",
+      "prototype_section": "#home",
+      "prototype_status": "APPROVED",
+      "screenshots": [
+        "design/final/previews/01-home-light.png",
+        "design/final/previews/01-home-dark.png"
+      ],
+      "component_ids": ["CMP-AUTOTASK-LIVEBAR-001", "CMP-AUTOTASK-BOTTOMNAV-001", "CMP-AUTOTASK-ROUTE-001"],
+      "asset_ids": ["AST-AUTOTASK-PROTOTYPE-001", "AST-AUTOTASK-TOKENS-001", "AST-AUTOTASK-PREVIEW-001", "AST-AUTOTASK-SPEC-001"],
+      "implementation_version": "2.1.0-fusion",
+      "implementation_scores": {"function": 85, "state": 60, "one_to_one": 45},
+      "states": {"normal": true, "empty": true, "loading": true, "error": true, "denied": true, "long": false},
+      "last_reviewed_at": "2026-12-02",
+      "note": "Header/hero/4 metrics are implemented; empty state still hides Hero/metrics, conflicting with UI_SPEC."
+    },
+    {
+      "ui_page_id": "UI-AUTOTASK-TASKS-002",
+      "page_name": "任务库",
+      "route": "tasks",
+      "prototype_section": "#tasks",
+      "prototype_status": "APPROVED",
+      "screenshots": [
+        "design/final/previews/02-tasks-light.png",
+        "design/final/previews/02-tasks-dark.png"
+      ],
+      "component_ids": ["CMP-AUTOTASK-TASKLIST-001", "CMP-AUTOTASK-BOTTOMNAV-001", "CMP-AUTOTASK-ROUTE-001"],
+      "asset_ids": ["AST-AUTOTASK-PROTOTYPE-001", "AST-AUTOTASK-TOKENS-001", "AST-AUTOTASK-PREVIEW-001", "AST-AUTOTASK-SPEC-001"],
+      "implementation_version": "2.1.0-fusion",
+      "implementation_scores": {"function": 95, "state": 85, "one_to_one": 58},
+      "states": {"normal": true, "empty": true, "loading": true, "error": true, "denied": true, "long": true},
+      "last_reviewed_at": "2026-12-02",
+      "note": "Closest page; task rows are Kotlin-built, not item_task_row.xml."
+    },
+    {
+      "ui_page_id": "UI-AUTOTASK-TEMPLATES-003",
+      "page_name": "模板包",
+      "route": "templates",
+      "prototype_section": "#templates",
+      "prototype_status": "APPROVED",
+      "screenshots": [
+        "design/final/previews/05-templates-light.png",
+        "design/final/previews/05-templates-dark.png"
+      ],
+      "component_ids": ["CMP-AUTOTASK-TEMPLATELIST-001", "CMP-AUTOTASK-SHEET-001", "CMP-AUTOTASK-BOTTOMNAV-001", "CMP-AUTOTASK-ROUTE-001"],
+      "asset_ids": ["AST-AUTOTASK-PROTOTYPE-001", "AST-AUTOTASK-TOKENS-001", "AST-AUTOTASK-PREVIEW-001", "AST-AUTOTASK-SPEC-001"],
+      "implementation_version": "2.1.0-fusion",
+      "implementation_scores": {"function": 85, "state": 50, "one_to_one": 50},
+      "states": {"normal": true, "empty": true, "loading": true, "error": true, "denied": true, "long": false},
+      "last_reviewed_at": "2026-12-02",
+      "note": "Pack detail now uses PlatformSheet (C1); filter/empty/loading still weak."
+    },
+    {
+      "ui_page_id": "UI-AUTOTASK-TOOLS-004",
+      "page_name": "工具与服务",
+      "route": "tools",
+      "prototype_section": "#tools",
+      "prototype_status": "APPROVED",
+      "screenshots": [
+        "design/final/previews/06-tools-light.png",
+        "design/final/previews/06-tools-dark.png"
+      ],
+      "component_ids": ["CMP-AUTOTASK-PAGEKIT-001", "CMP-AUTOTASK-BOTTOMNAV-001", "CMP-AUTOTASK-ROUTE-001"],
+      "asset_ids": ["AST-AUTOTASK-PROTOTYPE-001", "AST-AUTOTASK-TOKENS-001", "AST-AUTOTASK-PREVIEW-001", "AST-AUTOTASK-SPEC-001"],
+      "implementation_version": "2.1.0-fusion",
+      "implementation_scores": {"function": 85, "state": 40, "one_to_one": 55},
+      "states": {"normal": true, "empty": true, "loading": true, "error": true, "denied": true, "long": false},
+      "last_reviewed_at": "2026-12-02",
+      "note": "No diagnostic bundle export; empty/loading states not implemented."
+    },
+    {
+      "ui_page_id": "UI-AUTOTASK-DETAIL-005",
+      "page_name": "任务详情",
+      "route": "detail",
+      "prototype_section": "#detail",
+      "prototype_status": "APPROVED",
+      "screenshots": [
+        "design/final/previews/03-detail-light.png",
+        "design/final/previews/03-detail-dark.png"
+      ],
+      "component_ids": ["CMP-AUTOTASK-PAGEHOST-001", "CMP-AUTOTASK-PAGEKIT-001", "CMP-AUTOTASK-ROUTE-001"],
+      "asset_ids": ["AST-AUTOTASK-PROTOTYPE-001", "AST-AUTOTASK-TOKENS-001", "AST-AUTOTASK-PREVIEW-001", "AST-AUTOTASK-SPEC-001"],
+      "implementation_version": "2.1.0-fusion",
+      "implementation_scores": {"function": 80, "state": 60, "one_to_one": 52},
+      "states": {"normal": true, "empty": true, "loading": true, "error": true, "denied": true, "long": false},
+      "last_reviewed_at": "2026-12-02",
+      "note": "No hero/action row/snapshot thumbnail."
+    },
+    {
+      "ui_page_id": "UI-AUTOTASK-EDITOR-006",
+      "page_name": "流程编辑器",
+      "route": "editor",
+      "prototype_section": "#editor",
+      "prototype_status": "APPROVED",
+      "screenshots": [
+        "design/final/previews/04-editor-light.png",
+        "design/final/previews/04-editor-dark.png"
+      ],
+      "component_ids": ["CMP-AUTOTASK-PAGEHOST-001", "CMP-AUTOTASK-PAGEKIT-001", "CMP-AUTOTASK-ROUTE-001"],
+      "asset_ids": ["AST-AUTOTASK-PROTOTYPE-001", "AST-AUTOTASK-TOKENS-001", "AST-AUTOTASK-PREVIEW-001", "AST-AUTOTASK-SPEC-001"],
+      "implementation_version": "2.1.0-fusion",
+      "implementation_scores": {"function": 55, "state": 30, "one_to_one": 25},
+      "states": {"normal": true, "empty": true, "loading": true, "error": true, "denied": true, "long": false},
+      "last_reviewed_at": "2026-12-02",
+      "note": "Only summary + legacy dialog entry; no in-page tree/palette/drag."
+    },
+    {
+      "ui_page_id": "UI-AUTOTASK-INBOX-007",
+      "page_name": "收件箱",
+      "route": "inbox",
+      "prototype_section": "#inbox",
+      "prototype_status": "APPROVED",
+      "screenshots": [
+        "design/final/previews/07-inbox-light.png",
+        "design/final/previews/07-inbox-dark.png"
+      ],
+      "component_ids": ["CMP-AUTOTASK-PAGEKIT-001", "CMP-AUTOTASK-PAGEHOST-001", "CMP-AUTOTASK-ROUTE-001"],
+      "asset_ids": ["AST-AUTOTASK-PROTOTYPE-001", "AST-AUTOTASK-TOKENS-001", "AST-AUTOTASK-PREVIEW-001", "AST-AUTOTASK-SPEC-001"],
+      "implementation_version": "2.1.0-fusion",
+      "implementation_scores": {"function": 75, "state": 50, "one_to_one": 48},
+      "states": {"normal": true, "empty": true, "loading": true, "error": true, "denied": true, "long": false},
+      "last_reviewed_at": "2026-12-02",
+      "note": "Empty state is three lines of text; no loading skeleton."
+    },
+    {
+      "ui_page_id": "UI-AUTOTASK-LOGS-008",
+      "page_name": "运行日志",
+      "route": "logs",
+      "prototype_section": "#logs",
+      "prototype_status": "APPROVED",
+      "screenshots": [
+        "design/final/previews/08-logs-light.png",
+        "design/final/previews/08-logs-dark.png"
+      ],
+      "component_ids": ["CMP-AUTOTASK-PAGEKIT-001", "CMP-AUTOTASK-PAGEHOST-001", "CMP-AUTOTASK-ROUTE-001"],
+      "asset_ids": ["AST-AUTOTASK-PROTOTYPE-001", "AST-AUTOTASK-TOKENS-001", "AST-AUTOTASK-PREVIEW-001", "AST-AUTOTASK-SPEC-001"],
+      "implementation_version": "2.1.0-fusion",
+      "implementation_scores": {"function": 75, "state": 55, "one_to_one": 55},
+      "states": {"normal": true, "empty": true, "loading": true, "error": true, "denied": true, "long": true},
+      "last_reviewed_at": "2026-12-02",
+      "note": "No in-page step expansion; no skeleton."
+    },
+    {
+      "ui_page_id": "UI-AUTOTASK-RUN-009",
+      "page_name": "运行详情",
+      "route": "run",
+      "prototype_section": "#run",
+      "prototype_status": "APPROVED",
+      "screenshots": [
+        "design/final/previews/09-run-light.png",
+        "design/final/previews/09-run-dark.png"
+      ],
+      "component_ids": ["CMP-AUTOTASK-PAGEKIT-001", "CMP-AUTOTASK-PAGEHOST-001", "CMP-AUTOTASK-ROUTE-001"],
+      "asset_ids": ["AST-AUTOTASK-PROTOTYPE-001", "AST-AUTOTASK-TOKENS-001", "AST-AUTOTASK-PREVIEW-001", "AST-AUTOTASK-SPEC-001"],
+      "implementation_version": "2.1.0-fusion",
+      "implementation_scores": {"function": 60, "state": 50, "one_to_one": 45},
+      "states": {"normal": true, "empty": true, "loading": true, "error": true, "denied": true, "long": false},
+      "last_reviewed_at": "2026-12-02",
+      "note": "No real run sample; no loading skeleton."
+    },
+    {
+      "ui_page_id": "UI-AUTOTASK-SETTINGS-010",
+      "page_name": "平台设置",
+      "route": "settings",
+      "prototype_section": "#settings",
+      "prototype_status": "APPROVED",
+      "screenshots": [
+        "design/final/previews/10-settings-light.png",
+        "design/final/previews/10-settings-dark.png"
+      ],
+      "component_ids": ["CMP-AUTOTASK-PAGEKIT-001", "CMP-AUTOTASK-PAGEHOST-001", "CMP-AUTOTASK-ROUTE-001"],
+      "asset_ids": ["AST-AUTOTASK-PROTOTYPE-001", "AST-AUTOTASK-TOKENS-001", "AST-AUTOTASK-PREVIEW-001", "AST-AUTOTASK-SPEC-001"],
+      "implementation_version": "2.1.0-fusion",
+      "implementation_scores": {"function": 90, "state": 40, "one_to_one": 60},
+      "states": {"normal": true, "empty": false, "loading": false, "error": true, "denied": true, "long": false},
+      "last_reviewed_at": "2026-12-02",
+      "note": "Foreground service toggle is still a Toast placeholder."
+    },
+    {
+      "ui_page_id": "UI-AUTOTASK-PERMISSIONS-011",
+      "page_name": "权限与自启动",
+      "route": "permissions",
+      "prototype_section": "#permissions",
+      "prototype_status": "APPROVED",
+      "screenshots": [
+        "design/final/previews/11-permissions-light.png",
+        "design/final/previews/11-permissions-dark.png"
+      ],
+      "component_ids": ["CMP-AUTOTASK-PAGEKIT-001", "CMP-AUTOTASK-PAGEHOST-001", "CMP-AUTOTASK-ROUTE-001"],
+      "asset_ids": ["AST-AUTOTASK-PROTOTYPE-001", "AST-AUTOTASK-TOKENS-001", "AST-AUTOTASK-PREVIEW-001", "AST-AUTOTASK-SPEC-001"],
+      "implementation_version": "2.1.0-fusion",
+      "implementation_scores": {"function": 85, "state": 50, "one_to_one": 55},
+      "states": {"normal": true, "empty": true, "loading": true, "error": true, "denied": true, "long": false},
+      "last_reviewed_at": "2026-12-02",
+      "note": "No skeleton; denied visual layer incomplete."
+    },
+    {
+      "ui_page_id": "UI-AUTOTASK-SIGNAL-012",
+      "page_name": "SignalHub",
+      "route": "signal",
+      "prototype_section": "#signal",
+      "prototype_status": "APPROVED",
+      "screenshots": [
+        "design/final/previews/12-signal-light.png",
+        "design/final/previews/12-signal-dark.png"
+      ],
+      "component_ids": ["CMP-AUTOTASK-PAGEKIT-001", "CMP-AUTOTASK-PAGEHOST-001", "CMP-AUTOTASK-ROUTE-001"],
+      "asset_ids": ["AST-AUTOTASK-PROTOTYPE-001", "AST-AUTOTASK-TOKENS-001", "AST-AUTOTASK-PREVIEW-001", "AST-AUTOTASK-SPEC-001"],
+      "implementation_version": "2.1.0-fusion",
+      "implementation_scores": {"function": 75, "state": 45, "one_to_one": 55},
+      "states": {"normal": true, "empty": true, "loading": true, "error": true, "denied": true, "long": false},
+      "last_reviewed_at": "2026-12-02",
+      "note": "No external signal end-to-end sample."
+    },
+    {
+      "ui_page_id": "UI-AUTOTASK-LLM-013",
+      "page_name": "LLM 动作",
+      "route": "llm",
+      "prototype_section": "#llm",
+      "prototype_status": "APPROVED",
+      "screenshots": [
+        "design/final/previews/13-llm-light.png",
+        "design/final/previews/13-llm-dark.png"
+      ],
+      "component_ids": ["CMP-AUTOTASK-PAGEKIT-001", "CMP-AUTOTASK-PAGEHOST-001", "CMP-AUTOTASK-ROUTE-001"],
+      "asset_ids": ["AST-AUTOTASK-PROTOTYPE-001", "AST-AUTOTASK-TOKENS-001", "AST-AUTOTASK-PREVIEW-001", "AST-AUTOTASK-SPEC-001"],
+      "implementation_version": "2.1.0-fusion",
+      "implementation_scores": {"function": 70, "state": 45, "one_to_one": 55},
+      "states": {"normal": true, "empty": true, "loading": true, "error": true, "denied": true, "long": false},
+      "last_reviewed_at": "2026-12-02",
+      "note": "No real LLM call inside a task."
+    },
+    {
+      "ui_page_id": "UI-AUTOTASK-SYSTEM-014",
+      "page_name": "设计规范",
+      "route": "system",
+      "prototype_section": "#system",
+      "prototype_status": "APPROVED",
+      "screenshots": [
+        "design/final/previews/14-system-light.png",
+        "design/final/previews/14-system-dark.png"
+      ],
+      "component_ids": ["CMP-AUTOTASK-PAGEKIT-001", "CMP-AUTOTASK-PAGEHOST-001", "CMP-AUTOTASK-ROUTE-001"],
+      "asset_ids": ["AST-AUTOTASK-PROTOTYPE-001", "AST-AUTOTASK-TOKENS-001", "AST-AUTOTASK-PREVIEW-001", "AST-AUTOTASK-SPEC-001", "AST-AUTOTASK-SPEC-003"],
+      "implementation_version": "2.1.0-fusion",
+      "implementation_scores": {"function": 95, "state": 0, "one_to_one": 60},
+      "states": {"normal": true, "empty": false, "loading": false, "error": false, "denied": false, "long": false},
+      "last_reviewed_at": "2026-12-02",
+      "note": "Spec page; state score is N/A in the audit and recorded as 0 here."
+    }
+  ],
+  "notes": [
+    "14 pages, one prototype source, 14 unique ui_page_id values.",
+    "Prototype status is APPROVED for the v2.2.0 design baseline; it is not a claim that Android implementation is complete.",
+    "Long-state coverage is only tasks/logs; the other 12 pages are a known gap."
+  ]
+}
