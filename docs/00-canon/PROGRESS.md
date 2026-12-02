@@ -2,10 +2,10 @@
 
 <!-- progress:auto:begin -->
 > **自动进度（唯一机器源）**：`workflow/progress-state.json`；生成 `node tools/progress.js`；校验 `node tools/progress.js --check`。
-> HEAD `80c6bbe`（生成锚点）· tag `consolidation-2026-12-02` · TRACKED `1271`
+> HEAD `59d176f`（生成锚点）· tag `consolidation-2026-12-02` · TRACKED `1279`
 > 任务图：`repo-consolidation` 14/14 done, 0 doing, 0 todo；`ui-1to1-closeout` 7/22 done, 6 doing, 9 todo
 > Gate：G0 PASS / G1 PASS / G2 DOING / G3 TODO / G4 TODO / G5 TODO
-> 证据：14/14 存在；缺失 0
+> 证据：21/21 存在；缺失 0
 <!-- progress:auto:end -->
 
 > 唯一人读进度入口。机器状态见 `workflow/progress-state.json`（`node tools/progress.js` 生成，`--check` 校验）；数字以机器状态为准，本文件保留编排叙事。
@@ -41,10 +41,10 @@
 - **组件登记**：`registry/component-registry.json` 从 8 个扩到 15 个，12 PASS / 3 PARTIAL；P2-01 完成。
 - **任务行资源化**：`item_task_row.xml` 成为生产任务行，Paging 适配器按 viewType inflate；`itemAnimator` 恢复 `DefaultItemAnimator`；`AT-1TO1-009` 代码完成，等 48/220 与 360/390/420 截图。
 - **原型深补**：14/14 页均可切 long，14×6 = 84/84 状态可切换；这是原型能力，不等于生产 84/84。
-- **G2 代码审计**：008 工作台、010 模板/工具、011 详情均已有完整区块；011 的立即运行确认已改 `PlatformSheet`。四页标 doing，等设备截图与逐页评分。
+- **G2 代码审计**：008 工作台、010 模板/工具、011 详情均已有完整区块；011 的立即运行确认已改 `PlatformSheet`。四页标 doing；390 暗色已取得 templates / tasks / tools / inbox / logs 五张空态或停止态截图，但不足以关闭任务。
 - **实测**：`:app:assembleDebug` PASS（全量 6m36s，最终增量重打 49s）；APK 118,658,835 B，SHA256 `34459F7EB445E772205B57B99665B9A70F7CFFC9CF3EEEA5F219D5B4EF4DA8BD`；JVM 122（app 108 + engine 14）0 失败，2026-12-03 01:28 最终重跑 122 用例 0 失败。
 - **静态检查**：`:app:lintDebug` BUILD SUCCESSFUL（5m40s），`0 errors / 626 warnings`；626 条告警不阻塞 Gate，按存量治理，不冒充 0 warning。
-- **设备**：`adb devices` 为空；`Medium_Phone_API_36.0` 模拟器在 Vulkan/无物理设备处启动失败；G2 三档截图未取，1:1 仍 0/14。
+- **设备**：`emulator-5554`（x86_64 / Android 16 / 390×844dp / 暗色）间歇可用；已取 5 页截图，详情、编辑器、运行详情与设置类子页未取。`cn.ln28.eventcontract.testpage` 等测试应用会抢占前台并禁用 AutoTask，详见 `docs/audit/2026-12-03-g2-device-verification.md`；1:1 仍 0/14。
 - **图状态**：UI 1:1 22 条 = 7 done / 6 doing / 9 todo；G0 PASS、G1 PASS、G2 DOING；012 仍需页内真实流程树。
 
 ## 2026-12-02 进度单一源（新增，优先于下方手工数字）

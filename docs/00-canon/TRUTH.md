@@ -72,7 +72,7 @@
 | JVM | app 108 + engine 14 = 122，0 失败；2026-12-03 01:28 在 G2 代码改造后最终重跑 | `test-results` XML、命令输出 |
 | Lint | `0 errors / 626 warnings`，BUILD SUCCESSFUL（2026-12-03 01:35，5m40s） | `app/build/reports/lint-results-debug.txt` |
 | 图状态 | UI 1:1 7 done / 6 doing / 9 todo；G1 PASS / G2 DOING；1:1 逐页仍 0/14 | `ui-1to1-closeout-state.json` |
-| 设备 | `adb devices` 为空；`Medium_Phone_API_36.0` 在 Vulkan/无物理设备处启动失败；G2 390/360/420 截图未取 | 命令输出、emulator log |
+| 设备 | `emulator-5554`（x86_64 / Android 16 / 390×844dp / 暗色）间歇可用；已取 templates / tasks / tools / inbox / logs 五页；详情、编辑器、运行详情、设置类子页未取；1:1 仍 0/14 | `docs/audit/2026-12-03-g2-device-verification.md`、`docs/audit/evidence/1to1/g2-2026-12-03/390/` |
 
 
 

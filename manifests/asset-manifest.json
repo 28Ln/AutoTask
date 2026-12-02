@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "project_id": "PRJ-AUTOTASK-001",
   "generated_by": "tools/governance/build_registry.js",
-  "generated_at": "2026-12-02T17:29:52.518Z",
+  "generated_at": "2026-12-02T18:08:45.187Z",
   "source_root": "design/final",
   "assets": [
     {
@@ -67,8 +67,8 @@
       "asset_type": "spec",
       "filename": "UI_STATE_MATRIX.md",
       "source_path": "design/final/UI_STATE_MATRIX.md",
-      "file_hash": "b9d2df3e02f666b7e5579fdc62fb89ce048f77ecaf196cebeda4109970483e03",
-      "bytes": 12099,
+      "file_hash": "c52444f73089c77d6f9a7689e8f097fd51444fe431d1e1a7a5637a9dc69d44fa",
+      "bytes": 12492,
       "format": "md",
       "dimensions": null,
       "version": "1.0.0",

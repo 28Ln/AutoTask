@@ -1,6 +1,6 @@
 {
   "wave": "CLOSEOUT-G2",
-  "updatedAt": "2026-12-03T01:29:00+08:00",
+  "updatedAt": "2026-12-03T02:07:10+08:00",
   "head": "80c6bbe",
   "note": "head 是最近一次状态写入的生成锚点；当前 HEAD 以 git log -1 为准；机器汇总见 workflow/progress-state.json",
   "remote": "ssh://git@ssh.github.com:443/28Ln/AutoTask.git",
@@ -77,6 +77,14 @@
     ],
     "iconMap": "node tools/check_icon_map.js PASS: 39 symbols, 4 bottom-nav byte checks, app/design hashes",
     "componentRegistry": "registry/component-registry.json: 15 components, 12 PASS / 3 PARTIAL",
+    "g2Screens": [
+      "docs/audit/evidence/1to1/g2-2026-12-03/390/02-templates-390.png",
+      "docs/audit/evidence/1to1/g2-2026-12-03/390/03-tasks-390.png",
+      "docs/audit/evidence/1to1/g2-2026-12-03/390/04-tools-390.png",
+      "docs/audit/evidence/1to1/g2-2026-12-03/390/05-inbox-390.png",
+      "docs/audit/evidence/1to1/g2-2026-12-03/390/06-logs-390.png"
+    ],
+    "g2Audit": "docs/audit/2026-12-03-g2-device-verification.md",
     "build": {
       "apk": "app/build/outputs/apk/debug/app-debug.apk",
       "bytes": 118658835,
@@ -93,17 +101,27 @@
       "total": 122,
       "failures": 0,
       "skipped": 0,
-      "note": "2026-12-03 01:28 final run after 009 resource row and 013/014 changes"
+      "note": "2026-12-03 01:28 final JVM run; later source change is InboxPage line-ending normalization only"
+    },
+    "lint": {
+      "errors": 0,
+      "warnings": 626,
+      "result": "PASS",
+      "duration": "5m40s",
+      "report": "app/build/reports/lint-results-debug.txt"
     },
     "gates": [
       "check_presets.js PASS",
       "check_repo.js PASS",
       "check_repo_hygiene.js PASS",
       "validate-dashboard.js PASS",
+      "check_icon_map.js PASS",
+      "check_governance.js PASS 23",
+      "progress.js --check PASS",
       "validate-workflow.ps1 repo PASS",
       "validate-workflow.ps1 ui PASS"
     ],
-    "tracked": 1197
+    "tracked": 1271
   },
   "blockers": [
     {
@@ -114,19 +132,19 @@
     },
     {
       "id": "DEVICE-WATCHDOG",
-      "detail": "emulator-5554 cn.ln28.eventcontract watchdog steals foreground during screenshots",
-      "action": "disable-user during capture; re-enabled com.ln28.platformcore_server* and force-stopped AutoTask after capture",
-      "resolved": true
+      "detail": "cn.ln28.eventcontract.testpage auto-launches on input and sets top.xjunz.tasker enabled=3 (disabled-user); pm enable/force-stop only holds for a short capture window",
+      "action": "captured 5 pages in short windows; clean AVD without ln28 test apps or real device required",
+      "resolved": false
     },
     {
       "id": "DEVICE-UNAVAILABLE",
-      "detail": "adb devices empty; Medium_Phone_API_36.0 emulator stalls before boot with Vulkan/No physical devices; no 360/390/420 G2 screenshots",
-      "action": "need arm64/x86_64 device or working emulator; code/build continue, 1:1 evidence remains 0/14",
+      "detail": "emulator-5554 boots only with -gpu off -feature -Vulkan and is intermittent; 390 dark captured 5 pages, but detail/editor/run/settings/permissions/signal/llm/system and 360/420/light states remain",
+      "action": "keep G2 DOING; 1:1 remains 0/14; use clean device or import preset tasks and finish state matrix",
       "resolved": false
     }
   ],
   "next": [
-    "AT-1TO1-008–014 code audit complete; capture 390/360/420 normal-empty-loading-error-long states when device available",
+    "AT-1TO1-008–014 code audit complete; 390 dark evidence covers templates/tasks/tools/inbox/logs empty or stopped states only",
     "AT-1TO1-012 editor in-page real flow tree (currently summary + legacy dialog)",
     "AT-1TO1-015–022 G3/G4/G5 remain"
   ]

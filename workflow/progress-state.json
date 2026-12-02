@@ -1,12 +1,12 @@
 {
   "schema": "autotask.progress/v1",
   "source": {
-    "head": "80c6bbe852abe7d5dcc7fd17d56a1b5ce9fafa48",
-    "shortHead": "80c6bbe",
+    "head": "59d176f732bc3c1d9f7f0211b90e327a35095cea",
+    "shortHead": "59d176f",
     "branch": "main",
     "tag": "consolidation-2026-12-02",
     "tagCommit": "593220e310ca38872847c1efcc391f402dd45c2b",
-    "tracked": 1271
+    "tracked": 1279
   },
   "taskGraphs": [
     {
@@ -42,16 +42,23 @@
   "evidence": {
     "refs": [
       "app/build/outputs/apk/debug/app-debug.apk",
+      "app/build/reports/lint-results-debug.txt",
       "app/src/main/java/top/xjunz/tasker/ui/motion/Motion.kt",
       "app/src/main/java/top/xjunz/tasker/ui/platform/pages/PlatformFilterRow.kt",
       "app/src/main/java/top/xjunz/tasker/ui/platform/sheet/PlatformChoiceSheet.kt",
       "app/src/main/java/top/xjunz/tasker/ui/platform/sheet/PlatformSheet.kt",
       "design/final/ICON_MAP.md",
       "design/final/icon-map.json",
+      "docs/audit/2026-12-03-g2-device-verification.md",
       "docs/audit/evidence/1to1/g0/home-empty-dark-360x800.png",
       "docs/audit/evidence/1to1/g0/home-empty-dark-390x844.png",
       "docs/audit/evidence/1to1/g0/home-empty-dark-420x900.png",
       "docs/audit/evidence/1to1/g0/home-empty-light-390x844.png",
+      "docs/audit/evidence/1to1/g2-2026-12-03/390/02-templates-390.png",
+      "docs/audit/evidence/1to1/g2-2026-12-03/390/03-tasks-390.png",
+      "docs/audit/evidence/1to1/g2-2026-12-03/390/04-tools-390.png",
+      "docs/audit/evidence/1to1/g2-2026-12-03/390/05-inbox-390.png",
+      "docs/audit/evidence/1to1/g2-2026-12-03/390/06-logs-390.png",
       "docs/audit/evidence/consolidation/template-sheet-dark-390x844.png",
       "docs/audit/evidence/consolidation/template-sheet-light-390x844.png",
       "tools/check_icon_map.js"

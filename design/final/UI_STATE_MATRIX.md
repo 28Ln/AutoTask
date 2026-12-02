@@ -7,6 +7,7 @@
 >
 > **2026-12-02 复核**：下方第 1 节 3 条结论已被当前 HEAD 推翻——骨架屏实际 3/14；详情最近运行与任务分组已支持展开；壳层已有 `layout-land/activity_autotask_shell.xml`。逐页证据以 `docs/audit/2026-12-02-prototype-1to1-audit.md` 为准。
 > **2026-12-03 原型修订**：`PAGES` 14/14 页均支持长内容态切换（14 页 × 6 态 = 84/84 可切换），长内容列改为通用“数据名称”压力测试；这是原型能力，不等于 app 生产侧 84/84 已实现。
+> **2026-12-03 设备实测**：390×844dp 暗色取得 5 页生产截图（templates / tasks / tools / inbox / logs，均为空态或停止态）；详情、编辑器、运行详情和设置类子页未取得。环境被 `cn.ln28.eventcontract.testpage` 等测试应用抢占，详见 `docs/audit/2026-12-03-g2-device-verification.md`。**1:1 仍 0/14，5 张截图不等于 5/14 达标。**
 
 ## 1. 一句话结论
 
