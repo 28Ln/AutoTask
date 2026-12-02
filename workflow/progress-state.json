@@ -1,0 +1,83 @@
+{
+  "schema": "autotask.progress/v1",
+  "source": {
+    "head": "593220e310ca38872847c1efcc391f402dd45c2b",
+    "shortHead": "593220e",
+    "branch": "main",
+    "tag": "consolidation-2026-12-02",
+    "tagCommit": "593220e310ca38872847c1efcc391f402dd45c2b",
+    "tracked": 1164
+  },
+  "taskGraphs": [
+    {
+      "name": "repo-consolidation",
+      "file": "workflow/repo-consolidation-tasks.json",
+      "total": 13,
+      "done": 13,
+      "doing": 0,
+      "todo": 0,
+      "blocked": 0,
+      "other": 0
+    },
+    {
+      "name": "ui-1to1-closeout",
+      "file": "workflow/ui-1to1-closeout-tasks.json",
+      "total": 22,
+      "done": 3,
+      "doing": 1,
+      "todo": 18,
+      "blocked": 0,
+      "other": 0
+    }
+  ],
+  "gates": {
+    "G0": "PASS",
+    "G1": "DOING",
+    "G2": "TODO",
+    "G3": "TODO",
+    "G4": "TODO",
+    "G5": "TODO"
+  },
+  "ready": [
+    "AT-1TO1-005",
+    "AT-1TO1-007"
+  ],
+  "evidence": {
+    "refs": [
+      "app/build/outputs/apk/debug/app-debug.apk",
+      "docs/audit/evidence/1to1/g0/home-empty-dark-360x800.png",
+      "docs/audit/evidence/1to1/g0/home-empty-dark-390x844.png",
+      "docs/audit/evidence/1to1/g0/home-empty-dark-420x900.png",
+      "docs/audit/evidence/1to1/g0/home-empty-light-390x844.png",
+      "docs/audit/evidence/consolidation/template-sheet-dark-390x844.png",
+      "docs/audit/evidence/consolidation/template-sheet-light-390x844.png"
+    ],
+    "missing": []
+  },
+  "dashboard": {
+    "csv": "docs/exports/AutoTask-progress-2026-12-02.csv",
+    "metrics": {
+      "repo_tracked_files": "1164",
+      "design_single_source": "1",
+      "active_task_graphs": "2",
+      "build_pass": "100",
+      "jvm_tests": "105",
+      "jvm_failures": "0",
+      "lint_errors": "0",
+      "lint_warnings": "607",
+      "route_coverage": "100",
+      "page_function_avg": "86",
+      "state_coverage": "86",
+      "page_1to1_avg": "51",
+      "page_1to1_pass": "0",
+      "sheet_parity": "7",
+      "icon_mapping": "10",
+      "motion_keyframes": "13",
+      "skeleton_pages": "21",
+      "full_chain": "0",
+      "real_e2e": "0",
+      "preset_business": "0",
+      "weighted_delivery": "69"
+    }
+  }
+}

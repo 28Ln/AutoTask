@@ -12,8 +12,8 @@
 | app JVM | 91 tests / 0 failures / 0 errors / 0 skipped | `app/build/test-results/testDebugUnitTest/*.xml` |
 | tasker-engine debug | 14 tests / 0 failures / 0 errors / 0 skipped | `tasker-engine/build/test-results/testDebugUnitTest/*.xml` |
 | tasker-engine release | 14 tests / 0 failures / 0 errors / 0 skipped | `tasker-engine/build/test-results/testReleaseUnitTest/*.xml` |
-| APK | 53,605,319 B | `app/build/outputs/apk/debug/app-debug.apk` |
-| APK SHA256 | `045B7A496E57B79B5361F07F4B53F9A5326ECF7AA992B6ED07FC7CEBE17D5383` | `Get-FileHash` |
+| APK（C4 历史时点） | 53,605,319 B | `app/build/outputs/apk/debug/app-debug.apk` |
+| APK SHA256（C4 历史时点） | `045B7A496E57B79B5361F07F4B53F9A5326ECF7AA992B6ED07FC7CEBE17D5383` | `Get-FileHash`；x86_64 debug 解阻后包已变更，见 `PROGRESS.md` |
 
 唯一用例口径：**105**（app 91 + engine 14）；engine debug/release 双跑不计入唯一数。
 
@@ -32,7 +32,7 @@ lint 通过不等于视觉/交互通过；607 warnings 仍是债务，不写成 
 |---|---|
 | `node tools/check_presets.js app/src/main/assets/presets.xtsks` | ALL INVARIANTS PASS（5 个 .xtsk） |
 | `node tools/check_repo.js` | ALL CHECKS PASS |
-| `node tools/check_repo_hygiene.js` | PASS，TRACKED: 1162 |
+| `node tools/check_repo_hygiene.js` | PASS，TRACKED: 1164 |
 | `node tools/validate-dashboard.js` | PASS，12 metrics / 21 CSV rows / 14 page rows |
 | `workflow/validate-workflow.ps1 -TasksFile workflow/repo-consolidation-tasks.json` | 13 tasks / 0 duplicate / 0 missing dep / 0 cycle |
 | `workflow/validate-workflow.ps1 -TasksFile workflow/ui-1to1-closeout-tasks.json` | 22 tasks / 0 duplicate / 0 missing dep / 0 cycle |
@@ -60,10 +60,11 @@ lint 通过不等于视觉/交互通过；607 warnings 仍是债务，不写成 
 | 1 | `fc15a6c` | 设计/工作流唯一化，移除旧变体、旧图、旧 Prompt、旧导出 |
 | 2 | `484d075` | `PlatformSheet` + 模板包详情生产切片 |
 | 3 | `48af897` | canon 同步、看板/CSV、验收记录、sheet 证据 |
-| 4 | C4 release 记录 | 任务图 13/13、UI state 同步、收口 tag |
+| 4 | `24858c5` | C4 收口记录 |
+| 5 | `593220e` | 修正加权交付度公式 |
 
-- 远端：`ssh://ssh.github.com:443/28Ln/AutoTask.git`；前三批已推送，`origin/main` 与本地一致。
-- tag：`consolidation-2026-12-02`，指向 C4 最终提交。
+- 远端：`ssh://ssh.github.com:443/28Ln/AutoTask.git`；五批已推送，`origin/main` = `593220e`。
+- tag：`consolidation-2026-12-02`，指向 `593220e`。
 - 在线看板：`https://icn55tlljywx.doubao.link/app/app_17k5y7ak0y2`。
 
 ## 7. 结论

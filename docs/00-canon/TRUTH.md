@@ -2,25 +2,27 @@
 
 > 只写**已验证**的事实。推断、计划、评分、愿景一律不写在这里。
 > 最后验证：2026-12-02（仓库收口 C0–C4：唯一版本、生产切片、canon/看板、构建/JVM/lint、四批提交与 tag；1:1 仍 0/14 达标）
-> 当前版本口径：`main` 收口提交链 `fc15a6c` → `484d075` → `48af897` → 第四批 release 记录；tag `consolidation-2026-12-02` 指向 C4 最终提交。精确 HEAD 以 `git log -1` 为准。
+> 当前版本口径：`main` 收口提交链 `fc15a6c` → `484d075` → `48af897` → `24858c5` → `593220e`；tag `consolidation-2026-12-02` 指向 `593220e`。精确 HEAD 以 `git log -1` 为准。
 
 ## 0. 2026-12-02 仓库收口事实
 
 | 项 | 值 | 证据 |
 |---|---|---|
-| 受控文件 | 1162（清理前 1258，净减 96） | `git ls-files` |
+| 受控文件 | 1164（清理前 1258，净减 94；含 `tools/progress.js` / `workflow/progress-state.json`） | `git ls-files` |
 | 根目录受控文件 | 11（`.gitignore` / `AGENTS.md` / `CHANGELOG.md` / `CONTRIBUTING.md` / `LICENSE` / `README.md` / Gradle 5 件） | `git ls-files` |
 | 唯一原型 | `design/final/autotask-ui-final-v2.html` | `node tools/check_repo_hygiene.js` |
 | 活跃任务图 | `repo-consolidation-tasks.json`（13）+ `ui-1to1-closeout-tasks.json`（22） | `git ls-files workflow` |
 | 旧版本 | v1 / A/B/C 变体 / 设计 zip / MANIFEST / `ui-platform-v2` / `repo-hygiene` / `delivery-state.json` / 三份旧 Prompt 均已从工作树移除 | git 历史 |
 | 模板包详情 | 已改用 `PlatformSheet` 底部弹层，不再 `MaterialAlertDialogBuilder` | `TemplatesPage.kt` |
 | sheet 证据 | 390×844 暗/亮 | `docs/audit/evidence/consolidation/template-sheet-dark-390x844.png`、`template-sheet-light-390x844.png` |
-| 构建 | `assembleDebug` PASS，3m40s | `build/consolidation/build-test.log` |
-| APK | 53,605,319 B；SHA256 `045B7A496E57B79B5361F07F4B53F9A5326ECF7AA992B6ED07FC7CEBE17D5383` | `Get-FileHash` |
+| 构建 | `assembleDebug` PASS（最终 x86_64 APK 37s；JVM 同批 1m20s） | 本轮命令输出 |
+| APK | 118,647,256 B；SHA256 `2739E7F0C68AFC28AD70649AC4A8360FDE79358CDF2275762F944A44EFB6AE71` | `Get-FileHash`；包内 `lib/arm64-v8a` + `lib/x86_64` |
+| ABI | release `arm64-v8a`；debug `arm64-v8a` + `x86_64` | `app/build.gradle`；APK zip 列表 |
 | JVM | app 91 + engine 14 = 105，0 失败、0 跳过 | `app/build/test-results/testDebugUnitTest`、`tasker-engine/build/test-results/testDebugUnitTest` |
 | Lint | `0 errors / 607 warnings`，BUILD SUCCESSFUL | `build/consolidation/lint.log` |
 | 仓库门禁 | `check_presets` / `check_repo` / `check_repo_hygiene` / `validate-dashboard` / 两张 workflow validator PASS | 命令输出 |
-| 交付提交 | `fc15a6c` 清理、`484d075` 生产切片、`48af897` canon/看板、第四批 release 记录 | `git log --oneline` |
+| 交付提交 | `fc15a6c` 清理、`484d075` 生产切片、`48af897` canon/看板、`24858c5` C4 记录、`593220e` 加权公式修正 | `git log --oneline` |
+| 进度机器源 | `workflow/progress-state.json`；`node tools/progress.js --check` 校验任务数/HEAD/证据/看板漂移 | `tools/progress.js` |
 | 收口 tag | `consolidation-2026-12-02`（指向 C4 最终提交） | `git tag --points-at HEAD` |
 | 远端 | `ssh://git@ssh.github.com:443/28Ln/AutoTask.git` | `git remote -v` |
 
@@ -30,11 +32,11 @@
 |---|---|---|
 | 仓库 | `<repo>`（本机路径不入库） | 本机路径 |
 | 当前分支 | `main` | `git branch --show-current` |
-| 当前 HEAD | 收口三批 `48af897`，第四批 release 记录为 C4 最终提交 | `git log -1` |
+| 当前 HEAD | `593220e`（收口链第五个提交） | `git log -1` |
 | tag | `pre-seal-2026-11-29` / `fusion-v2.1.0` / `g4-pass-2026-11-30` / `g5-pass-2026-11-30` / `delivery-2026-12-01` / `v2.2.0-ui-freeze` / `v2.2.1-delivery` / `consolidation-2026-12-02` | `git tag` |
 | 版本 | `2.1.0-fusion` / `versionCode 19` | `app/build.gradle` |
 | minSdk / targetSdk / compileSdk | 24 / 36 / 36 | `app/build.gradle` / root `build.gradle` |
-| ABI | 仅 `arm64-v8a` | `app/build.gradle` |
+| ABI | release `arm64-v8a`；debug `arm64-v8a` + `x86_64` | `app/build.gradle` / APK zip |
 | 验证设备 | `emulator-5554`，390×844 override，160dpi，x86_64 | `adb shell wm size` / `wm density` |
 | JDK | 17 | `build.gradle` / README |
 | UI 栈 | Android Views + AppCompat + Material 1.10.0 + DataBinding + ViewPager2 + Fragment | `app/build.gradle` |
@@ -93,6 +95,8 @@
 - `app/src/main/assets/presets.xtsks` 是生成产物；不要手改，改 `tools/build_presets.js` 后重生成。
 
 ## 4. 本轮验证
+
+> 以下为历史验收记录；`ui-platform-v2`、`repo-hygiene`、v1、设计 zip、`MANIFEST.json` 等文件已从工作树移除，仅能通过 git 历史追溯，不再作为当前事实源。
 
 | 命令 | 结果 | 备注 |
 |---|---|---|
@@ -175,11 +179,11 @@
 - 2026-12-01 已提交（按顺序）：`f3c814e` D04 → `235aaf3` D05/D06 → `dfdc637` D07 → `9c4490e` D10/D11 → `5a5a36a` D12/D13/D14 → `119c872` D24/D25 → `70cea64` D02 → `801a77b` D08 → `3b2ed06` D15/D16/D20/D23 → `a497ca0` 交叉矩阵/CI/QA 证据 → `5379a7f` 审计/评分/11 段链路 → `ece5f52` 交付基线 tag `delivery-2026-12-01`；之后为 canon 回填提交（蓝图 `cb92e99` 起）。
 - 回滚：禁止对未推送历史 `reset --hard`；单次撤销用 `git revert <sha>`。
 - 交付归档：`build/release/autotask-2.2.1-debug.apk`、`docs/exports/autotask-delivery-2026-12-01.bundle`（完整历史，sidecar 记 SHA256）。
-- 远端：`origin` 推送无写权限，本地提交/bundle 为准。
+- 远端：`origin` 已切换为 `ssh://git@ssh.github.com:443/28Ln/AutoTask.git`；2026-12-02 已推送 `main` 与 tag，旧“无写权限”结论仅适用于 2026-12-01 的 `xjunz/AutoTask` 远端。
 
 ## 6. 已知限制
 
-- **当前交付态（2026-12-02）**：UI 任务图 **34/34 done**；G0–G5 为任务/Gate 口径 PASS，交付结论为 **条件通过 / 复验中**；JVM 105 唯一 0 失败；lint 0 error；交叉矩阵 48 PASS / 42 ENV-BLOCKED / 0 FAIL；4.03/5 为旧收口评分。V03（平台新建任务入口）与 V04（隐私正文空白）已复验关闭；D01/D02/D03 因无 arm64 真机仍开放，D17/D18/D20/D22/D23/D26 仍开放。
+- **当前交付态（2026-12-02）**：旧 `ui-platform-v2` 34 条图已移除；当前 UI 1:1 图 22 条为 **3 done / 1 doing / 18 todo**，14 页 1:1 **0/14 达标**（审计基线均值 51%），真实 E2E **0 样本**。G0 PASS、G1 DOING；JVM 105 唯一 0 失败；lint 0 error / 607 warnings；交叉矩阵 48 PASS / 42 ENV-BLOCKED / 0 FAIL；4.03/5 为旧收口评分。V03/V04 已复验关闭；D01/D02/D03 因无 arm64 真机仍开放，D17/D18/D20/D22/D23/D26 仍开放。
 - G1 `AT-UI-026` 已落地 14 路由与 10 子页；工作台、任务、模板、工具、详情、编辑器、日志、运行、设置、权限、SignalHub、LLM、系统均有真实数据或明确空态；`AT-UI-017` 设计规范页已独立实现，六块 token 全量资源化，旧 `SYSTEM` token 摘要已被替换。
 - `AT-UI-017` 的 token 值以 `design/final/tokens.json` 为准修正：display 30sp / h1 24 / h2 18 / h3 16 / body 14 / bodySmall 12 / label 12 / mono 12 / micro 10；radius xs4 / sm6 / md8 / lg12 / xl14 / card18 / sheet24 / pill999。旧页面写的 28/22/16/14/12sp 与 8/12/16dp 是错误值。
 - `AT-UI-017` 的 29 个颜色、11 个间距、8 个圆角、8 个动效 token 直接读 `@color` / `@dimen` / `@integer`；带 alpha 的颜色显示 `#AARRGGBB`，不再把 `#1F5EEAD4` 误写成 `#5EEAD4`。
@@ -199,7 +203,7 @@
 - 设计包的 starter 资源已复制进 `app/src/main/res` 并通过编译；`design/final/android/` 仍保留为设计源。
 - `docs/archive/2026-11-audit/AUDIT_REPORT.md` 中的 52/100 是过期评分，不得作为当前结论。
 - 当前仓库已有 GitHub Actions（`.github/workflows/android.yml`），跑 JVM/lint/node 门禁；远端尚未实际触发，本地等价命令已全过。
-- UI 最终稿 `design/final/autotask-ui-final-v2.html` 是设计基准（v1 保留基线）；14 路由、六态、亮暗、360/390/420、横屏、弹层/侧栏均已验证。
+- UI 最终稿 `design/final/autotask-ui-final-v2.html` 是唯一设计基准；v1 已从工作树移除，历史在 git。14 路由、六态、亮暗、360/390/420、横屏、弹层/侧栏均已验证；1:1 生产对齐仍 0/14 达标。
 
 ## 7. 事实更新规则
 

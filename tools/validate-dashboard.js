@@ -11,10 +11,12 @@ const path = require('path');
 const root = path.resolve(__dirname, '..');
 const htmlPath = path.join(root, 'docs/PROJECT_STATUS.html');
 const csvPath = path.join(root, 'docs/exports/AutoTask-progress-2026-12-02.csv');
+const progressPath = path.join(root, 'workflow/progress-state.json');
 const failures = [];
 
 if (!fs.existsSync(htmlPath)) failures.push('missing docs/PROJECT_STATUS.html');
 if (!fs.existsSync(csvPath)) failures.push('missing docs/exports/AutoTask-progress-2026-12-02.csv');
+if (!fs.existsSync(progressPath)) failures.push('missing workflow/progress-state.json');
 if (failures.length) {
   console.error(failures.join('\n'));
   process.exit(1);
@@ -54,6 +56,16 @@ for (const key of required) {
   if (!htmlMetrics.has(key)) failures.push(`HTML missing metric: ${key}`);
   if (csvMap.has(key) && htmlMetrics.has(key) && csvMap.get(key) !== htmlMetrics.get(key)) {
     failures.push(`metric mismatch ${key}: csv=${csvMap.get(key)} html=${htmlMetrics.get(key)}`);
+  }
+}
+
+if (fs.existsSync(progressPath)) {
+  const progress = JSON.parse(fs.readFileSync(progressPath, 'utf8'));
+  const progressMetrics = (progress.dashboard && progress.dashboard.metrics) || {};
+  for (const key of required) {
+    if (csvMap.has(key) && progressMetrics[key] !== csvMap.get(key)) {
+      failures.push(`metric drift ${key}: csv=${csvMap.get(key)} progress=${progressMetrics[key]}`);
+    }
   }
 }
 

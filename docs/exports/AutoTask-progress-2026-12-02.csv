@@ -1,5 +1,5 @@
 metric,label,value,unit,source,note
-repo_tracked_files,受控文件,1162,files,git ls-files,清理前 1258；净减 96
+repo_tracked_files,受控文件,1164,files,git ls-files,清理前 1258；净减 94；含进度工具 2 个
 design_single_source,唯一原型,1,count,check_repo_hygiene,design/final/autotask-ui-final-v2.html
 active_task_graphs,活跃任务图,2,count,git ls-files workflow,repo-consolidation + ui-1to1-closeout
 build_pass,构建,100,percent,gradle assembleDebug,PASS 3m40s
@@ -16,7 +16,7 @@ sheet_parity,底部 sheet 同构,7,percent,1to1 audit + consolidation,15 个原�
 icon_mapping,图标映射,10,percent,1to1 audit,39 个使用点映射 4 个
 motion_keyframes,动效落地,13,percent,1to1 audit,8 个 keyframes 落地 1 个
 skeleton_pages,骨架页,21,percent,1to1 audit,3/14
-full_chain,全链路,59,percent,1to1 audit,页面链路 73% × 60% + E2E 38% × 40%
+full_chain,全链路,0,percent,1to1 audit,旧 59% 估算作废；真实 E2E 0 样本
 real_e2e,真实 E2E,0,percent,1to1 audit,无 arm64 真机样本
 preset_business,预置任务业务验收,0,percent,audit,D01–D03 arm64 阻塞
 weighted_delivery,加权交付度,69,percent,1to1 audit 3D weights,30% 原型完整度 90 + 35% 实际实现度 70 + 35% 1:1 50 = 69%

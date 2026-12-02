@@ -1,10 +1,11 @@
 {
   "wave": "CLOSEOUT-G1",
-  "updatedAt": "2026-12-02T12:14:00+08:00",
-  "head": "48af897",
-  "note": "head 是状态写入时的收口提交；当前 HEAD 以 git log -1 为准",
+  "updatedAt": "2026-12-02T17:01:23+08:00",
+  "head": "593220e",
+  "note": "head 是最近一次状态写入的生成锚点；当前 HEAD 以 git log -1 为准；机器汇总见 workflow/progress-state.json",
   "remote": "ssh://git@ssh.github.com:443/28Ln/AutoTask.git",
   "workflow": "workflow/ui-1to1-closeout.yaml",
+  "progressState": "workflow/progress-state.json",
   "tasksFile": "workflow/ui-1to1-closeout-tasks.json",
   "composition": "design/final/ANDROID_1TO1_COMPOSITION.md",
   "gates": {
@@ -70,8 +71,10 @@
     ],
     "build": {
       "apk": "app/build/outputs/apk/debug/app-debug.apk",
-      "bytes": 53605319,
-      "sha256": "045B7A496E57B79B5361F07F4B53F9A5326ECF7AA992B6ED07FC7CEBE17D5383"
+      "bytes": 118647256,
+      "sha256": "2739E7F0C68AFC28AD70649AC4A8360FDE79358CDF2275762F944A44EFB6AE71",
+      "abis": ["arm64-v8a", "x86_64"],
+      "variant": "debug"
     },
     "tests": {
       "appJvm": 91,
@@ -88,13 +91,13 @@
       "validate-workflow.ps1 repo PASS",
       "validate-workflow.ps1 ui PASS"
     ],
-    "tracked": 1162
+    "tracked": 1164
   },
   "blockers": [
     {
       "id": "PUSH-403",
       "detail": "old origin xjunz/AutoTask denied to 28Ln; origin moved to ssh://git@ssh.github.com:443/28Ln/AutoTask.git",
-      "action": "unshallowed from old master, pushed main + 7 tags; remote main 48af897",
+      "action": "unshallowed from old master; pushed main + tags; remote main now 593220e",
       "resolved": true
     },
     {

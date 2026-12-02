@@ -2,12 +2,18 @@
 
 > 活跃任务图只放这里。每个领域只保留一个任务图；旧图已从工作树移除，历史在 git。
 
+## 0. 进度单一源
+
+- 机器状态：`workflow/progress-state.json`，由 `node tools/progress.js` 生成。
+- 人读入口：`docs/00-canon/PROGRESS.md`，同一脚本维护自动块。
+- 门禁：`node tools/progress.js --check`；任务数、HEAD、证据路径或看板快照过期即失败。
+
 ## 1. 仓库收口：`repo-consolidation`
 
 - 编排：`repo-consolidation.yaml`
 - 任务：`repo-consolidation-tasks.json`
 - Gate：C0 唯一版本清理 → C1 生产对齐切片 → C2 canon/看板 → C3 真实测试 → C4 分批交付（C0–C4 PASS；13/13 done）
-- 交付：`fc15a6c` 清理 / `484d075` 生产切片 / `48af897` canon+看板 / release 记录；tag `consolidation-2026-12-02`
+- 交付：`fc15a6c` 清理 / `484d075` 生产切片 / `48af897` canon+看板 / `24858c5` C4 记录 / `593220e` 公式修正；tag `consolidation-2026-12-02`
 
 ```powershell
 .\workflow\validate-workflow.ps1 `

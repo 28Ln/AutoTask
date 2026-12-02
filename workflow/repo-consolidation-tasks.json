@@ -319,7 +319,7 @@
         "git"
       ],
       "acceptance": [
-        "清理、生产对齐、canon/看板、验收分四次提交",
+        "清理、生产对齐、canon/看板、C4 记录、公式修正分五次提交",
         "origin/main 与本地一致",
         "推送结果有 ls-remote 证据"
       ],
@@ -331,9 +331,11 @@
         "fc15a6c chore(repo): collapse design and workflow to single active versions",
         "484d075 feat(ui): use platform bottom sheet for template details",
         "48af897 docs(canon): sync single-version status and progress dashboard",
-        "git ls-remote origin refs/heads/main = 48af897"
+        "24858c5 docs(canon): record C4 consolidation delivery",
+        "593220e docs(canon): correct weighted delivery formula",
+        "git ls-remote origin refs/heads/main = 593220e"
       ],
-      "note": "前三批已推送；第四批为 release 记录提交。"
+      "note": "五批均已推送；tag 指向 593220e；1:1 仍 0/14 达标。"
     },
     {
       "id": "RC-013",

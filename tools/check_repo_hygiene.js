@@ -28,6 +28,8 @@ const required = [
   'workflow/repo-consolidation-tasks.json',
   'workflow/ui-1to1-closeout.yaml',
   'workflow/ui-1to1-closeout-tasks.json',
+  'workflow/progress-state.json',
+  'tools/progress.js',
 ];
 for (const rel of required) {
   if (!fs.existsSync(path.join(root, rel))) failures.push(`missing required: ${rel}`);

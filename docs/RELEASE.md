@@ -7,7 +7,7 @@
 
 - 分支：`main`（基线 tag `pre-seal-2026-11-29` → `d7e5211`；2026-12-01 收口 tag `delivery-2026-12-01`，指向当轮收口提交）。
 - 版本：`app/build.gradle` → `versionName 2.1.0-fusion` / `versionCode 19`；debug 追加 `-debug`。
-- 当前 debug APK：`build/release/autotask-2.2.1-debug.apk`，53,605,239 B，SHA256 `A6D6E26173A52F8B7E668776BE7A5BF29CD925C0A4D676DCEA356CF38FD260C4`。
+- 当前 debug APK：`app/build/outputs/apk/debug/app-debug.apk`，118,647,256 B，SHA256 `2739E7F0C68AFC28AD70649AC4A8360FDE79358CDF2275762F944A44EFB6AE71`；debug 含 arm64-v8a + x86_64，release 仍只打 arm64-v8a。
 - 回滚 bundle：`docs/exports/autotask-delivery-2026-12-01.bundle`，完整历史；哈希见同目录 `.sha256` 旁车文件（bundle 内含本文件，不能把自身哈希写进自身）。
 - 结论：**条件可交付**；D01/D02/D03 需 arm64 真机与币安实盘，D17/D18/D20/D22/D23/D26 见 `LEDGER.md`。
 
@@ -19,7 +19,9 @@
 node tools/check_presets.js app/src/main/assets/presets.xtsks
 node tools/check_repo.js
 node tools/check_repo_hygiene.js
-.\workflow\validate-workflow.ps1 -TasksFile .\workflow\ui-platform-v2-tasks.json
+node tools/progress.js --check
+.\workflow\validate-workflow.ps1 -TasksFile .\workflow\repo-consolidation-tasks.json
+.\workflow\validate-workflow.ps1 -TasksFile .\workflow\ui-1to1-closeout-tasks.json
 
 # 2) 构建
 .\gradlew.bat :app:assembleDebug          # 演示包（debug 签名）
