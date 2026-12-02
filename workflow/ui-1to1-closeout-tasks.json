@@ -1,0 +1,821 @@
+{
+  "meta": {
+    "project": "AutoTask 1:1 Closeout & Delivery",
+    "version": "1.0.0",
+    "date": "2026-12-02",
+    "sourceDesign": "design/final/autotask-ui-final-v2.html",
+    "composition": "design/final/ANDROID_1TO1_COMPOSITION.md",
+    "audit": "docs/audit/2026-12-02-prototype-1to1-audit.md",
+    "workflow": "workflow/ui-1to1-closeout.yaml",
+    "baselineScore": "6.9/10",
+    "acceptance": "10.0/10 per page; 14/14 pages; E2E closed",
+    "totalTasks": 22
+  },
+  "statusValues": [
+    "todo",
+    "doing",
+    "done",
+    "blocked"
+  ],
+  "tasks": [
+    {
+      "id": "AT-1TO1-001",
+      "phase": "G0",
+      "priority": "P0",
+      "title": "冻结 390dp Android 1:1 构图契约",
+      "owner": "design+foundation",
+      "depends_on": [],
+      "parallel_group": "g0-contract",
+      "status": "done",
+      "gate": "G0",
+      "files": [
+        "design/final/ANDROID_1TO1_COMPOSITION.md",
+        "design/final/UI_SPEC.md",
+        "design/final/tokens.json",
+        "docs/audit/2026-12-02-prototype-1to1-audit.md"
+      ],
+      "acceptance": [
+        "明确 1:1 = 同路由/同顺序/同组件解剖/同状态/同颜色角色；不把 HTML px 直接抄成 sp",
+        "写死 390×844 基准、360/420 次基准、844×390 横屏行为",
+        "写死指标卡、livebar、bottom nav、弹层四个争议组件的裁决",
+        "写死 normal/empty/loading/error/denied/long 六态与截图命名",
+        "写死 10/10 验收口径；任何一项未过不得写 10"
+      ],
+      "verify": [
+        "评审 design/final/ANDROID_1TO1_COMPOSITION.md",
+        "UI_SPEC 与 tokens 的冲突项已列为裁决，不留“两者都算”"
+      ],
+      "evidence": [
+        "design/final/ANDROID_1TO1_COMPOSITION.md"
+      ]
+    },
+    {
+      "id": "AT-1TO1-002",
+      "phase": "G0",
+      "priority": "P0",
+      "title": "全局壳、Livebar、4 指标与 bottom nav 构图修复",
+      "owner": "foundation",
+      "depends_on": [
+        "AT-1TO1-001"
+      ],
+      "parallel_group": "g0-shell",
+      "status": "todo",
+      "gate": "G0",
+      "files": [
+        "app/src/main/res/layout/view_autotask_livebar.xml",
+        "app/src/main/res/layout/fragment_workbench.xml",
+        "app/src/main/res/layout/activity_autotask_shell.xml",
+        "app/src/main/res/menu/menu_autotask_bottom.xml",
+        "app/src/main/res/values/styles_autotask.xml",
+        "app/src/main/res/values/dimens_autotask.xml",
+        "app/src/main/java/top/xjunz/tasker/ui/home/PlatformWorkbenchSection.kt"
+      ],
+      "acceptance": [
+        "390dp 下 livebar 四段全部可见；360dp 最多省略末尾字符，禁止父容器横向裁切",
+        "390dp 下 4 指标卡标签不换行、不省略；360/420 同样通过",
+        "指标值 22sp、标签 micro 10sp tracking 0.04em、左右内边距 6dp，均有资源证据",
+        "home brand 有主题切换入口，点击即时切换并持久化；bottom nav 无默认紫色",
+        "360/390/420 三档截图无关键操作被 bottom nav 遮挡"
+      ],
+      "verify": [
+        ".\\gradlew.bat :app:assembleDebug",
+        ".\\gradlew.bat :app:testDebugUnitTest",
+        "capture 1to1/home-{normal,empty}-{360,390,420}.png"
+      ],
+      "evidence": [
+        "build/1to1/g0-shell/"
+      ]
+    },
+    {
+      "id": "AT-1TO1-003",
+      "phase": "G0",
+      "priority": "P0",
+      "title": "字阶与 micro 语义纠偏",
+      "owner": "foundation",
+      "depends_on": [
+        "AT-1TO1-001"
+      ],
+      "parallel_group": "g0-type",
+      "status": "todo",
+      "gate": "G0",
+      "files": [
+        "app/src/main/res/values/styles_autotask.xml",
+        "app/src/main/res/values/dimens_autotask.xml",
+        "app/src/main/res/layout/fragment_workbench.xml",
+        "app/src/main/res/values/strings_autotask.xml",
+        "design/final/tokens.json"
+      ],
+      "acceptance": [
+        "micro 只用于状态码/时间戳/装饰；指标标题改用 label 或批准后的短标签",
+        "正文≥12sp、装饰 micro≥10sp、触控≥48dp",
+        "页面标题/区块标题/正文/标签/micro 的角色与 token 一一对应",
+        "不再出现 26sp 指标值、10sp micro 承载关键标题的组合",
+        "硬编码 textSize 为 0（除 tokens/dimens 资源）"
+      ],
+      "verify": [
+        ".\\gradlew.bat :app:assembleDebug",
+        ".\\gradlew.bat :app:lintDebug",
+        "grep textSize app/src/main/res/layout/fragment_workbench.xml"
+      ],
+      "evidence": [
+        "docs/audit/evidence/1to1/type-scale.md"
+      ]
+    },
+    {
+      "id": "AT-1TO1-004",
+      "phase": "G1",
+      "priority": "P0",
+      "title": "AutoTask Sheet/Dialog 组件替换默认 Material 弹窗",
+      "owner": "foundation",
+      "depends_on": [
+        "AT-1TO1-002",
+        "AT-1TO1-003"
+      ],
+      "parallel_group": "g1-overlay",
+      "status": "todo",
+      "gate": "G1",
+      "files": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/PlatformPageKit.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/PlatformSheet.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/SettingsPage.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/LogsPage.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/InboxPage.kt",
+        "app/src/main/res/layout/view_autotask_sheet.xml",
+        "app/src/main/res/values/strings_autotask.xml"
+      ],
+      "acceptance": [
+        "模板包详情使用底部 sheet，不是居中 MaterialAlertDialog",
+        "删除确认、保留策略、Signal 测试、任务更多至少四个入口走 PlatformSheet",
+        "按钮使用 AutoTask accent/outline，不出现默认紫色",
+        "sheet 顶部 handle 32dp、圆角 24dp、scrim 55%，亮暗均过",
+        "390/844×390 横屏无内容裁切"
+      ],
+      "verify": [
+        ".\\gradlew.bat :app:assembleDebug",
+        ".\\gradlew.bat :app:testDebugUnitTest",
+        "capture 1to1/templates-sheet-{light,dark}.png",
+        "grep -R \"MaterialAlertDialogBuilder\" ui/platform/pages"
+      ],
+      "evidence": [
+        "build/1to1/g1-overlay/"
+      ]
+    },
+    {
+      "id": "AT-1TO1-005",
+      "phase": "G1",
+      "priority": "P1",
+      "title": "统一筛选 chips 与下拉选择组件",
+      "owner": "foundation",
+      "depends_on": [
+        "AT-1TO1-002",
+        "AT-1TO1-003"
+      ],
+      "parallel_group": "g1-input",
+      "status": "todo",
+      "gate": "G1",
+      "files": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/PlatformPageKit.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/LogsPage.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/InboxPage.kt",
+        "app/src/main/res/values/styles_autotask.xml"
+      ],
+      "acceptance": [
+        "筛选 chips 统一高度/圆角/选中态；选中态用 accentSoft，不用默认紫色",
+        "新任务分组、日志筛选、模板筛选使用同一套组件",
+        "下拉选择使用 AutoTask 样式，覆盖 Material 默认 popup",
+        "360dp 下 chips 可横向滚动或换行，不裁切"
+      ],
+      "verify": [
+        ".\\gradlew.bat :app:assembleDebug",
+        "capture 1to1/{tasks,templates,logs,inbox}-filters-390.png"
+      ],
+      "evidence": [
+        "build/1to1/g1-input/"
+      ]
+    },
+    {
+      "id": "AT-1TO1-006",
+      "phase": "G1",
+      "priority": "P0",
+      "title": "8 个 keyframes 与 Motion API 接线",
+      "owner": "foundation",
+      "depends_on": [
+        "AT-1TO1-004",
+        "AT-1TO1-005"
+      ],
+      "parallel_group": "g1-motion",
+      "status": "todo",
+      "gate": "G1",
+      "files": [
+        "app/src/main/java/top/xjunz/tasker/ui/motion/Motion.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformSubpageActivity.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/PlatformPageKit.kt",
+        "app/src/main/res/values/motion_autotask.xml",
+        "app/src/main/res/values/styles_autotask.xml"
+      ],
+      "acceptance": [
+        "pageIn/tab/sheet/rowIn/pulse/shimmer/livePulse 至少 7 类有实际调用点",
+        "Motion.detailEnterTransition/tabTransition/sheetTransition 不再 0 调用",
+        "PlatformTaskListSection 不再 itemAnimator=null；rowIn 可见且可关闭",
+        "motion token 引用数 > 0；reduced-motion 下全部退化为无动画",
+        "动效时长/曲线来自 motion_autotask.xml，不硬编码"
+      ],
+      "verify": [
+        ".\\gradlew.bat :app:assembleDebug",
+        ".\\gradlew.bat :app:testDebugUnitTest",
+        "capture 1to1/motion/*.mp4 或逐帧 png",
+        "grep -R \"Motion\\.\" ui/platform"
+      ],
+      "evidence": [
+        "build/1to1/g1-motion/"
+      ]
+    },
+    {
+      "id": "AT-1TO1-007",
+      "phase": "G1",
+      "priority": "P1",
+      "title": "39 个原型图标使用点映射",
+      "owner": "foundation",
+      "depends_on": [
+        "AT-1TO1-002",
+        "AT-1TO1-003"
+      ],
+      "parallel_group": "g1-icons",
+      "status": "todo",
+      "gate": "G1",
+      "files": [
+        "design/final/ICON_MAP.md",
+        "app/src/main/res/drawable/",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/PlatformPageKit.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/ToolsPage.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/DetailPage.kt"
+      ],
+      "acceptance": [
+        "39 个原型使用点有映射表：symbol → drawable → 使用页",
+        "4 个 bottom nav 图标保持逐字节一致",
+        "首页/任务/详情/工具/设置的主图标不再用泛化 Material 图标冒充",
+        "图标尺寸只用 16/20/24dp token",
+        "ICON_MAP 与实际 drawable 数量、哈希一致"
+      ],
+      "verify": [
+        ".\\gradlew.bat :app:assembleDebug",
+        "node tools/check_icon_map.js（新增）",
+        "capture 1to1/icons/contact-sheet.png"
+      ],
+      "evidence": [
+        "design/final/ICON_MAP.md",
+        "build/1to1/g1-icons/"
+      ]
+    },
+    {
+      "id": "AT-1TO1-008",
+      "phase": "G2",
+      "priority": "P0",
+      "title": "Home 工作台 1:1",
+      "owner": "task-flow",
+      "depends_on": [
+        "AT-1TO1-002",
+        "AT-1TO1-003",
+        "AT-1TO1-004",
+        "AT-1TO1-005",
+        "AT-1TO1-006",
+        "AT-1TO1-007"
+      ],
+      "parallel_group": "g2-home",
+      "status": "todo",
+      "gate": "G2",
+      "files": [
+        "app/src/main/res/layout/fragment_workbench.xml",
+        "app/src/main/java/top/xjunz/tasker/ui/home/PlatformWorkbenchSection.kt",
+        "app/src/main/res/values/strings_autotask.xml"
+      ],
+      "acceptance": [
+        "品牌/主题切换/铃铛、Hero、4 指标、livebar、运行卡、4 快捷、收件箱、最近运行、平台检查齐全",
+        "390×844 normal 首屏至少到快速开始第二行；empty 保留 hero/指标，只换内容区",
+        "1/12 任务两种数据夹具均无换行/裁切",
+        "主题切换即时生效并持久化",
+        "1:1 对照截图同 route/theme/viewport/fixture"
+      ],
+      "verify": [
+        ".\\gradlew.bat :app:assembleDebug",
+        "capture 1to1/home-{normal,empty}-{1,12}tasks-390-dark.png",
+        "capture 1to1/home-normal-light-390.png"
+      ],
+      "evidence": [
+        "build/1to1/g2-home/"
+      ]
+    },
+    {
+      "id": "AT-1TO1-009",
+      "phase": "G2",
+      "priority": "P0",
+      "title": "Tasks 任务库 1:1 与 item_task_row 资源化",
+      "owner": "task-flow",
+      "depends_on": [
+        "AT-1TO1-002",
+        "AT-1TO1-003",
+        "AT-1TO1-005",
+        "AT-1TO1-006",
+        "AT-1TO1-007"
+      ],
+      "parallel_group": "g2-tasks",
+      "status": "todo",
+      "gate": "G2",
+      "files": [
+        "app/src/main/res/layout/item_task_row.xml",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt",
+        "app/src/main/res/values/strings_autotask.xml"
+      ],
+      "acceptance": [
+        "任务行从设计 starter 的 item_task_row.xml 资源化，不再纯 Kotlin 拼",
+        "搜索/筛选/分组/分页/启停/骨架/长内容/空/错全过",
+        "48 任务首屏 8–14 行；220 任务分页不卡",
+        "行高/图标/开关/分组头与原型同解剖",
+        "360/390/420 无横向滚动"
+      ],
+      "verify": [
+        ".\\gradlew.bat :app:assembleDebug",
+        ".\\gradlew.bat :app:testDebugUnitTest",
+        "capture 1to1/tasks-{normal,empty,loading,error,long}-390.png"
+      ],
+      "evidence": [
+        "build/1to1/g2-tasks/"
+      ]
+    },
+    {
+      "id": "AT-1TO1-010",
+      "phase": "G2",
+      "priority": "P0",
+      "title": "Templates / Tools 1:1",
+      "owner": "service-flow",
+      "depends_on": [
+        "AT-1TO1-004",
+        "AT-1TO1-005",
+        "AT-1TO1-007"
+      ],
+      "parallel_group": "g2-service",
+      "status": "todo",
+      "gate": "G2",
+      "files": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/ToolsPage.kt",
+        "app/src/main/res/values/strings_autotask.xml"
+      ],
+      "acceptance": [
+        "Templates: 3 包/9 任务、筛选、banner、底部 sheet、导入冲突全过",
+        "Tools: 服务卡/6 工具/4 服务/设计/数据/回滚齐全；补诊断包导出",
+        "两页 normal/empty/loading/error 四态齐全",
+        "无默认紫色弹窗；无泛化图标",
+        "390 与横屏无裁切"
+      ],
+      "verify": [
+        ".\\gradlew.bat :app:assembleDebug",
+        "capture 1to1/templates-*.png 和 1to1/tools-*.png"
+      ],
+      "evidence": [
+        "build/1to1/g2-service/"
+      ]
+    },
+    {
+      "id": "AT-1TO1-011",
+      "phase": "G2",
+      "priority": "P0",
+      "title": "Detail 任务详情 1:1",
+      "owner": "task-flow",
+      "depends_on": [
+        "AT-1TO1-004",
+        "AT-1TO1-006",
+        "AT-1TO1-007"
+      ],
+      "parallel_group": "g2-detail",
+      "status": "todo",
+      "gate": "G2",
+      "files": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformSubpageActivity.kt",
+        "app/src/main/res/layout/activity_autotask_subpage.xml",
+        "app/src/main/res/values/strings_autotask.xml"
+      ],
+      "acceptance": [
+        "状态 hero、操作行、指标、元数据、触发、流程、快照、最近运行齐全",
+        "最近运行可展开；空运行有快照空态；加载/错误/缺失三态分明",
+        "立即运行/编辑流程/分享/启用任务四个操作可用",
+        "快照卡至少有 1 张真实失败快照或明确空态，不伪造图",
+        "390 与横屏无裁切"
+      ],
+      "verify": [
+        ".\\gradlew.bat :app:assembleDebug",
+        "capture 1to1/detail-{normal,empty,loading,error,expanded}-390.png"
+      ],
+      "evidence": [
+        "build/1to1/g2-detail/"
+      ]
+    },
+    {
+      "id": "AT-1TO1-012",
+      "phase": "G2",
+      "priority": "P0",
+      "title": "Editor 流程编辑器页内真实树",
+      "owner": "task-flow",
+      "depends_on": [
+        "AT-1TO1-006",
+        "AT-1TO1-007",
+        "AT-1TO1-011"
+      ],
+      "parallel_group": "g2-editor",
+      "status": "todo",
+      "gate": "G2",
+      "files": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformSubpageActivity.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/PlatformFlowEditorView.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/task/editor/FlowEditorDialog.kt",
+        "app/src/main/res/layout/view_platform_flow_editor.xml",
+        "app/src/main/res/values/strings_autotask.xml"
+      ],
+      "acceptance": [
+        "editor 页内直接渲染真实流程树，不再只有摘要 + 打开旧弹窗",
+        "183 applet 可搜索、按分类选择；节点点击编辑、长按删除、拖拽排序",
+        "静态检查在页内可见；保存写回任务文件并回详情",
+        "空树/单节点/嵌套/长流程四态不裁切",
+        "不修改 tasker-engine 语义"
+      ],
+      "verify": [
+        ".\\gradlew.bat :app:assembleDebug",
+        ".\\gradlew.bat :app:testDebugUnitTest",
+        "capture 1to1/editor-{empty,single,nested,long}-390.png",
+        "create task with 3 nodes, save, reopen"
+      ],
+      "evidence": [
+        "build/1to1/g2-editor/",
+        "docs/audit/evidence/ui-states/2026-12-02-editor-real-tree.png"
+      ]
+    },
+    {
+      "id": "AT-1TO1-013",
+      "phase": "G2",
+      "priority": "P1",
+      "title": "Inbox / Logs / Run 1:1",
+      "owner": "service-flow",
+      "depends_on": [
+        "AT-1TO1-004",
+        "AT-1TO1-005",
+        "AT-1TO1-006"
+      ],
+      "parallel_group": "g2-runtime",
+      "status": "todo",
+      "gate": "G2",
+      "files": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/InboxPage.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/LogsPage.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/RunPage.kt",
+        "app/src/main/res/values/strings_autotask.xml"
+      ],
+      "acceptance": [
+        "Inbox: 统计 chips/筛选/分组/勾选/参数/高风险确认/撤销齐全",
+        "Logs: 保留提示/筛选/日志行/加载更多/步骤展开齐全",
+        "Run: 结果/指标/7 步时间线/快照/trace/重试齐全",
+        "三页 normal/empty/loading/error/long 至少五态",
+        "无真实 run 时显示明确空态，不伪造时间线"
+      ],
+      "verify": [
+        ".\\gradlew.bat :app:assembleDebug",
+        "capture 1to1/{inbox,logs,run}-*.png"
+      ],
+      "evidence": [
+        "build/1to1/g2-runtime/"
+      ]
+    },
+    {
+      "id": "AT-1TO1-014",
+      "phase": "G2",
+      "priority": "P1",
+      "title": "Settings / Permissions / Signal / LLM / System 1:1",
+      "owner": "service-flow",
+      "depends_on": [
+        "AT-1TO1-004",
+        "AT-1TO1-005",
+        "AT-1TO1-007"
+      ],
+      "parallel_group": "g2-config",
+      "status": "todo",
+      "gate": "G2",
+      "files": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/SettingsPage.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/PermissionsPage.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/SignalPage.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/LlmPage.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/DesignSystemPage.kt"
+      ],
+      "acceptance": [
+        "Settings: 主题/密度/动效/保留/导入导出全可操作；前台服务不再 Toast 占位",
+        "Permissions: 4 项检查/跳转/重检/失败态齐全",
+        "Signal: endpoint/token/最近/安全/测试齐全；token 不落明文",
+        "LLM: provider/model/endpoint/key/隐私/用法齐全",
+        "System: 色板/字阶/间距/组件/动效/图标/对比度逐项"
+      ],
+      "verify": [
+        ".\\gradlew.bat :app:assembleDebug",
+        "capture 1to1/{settings,permissions,signal,llm,system}-*.png"
+      ],
+      "evidence": [
+        "build/1to1/g2-config/"
+      ]
+    },
+    {
+      "id": "AT-1TO1-015",
+      "phase": "G3",
+      "priority": "P0",
+      "title": "14 页六态补齐：骨架/空/错/权限/长内容",
+      "owner": "qa",
+      "depends_on": [
+        "AT-1TO1-008",
+        "AT-1TO1-009",
+        "AT-1TO1-010",
+        "AT-1TO1-011",
+        "AT-1TO1-012",
+        "AT-1TO1-013",
+        "AT-1TO1-014"
+      ],
+      "parallel_group": "g3-states",
+      "status": "todo",
+      "gate": "G3",
+      "files": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformSubpageActivity.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/",
+        "app/src/main/res/values/strings_autotask.xml",
+        "tools/audit/capture-states.ps1"
+      ],
+      "acceptance": [
+        "14/14 页 normal/empty/loading/error 齐全；permissions 有 denied",
+        "tasks/logs/inbox/templates 有 long；48/220/2000 边界数据",
+        "loading 不再空白；每页有骨架或明确 loading 卡",
+        "empty 保留页面身份（标题/hero/筛选），不整页只剩一句话",
+        "error 有 retry/返回；denied 说明权限/影响/入口"
+      ],
+      "verify": [
+        ".\\workflow\\validate-workflow.ps1 -TasksFile .\\workflow\\ui-1to1-closeout-tasks.json",
+        "capture 1to1/states/{route}-{state}-390.png",
+        "node tools/check_repo.js"
+      ],
+      "evidence": [
+        "build/1to1/g3-states/",
+        "docs/audit/evidence/1to1/states/"
+      ]
+    },
+    {
+      "id": "AT-1TO1-016",
+      "phase": "G3",
+      "priority": "P0",
+      "title": "360/390/420 与横屏逐页适配",
+      "owner": "qa",
+      "depends_on": [
+        "AT-1TO1-008",
+        "AT-1TO1-009",
+        "AT-1TO1-010",
+        "AT-1TO1-011",
+        "AT-1TO1-012",
+        "AT-1TO1-013",
+        "AT-1TO1-014"
+      ],
+      "parallel_group": "g3-viewport",
+      "status": "todo",
+      "gate": "G3",
+      "files": [
+        "app/src/main/res/values-land/dimens_autotask.xml",
+        "app/src/main/res/layout-land/",
+        "tools/audit/capture-viewports.ps1"
+      ],
+      "acceptance": [
+        "14 页 × 360/390/420 × 亮/暗 = 84 张截图",
+        "14 页 × 844×390 横屏 = 14 张截图",
+        "无横向滚动、无主操作被 bottom nav 遮挡",
+        "横屏下 sheet/dialog 可滚动，按钮可见",
+        "viewport 截图带 route/theme/width 元数据"
+      ],
+      "verify": [
+        ".\\gradlew.bat :app:assembleDebug",
+        "capture 1to1/viewports/",
+        "check no-horizontal-scroll in each png"
+      ],
+      "evidence": [
+        "build/1to1/g3-viewports/"
+      ]
+    },
+    {
+      "id": "AT-1TO1-017",
+      "phase": "G3",
+      "priority": "P0",
+      "title": "原型↔实际 1:1 截图回归工具",
+      "owner": "qa",
+      "depends_on": [
+        "AT-1TO1-015",
+        "AT-1TO1-016"
+      ],
+      "parallel_group": "g3-harness",
+      "status": "todo",
+      "gate": "G3",
+      "files": [
+        "tools/audit/capture-1to1.js",
+        "tools/audit/compare-1to1.js",
+        "tools/audit/1to1-manifest.json",
+        "docs/audit/evidence/1to1/"
+      ],
+      "acceptance": [
+        "同一 route/theme/viewport/fontScale/fixture 生成原型+实际并排图",
+        "14 页 normal 先跑通；再扩到 84 状态组合",
+        "每张图记录原型 crop 坐标、实际截图坐标、差异说明",
+        "差异超过阈值自动 fail，不允许人工口头豁免",
+        "报告输出每页 0–10 分与缺项，不输出“总体感觉”"
+      ],
+      "verify": [
+        "node tools/audit/capture-1to1.js --all",
+        "node tools/audit/compare-1to1.js --fail-under 10",
+        "检查 docs/audit/evidence/1to1/index.md"
+      ],
+      "evidence": [
+        "docs/audit/evidence/1to1/"
+      ]
+    },
+    {
+      "id": "AT-1TO1-018",
+      "phase": "G4",
+      "priority": "P0",
+      "title": "引擎执行/触发真实 E2E",
+      "owner": "runtime",
+      "depends_on": [
+        "AT-1TO1-009",
+        "AT-1TO1-011",
+        "AT-1TO1-015"
+      ],
+      "parallel_group": "g4-engine",
+      "status": "todo",
+      "gate": "G4",
+      "files": [
+        "app/src/main/java/top/xjunz/tasker/service/",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/RunPage.kt",
+        "docs/audit/evidence/e2e/"
+      ],
+      "acceptance": [
+        "启动服务→运行一个真实任务→产生 run id/日志/状态",
+        "至少一个真实触发（时间或 contentChanged）命中",
+        "停止服务后任务不再执行；重启可恢复",
+        "run 记录可在 logs/run 页打开并重试",
+        "不修改 tasker-engine 语义；不改 .xtsk schema"
+      ],
+      "verify": [
+        ".\\gradlew.bat :app:assembleDebug",
+        "adb install -r app-debug.apk",
+        "run one task; capture logcat + run id",
+        "capture 1to1/e2e/engine-run.png"
+      ],
+      "evidence": [
+        "docs/audit/evidence/e2e/engine-run.md"
+      ]
+    },
+    {
+      "id": "AT-1TO1-019",
+      "phase": "G4",
+      "priority": "P0",
+      "title": "SignalHub 与 LLM 安全 E2E",
+      "owner": "runtime",
+      "depends_on": [
+        "AT-1TO1-014",
+        "AT-1TO1-018"
+      ],
+      "parallel_group": "g4-signal",
+      "status": "todo",
+      "gate": "G4",
+      "files": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/SignalPage.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/LlmPage.kt",
+        "app/src/main/java/top/xjunz/tasker/service/",
+        "docs/audit/evidence/e2e/"
+      ],
+      "acceptance": [
+        "本地 POST /signal 命中安全测试任务，不触发真实资金",
+        "token 缺失/错误/过期分别有 denied 响应",
+        "LLM 测试连接返回真实 provider 响应；无 key 不发送",
+        "LLM 只在显式节点调用，普通任务不调用",
+        "两个链路都有请求/响应/trace 证据"
+      ],
+      "verify": [
+        "adb reverse tcp:8765 tcp:8765",
+        "curl -X POST http://127.0.0.1:8765/signal ...",
+        "capture 1to1/e2e/signal-hit.png",
+        "capture 1to1/e2e/llm-test.png"
+      ],
+      "evidence": [
+        "docs/audit/evidence/e2e/signal-llm.md"
+      ]
+    },
+    {
+      "id": "AT-1TO1-020",
+      "phase": "G4",
+      "priority": "P1",
+      "title": "证据链、快照、导出/分享闭环",
+      "owner": "runtime",
+      "depends_on": [
+        "AT-1TO1-018",
+        "AT-1TO1-019"
+      ],
+      "parallel_group": "g4-evidence",
+      "status": "todo",
+      "gate": "G4",
+      "files": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/RunPage.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/task/export/",
+        "docs/audit/evidence/e2e/"
+      ],
+      "acceptance": [
+        "一次真实运行有 trace id、步骤耗时、成功/失败原因",
+        "失败运行有快照或明确不可用原因，不伪造图",
+        "导出 .xtsks / 分享文件可被外部打开",
+        "证据页不展示 PII/密钥/聊天正文",
+        "删除任务后运行证据按保留策略处理，不悬挂"
+      ],
+      "verify": [
+        "run task -> capture trace id",
+        "export -> pull file -> unzip",
+        "capture 1to1/e2e/evidence-export.png"
+      ],
+      "evidence": [
+        "docs/audit/evidence/e2e/evidence-export.md"
+      ]
+    },
+    {
+      "id": "AT-1TO1-021",
+      "phase": "G5",
+      "priority": "P0",
+      "title": "10/10 逐页验收与独立复核",
+      "owner": "qa+design",
+      "depends_on": [
+        "AT-1TO1-017",
+        "AT-1TO1-020"
+      ],
+      "parallel_group": "g5-acceptance",
+      "status": "todo",
+      "gate": "G5",
+      "files": [
+        "docs/audit/2026-12-02-prototype-1to1-audit.md",
+        "docs/audit/evidence/1to1/",
+        "docs/00-canon/PROGRESS.md"
+      ],
+      "acceptance": [
+        "14/14 页 1:1 分数 ≥10；任一页 <10 整体不通过",
+        "14 页 normal/empty/loading/error 证据齐全；permissions denied；列表 long",
+        "360/390/420/横屏证据齐全",
+        "Motion 7 类 + reduced motion 证据齐全",
+        "全链路 E2E 无 open P0/P1；未过项写明阻塞"
+      ],
+      "verify": [
+        "node tools/audit/compare-1to1.js --fail-under 10",
+        ".\\gradlew.bat :app:assembleDebug",
+        ".\\gradlew.bat :app:testDebugUnitTest",
+        "node tools/check_repo.js && node tools/check_repo_hygiene.js"
+      ],
+      "evidence": [
+        "docs/audit/evidence/1to1/scorecard.md"
+      ]
+    },
+    {
+      "id": "AT-1TO1-022",
+      "phase": "G5",
+      "priority": "P0",
+      "title": "交付包、标签与记录",
+      "owner": "release",
+      "depends_on": [
+        "AT-1TO1-021"
+      ],
+      "parallel_group": "g5-release",
+      "status": "todo",
+      "gate": "G5",
+      "files": [
+        "app/build/outputs/apk/debug/app-debug.apk",
+        "docs/exports/",
+        "docs/00-canon/PROGRESS.md",
+        "docs/00-canon/TRUTH.md"
+      ],
+      "acceptance": [
+        "APK 可安装启动；SHA256 与记录一致",
+        "105+ JVM 用例 0 失败；lint 0 error；四门禁 PASS",
+        "1:1 scorecard 14/14 = 10/10；E2E 证据入库",
+        "tag / bundle / 交付说明完整；推送失败写阻塞不伪造成功",
+        "旧 5 tab 回滚开关仍可用"
+      ],
+      "verify": [
+        ".\\gradlew.bat :app:assembleDebug",
+        ".\\gradlew.bat :app:testDebugUnitTest",
+        "node tools/check_presets.js app/src/main/assets/presets.xtsks",
+        "node tools/check_repo.js && node tools/check_repo_hygiene.js",
+        "git tag delivery-2026-12-02-1to1"
+      ],
+      "evidence": [
+        "docs/exports/autotask-delivery-2026-12-02-1to1/",
+        "docs/00-canon/PROGRESS.md"
+      ]
+    }
+  ]
+}

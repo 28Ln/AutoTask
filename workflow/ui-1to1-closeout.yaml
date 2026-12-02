@@ -1,0 +1,221 @@
+schema: autotask.workflow/v1
+name: autotask-ui-1to1-closeout
+version: 1.0.0
+generated: 2026-12-02
+
+objective: >
+  Close the 2026-12-02 prototype 1:1 audit gaps and reach a truthful
+  delivery state: 14/14 routes at 10/10 visual parity, all page states,
+  390/360/420 + landscape evidence, motion/sheets/dropdowns/expansion wired,
+  and real engine/trigger/SignalHub/LLM end-to-end evidence.
+  Reporting alone is not a deliverable; every task must produce code, a
+  screenshot, a command output, or a run artifact.
+
+source_of_truth:
+  design: design/final/autotask-ui-final-v2.html
+  spec: design/final/UI_SPEC.md
+  composition: design/final/ANDROID_1TO1_COMPOSITION.md
+  audit: docs/audit/2026-12-02-prototype-1to1-audit.md
+  icons: design/final/ICON_MAP.md
+  tokens: design/final/tokens.json
+  backlog: workflow/ui-1to1-closeout-tasks.json
+  progress: docs/00-canon/PROGRESS.md
+
+scope:
+  in:
+    - "14 routes: home, tasks, detail, editor, templates, tools, inbox, logs, run, settings, permissions, signal, llm, system"
+    - "390x844 reference; 360/420/landscape adaptation"
+    - "livebar, 4 metrics, bottom nav, sheets, dropdowns, expansion, motion"
+    - "normal/empty/loading/error/denied/long states"
+    - "real engine run, trigger, SignalHub, LLM, evidence/export"
+    - "1:1 screenshot harness and 10/10 scorecard"
+  out:
+    - tasker-engine semantics or .xtsk schema changes
+    - trading risk logic / real-money execution changes
+    - full Compose migration
+    - new theme beyond tokens
+    - mock rows/screenshots/runs in production or evidence
+
+execution:
+  base_ref: 863fc60
+  integration_branch: main
+  task_branch_pattern: closeout/{task_id}-{slug}
+  feature_flag: ui_platform_v2
+  max_parallel_tasks: 3
+  require_gate_approval: true
+  merge_policy: gate_only
+  rollback: "set ui_platform_v2=false; old 5-tab MainActivity remains"
+  no_time_estimates: true
+  stop_the_line:
+    - compile failure
+    - JVM test failure
+    - check_presets.js / check_repo.js / check_repo_hygiene.js failure
+    - missing 1:1 evidence for the route being changed
+    - task engine files modified
+    - default Material purple on a primary surface
+
+agents:
+  - id: design
+    role: owns 1:1 composition contract, page score, visual arbitration
+    tasks: [AT-1TO1-001, AT-1TO1-021]
+  - id: foundation
+    role: owns shell, tokens, shared sheets/dropdowns, motion, icons
+    tasks: [AT-1TO1-002, AT-1TO1-003, AT-1TO1-004, AT-1TO1-005, AT-1TO1-006, AT-1TO1-007]
+  - id: task-flow
+    role: owns home, tasks, detail, editor
+    tasks: [AT-1TO1-008, AT-1TO1-009, AT-1TO1-011, AT-1TO1-012]
+  - id: service-flow
+    role: owns templates, tools, inbox, logs, run, settings, permissions, signal, llm, system
+    tasks: [AT-1TO1-010, AT-1TO1-013, AT-1TO1-014]
+  - id: qa
+    role: owns states, viewports, 1:1 harness, independent score
+    tasks: [AT-1TO1-015, AT-1TO1-016, AT-1TO1-017, AT-1TO1-021]
+  - id: runtime
+    role: owns real engine/trigger/SignalHub/LLM/evidence E2E
+    tasks: [AT-1TO1-018, AT-1TO1-019, AT-1TO1-020]
+  - id: release
+    role: owns APK, tests, gates, tag/bundle, delivery record
+    tasks: [AT-1TO1-022]
+
+ownership:
+  foundation_only:
+    - app/src/main/AndroidManifest.xml
+    - app/src/main/java/top/xjunz/tasker/ui/EntryRouterActivity.kt
+    - app/src/main/java/top/xjunz/tasker/ui/platform/PlatformMainActivity.kt
+    - app/src/main/res/layout/activity_autotask_shell.xml
+    - app/src/main/res/layout/view_autotask_livebar.xml
+    - app/src/main/res/menu/menu_autotask_bottom.xml
+    - design/final/android/res/
+    - shared components and tokens
+  task_flow:
+    - app/src/main/java/top/xjunz/tasker/ui/home/
+    - app/src/main/java/top/xjunz/tasker/ui/platform/tasks/
+    - app/src/main/java/top/xjunz/tasker/ui/platform/PlatformSubpageActivity.kt
+    - app/src/main/res/layout/item_task_row.xml
+  service_flow:
+    - app/src/main/java/top/xjunz/tasker/ui/platform/pages/
+  qa:
+    - tools/audit/
+    - docs/audit/evidence/1to1/
+  runtime:
+    - app/src/main/java/top/xjunz/tasker/service/
+    - docs/audit/evidence/e2e/
+  conflict_rules:
+    - one writer per task; shared component changes need foundation owner
+    - no two tasks edit PlatformSubpageActivity.kt in parallel
+    - no UI task edits tasker-engine
+    - no screenshot counts as evidence unless route/theme/viewport/fontScale/fixture match
+
+stages:
+  - id: G0
+    name: Android 1:1 composition freeze
+    goal: resolve the impossible pixel-vs-12sp conflict before touching pages
+    tasks: [AT-1TO1-001, AT-1TO1-002, AT-1TO1-003]
+    parallel_groups: [g0-shell, g0-type]
+    gate:
+      commands:
+        - .\gradlew.bat :app:assembleDebug
+        - .\gradlew.bat :app:testDebugUnitTest
+      criteria:
+        - ANDROID_1TO1_COMPOSITION.md is the only arbitration reference
+        - livebar and 4 metrics pass 360/390/420 with no clipping
+        - micro is no longer used for key headings
+        - theme toggle exists and persists
+      approvals: [design, foundation]
+
+  - id: G1
+    name: Shared components
+    goal: kill default Material surfaces and wire motion/icons
+    tasks: [AT-1TO1-004, AT-1TO1-005, AT-1TO1-006, AT-1TO1-007]
+    depends_on_gate: G0
+    parallel_groups: [g1-overlay, g1-input, g1-motion, g1-icons]
+    gate:
+      commands:
+        - .\gradlew.bat :app:assembleDebug
+        - .\gradlew.bat :app:testDebugUnitTest
+      criteria:
+        - templates sheet is a bottom sheet, not a centered purple dialog
+        - confirm/retention/signal/more use PlatformSheet
+        - page/tab/sheet/row/pulse at least 5 motion classes have call sites
+        - 39 prototype icon uses have an explicit mapping
+      approvals: [design, foundation]
+
+  - id: G2
+    name: Page parity P0
+    goal: each of the 14 routes has its real anatomy, not a summary placeholder
+    tasks: [AT-1TO1-008, AT-1TO1-009, AT-1TO1-010, AT-1TO1-011, AT-1TO1-012, AT-1TO1-013, AT-1TO1-014]
+    depends_on_gate: G1
+    parallel_groups: [g2-home, g2-tasks, g2-service, g2-detail, g2-editor, g2-runtime, g2-config]
+    gate:
+      commands:
+        - .\gradlew.bat :app:assembleDebug
+        - .\gradlew.bat :app:testDebugUnitTest
+      criteria:
+        - home first fold matches the composition order
+        - tasks rows come from item_task_row.xml
+        - detail has hero/actions/metrics/trigger/flow/snapshots/recent
+        - editor renders a real tree in the page, not summary-only
+        - all 14 routes reachable and no page is a placeholder
+      approvals: [design, product]
+
+  - id: G3
+    name: States, viewports, evidence harness
+    goal: prove every page under every required state and width
+    tasks: [AT-1TO1-015, AT-1TO1-016, AT-1TO1-017]
+    depends_on_gate: G2
+    parallel_groups: [g3-states, g3-viewport, g3-harness]
+    gate:
+      commands:
+        - .\workflow\validate-workflow.ps1 -TasksFile .\workflow\ui-1to1-closeout-tasks.json
+        - node tools/audit/compare-1to1.js --fail-under 10
+      criteria:
+        - 14/14 normal/empty/loading/error; permissions denied; list pages long
+        - 84 width/theme screenshots + 14 landscape
+        - same route/theme/viewport/fontScale/fixture pairs
+        - any diff over threshold fails the gate
+      approvals: [qa, design]
+
+  - id: G4
+    name: Real end-to-end
+    goal: convert page shell into an executable product
+    tasks: [AT-1TO1-018, AT-1TO1-019, AT-1TO1-020]
+    depends_on_gate: G3
+    parallel_groups: [g4-engine, g4-signal, g4-evidence]
+    gate:
+      commands:
+        - adb install -r app/build/outputs/apk/debug/app-debug.apk
+        - adb shell am start -n top.xjunz.tasker/.ui.EntryRouterActivity
+      criteria:
+        - one real task run with run id and logs
+        - one real trigger fires
+        - SignalHub safe test returns 200 and triggers only the test task
+        - LLM test returns a real provider response or a clear no-key denial
+        - export/share produces a readable file
+      approvals: [runtime, security]
+
+  - id: G5
+    name: 10/10 acceptance and delivery
+    goal: only claim delivery when every page scores 10 and E2E is closed
+    tasks: [AT-1TO1-021, AT-1TO1-022]
+    depends_on_gate: G4
+    parallel_groups: [g5-acceptance, g5-release]
+    gate:
+      commands:
+        - node tools/audit/compare-1to1.js --fail-under 10
+        - .\gradlew.bat :app:assembleDebug
+        - .\gradlew.bat :app:testDebugUnitTest
+        - node tools/check_presets.js app/src/main/assets/presets.xtsks
+        - node tools/check_repo.js
+        - node tools/check_repo_hygiene.js
+      criteria:
+        - 14/14 pages score 10/10
+        - no open P0/P1
+        - APK hash recorded; tag/bundle produced
+        - push failure is recorded as a blocker, never as success
+      approvals: [design, qa, release]
+
+ready_policy:
+  - "READY = all depends_on are done and the gate before it is PASS"
+  - "AT-1TO1-001 is done; AT-1TO1-002/003 are READY but share G0, max 2 parallel"
+  - "Do not start G1 until G0 gate PASS"
+  - "Do not start page tasks until G1 gate PASS"
