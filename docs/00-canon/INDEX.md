@@ -27,11 +27,11 @@
 以下材料**不是**事实源，只能作为证据/历史/设计输入：
 
 - `README.md`、`CHANGELOG.md`、`CONTRIBUTING.md`：介绍与操作说明；与 canon 冲突时以 canon 为准。
-- `docs/archive/`：历史审计、旧 prompt、旧报告；只读，不更新。
+- `docs/archive/`：旧审计材料的索引；旧正文已从工作树移除，历史在 git；只读，不更新。
 - `docs/exports/`：由 canon 生成的表格/导出；只读快照。
 - `design/`：UI 设计基准与预览；不是产品架构或当前进度。
 - `.claude/`、`.agents/`、`skills-lock.json`：本地 AI 工具配置；不进入版本库，不是项目规则。
-- 根目录 `AutoTask-*.xlsx`：已迁到 `docs/exports/`，不再作为台账源。
+- 根目录 `AutoTask-*.xlsx`：已清理；新导出只进 `docs/exports/`。
 
 ## 4. AI 必须先读的顺序
 
@@ -71,10 +71,14 @@ shared-library/    # 日志/通用 ktx
 
 ## 6. 当前阶段
 
-- 当前 Wave：**交付收口（条件可交付）**
-- 分支：**`main`**（交付 tag `delivery-2026-12-01` → `ece5f52`；基线 tag `pre-seal-2026-11-29` → `d7e5211`）
-- UI 重构：**任务图 34/34 done**；G0–G5 为任务/Gate 口径 PASS，交付结论为**条件通过 / 复验中**；14 路由、亮暗、状态层、展开/横屏均有实现与证据
-- 交付验证：JVM **105 唯一（app 91 + engine 14）0 失败**；lint 0 error；交叉矩阵 **90 条 / 48 PASS / 42 ENV-BLOCKED / 0 FAIL**；四门禁 PASS；评分 **4.03/5 为旧收口口径**，不作为当前交付结论
-- 债务：**9 活跃 / 31 已关闭**；D01/D02/D03 为 arm64 真机业务阻塞，D17/D18/D20/D22/D23/D26 仍开放
-- 产品口径：**任务包 + 运行时契约**是核心；目标信息架构 Build / Run / Platform 见 `BLUEPRINT.md` §8，当前 4 tab 由 D20 收敛
+- 当前 Wave：**仓库收口 / 唯一版本**（C0 PASS、C1 PASS；C2–C4 进行中）
+- 分支：**`main`**；远端 `ssh://git@ssh.github.com:443/28Ln/AutoTask.git`；收口前 HEAD `1a259bb`；旧交付 tag `delivery-2026-12-01` 只作历史
+- 唯一设计：**`design/final/autotask-ui-final-v2.html`**；旧 v1、A/B/C 变体、设计 zip、MANIFEST 已从工作树移除
+- 活跃任务图：**`repo-consolidation` 13 条（11 done / 2 todo）** + **`ui-1to1-closeout` 22 条（3 done / 19 todo）**；旧 34 条图已移除
+- 生产对齐：模板包详情已改 `PlatformSheet`；14 页 1:1 仍 **0/14 达标**，审计基线平均 51%，不能写成已交付
+- 可视化：`docs/PROJECT_STATUS.html` + `docs/exports/AutoTask-progress-2026-12-02.csv`；`node tools/validate-dashboard.js` 校验两边一致
+- 仓库：**1152 tracked**（清理前 1258）；根目录 11 个受控入口文件；`check_repo_hygiene` / `check_repo` / workflow validator PASS
+- 测试：JVM **105 唯一（app 91 + engine 14）0 失败**；`assembleDebug` PASS；lint 结果见 `PROGRESS.md` / 本轮验收记录
+- 债务：D01/D02/D03 为 arm64 真机业务阻塞；D17/D18/D20/D22/D23/D26 仍开放
+- 产品口径：**任务包 + 运行时契约**是核心；目标信息架构 Build / Run / Platform 见 `BLUEPRINT.md` §8
 - 任务口径：AI-native，按 Gate 和证据推进；**不做工时估算、不写人工排期**

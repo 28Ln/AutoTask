@@ -174,4 +174,44 @@ shared-library/         共享基础
 
 - 不以页面数量衡量完成度；以**任务包能否安全导入、执行、观测、恢复、复用**衡量。
 - 不以单次演示衡量可用性；以**跨设备、跨 App 版本、重启后**的行为一致性衡量。
-- LLM 只做任务生成/异常恢复建议，主执行路径必须是确定性 applet。
+- LLM 只做任务生成/恢复建议，主执行路径必须是确定性 applet。
+
+## 9. 唯一版本与目录收口（2026-12-02）
+
+### 9.1 唯一版本规则
+
+| 资产 | 唯一入口 | 禁止 |
+|---|---|---|
+| 原型 | `design/final/autotask-ui-final-v2.html` | `autotask-ui-final.html`、`final-v3`、A/B/C 变体、打包 zip |
+| 设计规范 | `design/final/UI_SPEC.md` + `UI_STATE_MATRIX.md` + `ANDROID_1TO1_COMPOSITION.md` | 第二份逐页规格或第二套 token |
+| 仓库任务图 | `workflow/repo-consolidation-tasks.json` | `repo-hygiene*`、`delivery-state.json` |
+| UI 任务图 | `workflow/ui-1to1-closeout-tasks.json` | `ui-platform-v2*` 或第三张 UI 图 |
+| 事实源 | `docs/00-canon/` 四件套 | 根目录/`docs/audit/` 另起 BLUEPRINT/TRUTH/LEDGER/PROGRESS |
+| 生成物 | `docs/exports/` 当前快照 | bundle、APK、zip、过期报表进 git |
+
+### 9.2 目录目标
+
+```text
+design/final/          # 唯一原型、规范、token、starter、预览
+docs/00-canon/         # 唯一事实源
+docs/audit/            # 当前审计与证据
+docs/archive/          # 历史索引，只读
+docs/exports/          # 当前导出快照，只读
+workflow/              # 两张活跃任务图 + 校验脚本
+tools/                 # 可复现脚本
+app/                   # 生产 UI/业务
+tasker-engine/         # 引擎
+shared-library/        # 日志/通用 ktx
+```
+
+### 9.3 收口门禁
+
+- `node tools/check_repo_hygiene.js` 必须检查：唯一原型、唯一活跃任务图、无旧变体、无打包 zip、无旧交付状态/旧 Prompt、无 tracked 生成物。
+- `node tools/check_repo.js` 必须检查：无本地绝对路径、无密钥、README 引用存在。
+- 任何新增“最终版”文件前，先改唯一入口；不允许并存两份。
+- 生产对齐只按 `ANDROID_1TO1_COMPOSITION.md` 裁决；不把 HTML 的 7px 直接抄成 7sp。
+
+### 9.4 当前边界
+
+- 本轮完成 C0 唯一化与 C1 模板包 sheet 切片；14 页 1:1 仍由 `ui-1to1-closeout` 推进，不因仓库收口而写成已完成。
+- 旧 5 tab 回滚壳保留；`ui_platform_v2=false` 仍是可回退路径。

@@ -1,20 +1,38 @@
 # AutoTask Truth
 
 > 只写**已验证**的事实。推断、计划、评分、愿景一律不写在这里。
-> 最后验证：2026-12-02（V03/V04 复验关闭；app 91 + engine 14 = 105 唯一 JVM 用例 0 失败；lint 0 error / 606 warning；四门禁 PASS；本地提交 `b5d3cd6` / `d5feb02`；远端推送仍 `Permission denied`，交付 tag `delivery-2026-12-01` 与历史 bundle 保留）。
+> 最后验证：2026-12-02（仓库收口 C0/C1：旧设计变体/旧任务图/旧导出移除；`assembleDebug` PASS；app 91 + engine 14 = 105 唯一 JVM 用例 0 失败；模板包详情 sheet 亮/暗实机截图；四门禁 PASS；远端 `28Ln/AutoTask` 可推送）。
+> 当前版本口径：本轮收口提交之前 HEAD 为 `1a259bb`；收口完成后的精确 HEAD 以 `git log -1` 与收口 tag 为准，不在文档里提前写未来提交号。
+
+## 0. 2026-12-02 仓库收口事实
+
+| 项 | 值 | 证据 |
+|---|---|---|
+| 受控文件 | 1152（清理前 1258，净减 106） | `git ls-files` |
+| 根目录受控文件 | 11（`.gitignore` / `AGENTS.md` / `CHANGELOG.md` / `CONTRIBUTING.md` / `LICENSE` / `README.md` / Gradle 5 件） | `git ls-files` |
+| 唯一原型 | `design/final/autotask-ui-final-v2.html` | `node tools/check_repo_hygiene.js` |
+| 活跃任务图 | `repo-consolidation-tasks.json`（13）+ `ui-1to1-closeout-tasks.json`（22） | `git ls-files workflow` |
+| 旧版本 | v1 / A/B/C 变体 / 设计 zip / MANIFEST / `ui-platform-v2` / `repo-hygiene` / `delivery-state.json` / 三份旧 Prompt 均已从工作树移除 | git 历史 |
+| 模板包详情 | 已改用 `PlatformSheet` 底部弹层，不再 `MaterialAlertDialogBuilder` | `TemplatesPage.kt` |
+| sheet 证据 | 390×844 暗/亮 | `docs/audit/evidence/consolidation/template-sheet-dark-390x844.png`、`template-sheet-light-390x844.png` |
+| 构建 | `assembleDebug` PASS，3m40s | `build/consolidation/build-test.log` |
+| APK | 53,605,319 B；SHA256 `045B7A496E57B79B5361F07F4B53F9A5326ECF7AA992B6ED07FC7CEBE17D5383` | `Get-FileHash` |
+| JVM | app 91 + engine 14 = 105，0 失败、0 跳过 | `app/build/test-results/testDebugUnitTest`、`tasker-engine/build/test-results/testDebugUnitTest` |
+| 仓库门禁 | `check_presets` / `check_repo` / `check_repo_hygiene` / workflow validator PASS | 命令输出 |
+| 远端 | `ssh://git@ssh.github.com:443/28Ln/AutoTask.git` | `git remote -v` |
 
 ## 1. 仓库与版本
 
 | 项 | 值 | 证据 |
 |---|---|---|
 | 仓库 | `<repo>`（本机路径不入库） | 本机路径 |
-| 当前分支 | `main`（2026-11-29 封板；2026-12-01 收口提交继续追加） | `git branch --show-current` |
-| 当前 HEAD | 交付基线 `ece5f52`；2026-12-01 canon 回填提交在其后继续追加，精确值见 `git log -1` | `git log -1` |
-| tag | `pre-seal-2026-11-29` / `fusion-v2.1.0` / `g4-pass-2026-11-30` / `g5-pass-2026-11-30` / `delivery-2026-12-01`（交付基线） | `git tag` |
+| 当前分支 | `main` | `git branch --show-current` |
+| 当前 HEAD | 收口前 `1a259bb`；收口提交与 tag 见 `git log -1` / `git tag --points-at HEAD` | `git log -1` |
+| tag | `pre-seal-2026-11-29` / `fusion-v2.1.0` / `g4-pass-2026-11-30` / `g5-pass-2026-11-30` / `delivery-2026-12-01` / `v2.2.0-ui-freeze` / `v2.2.1-delivery`；本轮收口 tag 完成后追加 | `git tag` |
 | 版本 | `2.1.0-fusion` / `versionCode 19` | `app/build.gradle` |
 | minSdk / targetSdk / compileSdk | 24 / 36 / 36 | `app/build.gradle` / root `build.gradle` |
 | ABI | 仅 `arm64-v8a` | `app/build.gradle` |
-| 验证设备 | `emulator-5554`，`ro.product.cpu.abi=x86_64`，`abilist=x86_64,arm64-v8a` | `adb shell getprop` |
+| 验证设备 | `emulator-5554`，390×844 override，160dpi，x86_64 | `adb shell wm size` / `wm density` |
 | JDK | 17 | `build.gradle` / README |
 | UI 栈 | Android Views + AppCompat + Material 1.10.0 + DataBinding + ViewPager2 + Fragment | `app/build.gradle` |
 | Compose | 未引入 | `app/build.gradle` |
@@ -54,6 +72,7 @@
 - `RunRepository` 对未注册到 `LocalTaskManager` 的任务返回空快照，避免 `TaskManager.requireTask()` 的 `IndexOutOfBoundsException`。
 - `ServiceStarterDialog` 已不依赖 `MainActivity` / `MainViewModel`，直接读写 `Preferences.operatingMode` 并轮询 `serviceController.isServiceRunning`；旧壳与新壳均可打开。
 - 平台主题 `Theme.AutoTask.Platform` 使用 `autotask_*` 语义色；旧 `AppTheme` 未改动。
+- `PlatformSheet` 是平台统一底部弹层：surface 背景、24dp 顶圆角、40×4dp handle、accent/outline 按钮；模板包详情已接入，其他入口仍按 1:1 任务逐步迁移。
 - 旧主题：`Theme.Material3.Light.NoActionBar` / `Theme.Material3.Dark.NoActionBar`；seed `#00c6f3`。
 - `HubPanelFragment` 把 LLM 配置与交易面板合并为“智能中心”。
 
@@ -65,6 +84,8 @@
 - 仓库门禁：`node tools/check_repo.js`。
 - `tasker-engine` 当前是 **Android library**（`com.android.library`），依赖 `appcompat` 与 `:ui-automator`；它是“可在 JVM 跑测试的引擎核心”，不是纯 JVM 模块。
 - 历史审计记录：42 个 JVM 用例（app 28 + engine 14），0 失败；后续文档曾记录 47/48/49/50/51/65，但统计口径不一致；2026-11-29 G3 后实测为 **63 个唯一用例**（app 49 + engine 14，0 失败）；2026-11-30 阶段 3 为 **64 唯一（app 50 + engine 14）**，共 **78 次执行**。**2026-12-01 当前实测 105 唯一（app 91 + engine 14），0 失败、0 跳过；engine debug/release 双跑。** 历史计数不可复现，D08 已由 `RiskPolicyTest` 等补齐并关闭。
+- 2026-12-02 仓库收口重跑：`assembleDebug` + `app:testDebugUnitTest` + `tasker-engine:test` PASS；app 91、engine debug 14、engine release 14，全部 0 失败 0 跳过；APK SHA256 见 §0。
+- 2026-12-02 `lintDebug`：`0 errors / 607 warnings`，BUILD SUCCESSFUL；结果见 `docs/audit/2026-12-02-consolidation-verification.md`，不以旧 606 warning 口径冒充当前结果。
 - androidTest 仅 3 个旧用例，未跑。
 - `app/src/main/assets/presets.xtsks` 是生成产物；不要手改，改 `tools/build_presets.js` 后重生成。
 

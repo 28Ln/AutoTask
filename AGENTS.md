@@ -83,8 +83,14 @@ node tools/check_presets.js app/src/main/assets/presets.xtsks
 # 仓库门禁
 node tools/check_repo.js
 
-# 仓库卫生门禁（本轮新增）
+# 仓库卫生 / 唯一版本门禁
 node tools/check_repo_hygiene.js
+
+# Android lint
+.\gradlew.bat :app:lintDebug
+
+# 看板一致性
+node tools/validate-dashboard.js
 
 # 当前工作流
 .\workflow\validate-workflow.ps1 -TasksFile .\workflow\repo-hygiene-tasks.json
@@ -95,12 +101,13 @@ node tools/check_repo_hygiene.js
 
 ## 7. 当前阶段
 
-- **H3 仓库卫生 / 唯一事实源**：done；`RH-010` / `RH-011` / `RH-013` 已通过。
-- **H4 基线**：PASS；构建、`check_*` 全过。JVM 实际 **105 个唯一用例（app 91 + engine 14，0 失败，0 跳过）**；历史 42/49/50/51/63/64 口径不复用。
-- **分支**：`main`；交付 tag `delivery-2026-12-01`；基线 tag `pre-seal-2026-11-29` → `d7e5211`。每轮改动当轮提交。
-- **阶段 3（交付审计）**：已完成，结论 **条件可交付**；D01/D02/D03 因无 arm64 真机仍开放，D17/D18/D20/D22/D23/D26 仍开放。
-- **UI 全量重构**：任务图 34/34 done；G0–G5 为任务/Gate 口径 PASS，交付结论为“条件通过 / 复验中”；`ui_platform_v2=false` 时旧 5 tab 完整回滚。
-- **产品口径**：任务包契约 / 执行契约 / 证据契约为核心；目标 IA 为 Build / Run / Platform，当前 4 tab 由 D20 收敛。详见 `docs/00-canon/BLUEPRINT.md` §8。
+- **仓库收口 / 唯一版本**：C0 PASS、C1 PASS、C2 PASS、C3 PASS；C4 分批提交推送待完成。活跃图 `workflow/repo-consolidation-tasks.json`（13 条：11 done / 0 doing / 2 todo）。
+- **唯一设计**：`design/final/autotask-ui-final-v2.html`；旧 v1、A/B/C 变体、设计 zip、MANIFEST 已从工作树移除，历史在 git。
+- **唯一任务图**：`repo-consolidation` + `ui-1to1-closeout`；旧 `ui-platform-v2` 34 条图、`repo-hygiene`、`delivery-state.json` 与三份旧 Prompt 已移除。
+- **UI 1:1**：22 条中 001–003 done；G0 PASS，G1 未过；004/005/007 READY。14 页 1:1 仍 0/14 达标，审计基线平均 51%，不得写成已交付。
+- **生产对齐切片**：模板包详情已改 `PlatformSheet`；证据 `docs/audit/evidence/consolidation/template-sheet-{dark,light}-390x844.png`。
+- **基线**：`assembleDebug` PASS；JVM **105 唯一（app 91 + engine 14，0 失败、0 跳过）**；`check_presets` / `check_repo` / `check_repo_hygiene` / workflow validator PASS；`TRACKED: 1152`。
+- **分支**：`main`；远端 `ssh://git@ssh.github.com:443/28Ln/AutoTask.git`；旧交付 tag `delivery-2026-12-01` 只作历史。
 - **事实源**：进度/真值/台账/蓝图只认 `docs/00-canon/`；旧报告、旧截图、历史 JVM 口径不得当当前结论。
 - 任何 UI 改动先看 `docs/00-canon/PROGRESS.md` 的 Gate；任务图 READY 不等于 Gate 已批。
 

@@ -326,22 +326,26 @@ autotask/
 │   │   └── res/
 │   ├── src/test/                JVM 单测
 │   └── screenshots/
-├── tasker-engine/               applet 树引擎（无 Android UI 依赖）
+├── tasker-engine/               applet 树引擎（Android library；核心可在 JVM 跑测试）
 ├── coroutine-ui-automator/      协程化 UI 操作
 ├── ui-automator/                UiAutomator 移植
 ├── shared-library/              日志 / trace / ktx
 ├── hidden-apis/                 隐藏 API 桥
 ├── assists*/                    截图 / OpenCV / 多进程辅助
-├── tools/                       预置任务生成与门禁（Node.js）
+├── design/final/                唯一原型、UI_SPEC、token、Android starter、预览
+├── tools/                       预置任务生成、门禁与看板校验（Node.js）
 │   ├── xtsk.js                  .xtsks 读写 + CRC32 独立实现
 │   ├── build_presets.js         生成 presets.xtsks
-│   └── check_presets.js         结构不变量门禁
-├── workflow/                    活跃任务图与校验
+│   ├── check_presets.js         结构不变量门禁
+│   └── validate-dashboard.js    看板与 CSV 一致性门禁
+├── workflow/                    两张活跃任务图：repo-consolidation + ui-1to1-closeout
 ├── AGENTS.md                    唯一 AI 操作契约
 └── docs/
     ├── 00-canon/                唯一事实源：蓝图/真值/台账/进度
-    ├── archive/                 历史审计，只读
-    └── exports/                 生成物，只读
+    ├── audit/                   当前审计与证据
+    ├── archive/                 历史索引，只读
+    ├── exports/                 当前生成物快照，只读
+    └── PROJECT_STATUS.html      可视化进度看板
 ```
 
 ---
@@ -349,6 +353,8 @@ autotask/
 ## 测试与门禁
 
 ### 单元测试
+
+当前实测 **105 个唯一 JVM 用例**（app 91 + engine 14），0 失败、0 跳过。下表是信号链路的 20 个纯逻辑用例：
 
 `app/src/test/kotlin/top/xjunz/tasker/task/signal/` — 20 个用例，覆盖信号链路全部纯逻辑：
 
