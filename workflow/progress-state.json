@@ -1,8 +1,8 @@
 {
   "schema": "autotask.progress/v1",
   "source": {
-    "head": "319d5de6160e662467dab946579555052c841019",
-    "shortHead": "319d5de",
+    "head": "c4962196f90fe58c40a5300404994e872ef18b92",
+    "shortHead": "c496219",
     "branch": "main",
     "tag": null,
     "tagCommit": null,
@@ -49,6 +49,7 @@
       "docs/audit/evidence/1to1/g0/home-empty-dark-390x844.png",
       "docs/audit/evidence/1to1/g0/home-empty-dark-420x900.png",
       "docs/audit/evidence/1to1/g0/home-empty-light-390x844.png",
+      "docs/audit/evidence/1to1/g1/platform-shell-reboot-390x844.png",
       "docs/audit/evidence/consolidation/template-sheet-dark-390x844.png",
       "docs/audit/evidence/consolidation/template-sheet-light-390x844.png"
     ],

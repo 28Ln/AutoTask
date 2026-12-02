@@ -2,10 +2,10 @@
 
 <!-- progress:auto:begin -->
 > **自动进度（唯一机器源）**：`workflow/progress-state.json`；生成 `node tools/progress.js`；校验 `node tools/progress.js --check`。
-> HEAD `319d5de`（生成锚点）· tag `—` · TRACKED `1164`
+> HEAD `c496219`（生成锚点）· tag `—` · TRACKED `1164`
 > 任务图：`repo-consolidation` 13/13 done, 0 doing, 0 todo；`ui-1to1-closeout` 3/22 done, 1 doing, 18 todo
 > Gate：G0 PASS / G1 DOING / G2 TODO / G3 TODO / G4 TODO / G5 TODO
-> 证据：7/7 存在；缺失 0
+> 证据：8/8 存在；缺失 0
 <!-- progress:auto:end -->
 
 > 唯一人读进度入口。机器状态见 `workflow/progress-state.json`（`node tools/progress.js` 生成，`--check` 校验）；数字以机器状态为准，本文件保留编排叙事。
@@ -46,7 +46,7 @@
 
 - **改动**：`app/build.gradle` 的 debug 变体在 `arm64-v8a` 之外加入 `x86_64`；release 仍只打 `arm64-v8a`。
 - **实测**：`assembleDebug` PASS；APK `app/build/outputs/apk/debug/app-debug.apk`，118,647,256 B，SHA256 `2739E7F0C68AFC28AD70649AC4A8360FDE79358CDF2275762F944A44EFB6AE71`；包内已确认 `lib/arm64-v8a/*` 与 `lib/x86_64/*` 同时存在；JVM 强制重跑 app 91 + engine 14（debug/release 共 119 次执行）0 失败、0 跳过。
-- **模拟器复验**：`adb install -r` 成功；平台壳 `PlatformMainActivity` 冷启动 `Status: ok`、`topResumedActivity` 正确、`uiautomator` 已读到工作台完整层级；但该 AVD 的 `screencap` 只输出黑屏，同 AVD 上旧 `MainActivity` 也黑屏，判定为模拟器合成层问题，不是平台壳黑屏；视觉截图待 AVD 重启后补。
+- **模拟器复验**：`adb install -r` 成功；平台壳 `PlatformMainActivity` 冷启动 `Status: ok`、`topResumedActivity` 正确、`uiautomator` 已读到工作台完整层级；首次 `screencap` 因 AVD 合成层卡住输出黑屏（旧 `MainActivity` 同样），`adb reboot` 后已抓到真实工作台截图 `docs/audit/evidence/1to1/g1/platform-shell-reboot-390x844.png`，确认应用本身可渲染。
 - **意义**：x86_64 模拟器可原生安装/启动，不再只靠 arm64 翻译；真实 E2E 仍需在干净 AVD 上跑，arm64 交易链仍等真机。
 
 ## 2026-12-02 仓库收口（新增，优先于下方旧口径）
