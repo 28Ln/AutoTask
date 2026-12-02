@@ -57,7 +57,7 @@
 | `registry/module-registry.json` | 10 个 Gradle 模块 | 路径存在、ID 唯一 |
 | `registry/component-registry.json` | 8 个共享 UI 组件 | 代码位置、验收状态 |
 | `registry/api-registry.json` | 3 个 SignalHub HTTP 接口 | 方法、路径、请求/响应、错误码 |
-| `registry/task-registry.json` | 36 条产品任务快照（2 张图：14 + 22） | 由 `build_registry.js` 生成；HEAD 不一致时告警 |
+| `registry/task-registry.json` | 36 条产品任务快照（2 张图：14 + 22）；`source_head` 置空（volatile），精确 HEAD 读 `git log -1` | 由 `build_registry.js` 生成；计数与两张图一致 |
 | `docs/governance/schemas/` | `.xtsk` / `.xtsks` v2 包结构、清单、参数、签名位；SignalHub 三接口契约；证据契约 | `tools/governance/validate_xtsk.js`、`SignalContractTest.kt`、`check_governance.js` |
 | `docs/governance/AGENT-INVOCATION.md` + `registry/invocation-log.jsonl` | 每次 Agent 委派的 request/task/caller/target/status/artifacts | `check_governance.js` 的 `agent invocation log` |
 | `docs/governance/COMPATIBILITY.md` | `.xtsk/.xtsks` v1/v2 × App 2.1.0-fusion 的读写能力与回滚 | `check_governance.js` 的 `compatibility matrix` |

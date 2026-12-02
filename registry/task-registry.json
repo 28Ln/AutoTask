@@ -2,8 +2,9 @@
   "schema_version": "1.0.0",
   "project_id": "PRJ-AUTOTASK-001",
   "generated_by": "tools/governance/build_registry.js",
-  "generated_at": "2026-12-02T15:47:51.561Z",
-  "source_head": "a16792de780179de8063c74b83543d6dd0466290",
+  "generated_at": "2026-12-02T15:51:47.383Z",
+  "source_head": null,
+  "source_head_policy": "volatile; read `git log -1`; registry content is generated from the two active task graphs",
   "source_graphs": [
     "workflow/repo-consolidation-tasks.json",
     "workflow/ui-1to1-closeout-tasks.json"

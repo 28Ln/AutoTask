@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "project_id": "PRJ-AUTOTASK-001",
   "generated_by": "tools/governance/build_registry.js",
-  "generated_at": "2026-12-02T15:47:51.556Z",
+  "generated_at": "2026-12-02T15:51:47.377Z",
   "source_root": "design/final",
   "assets": [
     {

@@ -323,7 +323,7 @@ run('design tokens pointer', () => {
 run('task registry', () => {
   const r = readJson('registry/task-registry.json');
   const head = gitHead();
-  const headMismatch = r.source_head !== head;
+  const headMismatch = r.source_head && r.source_head !== head;
   assert(Array.isArray(r.tasks) && r.tasks.length >= 1, 'no tasks');
   const ids = new Set();
   for (const t of r.tasks) {

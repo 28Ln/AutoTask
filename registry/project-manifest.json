@@ -36,7 +36,7 @@
     "head": null,
     "head_short": null,
     "head_date": null,
-    "head_policy": "volatile; read `git log -1`; task-registry.source_head records the registry generation anchor",
+    "head_policy": "volatile; read `git log -1`; task registry content is generated from the two active graphs",
     "remote": "ssh://git@ssh.github.com:443/28Ln/AutoTask.git",
     "latest_tag": "consolidation-2026-12-02",
     "latest_tag_commit": "593220e310ca38872847c1efcc391f402dd45c2b"
@@ -70,7 +70,7 @@
   "notes": [
     "project_id is assigned once and stays stable across renames.",
     "governance_status is PARTIAL because P0/P1 registries and contracts exist, while P2 design deepening, P3 visual regression, and P4 backup/release binding are still open.",
-    "git.head is intentionally null; HEAD is volatile and would make this file stale after every commit. Read `git log -1` or `registry/task-registry.json` source_head instead.",
+    "git.head is intentionally null; HEAD is volatile and would make this file stale after every commit. Read `git log -1`; task-registry source_head is also volatile.",
     "No global project registry exists; this is a project-local registry prepared for later global registration."
   ]
 }

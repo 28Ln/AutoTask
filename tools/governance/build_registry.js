@@ -14,7 +14,6 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-const { execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 
@@ -74,13 +73,6 @@ function bundleEntry(relDir, filter) {
   return { files, totalBytes, bundleHash };
 }
 
-function gitHead() {
-  try {
-    return execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim();
-  } catch {
-    return '';
-  }
-}
 
 function buildAssetManifest() {
   const starter = bundleEntry('design/final/android/res');
@@ -236,7 +228,8 @@ function buildTaskRegistry() {
     project_id: 'PRJ-AUTOTASK-001',
     generated_by: 'tools/governance/build_registry.js',
     generated_at: new Date().toISOString(),
-    source_head: gitHead(),
+    source_head: null,
+    source_head_policy: 'volatile; read `git log -1`; registry content is generated from the two active task graphs',
     source_graphs: sources,
     summary: {
       total: tasks.length,
