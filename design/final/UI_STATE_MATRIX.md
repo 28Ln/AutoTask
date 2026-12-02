@@ -4,6 +4,8 @@
 > 原型：`design/final/autotask-ui-final-v2.html`（在 `autotask-ui-final.html` 基础上追加状态层，未改业务结构）
 > 截图：`docs/audit/evidence/ui-states/`
 > 结论只写代码与截图能证明的事实；E3 未实测的项一律降级，不按“应该没问题”记。
+>
+> **2026-12-02 复核**：下方第 1 节 3 条结论已被当前 HEAD 推翻——骨架屏实际 3/14；详情最近运行与任务分组已支持展开；壳层已有 `layout-land/activity_autotask_shell.xml`。逐页证据以 `docs/audit/2026-12-02-prototype-1to1-audit.md` 为准。
 
 ## 1. 一句话结论
 
@@ -11,10 +13,10 @@
 
 - 空态：8 页有（home / tasks / templates / detail / editor / inbox / logs / run），4 页只有错误态（tools / settings / signal / llm），1 页本身就是授权清单（permissions），1 页是静态规范（system）。
 - 错误态：12 页有；permissions 与 system 没有独立错误态。
-- 加载：子页有文字“加载中”，**全仓没有骨架屏**，首屏是空背景。
+- 加载：子页有文字“加载中”；**当前实际只有 tasks/detail/editor 3 页有骨架屏，其余 11 页无**。
 - 权限/限制态：只有 permissions 页是完整授权流程；home / inbox 只有通知提示；signal / llm 只有字段提示；其余页面把“不可读”并入错误或空态。
-- 展开/收起：**平台 UI 没有实现**；原型 v2 已在详情“最近运行”行上给出可点击展开示例。
-- 横屏：`res/layout-land/` 只有旧悬浮窗两份布局，平台 14 页没有横屏布局资源，也没有横屏 E3 证据。
+- 展开/收起：**详情“最近运行”和任务分组折叠已实现；日志步骤、编辑器节点参数未实现页面内展开**。
+- 横屏：`res/layout-land/` 已有平台壳 `activity_autotask_shell.xml` 与 `values-land/dimens_autotask.xml`；**页面级 14 页仍无横屏截图证据**，不能按壳层资源推断页面已适配。
 - 长内容：任务库有 Paging3 220 条证据；其余列表只做了局部 `ellipsize`，未做超长标题/大数量压测。
 - 360 / 390 / 420 宽度：原型已逐档截图；app 只有 dp 自适应，无三档实测证据。
 

@@ -33,7 +33,7 @@
 - `MaterialCardView` — `PlatformPageKit.card()` 卡片/状态卡/任务卡。
 - `MaterialButton` — `button()/outlineButton()`；任务页筛选 `chipButtons`。
 - `MaterialSwitch` — `switchRow()` 开关（主题/动效/前台/保留）。
-- `BottomSheetDialogFragment` — 模板包详情 sheet。
+- `MaterialAlertDialogBuilder` — 模板包详情确认框（当前实现；不是 `BottomSheetDialogFragment`，与原型 sheet 不一致，见 `docs/audit/2026-12-02-prototype-1to1-audit.md`）。
 - `MaterialToolbar` — 子页返回栏。
 
 使用文件计数（`ui/platform/**`）：13 处引用四类组件（`grep -l`）。
