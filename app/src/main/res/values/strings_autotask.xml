@@ -250,7 +250,8 @@
     <string name="autotask_workbench_hero_line1">手机在跑，</string>
     <string name="autotask_workbench_hero_line2">你在掌控。</string>
     <string name="autotask_workbench_hero_desc">%1$d 个任务 · %2$d 个常驻 · 今日 %3$d 次运行。平台负责执行，你只处理例外。</string>
-    <string name="autotask_workbench_metric_today">TODAY RUNS</string>
+    <string name="autotask_workbench_metric_today">RUNS</string>
+    <string name="autotask_workbench_metric_today_desc">今日运行次数</string>
     <string name="autotask_workbench_metric_success">SUCCESS</string>
     <string name="autotask_workbench_metric_inbox">INBOX</string>
     <string name="autotask_workbench_metric_resident">RESIDENT</string>
@@ -544,6 +545,7 @@
     <string name="autotask_set_theme_system">跟随系统</string>
     <string name="autotask_set_theme_light">亮色</string>
     <string name="autotask_set_theme_dark">暗色</string>
+    <string name="autotask_theme_toggle">切换亮色/暗色</string>
     <string name="autotask_set_density">列表密度</string>
     <string name="autotask_set_density_desc">舒适适合阅读；紧凑适合 50+ 任务</string>
     <string name="autotask_set_density_comfortable">舒适</string>

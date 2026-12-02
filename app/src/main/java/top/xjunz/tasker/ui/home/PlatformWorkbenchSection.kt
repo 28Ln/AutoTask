@@ -7,6 +7,7 @@ package top.xjunz.tasker.ui.home
 import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
+import android.content.res.Configuration
 import android.os.PowerManager
 import android.os.SystemClock
 import android.provider.Settings
@@ -25,9 +26,11 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.fragment.app.Fragment
+import androidx.appcompat.app.AppCompatDelegate
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
 import top.xjunz.tasker.BuildConfig
+import top.xjunz.tasker.Preferences
 import top.xjunz.tasker.R
 import top.xjunz.tasker.service.A11yAutomatorService
 import top.xjunz.tasker.ui.platform.PlatformSubpageActivity
@@ -290,6 +293,17 @@ class PlatformWorkbenchSection(
     }
 
     private fun bindChromeActions() {
+        findViewById<ImageButton>(R.id.workbench_theme_button).setOnClickListener {
+            val dark = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+                Configuration.UI_MODE_NIGHT_YES
+            val mode = if (dark) {
+                AppCompatDelegate.MODE_NIGHT_NO
+            } else {
+                AppCompatDelegate.MODE_NIGHT_YES
+            }
+            Preferences.nightMode = mode
+            AppCompatDelegate.setDefaultNightMode(mode)
+        }
         findViewById<ImageButton>(R.id.workbench_notification_button).setOnClickListener {
             onOpenSubpage(PlatformRoute.INBOX, null)
         }

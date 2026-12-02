@@ -32,6 +32,7 @@ screen*.png
 # ---- 审计证据：截图体积大，可由 workflow/*.ps1 重生成；仅保留文本日志与 summary ----
 docs/audit/evidence/**/*.png
 !docs/audit/evidence/ui-states/*.png
+!docs/audit/evidence/1to1/**/*.png
 # transient probe/scratch screenshots (never evidence)
 docs/audit/evidence/**/_probe*.png
 docs/audit/evidence/theme/*.log

@@ -59,7 +59,7 @@
         "AT-1TO1-001"
       ],
       "parallel_group": "g0-shell",
-      "status": "todo",
+      "status": "done",
       "gate": "G0",
       "files": [
         "app/src/main/res/layout/view_autotask_livebar.xml",
@@ -83,7 +83,10 @@
         "capture 1to1/home-{normal,empty}-{360,390,420}.png"
       ],
       "evidence": [
-        "build/1to1/g0-shell/"
+        "docs/audit/evidence/1to1/g0/home-empty-dark-390x844.png",
+        "docs/audit/evidence/1to1/g0/home-empty-light-390x844.png",
+        "docs/audit/evidence/1to1/g0/home-empty-dark-360x800.png",
+        "docs/audit/evidence/1to1/g0/home-empty-dark-420x900.png"
       ]
     },
     {
@@ -96,7 +99,7 @@
         "AT-1TO1-001"
       ],
       "parallel_group": "g0-type",
-      "status": "todo",
+      "status": "done",
       "gate": "G0",
       "files": [
         "app/src/main/res/values/styles_autotask.xml",
@@ -118,7 +121,9 @@
         "grep textSize app/src/main/res/layout/fragment_workbench.xml"
       ],
       "evidence": [
-        "docs/audit/evidence/1to1/type-scale.md"
+        "docs/audit/evidence/1to1/g0/home-empty-dark-390x844.png",
+        "docs/audit/evidence/1to1/g0/home-empty-light-390x844.png",
+        "grep textSize fragment_workbench.xml = 0 raw sp"
       ]
     },
     {

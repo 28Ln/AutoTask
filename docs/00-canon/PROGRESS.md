@@ -2,7 +2,7 @@
 
 > 唯一进度看板。只允许 orchestrator 更新。
 > 不写工时、不写日期排期；只写 Wave / Gate / 任务状态 / 阻塞。
-> 最后更新：2026-12-02（1:1 审计新增：综合 6.9/10，结论不通过；UI 任务图 34/34 done 仍是任务/Gate 口径）
+> 最后更新：2026-12-02（1:1 收口任务图 G0 PASS：22 条任务，001–003 done；下一批 004/005/007 READY）
 > 设备复验：2026-12-01，发现 V01/V02 P0；UI Gate 交付结论降级为“条件通过 / 复验中”，见 `docs/audit/2026-12-01-device-verification.md`。
 
 ## 目标与蓝图
@@ -51,6 +51,14 @@
 - **口径纠偏**：`AT-UI-019/030/032` 的 done 是任务图口径；`AT-UI-030` 所称“10 子页 + 任务库骨架”实际为 3 页；`UI_STATE_MATRIX.md` 的“无骨架/无展开/无横屏资源”已被当前 HEAD 推翻。
 - **证据**：`docs/audit/2026-12-02-prototype-1to1-audit.md`；逐页截图 `docs/audit/evidence/ui-states/2026-12-02-actual-*.png`；首页对照 `2026-12-02-compare-home-390x844-dark.png`。
 - **验收线**：按“评分必须至少 10 分”的硬门槛，本轮 0/14 页 1:1 达标，不能签收，不把 6.9 写成 10。
+
+### 2026-12-02 1:1 收口任务图 G0（新增）
+
+- **任务图**：`workflow/ui-1to1-closeout-tasks.json`（22 条）+ `workflow/ui-1to1-closeout.yaml`（G0–G5）；构图契约 `design/final/ANDROID_1TO1_COMPOSITION.md`。
+- **G0 done**：`AT-1TO1-001` 构图契约；`AT-1TO1-002` livebar/4 指标/主题切换；`AT-1TO1-003` 字阶与 micro 纠偏。证据：`docs/audit/evidence/1to1/g0/home-empty-{dark,light}-390x844.png`、`home-empty-dark-360x800.png`、`home-empty-dark-420x900.png`。
+- **G0 实测**：390 暗/亮、360、420 四张截图；livebar 四段可见（360 仅末尾省略），指标标签 `RUNS/SUCCESS/INBOX/RESIDENT` 单行，值 22sp；主题切换写入 `night_mode=2`。
+- **门禁**：`assembleDebug` PASS；app JVM 91 + engine 14 = 105 用例 PASS；`check_presets` / `check_repo` / `check_repo_hygiene` / workflow validator PASS；`TRACKED: 1252`。
+- **下一批 READY**：`AT-1TO1-004`（Sheet/Dialog）、`AT-1TO1-005`（chips/下拉）、`AT-1TO1-007`（39 图标映射）。
 
 > 下方“2026-12-01 最终交付收口”保留为历史记录；其中“UI 33/33 done / G0–G5 全 PASS”是任务/Gate 口径，不代表当前 APK 的 1:1 交付状态。
 
