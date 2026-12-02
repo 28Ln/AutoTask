@@ -2,16 +2,16 @@
   "schema_version": "1.0.0",
   "project_id": "PRJ-AUTOTASK-001",
   "generated_by": "tools/governance/build_registry.js",
-  "generated_at": "2026-12-02T15:16:53.336Z",
-  "source_head": "879fef9f5c92e230bc88acf442906bd65ad8daf0",
+  "generated_at": "2026-12-02T15:47:51.561Z",
+  "source_head": "a16792de780179de8063c74b83543d6dd0466290",
   "source_graphs": [
     "workflow/repo-consolidation-tasks.json",
     "workflow/ui-1to1-closeout-tasks.json"
   ],
   "summary": {
     "total": 36,
-    "done": 16,
-    "doing": 2,
+    "done": 17,
+    "doing": 1,
     "todo": 18,
     "blocked": 0
   },
@@ -27,8 +27,8 @@
         "policy": "AI-native; gate + evidence only; no effort estimates."
       },
       "total": 14,
-      "done": 13,
-      "doing": 1,
+      "done": 14,
+      "doing": 0,
       "todo": 0,
       "blocked": 0
     },
@@ -240,7 +240,7 @@
       "graph": "workflow/repo-consolidation-tasks.json",
       "phase": "C5",
       "gate": null,
-      "status": "doing",
+      "status": "done",
       "owner": "orchestrator",
       "title": "最终收敛：唯一真值、分支、清理、提交推送",
       "priority": null,

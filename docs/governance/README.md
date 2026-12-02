@@ -52,7 +52,7 @@
 
 | 文件 | 内容 | 检查 |
 |---|---|---|
-| `registry/project-manifest.json` | 项目身份、canon 入口、git HEAD、治理版本 | `check_governance.js` |
+| `registry/project-manifest.json` | 项目身份、canon 入口、治理版本；`git.head` 置空（volatile），精确 HEAD 读 `git log -1`，生成锚点见 `task-registry.source_head` | `check_governance.js` |
 | `registry/agent-registry.json` | 5 个项目角色：Orchestrator / Foundation / Design / QA / Release | 唯一 ID、职责、权限 |
 | `registry/module-registry.json` | 10 个 Gradle 模块 | 路径存在、ID 唯一 |
 | `registry/component-registry.json` | 8 个共享 UI 组件 | 代码位置、验收状态 |

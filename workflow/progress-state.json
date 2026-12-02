@@ -1,8 +1,8 @@
 {
   "schema": "autotask.progress/v1",
   "source": {
-    "head": "879fef9f5c92e230bc88acf442906bd65ad8daf0",
-    "shortHead": "879fef9",
+    "head": "a16792de780179de8063c74b83543d6dd0466290",
+    "shortHead": "a16792d",
     "branch": "main",
     "tag": "consolidation-2026-12-02",
     "tagCommit": "593220e310ca38872847c1efcc391f402dd45c2b",
@@ -13,8 +13,8 @@
       "name": "repo-consolidation",
       "file": "workflow/repo-consolidation-tasks.json",
       "total": 14,
-      "done": 13,
-      "doing": 1,
+      "done": 14,
+      "doing": 0,
       "todo": 0,
       "blocked": 0,
       "other": 0

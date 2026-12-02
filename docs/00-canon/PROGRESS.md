@@ -2,15 +2,15 @@
 
 <!-- progress:auto:begin -->
 > **自动进度（唯一机器源）**：`workflow/progress-state.json`；生成 `node tools/progress.js`；校验 `node tools/progress.js --check`。
-> HEAD `879fef9`（生成锚点）· tag `consolidation-2026-12-02` · TRACKED `1197`
-> 任务图：`repo-consolidation` 13/14 done, 1 doing, 0 todo；`ui-1to1-closeout` 3/22 done, 1 doing, 18 todo
+> HEAD `a16792d`（生成锚点）· tag `consolidation-2026-12-02` · TRACKED `1197`
+> 任务图：`repo-consolidation` 14/14 done, 0 doing, 0 todo；`ui-1to1-closeout` 3/22 done, 1 doing, 18 todo
 > Gate：G0 PASS / G1 DOING / G2 TODO / G3 TODO / G4 TODO / G5 TODO
 > 证据：8/8 存在；缺失 0
 <!-- progress:auto:end -->
 
 > 唯一人读进度入口。机器状态见 `workflow/progress-state.json`（`node tools/progress.js` 生成，`--check` 校验）；数字以机器状态为准，本文件保留编排叙事。
 > 不写工时、不写日期排期；只写 Wave / Gate / 任务状态 / 阻塞。
-> 最后更新：2026-12-02（仓库收口 C0–C4 PASS：唯一版本、生产切片、canon/看板、构建/JVM/lint、五批提交推送与 tag）
+> 最后更新：2026-12-02（仓库收口 C0–C5 PASS：唯一版本、生产切片、canon/看板、构建/JVM/lint、治理 P1、最终收敛与 tag）
 > 设备复验：2026-12-01，发现 V01/V02 P0；UI Gate 交付结论为“条件通过 / 复验中”，见 `docs/audit/2026-12-01-device-verification.md`。
 
 ## 目标与蓝图
@@ -18,16 +18,16 @@
 - **产品目标**：平台级自动化应用，核心是任务的定义 → 触发 → 执行 → 复用；事件合约只是高风险模板包，不占首页主叙事。
 - **架构蓝图**：`docs/00-canon/BLUEPRINT.md` 的七层 + 任务包契约 / 执行契约 / 证据契约；目标信息架构为 Build / Run / Platform，当前 4 tab 由 D20 收敛。
 - **UI 蓝图**：4 个一级入口 + 14 个路由；唯一设计基准 `design/final/autotask-ui-final-v2.html`，规格 `design/final/UI_SPEC.md`，构图契约 `design/final/ANDROID_1TO1_COMPOSITION.md`。
-- **总进度**：仓库收口 14 条中 13 done / 1 doing / 0 todo；UI 1:1 22 条中 3 done / 1 doing / 18 todo。旧 34 条任务图已从工作树移除，历史在 git，不再作为当前口径。
-- **当前 Gate**：仓库收口 C0/C1/C2/C3/C4 PASS，C5 最终收敛 doing。UI 1:1 G0 PASS，G1 DOING（004 doing，模板包 sheet 切片已落地；005 / 006 / 007 todo）。
+- **总进度**：仓库收口 14 条中 14 done / 0 doing / 0 todo；UI 1:1 22 条中 3 done / 1 doing / 18 todo。旧 34 条任务图已从工作树移除，历史在 git，不再作为当前口径。
+- **当前 Gate**：仓库收口 C0–C5 PASS。UI 1:1 G0 PASS，G1 DOING（004 doing，模板包 sheet 切片已落地；005 / 006 / 007 todo）。
 - **测试**：app 108 + engine 14 = 122 唯一用例，0 失败、0 跳过；`assembleDebug` PASS；lint `0 errors / 607 warnings`。`check_presets` / `check_repo` / `check_repo_hygiene` / `validate-dashboard` / 两张 workflow validator 全 PASS。
 - **分支与交付**：`main`；远端 `ssh://git@ssh.github.com:443/28Ln/AutoTask.git`；精确 HEAD 以 `git log -1` 为准，tag `consolidation-2026-12-02` 指向 `593220e`。旧 `delivery-2026-12-01` tag 保留为历史，不代表当前 1:1 结论。
 - **blocked**：D01/D02/D03 需 arm64 真机；D17/D18/D20/D22/D23/D26 仍开放；1:1 逐页达标 0/14。
 
 ## 当前状态
 
-- **Wave**：仓库收口 / 唯一版本（C0–C4 PASS；C5 最终收敛 doing）
-- **Gate**：C0–C4 PASS、C5 doing；UI 1:1 G0 PASS、G1 DOING
+- **Wave**：仓库收口 / 唯一版本（C0–C5 PASS）
+- **Gate**：C0–C5 PASS；UI 1:1 G0 PASS、G1 DOING
 - **任务图**：`workflow/repo-consolidation-tasks.json`（14 条）与 `workflow/ui-1to1-closeout-tasks.json`（22 条）是仅有的两张活跃图
 - **仓库**：`TRACKED: 1197`（C4 时点 1165；P1 治理与最终收敛新增 32）；根目录只保留 Gradle/README/AGENTS/CHANGELOG/CONTRIBUTING/LICENSE 入口
 - **唯一设计**：`design/final/autotask-ui-final-v2.html`；旧 v1、A/B/C 变体、设计 zip、MANIFEST 已移除
@@ -39,7 +39,7 @@
 
 - **机器状态**：`workflow/progress-state.json`，由 `node tools/progress.js` 从两张活跃任务图、`ui-1to1-closeout-state.json`、Git HEAD/tag、证据路径和看板 CSV 生成。
 - **人读进度**：本文件；自动块由同一脚本维护，`node tools/progress.js --check` 发现状态/任务数/证据/HEAD 漂移即失败。
-- **口径**：仓库收口 14 条（13 done / 1 doing / 0 todo）、UI 1:1 3 done / 1 doing / 18 todo、G0 PASS / G1 DOING；1:1 0/14、真实 E2E 0 不变。
+- **口径**：仓库收口 14 条（14 done / 0 doing / 0 todo）、UI 1:1 3 done / 1 doing / 18 todo、G0 PASS / G1 DOING；1:1 0/14、真实 E2E 0 不变。
 - **旧 59% 全链路作废**：不再把估算的 E2E 38% 写成已验证结果；真实 E2E 仍为 0 样本。
 - **落地提交**：`319d5de`（进度机器源 + x86_64 debug）；`origin/main` 已同步。
 
@@ -84,7 +84,7 @@
 - **测试**：app 91 + engine 14 = 105（C4 时点；P1 后 app 108 + engine 14 = 122），0 失败、0 跳过；engine release 14 也 0 失败。
 - **未完成（产品）**：UI 1:1 只完成模板包详情一个切片，004 仍 doing；005/007 未做；14 页 1:1 仍 0/14 达标（审计基线 51%）。仓库收口已完成，不等于产品完成。
 
-## 2026-12-02 C5 最终收敛（新增）
+## 2026-12-02 C5 最终收敛（完成）
 
 - **分支**：`master` 经 `git merge-base --is-ancestor master main` 确认是 `main` 祖先；`main` 领先 92、`master` 领先 0；无需合并，已删除本地 `master`。
 - **唯一真值**：`docs/00-canon/` + `docs/governance/` + 两张活跃任务图 + 唯一原型 + `docs/PROJECT_STATUS.html` 是当前口径；旧 30 任务 UI 计划与 UI v2 发布说明移入 `docs/archive/`。

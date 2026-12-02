@@ -12,7 +12,7 @@
 
 - 编排：`repo-consolidation.yaml`
 - 任务：`repo-consolidation-tasks.json`
-- Gate：C0 唯一版本清理 → C1 生产对齐切片 → C2 canon/看板 → C3 真实测试 → C4 分批交付 → C5 最终收敛（C0–C4 PASS；C5 doing；14 条中 13 done / 1 doing）
+- Gate：C0 唯一版本清理 → C1 生产对齐切片 → C2 canon/看板 → C3 真实测试 → C4 分批交付 → C5 最终收敛（C0–C5 PASS；14 条中 14 done / 0 doing）
 - 交付：`fc15a6c` 清理 / `484d075` 生产切片 / `48af897` canon+看板 / `24858c5` C4 记录 / `593220e` 公式修正 / `319d5de` 进度机器源 + x86_64 debug；tag `consolidation-2026-12-02`
 
 ```powershell

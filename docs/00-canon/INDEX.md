@@ -71,11 +71,11 @@ shared-library/    # 日志/通用 ktx
 
 ## 6. 当前阶段
 
-- 当前 Wave：**仓库收口 / 唯一版本**（C0–C4 PASS；C5 最终收敛进行中）
+- 当前 Wave：**仓库收口 / 唯一版本**（C0–C5 PASS）
 - 分支：**`main`**；远端 `ssh://git@ssh.github.com:443/28Ln/AutoTask.git`；精确 HEAD 以 `git log -1` 为准；tag `consolidation-2026-12-02` 指向 `593220e`
 - 治理：**`docs/governance/README.md`**；项目身份 `PRJ-AUTOTASK-001`，`governance_version: 1.0.0`；P0 注册表/清单/检查、P0.5 文档漂移、P1-01–05 数据/接口/证据契约已完成，P2–P4 仍开放
 - 唯一设计：**`design/final/autotask-ui-final-v2.html`**；旧 v1、A/B/C 变体、设计 zip、MANIFEST 已从工作树移除
-- 活跃任务图：**`repo-consolidation` 14 条（13 done / 1 doing / 0 todo）** + **`ui-1to1-closeout` 22 条（3 done / 1 doing / 18 todo）**；旧 34 条图已移除
+- 活跃任务图：**`repo-consolidation` 14 条（14 done / 0 doing / 0 todo）** + **`ui-1to1-closeout` 22 条（3 done / 1 doing / 18 todo）**；旧 34 条图已移除
 - 进度单一源：`workflow/progress-state.json`（`node tools/progress.js` 生成；`--check` 门禁）；人读 `PROGRESS.md`；看板/CSV 是派生快照
 - 生产对齐：模板包详情已改 `PlatformSheet`；14 页 1:1 仍 **0/14 达标**，审计基线平均 51%，不能写成已交付
 - 可视化：`docs/PROJECT_STATUS.html` + `docs/exports/AutoTask-progress-2026-12-02.csv`；`node tools/validate-dashboard.js` 校验两边一致

@@ -12,7 +12,7 @@
 | Canon 唯一性 | **结构 PASS**：`BLUEPRINT / TRUTH / LEDGER / PROGRESS` 各 1 份，均在 `docs/00-canon/`；没有第二套。 |
 | 原型唯一性 | **PASS**：`design/final/autotask-ui-final-v2.html` 是唯一原型；没有 v1、A/B/C 变体、设计 zip。 |
 | 活跃任务图 | 2 张，设计如此：`repo-consolidation` 14 条 + `ui-1to1-closeout` 22 条；没有第三张。 |
-| 主线进度 | 仓库收口 **13/14 done、1 doing（C5 最终收敛）**；UI 1:1 **3/22 done（13.6%）、1 doing、18 todo**；G0 PASS、G1 DOING、G2–G5 TODO。 |
+| 主线进度 | 仓库收口 **14/14 done（C5 最终收敛完成）**；UI 1:1 **3/22 done（13.6%）、1 doing、18 todo**；G0 PASS、G1 DOING、G2–G5 TODO。 |
 | 原型完整度 | **90% / 9.0**：14/14 路由、72/84 状态、3 档宽度、横屏、15 个 sheet、8 个 keyframes、48 个 symbol；缺口是 long 只覆盖 2/14、状态截图只有 22/84。 |
 | 功能完整度 | 页面功能均值 **86%**；页面状态/交互均值 **51%**；1:1 均值 **51%**，**0/14 页达到 10/10**；真实 E2E **0 样本**。 |
 | 仓库卫生 | **10/10**：`check_repo_hygiene` / `check_repo` PASS，TRACKED 1197，根目录 11 个受控入口，无 tracked 生成物/IDE/密钥；旧 30 任务计划与 UI v2 发布说明已归档。 |
@@ -77,7 +77,7 @@
 
 | 图 | 总数 | done | doing | todo | blocked | Gate |
 |---|---:|---:|---:|---:|---:|---|
-| `repo-consolidation` | 14 | 13 | 1 | 0 | 0 | C0–C4 PASS；C5 doing |
+| `repo-consolidation` | 14 | 14 | 0 | 0 | 0 | C0–C5 PASS |
 | `ui-1to1-closeout` | 22 | 3 | 1 | 18 | 0 | G0 PASS / G1 DOING / G2–G5 TODO |
 
 ### 3.2 UI 1:1 逐任务
@@ -109,7 +109,7 @@
 
 ### 3.3 主线进度口径
 
-- 仓库收口主线：**13/14 done + 1 doing（C5 最终收敛）**；C0–C4 已完成，C5 完成前不写“全部完成”。
+- 仓库收口主线：**14/14 done（C5 最终收敛完成）**；C0–C5 全部完成，仓库级收敛完成，不等于产品“能生产”。
 - 产品/UI 主线：**3/22 done = 13.6%**；如果按“已开工”算，3 done + 1 doing = 4/22 = 18.2%。
 - Gate：G0 PASS（1/6）；G1 DOING；G2–G5 未开始。
 - 当前 READY：`AT-1TO1-005`、`AT-1TO1-007`；`AT-1TO1-004` 正在做；`AT-1TO1-006` 等 004/005。

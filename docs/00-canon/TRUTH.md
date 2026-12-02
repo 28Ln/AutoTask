@@ -1,7 +1,7 @@
 # AutoTask Truth
 
 > 只写**已验证**的事实。推断、计划、评分、愿景一律不写在这里。
-> 最后验证：2026-12-02（仓库收口 C0–C4 + 治理 P1-01–05 + C5 最终收敛；1:1 仍 0/14 达标）
+> 最后验证：2026-12-02（仓库收口 C0–C5 + 治理 P1-01–05；1:1 仍 0/14 达标）
 > 当前版本口径：`main`；精确 HEAD 以 `git log -1` 为准；tag `consolidation-2026-12-02` 指向 `593220e`。
 
 ## 0. 2026-12-02 仓库收口事实
@@ -11,7 +11,7 @@
 | 受控文件 | **1197**（C4 时点 1165；P1 治理与最终收敛新增 32） | `git ls-files` |
 | 根目录受控文件 | 11（`.gitignore` / `AGENTS.md` / `CHANGELOG.md` / `CONTRIBUTING.md` / `LICENSE` / `README.md` / Gradle 5 件） | `git ls-files` |
 | 唯一原型 | `design/final/autotask-ui-final-v2.html` | `node tools/check_repo_hygiene.js` |
-| 活跃任务图 | `repo-consolidation-tasks.json`（14，13 done / 1 doing）+ `ui-1to1-closeout-tasks.json`（22） | `git ls-files workflow` |
+| 活跃任务图 | `repo-consolidation-tasks.json`（14，14 done / 0 doing）+ `ui-1to1-closeout-tasks.json`（22） | `git ls-files workflow` |
 | 旧版本 | v1 / A/B/C 变体 / 设计 zip / MANIFEST / `ui-platform-v2` / `repo-hygiene` / `delivery-state.json` / 三份旧 Prompt 均已从工作树移除 | git 历史 |
 | 模板包详情 | 已改用 `PlatformSheet` 底部弹层，不再 `MaterialAlertDialogBuilder` | `TemplatesPage.kt` |
 | sheet 证据 | 390×844 暗/亮 | `docs/audit/evidence/consolidation/template-sheet-dark-390x844.png`、`template-sheet-light-390x844.png` |

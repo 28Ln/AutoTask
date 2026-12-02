@@ -374,7 +374,7 @@
       "depends_on": [
         "RC-013"
       ],
-      "status": "doing",
+      "status": "done",
       "files": [
         "AGENTS.md",
         "README.md",

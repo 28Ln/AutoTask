@@ -299,7 +299,7 @@ node tools/governance/validate_xtsk.js app/src/main/assets/presets.xtsks --self-
 ### 7.6 当前阶段（快照，不构成事实源）
 
 - 事实以 `docs/00-canon/PROGRESS.md` 和 `workflow/progress-state.json` 为准；本节只是入口索引，数字会过期，汇报前必须重算。
-- 当前 Wave：仓库收口 / 唯一版本（C0–C4 PASS；C5 最终收敛 doing）；活跃图 `repo-consolidation`（14 条）+ `ui-1to1-closeout`（22 条）。
+- 当前 Wave：仓库收口 / 唯一版本（C0–C5 PASS）；活跃图 `repo-consolidation`（14 条）+ `ui-1to1-closeout`（22 条）。
 - UI 1:1：G0 PASS，G1 DOING；004 doing，005 / 007 READY；14 页 1:1 仍 0/14 达标，不得写成已交付。任务图 READY 不等于 Gate 已批。
 - 唯一设计：`design/final/autotask-ui-final-v2.html`；唯一任务图就是上面两张，旧 34 条图已移除。
 - 分支 `main`；远端 `ssh://git@ssh.github.com:443/28Ln/AutoTask.git`；精确 HEAD 以 `git log -1` 为准。
