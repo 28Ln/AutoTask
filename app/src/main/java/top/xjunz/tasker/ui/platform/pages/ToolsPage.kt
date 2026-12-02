@@ -12,13 +12,13 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.app.NotificationManagerCompat
 import com.google.android.material.card.MaterialCardView
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import top.xjunz.tasker.Preferences
 import top.xjunz.tasker.R
 import top.xjunz.tasker.service.A11yAutomatorService
 import top.xjunz.tasker.service.serviceController
 import top.xjunz.tasker.ui.platform.PlatformUiState
 import top.xjunz.tasker.ui.platform.navigation.PlatformRoute
+import top.xjunz.tasker.ui.platform.sheet.PlatformSheet
 
 /**
  * AT-UI-009 工具页：服务卡（UPTIME/QUEUE/TODAY、RUNNING/DEGRADED/STOPPED）、
@@ -287,17 +287,20 @@ class ToolsPage(
 
     private fun confirmRestart() {
         val ctx = host.hostContext()
-        MaterialAlertDialogBuilder(ctx)
-            .setTitle(R.string.autotask_tools_restart_service)
-            .setMessage(R.string.autotask_tools_restart_confirm)
-            .setPositiveButton(R.string.autotask_action_confirm) { _, _ ->
+        PlatformSheet.show(
+            ctx,
+            ctx.getString(R.string.autotask_tools_restart_service),
+            ctx.getString(R.string.autotask_tools_restart_confirm),
+            primaryLabel = ctx.getString(R.string.autotask_action_confirm),
+            onPrimary = {
                 // 停止后由用户从服务面板重新启动；不自动重启以避免与真实执行竞争。
                 runCatching { serviceController.stopService() }
                 host.toast(ctx.getString(R.string.autotask_tools_restart_confirm))
                 host.reload()
-            }
-            .setNegativeButton(R.string.autotask_action_cancel, null)
-            .show()
+            },
+            secondaryLabel = ctx.getString(R.string.autotask_action_cancel),
+            risk = true
+        )
     }
 
     private fun permissionPendingCount(): Int {

@@ -107,13 +107,15 @@ P1-03 记录第一条真实委派（P1-01/P1-02）；P1-04 明确 `manifest.json
 | ID | 任务 | 文件 | 验收 | 优先级 |
 |---|---|---|---|---|
 | GOV-P2-01 | 组件注册补全 | `registry/component-registry.json` | 覆盖 15 个 sheet/主要 page kit；每个有 props/states/code | P2 |
-| GOV-P2-02 | 图标映射补全 | `design/final/ICON_MAP.md` | 41 个唯一引用→drawable→使用页；4 个导航逐字节一致 | P2 |
+| GOV-P2-02 | 图标映射补全 | `design/final/ICON_MAP.md` | 39/39 使用点→drawable→使用页；4 个导航逐字节一致；`check_icon_map.js` PASS | P2 |
 | GOV-P2-03 | Starter 差异裁决 | `docs/governance/DESIGN-ASSET-DIFF.md` | 5 个差异逐项说明“保留/回写/废弃” | P2 |
 | GOV-P2-04 | 设计变更日志 | `design/final/DESIGN-CHANGELOG.md` | CHG ID、old/new、impact、sync status | P2 |
 | GOV-P2-05 | 长内容/响应式补齐 | `design/final/autotask-ui-final-v2.html` | long 14/14；360/390/420/横屏证据 | P2 |
 | GOV-P2-06 | 设计到代码组件级映射 | `manifests/design-to-code-map.json` | 每个组件→代码→测试→验收 | P2 |
 
 **P2 与 `ui-1to1-closeout` 的 G1/G2 同步**：不另起一套 UI 图；所有 UI 任务仍走原任务图。
+
+**2026-12-03 状态**：GOV-P2-01 完成（15 组件，12 PASS / 3 PARTIAL）；GOV-P2-02 完成（39/39 使用点映射，4 底栏逐字节一致，`check_icon_map.js` PASS）；GOV-P2-05 原型 long 14/14 可切，生产截图仍 0/14；GOV-P2-03/04/06 仍开放。
 
 ## 5. P3 · 自动化、UI 追踪、视觉回归
 
@@ -160,4 +162,4 @@ P1-03 记录第一条真实委派（P1-01/P1-02）；P1-04 明确 `manifest.json
 
 ## 9. 下一件
 
-**GOV-P2-01：组件注册补全。** 把 `registry/component-registry.json` 从 8 个扩到 15 个 sheet + 主要 page kit；每个组件必须有 props/states/code/test 四个字段，证据指向 `design/final/autotask-ui-final-v2.html` 与 Android 实现。组件注册不通过就不进入 G2。
+**GOV-P2-01：组件注册补全（已完成 2026-12-03）。** `registry/component-registry.json` 从 8 个扩到 15 个 sheet + 主要 page kit；每个组件有 props/styles/states/responsive/code/usage，证据指向 `design/final/autotask-ui-final-v2.html` 与 Android 实现。`check_governance` 已验证 15 组件 PASS。

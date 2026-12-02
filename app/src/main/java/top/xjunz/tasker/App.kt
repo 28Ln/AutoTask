@@ -61,7 +61,9 @@ class App : Application() {
         top.xjunz.tasker.task.signal.SignalHub.maybeStartOnAppCreate()
         // 审计 P1-9：保活壳原先只在开机广播里启动，用户手动打开 App 时根本不存在，
         // 与「降低待机回收」的设计意图不符。这里补上正常启动路径。
-        if (top.xjunz.tasker.autostart.AutoStartUtil.isMyAutoStartComponentEnabled) {
+        if (top.xjunz.tasker.autostart.AutoStartUtil.isMyAutoStartComponentEnabled &&
+            Preferences.standbyServiceEnabled
+        ) {
             runCatching {
                 top.xjunz.tasker.service.StandbyForegroundService.start(this)
             }.onFailure {

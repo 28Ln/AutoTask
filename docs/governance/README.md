@@ -16,7 +16,7 @@
 | project_root | 仓库根目录 |
 | project_entry | `app/src/main/java/top/xjunz/tasker/ui/EntryRouterActivity.kt` |
 | governance_version | `1.0.0` |
-| 当前状态 | `PARTIAL`：P0 身份/注册、P1 数据/接口/证据契约已完成；P2–P4 仍开放 |
+| 当前状态 | `PARTIAL`：P0 身份/注册、P1 数据/接口/证据契约、P2-01 组件登记已完成；P2 设计深化/P3 视觉回归/P4 发布仍开放 |
 
 机器可读身份：`registry/project-manifest.json`。
 
@@ -39,11 +39,11 @@
 | 10-ACCEPTANCE-CRITERIA | `AGENTS.md` §4 + `docs/00-canon/TRUTH.md` | PASS | 五条底线 + 一条加固 |
 | 11-AGENT-ONBOARDING | `AGENTS.md` §0.2 | PASS | 新 AI 的阅读顺序与停线规则 |
 | 12-PROJECT-REGISTRY | `registry/project-manifest.json` | PASS | 本地注册；无全局注册中心 |
-| 13-DESIGN-SYSTEM | `design/final/UI_SPEC.md` + `tokens.json` + `manifests/design-tokens.json` | PARTIAL | 29 色×亮暗、9 字阶、12 动效；组件登记首版 |
+| 13-DESIGN-SYSTEM | `design/final/UI_SPEC.md` + `tokens.json` + `manifests/design-tokens.json` | PARTIAL | 29 色×亮暗、9 字阶、12 动效；15 个组件已登记 |
 | 14-PROTOTYPE-GOVERNANCE | `design/final/PROTOTYPE_INDEX.md` + `manifests/prototype-manifest.json` | PASS | 唯一原型、14 页、APPROVED |
 | 15-ASSET-MANIFEST | `manifests/asset-manifest.json` | PARTIAL | 17 个资产、61 个文件；来源/许可已登记，图标映射不足 |
-| 16-DESIGN-TO-CODE-MAPPING | `manifests/design-to-code-map.json` | PARTIAL | 14 页→代码/测试；组件级映射待深化 |
-| 17-RESPONSIVE-AND-INTERACTION-SPEC | `design/final/UI_SPEC.md` §5/§7/§8 + `UI_STATE_MATRIX.md` | PARTIAL | 360/390/420、六态；long 仅 2/14 |
+| 16-DESIGN-TO-CODE-MAPPING | `manifests/design-to-code-map.json` | PARTIAL | 14 页→代码/测试；15 个共享组件与 39 个图标已映射 |
+| 17-RESPONSIVE-AND-INTERACTION-SPEC | `design/final/UI_SPEC.md` §5/§7/§8 + `UI_STATE_MATRIX.md` | PARTIAL | 360/390/420、六态；14/14 页可切长内容，生产截图仍 0/14 |
 | 18-VISUAL-REGRESSION-POLICY | `docs/audit/2026-12-02-prototype-1to1-audit.md` + `docs/audit/evidence/` | FAIL | 只有人工审计，无自动视觉回归 |
 | 19-UI-IMPLEMENTATION-TRACKER | `workflow/ui-1to1-closeout-tasks.json` + `docs/exports/AutoTask-progress-2026-12-02.csv` | PARTIAL | 任务图/CSV 有；无 14 页×9 阶段单页追踪 |
 | 20-DESIGN-CHANGELOG | git 历史 + `design/final/README.md` | FAIL | 无独立设计变更日志 |
@@ -55,7 +55,7 @@
 | `registry/project-manifest.json` | 项目身份、canon 入口、治理版本；`git.head` 置空（volatile），精确 HEAD 读 `git log -1`，生成锚点见 `task-registry.source_head` | `check_governance.js` |
 | `registry/agent-registry.json` | 5 个项目角色：Orchestrator / Foundation / Design / QA / Release | 唯一 ID、职责、权限 |
 | `registry/module-registry.json` | 10 个 Gradle 模块 | 路径存在、ID 唯一 |
-| `registry/component-registry.json` | 8 个共享 UI 组件 | 代码位置、验收状态 |
+| `registry/component-registry.json` | 15 个共享 UI 组件 | 代码位置、验收状态 |
 | `registry/api-registry.json` | 3 个 SignalHub HTTP 接口 | 方法、路径、请求/响应、错误码 |
 | `registry/task-registry.json` | 36 条产品任务快照（2 张图：14 + 22）；`source_head` 置空（volatile），精确 HEAD 读 `git log -1` | 由 `build_registry.js` 生成；计数与两张图一致 |
 | `docs/governance/schemas/` | `.xtsk` / `.xtsks` v2 包结构、清单、参数、签名位；SignalHub 三接口契约；证据契约 | `tools/governance/validate_xtsk.js`、`SignalContractTest.kt`、`check_governance.js` |
@@ -96,7 +96,7 @@ node tools/governance/check_governance.js
 | Phase 3 P0 身份/注册/唯一性 | 完成 | 本目录 + `registry/` + `manifests/` + `tools/governance/` |
 | Phase 3 P0.5 文档漂移 | 完成 | 6 处漂移已收口；`check_governance` 的 drift 扫描为 PASS |
 | Phase 3 P1 Agent/任务/API/数据契约 | 完成（契约层） | P1-01–05 全部落地；runId/traceId 运行接入待 P2/P3 |
-| Phase 3 P2 设计系统/原型/素材/映射 | 部分 | 首版清单已建；图标/组件映射待补 |
+| Phase 3 P2 设计系统/原型/素材/映射 | 部分 | 15 个组件、39/39 图标映射、14/14 页长内容可切；逐页生产截图仍开放 |
 | Phase 3 P3 自动化/UI 追踪/视觉回归 | 未开始 | 计划见 P3 |
 | Phase 3 P4 发布/备份/持续治理 | 未开始 | 计划见 P4 |
 

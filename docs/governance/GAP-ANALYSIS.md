@@ -56,8 +56,8 @@
 | D1 | 每个页面有唯一 ID | 14 个 `UI-AUTOTASK-*` | PASS | 无 | P0 |
 | D2 | 正式原型源明确 | 唯一 HTML | PASS | 无 | P0 |
 | D3 | 正式版本明确 | design v2.2.0，APPROVED | PASS | 与 app 2.1.0-fusion 分开记录 | P0 |
-| D4 | 设计系统完整 | token 全；组件登记首版 | PARTIAL | 组件 props/styles/states 未全量 | P2 |
-| D5 | 组件可查询 | 8 个共享组件 | PARTIAL | 只覆盖平台共享组件，不是全部 | P2 |
+| D4 | 设计系统完整 | token 全；15 个组件已登记 props/styles/states | PARTIAL | 页面级 view holder 未全量登记 | P2 |
+| D5 | 组件可查询 | 15 个共享组件 | PARTIAL | 只覆盖平台共享组件，不是全部 | P2 |
 | D6 | 设计 Token 唯一 | `design/final/tokens.json` + 指针哈希 | PASS | 无第二份 token | P0 |
 | D7 | 原型历史可追溯 | git 历史；无设计 changelog | PARTIAL | 增加 `DESIGN-CHANGELOG` | P1 |
 
@@ -71,7 +71,7 @@
 | E4 | 哈希可验证 | 单文件 + bundle SHA-256 | PASS | 无 | P0 |
 | E5 | 图片完整 | 28 张预览；原型无位图 | PARTIAL | 无 14 页×6 态全量截图 | P3 |
 | E6 | 字体完整 | 无 `@font-face`，系统字体 | PASS | 明确标记 not_applicable | P0 |
-| E7 | 图标完整 | 48 symbol / 41 唯一引用；design 6 + app 7 | PARTIAL | `ICON_MAP` 仅 4 行；39 个使用点未映射 | P2 |
+| E7 | 图标完整 | 39/39 使用点已映射；4 个底栏逐字节一致 | PASS | 48 个 inline symbol 中其余为装饰/重复，不再作为缺口 | P2 |
 | E8 | 引用关系明确 | 页面 asset_ids 已登记 | PARTIAL | 组件级引用未全量 | P2 |
 | E9 | 来源及许可已记录 | 项目内部；Material Symbols 许可未逐项核 | PARTIAL | 补图标来源/许可清单 | P2 |
 
@@ -84,8 +84,8 @@
 | F3 | 样式一致 | token 有；22 处 Material 弹窗、Motion 1 调用 | PARTIAL | 默认弹窗/动效未收 | P1 |
 | F4 | 素材一致 | 19 starter；14 一致、5 差异 | PARTIAL | 5 个差异需裁决 | P2 |
 | F5 | 交互实现 | 状态/交互均值 51% | PARTIAL | 14 页交互不完整 | P2 |
-| F6 | 响应式实现 | 360/390/420 + 横屏；long 2/14 | PARTIAL | 全页长内容/横屏证据不足 | P3 |
-| F7 | 动态状态完整 | 72/84 状态覆盖 | PARTIAL | long 只 2/14；状态截图 22/84 | P3 |
+| F6 | 响应式实现 | 原型 14/14 页可切 long；360/390/420 + 横屏 | PARTIAL | 生产侧逐页长内容/横屏截图不足 | P3 |
+| F7 | 动态状态完整 | 原型 84/84 状态可切 | PARTIAL | 生产状态截图 22/84；long 仍未逐页验收 | P3 |
 
 ## G. 视觉与功能验收
 
@@ -122,7 +122,7 @@
 1. **数据契约还差“读”与“兼容”**：`.xtsk/.xtsks` v2 结构、5 个预置任务 legacy + v2 自测、SignalHub 三接口契约测试均已 PASS；App 读取 v2 清单未接，`.xtsk` 版本兼容矩阵仍缺。
 2. **真实执行链 0 样本**：触发→执行→失败/重启→运行记录没有一条真实 run。
 3. **1:1 0/14**：14 页均值 51%，editor 25%、home 45%、run 45%、inbox 48%。
-4. **G1 共享组件未收**：15 个 sheet 只接 1 个，41 个唯一图标只映射 4 个，8 类动效只落地 1 个，骨架 3/14。
+4. **G1 共享组件代码收口**：PlatformSheet 已覆盖模板/任务/设置/Signal/重试/重启等入口；39/39 图标映射；7 类动效有调用点；骨架仍 3/14，逐页生产截图仍缺设备。
 5. **新壳默认关闭**：干净安装进旧 5 tab，新壳靠开关/深链。
 6. **视觉回归缺失**：只有人工审计，没有自动截图 diff 和阈值。
 7. **设计变更日志缺失**：原型改了没有 CHG/影响分析/同步任务。

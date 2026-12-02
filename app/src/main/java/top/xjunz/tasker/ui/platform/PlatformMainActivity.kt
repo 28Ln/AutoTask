@@ -27,6 +27,7 @@ import top.xjunz.tasker.ktx.show
 import top.xjunz.tasker.service.A11yAutomatorService
 import top.xjunz.tasker.service.serviceController
 import top.xjunz.tasker.ui.main.PrivacyPolicyDialog
+import top.xjunz.tasker.ui.motion.Motion
 import top.xjunz.tasker.ui.platform.navigation.PlatformDeepLinks
 import top.xjunz.tasker.ui.platform.navigation.PlatformRoute
 
@@ -100,6 +101,7 @@ class PlatformMainActivity : AppCompatActivity() {
         }
         // 保留全部 4 页，切 tab 后滚动位置和页内状态不丢。
         pager.offscreenPageLimit = PAGE_COUNT - 1
+        pager.setPageTransformer(Motion.tabPageTransformer(this))
 
         bottomNav.setOnItemSelectedListener { item ->
             val index = when (item.itemId) {
@@ -109,7 +111,9 @@ class PlatformMainActivity : AppCompatActivity() {
                 R.id.nav_tools -> 3
                 else -> return@setOnItemSelectedListener false
             }
-            pager.setCurrentItem(index, false)
+            // AT-1TO1-006: 动效开启时平滑切换，关闭时直接落到目标页。
+            val transition = Motion.tabTransition(this)
+            pager.setCurrentItem(index, transition != null)
             true
         }
         pager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
@@ -202,6 +206,7 @@ class PlatformMainActivity : AppCompatActivity() {
                     R.string.autotask_status_engine_stopped
                 }
             )
+            if (serviceController.isServiceRunning) Motion.livePulse(this) else alpha = 1f
             setOnClickListener {
                 pager.setCurrentItem(3, false)
             }
@@ -212,6 +217,7 @@ class PlatformMainActivity : AppCompatActivity() {
             } else {
                 getString(R.string.autotask_status_signal_off)
             }
+            if (Preferences.signalEnabled) Motion.livePulse(this) else alpha = 1f
             setOnClickListener {
                 PlatformSubpageActivity.start(this@PlatformMainActivity, PlatformRoute.SIGNAL)
             }
@@ -228,4 +234,3 @@ class PlatformMainActivity : AppCompatActivity() {
         private const val PAGE_COUNT = 4
     }
 }
-

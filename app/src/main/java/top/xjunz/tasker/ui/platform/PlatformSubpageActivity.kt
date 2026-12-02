@@ -31,7 +31,6 @@ import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.button.MaterialButtonToggleGroup
 import com.google.android.material.card.MaterialCardView
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.textfield.MaterialAutoCompleteTextView
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
@@ -64,6 +63,7 @@ import top.xjunz.tasker.ui.platform.data.TaskItem
 import top.xjunz.tasker.ui.platform.data.TaskType
 import top.xjunz.tasker.ui.platform.navigation.PlatformDeepLinks
 import top.xjunz.tasker.ui.platform.navigation.PlatformRoute
+import top.xjunz.tasker.ui.platform.sheet.PlatformSheet
 import android.app.Activity
 import top.xjunz.tasker.ui.platform.pages.InboxPage
 import top.xjunz.tasker.ui.platform.pages.LlmPage
@@ -78,6 +78,7 @@ import top.xjunz.tasker.ui.platform.pages.RunPage
 import top.xjunz.tasker.ui.platform.pages.SettingsPage
 import top.xjunz.tasker.ui.platform.pages.SignalPage
 import top.xjunz.tasker.ui.design.DesignSystemView
+import top.xjunz.tasker.ui.motion.Motion
 import top.xjunz.tasker.ui.service.ServiceStarterDialog
 import top.xjunz.tasker.ui.task.editor.FlowEditorDialog
 import top.xjunz.tasker.ui.task.inspector.FloatingInspectorDialog
@@ -160,6 +161,7 @@ class PlatformSubpageActivity : AppCompatActivity() {
             finish()
             return
         }
+        Motion.installSubpageTransitions(this)
         installShell(scrollY = 0)
     }
 
@@ -182,7 +184,7 @@ class PlatformSubpageActivity : AppCompatActivity() {
 
         findViewById<MaterialToolbar>(R.id.autotask_subpage_toolbar).apply {
             title = getString(route.titleRes)
-            setNavigationIcon(R.drawable.ic_arrow_back_24px)
+            setNavigationIcon(R.drawable.ic_autotask_back)
             setNavigationContentDescription(R.string.autotask_subpage_back)
             setNavigationOnClickListener { finish() }
         }
@@ -204,6 +206,7 @@ class PlatformSubpageActivity : AppCompatActivity() {
         if (scrollY > 0) {
             scroll.post { scroll.scrollTo(0, scrollY) }
         }
+        Motion.pageIn(content)
     }
 
     private fun applySystemBars() {
@@ -533,12 +536,14 @@ class PlatformSubpageActivity : AppCompatActivity() {
     }
 
     private fun confirmRun(task: XTask) {
-        MaterialAlertDialogBuilder(this)
-            .setTitle(R.string.autotask_detail_run_confirm_title)
-            .setMessage(getString(R.string.autotask_detail_run_confirm_body, task.title))
-            .setPositiveButton(R.string.autotask_detail_run_now) { _, _ -> runTask(task) }
-            .setNegativeButton(R.string.autotask_action_cancel, null)
-            .show()
+        PlatformSheet.show(
+            this,
+            getString(R.string.autotask_detail_run_confirm_title),
+            getString(R.string.autotask_detail_run_confirm_body, task.title),
+            primaryLabel = getString(R.string.autotask_detail_run_now),
+            onPrimary = { runTask(task) },
+            secondaryLabel = getString(R.string.autotask_action_cancel)
+        )
     }
 
     private fun runTask(task: XTask) {

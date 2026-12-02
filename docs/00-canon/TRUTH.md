@@ -1,7 +1,7 @@
 # AutoTask Truth
 
 > 只写**已验证**的事实。推断、计划、评分、愿景一律不写在这里。
-> 最后验证：2026-12-02（仓库收口 C0–C5 + 治理 P1-01–05；1:1 仍 0/14 达标）
+> 最后验证：2026-12-03（G1 共享组件收口 + G2 任务行/详情代码审计；1:1 仍 0/14 达标）
 > 当前版本口径：`main`；精确 HEAD 以 `git log -1` 为准；tag `consolidation-2026-12-02` 指向 `593220e`。
 
 ## 0. 2026-12-02 仓库收口事实
@@ -55,6 +55,25 @@
 | 边界 | 1:1 仍 0/14；真实 E2E 0 样本；`manifest.json` 未被 App 读取 | `ui-1to1-closeout-tasks.json`、`TRUTH.md` §6 |
 | 边界 | 未改 `tasker-engine`；`SignalPage.kt` 仅因 `IncomingSignal` 上移改一处类型引用，无 UI 行为变化；5 个预置任务仍是 v1 | `git diff -- tasker-engine` 空；`git diff -- SignalPage.kt` |
 
+## 0.3 2026-12-03 G1 收口与 G2 代码审计事实
+
+| 项 | 值 | 证据 |
+|---|---|---|
+| G1 任务 | 004/005/006/007 全部 `done`；G1 Gate `PASS` | `workflow/ui-1to1-closeout-tasks.json`、`workflow/ui-1to1-closeout-state.json` |
+| Sheet/Dialog | `ui/platform/pages` 与 `PlatformSubpageActivity` 已无 `MaterialAlertDialogBuilder`；模板详情、任务更多/删除、保留策略、Signal 测试、运行重试、服务重启、立即运行确认均走 `PlatformSheet` | `grep MaterialAlertDialogBuilder` 仅剩旧 `PlatformPageFragment` |
+| 筛选/下拉 | `PlatformFilterRow` 统一任务/模板/日志 chips；`PlatformChoiceSheet` 统一设置保留策略单选；`PlatformPageKit.dropdown()` 不再用 Material popup | 三个页面源码 + `PlatformChoiceSheet.kt` |
+| 动效 | `Motion` 7 类有调用点：pageIn / rowIn / press / livePulse / tabPageTransformer / sheetIn / installSubpageTransitions；时长读 `autotask_motion_*` token | `Motion.kt`、`PlatformTaskListSection.kt`、`PlatformMainActivity.kt`、`PlatformSubpageActivity.kt` |
+| 图标 | 39/39 原型使用点映射；4 个底栏 app/design 逐字节一致；`check_icon_map.js` PASS | `design/final/icon-map.json`、`ICON_MAP.md`、命令输出 |
+| 组件登记 | `component-registry.json` 15 个组件，12 PASS / 3 PARTIAL | 文件 |
+| 任务行资源化 | `item_task_row.xml` 成为生产任务行；Paging 适配器按 viewType inflate；`itemAnimator` 为 `DefaultItemAnimator` | `PlatformTaskListSection.kt`、`item_task_row.xml` |
+| 原型状态 | 14/14 页均可切 long；14×6 = 84/84 可切换 | `design/final/autotask-ui-final-v2.html`、`UI_STATE_MATRIX.md` |
+| 构建 | `:app:assembleDebug` PASS（全量 6m36s，最终增量重打 49s） | 命令输出 |
+| APK | 118,658,835 B；SHA256 `34459F7EB445E772205B57B99665B9A70F7CFFC9CF3EEEA5F219D5B4EF4DA8BD`；`arm64-v8a` + `x86_64` | `Get-FileHash`、APK zip |
+| JVM | app 108 + engine 14 = 122，0 失败；2026-12-03 01:28 在 G2 代码改造后最终重跑 | `test-results` XML、命令输出 |
+| Lint | `0 errors / 626 warnings`，BUILD SUCCESSFUL（2026-12-03 01:35，5m40s） | `app/build/reports/lint-results-debug.txt` |
+| 图状态 | UI 1:1 7 done / 6 doing / 9 todo；G1 PASS / G2 DOING；1:1 逐页仍 0/14 | `ui-1to1-closeout-state.json` |
+| 设备 | `adb devices` 为空；`Medium_Phone_API_36.0` 在 Vulkan/无物理设备处启动失败；G2 390/360/420 截图未取 | 命令输出、emulator log |
+
 
 
 | 项 | 值 | 证据 |
@@ -106,7 +125,7 @@
 - `RunRepository` 对未注册到 `LocalTaskManager` 的任务返回空快照，避免 `TaskManager.requireTask()` 的 `IndexOutOfBoundsException`。
 - `ServiceStarterDialog` 已不依赖 `MainActivity` / `MainViewModel`，直接读写 `Preferences.operatingMode` 并轮询 `serviceController.isServiceRunning`；旧壳与新壳均可打开。
 - 平台主题 `Theme.AutoTask.Platform` 使用 `autotask_*` 语义色；旧 `AppTheme` 未改动。
-- `PlatformSheet` 是平台统一底部弹层：surface 背景、24dp 顶圆角、40×4dp handle、accent/outline 按钮；模板包详情已接入，其他入口仍按 1:1 任务逐步迁移。
+- `PlatformSheet` 是平台统一底部弹层：surface 背景、24dp 顶圆角、32dp handle、55% scrim、accent/outline/风险按钮；模板详情、任务更多/删除、保留策略、Signal 测试、运行重试、服务重启、立即运行确认均已接入。`PlatformChoiceSheet` 承载单选列表，`PlatformFilterRow` 承载任务/模板/日志 chips。
 - 旧主题：`Theme.Material3.Light.NoActionBar` / `Theme.Material3.Dark.NoActionBar`；seed `#00c6f3`。
 - `HubPanelFragment` 把 LLM 配置与交易面板合并为“智能中心”。
 
@@ -117,6 +136,7 @@
 - 预置任务门禁：`node tools/check_presets.js app/src/main/assets/presets.xtsks`。
 - 仓库门禁：`node tools/check_repo.js`。
 - `tasker-engine` 当前是 **Android library**（`com.android.library`），依赖 `appcompat` 与 `:ui-automator`；它是“可在 JVM 跑测试的引擎核心”，不是纯 JVM 模块。
+- `XTask.RATE_LIMIT=100ms` 只做“同参数重复派发”的引擎防抖，不承担交易风控；业务冷却/预算/确认统一由 `GroupRiskConfig` + `SignalHub.checkRisk` 负责，两者职责不重叠（D18 关闭口径）。
 - 历史审计记录：42 个 JVM 用例（app 28 + engine 14），0 失败；后续文档曾记录 47/48/49/50/51/65，但统计口径不一致；2026-11-29 G3 后实测为 **63 个唯一用例**（app 49 + engine 14，0 失败）；2026-11-30 阶段 3 为 **64 唯一（app 50 + engine 14）**，共 **78 次执行**。**2026-12-01 实测 105 唯一（app 91 + engine 14）；2026-12-02 P1-02 后当前为 122 唯一（app 108 + engine 14），见 §0.1。** engine debug/release 双跑。历史计数不可复现，D08 已由 `RiskPolicyTest` 等补齐并关闭。
 - 2026-12-02 仓库收口重跑：`assembleDebug` + `app:testDebugUnitTest` + `tasker-engine:test` PASS；app 91、engine debug 14、engine release 14，全部 0 失败 0 跳过；APK SHA256 见 §0。
 - 2026-12-02 `lintDebug`：`0 errors / 607 warnings`，BUILD SUCCESSFUL；结果见 `docs/audit/2026-12-02-consolidation-verification.md`，不以旧 606 warning 口径冒充当前结果。
@@ -212,7 +232,7 @@
 
 ## 6. 已知限制
 
-- **当前交付态（2026-12-02）**：旧 `ui-platform-v2` 34 条图已移除；当前 UI 1:1 图 22 条为 **3 done / 1 doing / 18 todo**，14 页 1:1 **0/14 达标**（审计基线均值 51%），真实 E2E **0 样本**。G0 PASS、G1 DOING；JVM 122 唯一 0 失败；lint 0 error / 607 warnings；交叉矩阵 48 PASS / 42 ENV-BLOCKED / 0 FAIL；4.03/5 为旧收口评分。V03/V04 已复验关闭；D01/D02/D03 因无 arm64 真机仍开放，D17/D18/D20/D22/D23/D26 仍开放。
+- **当前交付态（2026-12-03）**：UI 1:1 图 22 条为 **7 done / 6 doing / 9 todo**，G0 PASS、G1 PASS、G2 DOING；14 页 1:1 **0/14 达标**（审计基线均值 51%），真实 E2E **0 样本**。G1 共享组件代码已收：39/39 图标映射、PlatformSheet/FilterRow/ChoiceSheet、7 类动效；任务行已资源化。JVM 122 唯一 0 失败（最近完整跑）；`assembleDebug` PASS，APK 118,658,835 B。设备侧 `adb devices` 为空、API36 模拟器启动失败，G2 三档截图未取。D01/D02/D03 因无 arm64 真机仍开放，D20/D22/D23/D26 仍开放；D17/D18 已于 2026-12-03 关闭。
 - G1 `AT-UI-026` 已落地 14 路由与 10 子页；工作台、任务、模板、工具、详情、编辑器、日志、运行、设置、权限、SignalHub、LLM、系统均有真实数据或明确空态；`AT-UI-017` 设计规范页已独立实现，六块 token 全量资源化，旧 `SYSTEM` token 摘要已被替换。
 - `AT-UI-017` 的 token 值以 `design/final/tokens.json` 为准修正：display 30sp / h1 24 / h2 18 / h3 16 / body 14 / bodySmall 12 / label 12 / mono 12 / micro 10；radius xs4 / sm6 / md8 / lg12 / xl14 / card18 / sheet24 / pill999。旧页面写的 28/22/16/14/12sp 与 8/12/16dp 是错误值。
 - `AT-UI-017` 的 29 个颜色、11 个间距、8 个圆角、8 个动效 token 直接读 `@color` / `@dimen` / `@integer`；带 alpha 的颜色显示 `#AARRGGBB`，不再把 `#1F5EEAD4` 误写成 `#5EEAD4`。
@@ -244,6 +264,3 @@
 4. 用户明确确认的决策。
 
 “计划”“预计”“应该”“审计说”不能写进 TRUTH。
-
-
-

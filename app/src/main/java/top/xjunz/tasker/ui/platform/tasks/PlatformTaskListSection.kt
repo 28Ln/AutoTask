@@ -12,6 +12,7 @@ import android.os.Looper
 import android.text.InputType
 import android.util.TypedValue
 import android.view.Gravity
+import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.CheckBox
@@ -41,7 +42,6 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.materialswitch.MaterialSwitch
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.collectLatest
@@ -51,6 +51,8 @@ import top.xjunz.tasker.core.logging.AppLogger
 import top.xjunz.tasker.engine.task.XTask
 import top.xjunz.tasker.task.runtime.LocalTaskManager.isEnabled
 import top.xjunz.tasker.task.storage.TaskStorage
+import top.xjunz.tasker.ui.motion.Motion
+import top.xjunz.tasker.ui.platform.pages.PlatformFilterRow
 import top.xjunz.tasker.ui.platform.pages.PlatformPageKit
 import top.xjunz.tasker.ui.platform.PlatformSubpageActivity
 import top.xjunz.tasker.ui.platform.PlatformUiState
@@ -59,6 +61,7 @@ import top.xjunz.tasker.ui.platform.data.RunItem
 import top.xjunz.tasker.ui.platform.data.TaskItem
 import top.xjunz.tasker.ui.platform.data.TaskType
 import top.xjunz.tasker.ui.platform.navigation.PlatformRoute
+import top.xjunz.tasker.ui.platform.sheet.PlatformSheet
 import java.util.Locale
 
 /**
@@ -109,7 +112,7 @@ class PlatformTaskListSection(
     private val pagingAdapter = TaskPagingAdapter()
     private var pagingJob: Job? = null
     private var pagedMode = false
-    private val chipButtons = linkedMapOf<FilterKey, MaterialButton>()
+    private lateinit var filterRow: PlatformFilterRow
 
     private var allTasks: List<TaskItem> = emptyList()
     private var allRuns: List<RunItem> = emptyList()
@@ -145,7 +148,7 @@ class PlatformTaskListSection(
             layoutManager = LinearLayoutManager(ctx)
             adapter = pagingAdapter
             setHasFixedSize(false)
-            itemAnimator = null
+            itemAnimator = androidx.recyclerview.widget.DefaultItemAnimator()
             clipToPadding = false
             setPadding(0, 0, 0, 24.dp())
             visibility = GONE
@@ -244,7 +247,7 @@ class PlatformTaskListSection(
         }
         header.addView(manageButton)
         val newButton = ImageButton(ctx).apply {
-            setImageResource(R.drawable.ic_baseline_add_24)
+            setImageResource(R.drawable.ic_autotask_plus)
             imageTintList = ColorStateList.valueOf(accent)
             backgroundTintList = ColorStateList.valueOf(Color.TRANSPARENT)
             contentDescription = ctx.getString(R.string.autotask_action_new_task)
@@ -273,7 +276,7 @@ class PlatformTaskListSection(
             gravity = Gravity.CENTER_VERTICAL
         }
         searchRow.addView(ImageView(ctx).apply {
-            setImageResource(R.drawable.ic_search_24px)
+            setImageResource(R.drawable.ic_autotask_search)
             imageTintList = ColorStateList.valueOf(textSecondary)
             contentDescription = ctx.getString(R.string.autotask_tasks_search_hint)
         }, LayoutParams(20.dp(), 20.dp()).apply {
@@ -300,7 +303,7 @@ class PlatformTaskListSection(
         }
         searchRow.addView(searchInput, LayoutParams(0, LayoutParams.MATCH_PARENT, 1f))
         clearSearch = ImageButton(ctx).apply {
-            setImageResource(R.drawable.ic_baseline_close_24)
+            setImageResource(R.drawable.ic_autotask_close)
             imageTintList = ColorStateList.valueOf(textTertiary)
             backgroundTintList = ColorStateList.valueOf(Color.TRANSPARENT)
             contentDescription = ctx.getString(R.string.autotask_tasks_clear_filter)
@@ -316,41 +319,16 @@ class PlatformTaskListSection(
     }
 
     private fun buildFilterRow() {
-        val scroll = HorizontalScrollView(ctx).apply {
-            isHorizontalScrollBarEnabled = false
+        filterRow = PlatformFilterRow(ctx) { key ->
+            filter = runCatching { FilterKey.valueOf(key) }.getOrDefault(FilterKey.ALL)
+            visibleCount = PAGE_SIZE
+            rebuild()
+        }.apply {
             layoutParams = LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT).apply {
                 topMargin = 10.dp()
             }
         }
-        val row = LinearLayout(ctx).apply {
-            orientation = HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-        }
-        FilterKey.values().forEach { key ->
-            val chip = MaterialButton(ctx).apply {
-                isAllCaps = false
-                minWidth = 0
-                minHeight = 0
-                insetTop = 0
-                insetBottom = 0
-                cornerRadius = 17.dp()
-                strokeWidth = 1.dp()
-                textSize = 12f
-                setPadding(14.dp(), 0, 14.dp(), 0)
-                layoutParams = LayoutParams(LayoutParams.WRAP_CONTENT, 34.dp()).apply {
-                    marginEnd = 8.dp()
-                }
-                setOnClickListener {
-                    filter = key
-                    visibleCount = PAGE_SIZE
-                    rebuild()
-                }
-            }
-            chipButtons[key] = chip
-            row.addView(chip)
-        }
-        scroll.addView(row)
-        addView(scroll)
+        addView(filterRow)
     }
 
     private fun rebuild() {
@@ -403,7 +381,7 @@ class PlatformTaskListSection(
             if (group in collapsedGroups) continue
             for (item in items) {
                 if (rendered >= visibleCount) break
-                content.addView(buildTaskRow(item))
+                content.addView(inflateTaskRow(item))
                 rendered++
             }
             if (rendered >= visibleCount) break
@@ -472,15 +450,16 @@ class PlatformTaskListSection(
             FilterKey.ABNORMAL to base.count { isAbnormal(it) },
             FilterKey.OFF to base.count { it.type == TaskType.RESIDENT && !it.enabled }
         )
-        chipButtons.forEach { (key, chip) ->
-            chip.text = ctx.getString(key.labelRes, counts[key] ?: 0)
-            val selected = filter == key
-            chip.setTextColor(if (selected) accent else textSecondary)
-            chip.strokeColor = ColorStateList.valueOf(if (selected) accent else line)
-            chip.backgroundTintList = ColorStateList.valueOf(
-                if (selected) ColorUtils.setAlphaComponent(accent, 28) else Color.TRANSPARENT
-            )
-        }
+        filterRow.render(
+            FilterKey.values().map { key ->
+                PlatformFilterRow.Option(
+                    key = key.name,
+                    label = ctx.getString(key.labelRes, counts[key] ?: 0).substringBefore(' '),
+                    count = counts[key] ?: 0
+                )
+            },
+            filter.name
+        )
     }
 
     private fun queryFilteredTasks(): List<TaskItem> {
@@ -581,21 +560,22 @@ class PlatformTaskListSection(
                         else R.string.autotask_tasks_group_confirm_off,
                         group
                     )
-                    MaterialAlertDialogBuilder(ctx)
-                        .setMessage(message)
-                        .setPositiveButton(R.string.autotask_action_confirm) { _, _ ->
+                    PlatformSheet.show(
+                        ctx,
+                        ctx.getString(R.string.autotask_tasks_group_label, group, total),
+                        message,
+                        primaryLabel = ctx.getString(R.string.autotask_action_confirm),
+                        onPrimary = {
                             residentTasks.forEach { item ->
                                 taskCache[item.id]?.let {
                                     if (it.isEnabled != checked) TaskCommandController.toggleTask(it)
                                 }
                             }
                             onChanged()
-                        }
-                        .setNegativeButton(R.string.autotask_action_cancel) { _, _ ->
-                            button.isChecked = allEnabled
-                        }
-                        .setOnCancelListener { button.isChecked = allEnabled }
-                        .show()
+                        },
+                        secondaryLabel = ctx.getString(R.string.autotask_action_cancel),
+                        onDismiss = { button.isChecked = allEnabled }
+                    )
                 }
             }
             row.addView(toggle, LayoutParams(56.dp(), 44.dp()))
@@ -612,125 +592,140 @@ class PlatformTaskListSection(
         return block
     }
 
-    private fun buildTaskRow(item: TaskItem): View {
+    private fun inflateTaskRow(item: TaskItem): View {
+        val view = LayoutInflater.from(ctx).inflate(R.layout.item_task_row, content, false)
+        bindTaskRow(view, item)
+        return view
+    }
+
+    private fun bindTaskRow(view: View, item: TaskItem) {
+        val card = view as MaterialCardView
         val task = taskCache[item.id]
-        val card = MaterialCardView(ctx).apply {
-            layoutParams = LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT).apply {
-                topMargin = 6.dp()
-            }
-            setCardBackgroundColor(surface)
-            setStrokeColor(line)
-            strokeWidth = 1.dp()
-            radius = 16f * density
-            cardElevation = 0f
-            setContentPadding(12.dp(), 12.dp(), 12.dp(), 12.dp())
-            isClickable = true
-            isFocusable = true
-            contentDescription = item.title
-            setOnClickListener {
-                if (manageMode) {
-                    toggleSelection(item.id)
-                } else {
-                    PlatformSubpageActivity.start(ctx, PlatformRoute.DETAIL, item.id)
-                }
-            }
-            setOnLongClickListener {
-                if (!manageMode) {
-                    manageMode = true
-                    toggleSelection(item.id)
-                }
-                true
+        card.contentDescription = item.title
+        card.isClickable = true
+        card.isFocusable = true
+        card.setOnClickListener {
+            if (manageMode) {
+                toggleSelection(item.id)
+            } else {
+                PlatformSubpageActivity.start(ctx, PlatformRoute.DETAIL, item.id)
             }
         }
-        val row = LinearLayout(ctx).apply {
-            orientation = HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
+        card.setOnLongClickListener {
+            if (!manageMode) {
+                manageMode = true
+                toggleSelection(item.id)
+            }
+            true
         }
-        if (manageMode) {
-            row.addView(CheckBox(ctx).apply {
-                isChecked = item.id in selected
-                isClickable = false
-                isFocusable = false
-                buttonTintList = ColorStateList.valueOf(accent)
-                layoutParams = LayoutParams(32.dp(), 48.dp())
-            })
-        }
-        row.addView(TextView(ctx).apply {
-            text = item.title.trim().take(1).uppercase(Locale.getDefault())
-            setTextAppearance(R.style.AutoTask_Text_H3)
-            gravity = Gravity.CENTER
-            setTextColor(accent)
-            setBackgroundResource(R.drawable.bg_tinted_chip)
-        }, LayoutParams(36.dp(), 36.dp()).apply {
-            marginStart = 4.dp()
-            marginEnd = 10.dp()
-        })
-        val textBlock = LinearLayout(ctx).apply {
-            orientation = VERTICAL
-            layoutParams = LayoutParams(0, LayoutParams.WRAP_CONTENT, 1f)
-        }
-        textBlock.addView(TextView(ctx).apply {
-            setTextAppearance(R.style.AutoTask_Text_H3)
-            text = item.title
-            maxLines = 1
-            ellipsize = android.text.TextUtils.TruncateAt.END
-        })
-        textBlock.addView(TextView(ctx).apply {
-            setTextAppearance(R.style.AutoTask_Text_BodySmall)
-            text = meta(item)
-            setTextColor(textSecondary)
-            maxLines = 1
-            ellipsize = android.text.TextUtils.TruncateAt.END
-        })
-        textBlock.addView(TextView(ctx).apply {
-            setTextAppearance(R.style.AutoTask_Text_Micro)
+        Motion.press(card)
+
+        val select = card.findViewById<CheckBox>(R.id.task_select)
+        select.visibility = if (manageMode) View.VISIBLE else View.GONE
+        select.isChecked = item.id in selected
+
+        val avatar = card.findViewById<TextView>(R.id.task_avatar)
+        avatar.text = item.title.trim().take(1).uppercase(Locale.getDefault())
+
+        card.findViewById<TextView>(R.id.task_title).text = item.title
+        card.findViewById<TextView>(R.id.task_meta).text = meta(item)
+        card.findViewById<TextView>(R.id.task_health).apply {
             text = health(item)
-            setTextColor(
-                if (isAbnormal(item)) red else textTertiary
-            )
-            setPadding(0, 2.dp(), 0, 0)
-        })
-        row.addView(textBlock)
-        val right = LinearLayout(ctx).apply {
-            orientation = VERTICAL
-            gravity = Gravity.CENTER_HORIZONTAL
+            setTextColor(if (isAbnormal(item)) red else textTertiary)
         }
-        right.addView(TextView(ctx).apply {
-            setTextAppearance(R.style.AutoTask_Text_Micro)
+
+        card.findViewById<TextView>(R.id.task_status).apply {
             text = status(item)
             setTextColor(statusColor(item))
-            gravity = Gravity.CENTER
-        })
-        if (!manageMode && item.type == TaskType.RESIDENT) {
-            val toggle = MaterialSwitch(ctx).apply {
-                isChecked = item.enabled
-                isEnabled = task != null
-                contentDescription = item.title
-                setOnCheckedChangeListener { _, checked ->
-                    val target = task ?: return@setOnCheckedChangeListener
-                    if (checked != item.enabled) {
-                        TaskCommandController.toggleTask(target)
-                        Toast.makeText(
-                            ctx,
+        }
+
+        val toggle = card.findViewById<MaterialSwitch>(R.id.task_switch)
+        toggle.setOnCheckedChangeListener(null)
+        val showToggle = !manageMode && item.type == TaskType.RESIDENT
+        toggle.visibility = if (showToggle) View.VISIBLE else View.GONE
+        if (showToggle) {
+            toggle.isChecked = item.enabled
+            toggle.isEnabled = task != null
+            toggle.contentDescription = item.title
+            toggle.setOnCheckedChangeListener { _, checked ->
+                val target = task ?: return@setOnCheckedChangeListener
+                if (checked != item.enabled) {
+                    TaskCommandController.toggleTask(target)
+                    Toast.makeText(
+                        ctx,
+                        ctx.getString(
+                            R.string.autotask_tasks_toggle_result,
+                            item.title,
                             ctx.getString(
-                                R.string.autotask_tasks_toggle_result,
-                                item.title,
-                                ctx.getString(
-                                    if (checked) R.string.autotask_task_enabled
-                                    else R.string.autotask_task_disabled
-                                )
-                            ),
-                            Toast.LENGTH_SHORT
-                        ).show()
-                        onChanged()
-                    }
+                                if (checked) R.string.autotask_task_enabled
+                                else R.string.autotask_task_disabled
+                            )
+                        ),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    onChanged()
                 }
             }
-            right.addView(toggle, LayoutParams(56.dp(), 44.dp()))
         }
-        row.addView(right)
-        card.addView(row)
-        return card
+
+        val more = card.findViewById<ImageButton>(R.id.task_more)
+        more.visibility = if (manageMode) View.GONE else View.VISIBLE
+        more.contentDescription = ctx.getString(R.string.autotask_tasks_more)
+        more.setOnClickListener { openTaskActions(item, task) }
+    }
+    /**
+     * AT-1TO1-004：任务“更多”入口统一走 PlatformSheet，不再弹居中 Material 对话框。
+     */
+    private fun openTaskActions(item: TaskItem, task: XTask?) {
+        val actions = mutableListOf<PlatformSheet.Action>()
+        actions += PlatformSheet.Action(
+            ctx.getString(R.string.autotask_action_detail),
+            primary = true
+        ) {
+            PlatformSubpageActivity.start(ctx, PlatformRoute.DETAIL, item.id)
+        }
+        if (task != null && item.type == TaskType.RESIDENT) {
+            actions += PlatformSheet.Action(
+                ctx.getString(if (item.enabled) R.string.autotask_tasks_bulk_disable else R.string.autotask_tasks_bulk_enable)
+            ) {
+                TaskCommandController.toggleTask(task)
+                onChanged()
+            }
+        }
+        if (task != null) {
+            actions += PlatformSheet.Action(
+                ctx.getString(R.string.autotask_action_delete),
+                risk = true
+            ) {
+                confirmDeleteOne(item, task)
+            }
+        }
+        PlatformSheet.showActions(
+            ctx,
+            item.title,
+            ctx.getString(R.string.autotask_tasks_actions_body, item.title),
+            actions
+        )
+    }
+
+    private fun confirmDeleteOne(item: TaskItem, task: XTask) {
+        PlatformSheet.show(
+            ctx,
+            ctx.getString(R.string.autotask_action_delete),
+            ctx.getString(R.string.autotask_tasks_delete_one, item.title),
+            primaryLabel = ctx.getString(R.string.autotask_action_delete),
+            onPrimary = {
+                TaskCommandController.deleteTask(task)
+                Toast.makeText(
+                    ctx,
+                    ctx.getString(R.string.autotask_tasks_delete_result, 1),
+                    Toast.LENGTH_SHORT
+                ).show()
+                onChanged()
+            },
+            secondaryLabel = ctx.getString(R.string.autotask_action_cancel),
+            risk = true
+        )
     }
 
     private fun meta(item: TaskItem): String {
@@ -868,9 +863,12 @@ class PlatformTaskListSection(
     private fun batchDelete() {
         if (selected.isEmpty()) return
         val count = selected.size
-        MaterialAlertDialogBuilder(ctx)
-            .setMessage(ctx.getString(R.string.autotask_tasks_delete_confirm, count))
-            .setPositiveButton(R.string.autotask_action_confirm) { _, _ ->
+        PlatformSheet.show(
+            ctx,
+            ctx.getString(R.string.autotask_tasks_bulk_delete),
+            ctx.getString(R.string.autotask_tasks_delete_confirm, count),
+            primaryLabel = ctx.getString(R.string.autotask_action_delete),
+            onPrimary = {
                 selected.forEach { id -> taskCache[id]?.let { TaskCommandController.deleteTask(it) } }
                 Toast.makeText(
                     ctx,
@@ -879,9 +877,10 @@ class PlatformTaskListSection(
                 ).show()
                 selected.clear()
                 onChanged()
-            }
-            .setNegativeButton(R.string.autotask_action_cancel, null)
-            .show()
+            },
+            secondaryLabel = ctx.getString(R.string.autotask_action_cancel),
+            risk = true
+        )
     }
 
     private fun message(textRes: Int): TextView {
@@ -981,10 +980,18 @@ class PlatformTaskListSection(
     private inner class TaskPagingAdapter :
         PagingDataAdapter<TaskRow, RecyclerView.ViewHolder>(TASK_ROW_DIFF) {
 
-        override fun getItemViewType(position: Int): Int =
-            if (getItem(position) is TaskRow.Header) TYPE_HEADER else TYPE_ITEM
+        override fun getItemViewType(position: Int): Int = when (getItem(position)) {
+            is TaskRow.Header -> TYPE_HEADER
+            TaskRow.Bulk -> TYPE_BULK
+            else -> TYPE_ITEM
+        }
 
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
+            if (viewType == TYPE_ITEM) {
+                val row = LayoutInflater.from(parent.context)
+                    .inflate(R.layout.item_task_row, parent, false)
+                return RowHolder(row)
+            }
             val host = android.widget.FrameLayout(ctx).apply {
                 layoutParams = RecyclerView.LayoutParams(
                     RecyclerView.LayoutParams.MATCH_PARENT,
@@ -995,17 +1002,27 @@ class PlatformTaskListSection(
         }
 
         override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
-            val host = holder.itemView as android.widget.FrameLayout
-            host.removeAllViews()
             when (val row = getItem(position)) {
-                is TaskRow.Header -> host.addView(buildGroupHeader(row.group, row.total))
-                is TaskRow.Item -> host.addView(buildTaskRow(row.task))
-                TaskRow.Bulk -> host.addView(buildBulkBar())
-                null -> Unit
+                is TaskRow.Header -> {
+                    val host = holder.itemView as? android.widget.FrameLayout ?: return
+                    host.removeAllViews()
+                    host.addView(buildGroupHeader(row.group, row.total))
+                }
+                is TaskRow.Item -> {
+                    if (holder.itemView is MaterialCardView) {
+                        bindTaskRow(holder.itemView, row.task)
+                    }
+                }
+                TaskRow.Bulk -> {
+                    val host = holder.itemView as? android.widget.FrameLayout ?: return
+                    host.removeAllViews()
+                    host.addView(buildBulkBar())
+                }
+                null -> return
             }
+            Motion.rowIn(holder.itemView, position)
         }
     }
-
     private class RowHolder(view: View) : RecyclerView.ViewHolder(view)
 
     override fun onDetachedFromWindow() {
@@ -1022,6 +1039,7 @@ class PlatformTaskListSection(
         const val SEARCH_DEBOUNCE_MS = 200L
         const val TYPE_HEADER = 0
         const val TYPE_ITEM = 1
+        const val TYPE_BULK = 2
 
         val TASK_ROW_DIFF = object : DiffUtil.ItemCallback<TaskRow>() {
             override fun areItemsTheSame(oldItem: TaskRow, newItem: TaskRow): Boolean = when {
@@ -1036,4 +1054,3 @@ class PlatformTaskListSection(
         }
     }
 }
-

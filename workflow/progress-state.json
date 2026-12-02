@@ -1,12 +1,12 @@
 {
   "schema": "autotask.progress/v1",
   "source": {
-    "head": "a16792de780179de8063c74b83543d6dd0466290",
-    "shortHead": "a16792d",
+    "head": "80c6bbe852abe7d5dcc7fd17d56a1b5ce9fafa48",
+    "shortHead": "80c6bbe",
     "branch": "main",
     "tag": "consolidation-2026-12-02",
     "tagCommit": "593220e310ca38872847c1efcc391f402dd45c2b",
-    "tracked": 1197
+    "tracked": 1271
   },
   "taskGraphs": [
     {
@@ -23,35 +23,38 @@
       "name": "ui-1to1-closeout",
       "file": "workflow/ui-1to1-closeout-tasks.json",
       "total": 22,
-      "done": 3,
-      "doing": 1,
-      "todo": 18,
+      "done": 7,
+      "doing": 6,
+      "todo": 9,
       "blocked": 0,
       "other": 0
     }
   ],
   "gates": {
     "G0": "PASS",
-    "G1": "DOING",
-    "G2": "TODO",
+    "G1": "PASS",
+    "G2": "DOING",
     "G3": "TODO",
     "G4": "TODO",
     "G5": "TODO"
   },
-  "ready": [
-    "AT-1TO1-005",
-    "AT-1TO1-007"
-  ],
+  "ready": [],
   "evidence": {
     "refs": [
       "app/build/outputs/apk/debug/app-debug.apk",
+      "app/src/main/java/top/xjunz/tasker/ui/motion/Motion.kt",
+      "app/src/main/java/top/xjunz/tasker/ui/platform/pages/PlatformFilterRow.kt",
+      "app/src/main/java/top/xjunz/tasker/ui/platform/sheet/PlatformChoiceSheet.kt",
+      "app/src/main/java/top/xjunz/tasker/ui/platform/sheet/PlatformSheet.kt",
+      "design/final/ICON_MAP.md",
+      "design/final/icon-map.json",
       "docs/audit/evidence/1to1/g0/home-empty-dark-360x800.png",
       "docs/audit/evidence/1to1/g0/home-empty-dark-390x844.png",
       "docs/audit/evidence/1to1/g0/home-empty-dark-420x900.png",
       "docs/audit/evidence/1to1/g0/home-empty-light-390x844.png",
-      "docs/audit/evidence/1to1/g1/platform-shell-reboot-390x844.png",
       "docs/audit/evidence/consolidation/template-sheet-dark-390x844.png",
-      "docs/audit/evidence/consolidation/template-sheet-light-390x844.png"
+      "docs/audit/evidence/consolidation/template-sheet-light-390x844.png",
+      "tools/check_icon_map.js"
     ],
     "missing": []
   },
@@ -68,12 +71,12 @@
       "lint_warnings": "607",
       "route_coverage": "100",
       "page_function_avg": "86",
-      "state_coverage": "86",
+      "state_coverage": "100",
       "page_1to1_avg": "51",
       "page_1to1_pass": "0",
-      "sheet_parity": "7",
-      "icon_mapping": "10",
-      "motion_keyframes": "13",
+      "sheet_parity": "47",
+      "icon_mapping": "100",
+      "motion_keyframes": "88",
       "skeleton_pages": "21",
       "full_chain": "0",
       "real_e2e": "0",

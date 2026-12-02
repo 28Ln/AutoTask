@@ -112,15 +112,24 @@ class LogsPage(
             })
         }, kit.cardParams(10))
 
-        // 筛选（带计数）。
-        addView(kit.segmented(
-            Filter.values().map { ctx.getString(it.labelRes, runs.count { r -> it.match(r, s) }) },
-            ctx.getString(filter.labelRes, runs.count { r -> filter.match(r, s) })
-        ) { label ->
-            filter = Filter.values().first { ctx.getString(it.labelRes, runs.count { r -> it.match(r, s) }) == label }
+        // 筛选（带计数）：AT-1TO1-005 统一 chips。
+        val filterRow = PlatformFilterRow(ctx) { key ->
+            filter = runCatching { Filter.valueOf(key) }.getOrDefault(Filter.ALL)
             visibleCount = FIRST_PAGE
             rebuild()
-        }, kit.cardParams(10))
+        }
+        filterRow.render(
+            Filter.values().map { item ->
+                val count = runs.count { r -> item.match(r, s) }
+                PlatformFilterRow.Option(
+                    item.name,
+                    ctx.getString(item.labelRes, count).substringBefore(' '),
+                    count
+                )
+            },
+            filter.name
+        )
+        addView(filterRow, kit.cardParams(10))
 
         val filtered = runs.filter { filter.match(it, s) }
         if (filtered.isEmpty()) {

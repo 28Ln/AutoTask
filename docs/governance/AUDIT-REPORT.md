@@ -6,6 +6,7 @@
 > 代码基线：`main` @ `879fef9f5c92e230bc88acf442906bd65ad8daf0`
 > 审计方式：git 工作树 + `docs/00-canon/` 五件套 + 两张活跃任务图 + `design/final/` 原型与资源 + 本轮实际门禁输出。
 > 本轮只新增治理目录与注册表，不删除、不重命名、不覆盖任何现有业务/设计源文件。
+> **2026-12-03 更新**：G1 共享组件代码已收口（PlatformSheet/FilterRow/ChoiceSheet/Motion/39 图标）；本报告第 9 节的 51%、105 唯一等数字仍是 2026-12-02 基线，当前构建/测试/Gate 以 `TRUTH.md`、`PROGRESS.md` 为准。
 
 ## 1. 审计结论
 
@@ -195,12 +196,12 @@
 |---|---|
 | 唯一原型 | `design/final/autotask-ui-final-v2.html`，191,868 B |
 | 页面 | 14/14 section：home/tasks/templates/tools/detail/editor/inbox/logs/run/settings/permissions/signal/llm/system |
-| 状态 | normal/empty/loading/error/denied 各 14；long 仅 tasks/logs = 72/84 |
+| 状态 | normal/empty/loading/error/denied 各 14；long 14/14 = 84/84（2026-12-03 修订） |
 | 宽度 | 360/390/420 |
 | 横屏 | `orient=land` 14 页；证据 1 张 |
 | 弹层 | 15 个 sheet 实例、18 个 option |
 | 动效 | 8 个 `@keyframes` |
-| 图标 | 48 个 inline symbol、41 个唯一引用、117 次使用 |
+| 图标 | 48 个 inline symbol；39 个使用点已映射到 `ic_autotask_*`，4 个底栏逐字节一致 |
 | 预览 | 28 张（14 页 × 亮/暗） |
 | 状态截图 | 22 张，不是 84 组全量 |
 | 完整度 | 90% / 9.0 |
@@ -214,15 +215,15 @@
 | 间距/圆角 | 8 个 space key、8 个 radius key |
 | 动效 | 12 个 token |
 | Android starter | 19 个文件；14 个与 app 逐字节一致，5 个有差异 |
-| 图标 | design 6 个、app 7 个（多 `ic_autotask_theme`） |
+| 图标 | design 39 个、app 39 个 `ic_autotask_*`；4 个底栏逐字节一致 |
 | 图片/字体 | 原型无 `<img>`、无 `url()`、无 `@font-face`；使用系统字体 |
 
 ### 8.3 资源缺口
 
-- `ICON_MAP.md` 4/41，图标映射不足以验收 39 个非导航使用点。
+- `ICON_MAP.md` 39/39 使用点已映射，4 个底栏逐字节一致；`check_icon_map.js` PASS。
 - 5 个 starter 文件与 app 有差异，不能声称“原样搬运”。
-- long 态只覆盖 2/14；状态证据 22/84。
-- `home/empty` 隐藏 Hero/指标，与 `UI_SPEC` 的“Hero 保留、数字归零”不一致。
+- 原型 84/84 状态可切；生产状态证据仍 22/84，long 逐页未验收。
+- `home/empty` 已保留 Hero/指标并只替换内容区，2026-12-03 代码审计确认。
 
 ## 9. 前端实现
 

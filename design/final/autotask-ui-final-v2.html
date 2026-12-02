@@ -1779,20 +1779,20 @@ body.rail-open .rail-scrim{display:block}
   const $=s=>document.querySelector(s);
 
   const PAGES={
-    home:      {name:'工作台', empty:['还没有任务','从模板包安装，或新建一个任务开始。运行记录会出现在这里。'], error:['工作台数据加载失败','任务与运行记录读不出来，可能是存储不可用。'], denied:['通知权限未开启','后台任务完成或失败时不会提醒，可能错过需要处理的异常。']},
+    home:      {name:'工作台', empty:['还没有任务','从模板包安装，或新建一个任务开始。运行记录会出现在这里。'], error:['工作台数据加载失败','任务与运行记录读不出来，可能是存储不可用。'], denied:['通知权限未开启','后台任务完成或失败时不会提醒，可能错过需要处理的异常。'], long:true},
     tasks:     {name:'任务库', empty:['没有匹配的任务','换个关键词，或清除筛选；也可以直接新建任务。'], error:['任务库读取失败','任务文件损坏或目录不可读，先尝试重新扫描。'], denied:['存储权限受限','无法读取外部任务目录，只能看到已导入到内部存储的任务。'], long:true},
-    templates: {name:'模板包', empty:['没有可安装的模板包','从文件导入 .xtsks，或检查内置模板是否被移除。'], error:['模板包解析失败','任务包格式不合法或版本不兼容。'], denied:['文件访问被拒绝','无法读取所选目录，请重新授权。']},
-    tools:     {name:'工具与服务', empty:['服务未启动','无障碍与前台服务都处于停止状态。'], error:['服务状态未知','读取服务状态失败，开关暂不可用。'], denied:['自启动受限','系统限制后台启动，常驻任务可能被杀死。']},
-    detail:    {name:'任务详情', empty:['任务不存在','可能已被删除，或任务文件被移走。'], error:['详情加载失败','任务文件存在但解析失败。'], denied:['无权查看','任务属于其他配置或受保护目录。']},
-    editor:    {name:'流程编辑器', empty:['流程为空','从 applet 面板添加第一个节点。'], error:['流程解析失败','节点缺少必要参数，无法渲染。'], denied:['只读模式','该任务来自模板包，需先复制再编辑。']},
-    inbox:     {name:'收件箱', empty:['没有待确认','需要人工确认的信号会出现在这里，逐条处理，不能全选。'], error:['收件箱读取失败','待确认队列不可用，信号可能被丢弃。'], denied:['通知权限未开启','确认提醒无法送达，只能进应用内查看。']},
+    templates: {name:'模板包', empty:['没有可安装的模板包','从文件导入 .xtsks，或检查内置模板是否被移除。'], error:['模板包解析失败','任务包格式不合法或版本不兼容。'], denied:['文件访问被拒绝','无法读取所选目录，请重新授权。'], long:true},
+    tools:     {name:'工具与服务', empty:['服务未启动','无障碍与前台服务都处于停止状态。'], error:['服务状态未知','读取服务状态失败，开关暂不可用。'], denied:['自启动受限','系统限制后台启动，常驻任务可能被杀死。'], long:true},
+    detail:    {name:'任务详情', empty:['任务不存在','可能已被删除，或任务文件被移走。'], error:['详情加载失败','任务文件存在但解析失败。'], denied:['无权查看','任务属于其他配置或受保护目录。'], long:true},
+    editor:    {name:'流程编辑器', empty:['流程为空','从 applet 面板添加第一个节点。'], error:['流程解析失败','节点缺少必要参数，无法渲染。'], denied:['只读模式','该任务来自模板包，需先复制再编辑。'], long:true},
+    inbox:     {name:'收件箱', empty:['没有待确认','需要人工确认的信号会出现在这里，逐条处理，不能全选。'], error:['收件箱读取失败','待确认队列不可用，信号可能被丢弃。'], denied:['通知权限未开启','确认提醒无法送达，只能进应用内查看。'], long:true},
     logs:      {name:'运行日志', empty:['还没有运行记录','任务执行后，这里会按时间倒序显示结果与耗时。'], error:['日志读取失败','运行记录存储不可读。'], denied:['保留期已到','超过保留天数的记录已清理。'], long:true},
-    run:       {name:'运行详情', empty:['找不到这次运行','记录可能已被清理，或 Trace ID 不正确。'], error:['运行记录损坏','步骤与快照读不出来。'], denied:['快照不可用','截图已被清理或存储权限受限。']},
-    settings:  {name:'平台设置', empty:['使用默认设置','还没有改过任何选项。'], error:['设置读取失败','将使用默认值，修改可能不会保存。'], denied:['部分设置被策略锁定','由设备管理策略控制，应用内不可改。']},
-    permissions:{name:'权限与自启动', empty:['全部已授权','4 项检查都通过，不需要处理。'], error:['检测失败','无法读取权限状态，请重试。'], denied:['2 项待授权','通知与电池优化仍未处理。']},
-    signal:    {name:'SignalHub', empty:['SignalHub 未启动','启动后显示端口、token 与最近信号。'], error:['端口被占用','8765 已被其他进程监听，换端口或停止占用。'], denied:['token 未配置','未设置 token 时拒绝外部请求。']},
-    llm:       {name:'LLM 动作', empty:['未配置模型','填写 Provider、Model、Endpoint 与 Key 后可测试连接。'], error:['连接失败','Endpoint 不可达或 Key 无效。'], denied:['Key 未配置','涉及隐私，Key 只在本地保存并以掩码显示。']},
-    system:    {name:'设计规范', empty:['资源未加载','Token 表读取失败。'], error:['Token 读取失败','颜色/字号资源缺失，界面会回退默认值。'], denied:['资源只读','设计规范页仅展示，不提供编辑。']}
+    run:       {name:'运行详情', empty:['找不到这次运行','记录可能已被清理，或 Trace ID 不正确。'], error:['运行记录损坏','步骤与快照读不出来。'], denied:['快照不可用','截图已被清理或存储权限受限。'], long:true},
+    settings:  {name:'平台设置', empty:['使用默认设置','还没有改过任何选项。'], error:['设置读取失败','将使用默认值，修改可能不会保存。'], denied:['部分设置被策略锁定','由设备管理策略控制，应用内不可改。'], long:true},
+    permissions:{name:'权限与自启动', empty:['全部已授权','4 项检查都通过，不需要处理。'], error:['检测失败','无法读取权限状态，请重试。'], denied:['2 项待授权','通知与电池优化仍未处理。'], long:true},
+    signal:    {name:'SignalHub', empty:['SignalHub 未启动','启动后显示端口、token 与最近信号。'], error:['端口被占用','8765 已被其他进程监听，换端口或停止占用。'], denied:['token 未配置','未设置 token 时拒绝外部请求。'], long:true},
+    llm:       {name:'LLM 动作', empty:['未配置模型','填写 Provider、Model、Endpoint 与 Key 后可测试连接。'], error:['连接失败','Endpoint 不可达或 Key 无效。'], denied:['Key 未配置','涉及隐私，Key 只在本地保存并以掩码显示。'], long:true},
+    system:    {name:'设计规范', empty:['资源未加载','Token 表读取失败。'], error:['Token 读取失败','颜色/字号资源缺失，界面会回退默认值。'], denied:['资源只读','设计规范页仅展示，不提供编辑。'], long:true}
   };
   const KIND={empty:'空状态',loading:'加载中',error:'错误',denied:'权限/限制',long:'长内容'};
   const ICON={empty:'#i-info',loading:'#i-clock',error:'#i-alert',denied:'#i-shield',long:'#i-list'};
@@ -1828,9 +1828,9 @@ body.rail-open .rail-scrim{display:block}
     if(state==='long'){
       if(!(PAGES[id]&&PAGES[id].long)){state='normal';return render();}
       const box=document.createElement('div');box.className='long-block';
-      let rows='<div class="long-banner">长内容压力 · 40 条超长标题 · 左列时间 右列状态固定，中列截断</div>';
+      let rows='<div class="long-banner">长内容压力 · 40 条超长名称 · 左列固定、中列截断、右列状态不被挤走</div>';
       for(let i=1;i<=40;i++){
-        rows+='<div class="long-row"><b>'+String(8+Math.floor(i/6)).padStart(2,'0')+':'+String((i*7)%60).padStart(2,'0')+'</b><span>第 '+i+' 条任务名称非常长 · 包含多段触发条件与分组说明 · 中文与 English Mixed Content 测试溢出截断</span><i>SUCCESS</i></div>';
+        rows+='<div class="long-row"><b>'+String(8+Math.floor(i/6)).padStart(2,'0')+':'+String((i*7)%60).padStart(2,'0')+'</b><span>第 '+i+' 条数据名称非常长 · 包含多段触发条件与分组说明 · 中文与 English Mixed Content 测试溢出截断</span><i>SUCCESS</i></div>';
       }
       box.innerHTML=rows;
       const meta=host.querySelector('.listmeta');
@@ -2046,12 +2046,3 @@ body.rail-open .rail-scrim{display:block}
 })();
 </script>
 </body></html>
-
-
-
-
-
-
-
-
-

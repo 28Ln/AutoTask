@@ -36,6 +36,8 @@ class InboxPage(
 ) : LinearLayout(host.hostContext()), PageBound {
 
     private var items: List<InboxItem> = emptyList()
+    private var filter = "all"
+    private var filterRow: PlatformFilterRow? = null
     private val handler = Handler(Looper.getMainLooper())
     private var undoRunnable: Runnable? = null
     private var countdownRunnable: Runnable? = null
@@ -95,6 +97,14 @@ class InboxPage(
         }, kit.cardParams(10))
 
         listContainer = LinearLayout(ctx).apply { orientation = VERTICAL }
+        filterRow = PlatformFilterRow(ctx) { key ->
+            filter = key
+            filterRow?.render(inboxFilters(), filter)
+            rebuildTickets()
+        }.apply {
+            render(inboxFilters(), filter)
+        }
+        addView(filterRow, kit.cardParams(10))
         addView(listContainer, kit.cardParams(0))
         rebuildTickets()
 
@@ -109,22 +119,41 @@ class InboxPage(
         if (!::listContainer.isInitialized) return
         val ctx = host.hostContext()
         listContainer.removeAllViews()
-        val high = items.filter { it.group.contains("合约") || it.group.contains("事件") || it.amount != null }
-        val sensitive = items.filterNot { it in high }
-        if (high.isNotEmpty()) {
+        val high = items.filter { isHigh(it) }
+        val sensitive = items.filterNot { isHigh(it) }
+        val visibleHigh = if (filter == "sensitive") emptyList() else high
+        val visibleSensitive = if (filter == "high") emptyList() else sensitive
+        if (visibleHigh.isNotEmpty()) {
             listContainer.addView(groupHeader(
-                ctx.getString(R.string.autotask_inbox_group_high, high.size),
-                ttlLabel(high.minOf { it.expiresAt })
+                ctx.getString(R.string.autotask_inbox_group_high, visibleHigh.size),
+                ttlLabel(visibleHigh.minOf { it.expiresAt })
             ))
-            high.forEach { listContainer.addView(ticket(it)) }
+            visibleHigh.forEach { listContainer.addView(ticket(it)) }
         }
-        if (sensitive.isNotEmpty()) {
+        if (visibleSensitive.isNotEmpty()) {
             listContainer.addView(groupHeader(
-                ctx.getString(R.string.autotask_inbox_group_sensitive, sensitive.size),
+                ctx.getString(R.string.autotask_inbox_group_sensitive, visibleSensitive.size),
                 ctx.getString(R.string.autotask_inbox_undo_group)
             ))
-            sensitive.forEach { listContainer.addView(ticket(it)) }
+            visibleSensitive.forEach { listContainer.addView(ticket(it)) }
         }
+    }
+
+    private fun isHigh(item: InboxItem): Boolean =
+        item.group.contains("合约") || item.group.contains("事件") || item.amount != null
+
+    private fun inboxFilters(): List<PlatformFilterRow.Option> {
+        val ctx = host.hostContext()
+        val high = items.count { isHigh(it) }
+        return listOf(
+            PlatformFilterRow.Option("all", ctx.getString(R.string.autotask_inbox_filter_all), items.size),
+            PlatformFilterRow.Option("high", ctx.getString(R.string.autotask_inbox_filter_high), high),
+            PlatformFilterRow.Option(
+                "sensitive",
+                ctx.getString(R.string.autotask_inbox_filter_sensitive),
+                items.size - high
+            )
+        )
     }
 
     private fun groupHeader(title: String, right: String): LinearLayout =
@@ -149,7 +178,7 @@ class InboxPage(
         val ctx = host.hostContext()
         val expired = item.isExpired()
         val checked = controller.isSelected(item.id)
-        val isHigh = item.group.contains("合约") || item.group.contains("事件") || item.amount != null
+        val highRisk = isHigh(item)
         return LinearLayout(ctx).apply {
             orientation = HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
@@ -176,12 +205,12 @@ class InboxPage(
                 })
                 addView(TextView(ctx).apply {
                     setTextAppearance(R.style.AutoTask_Text_BodySmall)
-                    text = if (isHigh && item.amount != null) {
+                    text = if (highRisk && item.amount != null) {
                         ctx.getString(R.string.autotask_inbox_amount_real, item.amount)
                     } else {
                         item.group + " · " + ctx.getString(R.string.autotask_inbox_amount_real, item.amount ?: "—")
                     }
-                    setTextColor(if (isHigh) kit.color(R.color.autotask_red) else kit.color(R.color.autotask_text_2))
+                    setTextColor(if (highRisk) kit.color(R.color.autotask_red) else kit.color(R.color.autotask_text_2))
                 })
             })
             addView(TextView(ctx).apply {

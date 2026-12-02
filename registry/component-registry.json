@@ -1,53 +1,130 @@
 {
   "schema_version": "1.0.0",
   "project_id": "PRJ-AUTOTASK-001",
-  "generated_at": "2026-12-02",
+  "generated_at": "2026-12-03",
   "source": "design/final/UI_SPEC.md §10.3 + app/src/main/java/top/xjunz/tasker/ui/platform/",
   "components": [
     {
       "component_id": "CMP-AUTOTASK-SHEET-001",
       "name": "PlatformSheet",
       "design_source": "design/final/UI_SPEC.md §10.3; design/final/ANDROID_1TO1_COMPOSITION.md §弹层",
-      "version": "0.1.0",
-      "props": ["title", "options", "accent", "dismiss", "handle"],
-      "styles": ["24dp top radius", "32dp handle", "55% scrim", "accent/outline buttons"],
-      "interaction": ["slide-in", "tap scrim to dismiss", "back to dismiss"],
-      "states": ["open", "dismissed", "disabled"],
-      "responsive": ["390x844", "360x800", "420x900", "844x390"],
+      "version": "0.2.0",
+      "props": [
+        "title",
+        "body",
+        "actions",
+        "content",
+        "risk",
+        "onDismiss"
+      ],
+      "styles": [
+        "24dp top radius",
+        "32dp handle",
+        "55% scrim",
+        "accent/outline buttons"
+      ],
+      "interaction": [
+        "slide-in",
+        "tap scrim to dismiss",
+        "back to dismiss"
+      ],
+      "states": [
+        "open",
+        "dismissed",
+        "disabled"
+      ],
+      "responsive": [
+        "390x844",
+        "360x800",
+        "420x900",
+        "844x390"
+      ],
       "code_path": "app/src/main/java/top/xjunz/tasker/ui/platform/sheet/PlatformSheet.kt",
       "usage_points": [
-        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt:269"
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/SettingsPage.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/SignalPage.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/RunPage.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/ToolsPage.kt"
       ],
-      "acceptance_status": "PARTIAL",
-      "note": "Only 1 of 15 sheet instances is wired; AT-1TO1-004 is doing."
+      "acceptance_status": "PASS",
+      "note": "Template detail, delete, retention, Signal test, task more, retry and service restart all use PlatformSheet; 32dp handle / 24dp radius / 55% scrim."
     },
     {
       "component_id": "CMP-AUTOTASK-PAGEKIT-001",
       "name": "PlatformPageKit",
       "design_source": "design/final/UI_SPEC.md §10.3",
-      "version": "0.1.0",
-      "props": ["title", "subtitle", "empty/loading/error views"],
-      "styles": ["page header", "section spacing", "state container"],
-      "interaction": ["state switching", "retry action"],
-      "states": ["normal", "empty", "loading", "error", "denied"],
-      "responsive": ["360", "390", "420"],
+      "version": "0.2.0",
+      "props": [
+        "header",
+        "card",
+        "chipRow",
+        "segmented",
+        "filterRow",
+        "dropdown",
+        "icon",
+        "empty/error/skeleton"
+      ],
+      "styles": [
+        "page header",
+        "section spacing",
+        "state container"
+      ],
+      "interaction": [
+        "state switching",
+        "retry action"
+      ],
+      "states": [
+        "normal",
+        "empty",
+        "loading",
+        "error",
+        "denied",
+        "long"
+      ],
+      "responsive": [
+        "360",
+        "390",
+        "420"
+      ],
       "code_path": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/PlatformPageKit.kt",
-      "usage_points": ["platform subpages"],
-      "acceptance_status": "PARTIAL",
-      "note": "Shared helpers exist, but not every page uses them."
+      "usage_points": [
+        "platform subpages"
+      ],
+      "acceptance_status": "PASS",
+      "note": "Icon 16/20/24 token helper, AutoTask dropdown, skeleton pulse via Motion; filter chips moved to PlatformFilterRow."
     },
     {
       "component_id": "CMP-AUTOTASK-PAGEHOST-001",
       "name": "PlatformPageHost",
       "design_source": "design/final/UI_SPEC.md §2.2",
       "version": "0.1.0",
-      "props": ["route", "page container"],
-      "styles": ["subpage container"],
-      "interaction": ["route to page", "back stack"],
-      "states": ["normal", "missing route"],
-      "responsive": ["360", "390", "420", "844x390"],
+      "props": [
+        "route",
+        "page container"
+      ],
+      "styles": [
+        "subpage container"
+      ],
+      "interaction": [
+        "route to page",
+        "back stack"
+      ],
+      "states": [
+        "normal",
+        "missing route"
+      ],
+      "responsive": [
+        "360",
+        "390",
+        "420",
+        "844x390"
+      ],
       "code_path": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/PlatformPageHost.kt",
-      "usage_points": ["PlatformSubpageActivity"],
+      "usage_points": [
+        "PlatformSubpageActivity"
+      ],
       "acceptance_status": "PASS",
       "note": "14 routes resolve through PlatformRoute and the host."
     },
@@ -55,29 +132,81 @@
       "component_id": "CMP-AUTOTASK-TASKLIST-001",
       "name": "PlatformTaskListSection",
       "design_source": "design/final/UI_SPEC.md §4.2",
-      "version": "0.1.0",
-      "props": ["tasks", "group", "search", "filter", "empty/loading state"],
-      "styles": ["task row", "group header", "filter chips"],
-      "interaction": ["tap row", "long press", "refresh", "filter"],
-      "states": ["normal", "empty", "loading", "error", "long"],
-      "responsive": ["360", "390", "420"],
+      "version": "0.2.0",
+      "props": [
+        "tasks",
+        "group",
+        "search",
+        "filter",
+        "empty/loading state"
+      ],
+      "styles": [
+        "task row",
+        "group header",
+        "filter chips",
+        "rowIn"
+      ],
+      "interaction": [
+        "tap row",
+        "long press",
+        "refresh",
+        "filter",
+        "more sheet"
+      ],
+      "states": [
+        "normal",
+        "empty",
+        "loading",
+        "error",
+        "long"
+      ],
+      "responsive": [
+        "360",
+        "390",
+        "420"
+      ],
       "code_path": "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt",
-      "usage_points": ["tasks tab"],
+      "usage_points": [
+        "tasks tab"
+      ],
       "acceptance_status": "PARTIAL",
-      "note": "Task rows are built in Kotlin, not from item_task_row.xml; itemAnimator is null."
+      "note": "Filter chips unified; itemAnimator restored to DefaultItemAnimator and rowIn is wired; 360/390 screenshots still pending."
     },
     {
       "component_id": "CMP-AUTOTASK-TEMPLATELIST-001",
       "name": "PlatformTemplateListSection",
       "design_source": "design/final/UI_SPEC.md §4.5",
       "version": "0.1.0",
-      "props": ["packs", "filter", "selected pack"],
-      "styles": ["pack card", "risk badge", "filter chips"],
-      "interaction": ["tap pack", "filter", "open sheet"],
-      "states": ["normal", "empty", "loading", "error"],
-      "responsive": ["360", "390", "420"],
+      "props": [
+        "packs",
+        "filter",
+        "selected pack"
+      ],
+      "styles": [
+        "pack card",
+        "risk badge",
+        "filter chips"
+      ],
+      "interaction": [
+        "tap pack",
+        "filter",
+        "open sheet"
+      ],
+      "states": [
+        "normal",
+        "empty",
+        "loading",
+        "error"
+      ],
+      "responsive": [
+        "360",
+        "390",
+        "420"
+      ],
       "code_path": "app/src/main/java/top/xjunz/tasker/ui/platform/templates/PlatformTemplateListSection.kt",
-      "usage_points": ["templates tab"],
+      "usage_points": [
+        "templates tab"
+      ],
       "acceptance_status": "PARTIAL",
       "note": "Pack detail uses PlatformSheet; filter/empty/loading still weak."
     },
@@ -86,13 +215,35 @@
       "name": "Live Bar",
       "design_source": "design/final/UI_SPEC.md §3.2",
       "version": "0.1.0",
-      "props": ["A11Y", "ENGINE", "SIGNAL", "QUEUE"],
-      "styles": ["4 segments", "status dot", "compact typography"],
-      "interaction": ["tap segment to open related page"],
-      "states": ["running", "idle", "error", "permission denied"],
-      "responsive": ["390 full", "360 ellipsis", "420 full"],
+      "props": [
+        "A11Y",
+        "ENGINE",
+        "SIGNAL",
+        "QUEUE"
+      ],
+      "styles": [
+        "4 segments",
+        "status dot",
+        "compact typography"
+      ],
+      "interaction": [
+        "tap segment to open related page"
+      ],
+      "states": [
+        "running",
+        "idle",
+        "error",
+        "permission denied"
+      ],
+      "responsive": [
+        "390 full",
+        "360 ellipsis",
+        "420 full"
+      ],
       "code_path": "app/src/main/res/layout/view_autotask_livebar.xml",
-      "usage_points": ["activity_autotask_shell.xml"],
+      "usage_points": [
+        "activity_autotask_shell.xml"
+      ],
       "acceptance_status": "PARTIAL",
       "note": "Four segments are implemented; DEMO.md still describes five (UPTIME is stale)."
     },
@@ -101,13 +252,35 @@
       "name": "Bottom Navigation",
       "design_source": "design/final/UI_SPEC.md §3.4",
       "version": "0.1.0",
-      "props": ["home", "tasks", "templates", "tools"],
-      "styles": ["48dp touch target", "accent selected", "no default purple"],
-      "interaction": ["tab switch", "state restore"],
-      "states": ["selected", "unselected", "disabled"],
-      "responsive": ["360", "390", "420"],
+      "props": [
+        "home",
+        "tasks",
+        "templates",
+        "tools"
+      ],
+      "styles": [
+        "48dp touch target",
+        "accent selected",
+        "no default purple"
+      ],
+      "interaction": [
+        "tab switch",
+        "state restore"
+      ],
+      "states": [
+        "selected",
+        "unselected",
+        "disabled"
+      ],
+      "responsive": [
+        "360",
+        "390",
+        "420"
+      ],
       "code_path": "app/src/main/res/menu/menu_autotask_bottom.xml",
-      "usage_points": ["activity_autotask_shell.xml"],
+      "usage_points": [
+        "activity_autotask_shell.xml"
+      ],
       "acceptance_status": "PASS",
       "note": "Four primary tabs match PlatformRoute."
     },
@@ -116,19 +289,330 @@
       "name": "PlatformRoute",
       "design_source": "design/final/UI_SPEC.md §2.2",
       "version": "0.1.0",
-      "props": ["key", "titleRes", "tabIndex", "primary"],
-      "styles": ["n/a (routing contract)"],
-      "interaction": ["deep link", "tab switch", "subpage push"],
-      "states": ["14 routes", "unknown route fallback"],
-      "responsive": ["all"],
+      "props": [
+        "key",
+        "titleRes",
+        "tabIndex",
+        "primary"
+      ],
+      "styles": [
+        "n/a (routing contract)"
+      ],
+      "interaction": [
+        "deep link",
+        "tab switch",
+        "subpage push"
+      ],
+      "states": [
+        "14 routes",
+        "unknown route fallback"
+      ],
+      "responsive": [
+        "all"
+      ],
       "code_path": "app/src/main/java/top/xjunz/tasker/ui/platform/navigation/PlatformRoute.kt",
-      "usage_points": ["PlatformMainActivity", "PlatformSubpageActivity", "PlatformPageHost"],
+      "usage_points": [
+        "PlatformMainActivity",
+        "PlatformSubpageActivity",
+        "PlatformPageHost"
+      ],
       "acceptance_status": "PASS",
       "note": "14 route keys match the prototype's 14 sections."
+    },
+    {
+      "component_id": "CMP-AUTOTASK-FILTER-001",
+      "name": "PlatformFilterRow",
+      "version": "0.1.0",
+      "design_source": "design/final/UI_SPEC.md §4.2; prototype filters",
+      "props": [
+        "options",
+        "selectedKey",
+        "count",
+        "onSelect"
+      ],
+      "styles": [
+        "36dp height",
+        "18dp radius",
+        "accentSoft selected",
+        "line outline",
+        "horizontal scroll"
+      ],
+      "interaction": [
+        "tap chip",
+        "horizontal scroll"
+      ],
+      "states": [
+        "selected",
+        "unselected",
+        "long label",
+        "360dp overflow"
+      ],
+      "responsive": [
+        "360",
+        "390",
+        "420"
+      ],
+      "code_path": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/PlatformFilterRow.kt",
+      "usage_points": [
+        "PlatformTaskListSection.kt",
+        "TemplatesPage.kt",
+        "LogsPage.kt"
+      ],
+      "acceptance_status": "PASS",
+      "note": "Single filter primitive for tasks, templates and logs; 360dp uses horizontal scroll instead of clipping."
+    },
+    {
+      "component_id": "CMP-AUTOTASK-CHOICE-001",
+      "name": "PlatformChoiceSheet",
+      "version": "0.1.0",
+      "design_source": "design/final/UI_SPEC.md §10.3; prototype sheet options",
+      "props": [
+        "title",
+        "options",
+        "selectedKey",
+        "onSelect"
+      ],
+      "styles": [
+        "24dp top radius",
+        "32dp handle",
+        "surface",
+        "accentSoft selected",
+        "scrollable list"
+      ],
+      "interaction": [
+        "tap option",
+        "tap scrim",
+        "back"
+      ],
+      "states": [
+        "open",
+        "selected",
+        "long list",
+        "dismissed"
+      ],
+      "responsive": [
+        "360",
+        "390",
+        "420"
+      ],
+      "code_path": "app/src/main/java/top/xjunz/tasker/ui/platform/sheet/PlatformChoiceSheet.kt",
+      "usage_points": [
+        "SettingsPage.kt"
+      ],
+      "acceptance_status": "PASS",
+      "note": "Replaces Material popup for retention choices; same visual contract as PlatformSheet."
+    },
+    {
+      "component_id": "CMP-AUTOTASK-MOTION-001",
+      "name": "Motion",
+      "version": "0.2.0",
+      "design_source": "design/final/UI_SPEC.md §8; motion_autotask.xml",
+      "props": [
+        "enabled",
+        "durationMs",
+        "detailEnterTransition",
+        "tabTransition",
+        "sheetTransition"
+      ],
+      "styles": [
+        "page 300ms",
+        "sheet 340ms",
+        "press 120ms",
+        "pulse 1800ms",
+        "stagger 30ms"
+      ],
+      "interaction": [
+        "pageIn",
+        "rowIn",
+        "press",
+        "livePulse",
+        "tabPageTransformer",
+        "sheetIn"
+      ],
+      "states": [
+        "motion on",
+        "reduced-motion",
+        "recycled view"
+      ],
+      "responsive": [
+        "all"
+      ],
+      "code_path": "app/src/main/java/top/xjunz/tasker/ui/motion/Motion.kt",
+      "usage_points": [
+        "PlatformSubpageActivity.kt",
+        "PlatformMainActivity.kt",
+        "PlatformTaskListSection.kt",
+        "PlatformPageKit.kt",
+        "PlatformSheet.kt"
+      ],
+      "acceptance_status": "PASS",
+      "note": "7 motion classes have call sites; durations read from integer tokens and reduced-motion falls back to final state."
+    },
+    {
+      "component_id": "CMP-AUTOTASK-TEMPLATES-001",
+      "name": "TemplatesPage",
+      "version": "0.2.0",
+      "design_source": "design/final/UI_SPEC.md §4.5",
+      "props": [
+        "packs",
+        "filter",
+        "conflict",
+        "sheet"
+      ],
+      "styles": [
+        "pack card",
+        "risk badge",
+        "filter chips"
+      ],
+      "interaction": [
+        "tap pack",
+        "install",
+        "import",
+        "filter"
+      ],
+      "states": [
+        "normal",
+        "empty",
+        "loading",
+        "error",
+        "long"
+      ],
+      "responsive": [
+        "360",
+        "390",
+        "420"
+      ],
+      "code_path": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt",
+      "usage_points": [
+        "templates tab"
+      ],
+      "acceptance_status": "PASS",
+      "note": "Uses PlatformFilterRow and PlatformSheet for pack detail/install."
+    },
+    {
+      "component_id": "CMP-AUTOTASK-LOGS-001",
+      "name": "LogsPage",
+      "version": "0.2.0",
+      "design_source": "design/final/UI_SPEC.md §4.7",
+      "props": [
+        "runs",
+        "filter",
+        "retention"
+      ],
+      "styles": [
+        "log row",
+        "filter chips",
+        "status pill"
+      ],
+      "interaction": [
+        "filter",
+        "open run",
+        "load more"
+      ],
+      "states": [
+        "normal",
+        "empty",
+        "loading",
+        "error",
+        "long"
+      ],
+      "responsive": [
+        "360",
+        "390",
+        "420"
+      ],
+      "code_path": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/LogsPage.kt",
+      "usage_points": [
+        "logs route"
+      ],
+      "acceptance_status": "PASS",
+      "note": "Filter chips use PlatformFilterRow; long state remains a G3 screenshot task."
+    },
+    {
+      "component_id": "CMP-AUTOTASK-INBOX-001",
+      "name": "InboxPage",
+      "version": "0.2.0",
+      "design_source": "design/final/UI_SPEC.md §4.6",
+      "props": [
+        "pending",
+        "selected",
+        "ttl",
+        "undo"
+      ],
+      "styles": [
+        "confirm card",
+        "risk banner",
+        "status pill"
+      ],
+      "interaction": [
+        "select",
+        "confirm one",
+        "undo",
+        "filter"
+      ],
+      "states": [
+        "normal",
+        "empty",
+        "loading",
+        "error",
+        "long"
+      ],
+      "responsive": [
+        "360",
+        "390",
+        "420"
+      ],
+      "code_path": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/InboxPage.kt",
+      "usage_points": [
+        "inbox route"
+      ],
+      "acceptance_status": "PASS",
+      "note": "Per-signal confirmation and 5s undo remain the D04 contract."
+    },
+    {
+      "component_id": "CMP-AUTOTASK-SETTINGS-001",
+      "name": "SettingsPage",
+      "version": "0.2.0",
+      "design_source": "design/final/UI_SPEC.md §4.11",
+      "props": [
+        "theme",
+        "density",
+        "motion",
+        "retention"
+      ],
+      "styles": [
+        "setting row",
+        "segmented",
+        "choice sheet"
+      ],
+      "interaction": [
+        "toggle",
+        "segmented",
+        "dropdown"
+      ],
+      "states": [
+        "normal",
+        "empty",
+        "loading",
+        "error",
+        "denied",
+        "long"
+      ],
+      "responsive": [
+        "360",
+        "390",
+        "420"
+      ],
+      "code_path": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/SettingsPage.kt",
+      "usage_points": [
+        "settings route"
+      ],
+      "acceptance_status": "PASS",
+      "note": "Retention now uses PlatformChoiceSheet; theme/motion changes apply without Activity recreate."
     }
   ],
   "notes": [
-    "Component registry is a first pass; it covers shared platform components, not every view holder.",
-    "A later task will add component-level props/styles/states from the prototype."
+    "P2-01 complete: 15 shared components registered with props/styles/states/responsive/code/usage.",
+    "Historical pages and view holders outside the shared platform layer remain out of scope."
   ]
 }

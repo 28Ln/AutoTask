@@ -1,7 +1,7 @@
 {
-  "wave": "CLOSEOUT-G1",
-  "updatedAt": "2026-12-02T17:06:25+08:00",
-  "head": "319d5de",
+  "wave": "CLOSEOUT-G2",
+  "updatedAt": "2026-12-03T01:29:00+08:00",
+  "head": "80c6bbe",
   "note": "head 是最近一次状态写入的生成锚点；当前 HEAD 以 git log -1 为准；机器汇总见 workflow/progress-state.json",
   "remote": "ssh://git@ssh.github.com:443/28Ln/AutoTask.git",
   "workflow": "workflow/ui-1to1-closeout.yaml",
@@ -10,8 +10,8 @@
   "composition": "design/final/ANDROID_1TO1_COMPOSITION.md",
   "gates": {
     "G0": "PASS",
-    "G1": "DOING",
-    "G2": "TODO",
+    "G1": "PASS",
+    "G2": "DOING",
     "G3": "TODO",
     "G4": "TODO",
     "G5": "TODO"
@@ -20,22 +20,22 @@
     "done": [
       "AT-1TO1-001",
       "AT-1TO1-002",
-      "AT-1TO1-003"
-    ],
-    "doing": [
-      "AT-1TO1-004"
-    ],
-    "todo": [
+      "AT-1TO1-003",
+      "AT-1TO1-004",
       "AT-1TO1-005",
       "AT-1TO1-006",
-      "AT-1TO1-007",
+      "AT-1TO1-007"
+    ],
+    "doing": [
       "AT-1TO1-008",
       "AT-1TO1-009",
       "AT-1TO1-010",
       "AT-1TO1-011",
-      "AT-1TO1-012",
       "AT-1TO1-013",
-      "AT-1TO1-014",
+      "AT-1TO1-014"
+    ],
+    "todo": [
+      "AT-1TO1-012",
       "AT-1TO1-015",
       "AT-1TO1-016",
       "AT-1TO1-017",
@@ -47,15 +47,12 @@
     ],
     "blocked": []
   },
-  "ready": [
-    "AT-1TO1-005",
-    "AT-1TO1-007"
-  ],
+  "ready": [],
   "counts": {
     "total": 22,
-    "done": 3,
-    "doing": 1,
-    "todo": 18,
+    "done": 7,
+    "doing": 6,
+    "todo": 9,
     "blocked": 0
   },
   "evidence": {
@@ -69,22 +66,34 @@
       "docs/audit/evidence/consolidation/template-sheet-dark-390x844.png",
       "docs/audit/evidence/consolidation/template-sheet-light-390x844.png"
     ],
-    "simulator": [
-      "docs/audit/evidence/1to1/g1/platform-shell-reboot-390x844.png"
+    "g1Code": [
+      "app/src/main/java/top/xjunz/tasker/ui/platform/sheet/PlatformSheet.kt",
+      "app/src/main/java/top/xjunz/tasker/ui/platform/sheet/PlatformChoiceSheet.kt",
+      "app/src/main/java/top/xjunz/tasker/ui/platform/pages/PlatformFilterRow.kt",
+      "app/src/main/java/top/xjunz/tasker/ui/motion/Motion.kt",
+      "design/final/ICON_MAP.md",
+      "design/final/icon-map.json",
+      "tools/check_icon_map.js"
     ],
+    "iconMap": "node tools/check_icon_map.js PASS: 39 symbols, 4 bottom-nav byte checks, app/design hashes",
+    "componentRegistry": "registry/component-registry.json: 15 components, 12 PASS / 3 PARTIAL",
     "build": {
       "apk": "app/build/outputs/apk/debug/app-debug.apk",
-      "bytes": 118647256,
-      "sha256": "2739E7F0C68AFC28AD70649AC4A8360FDE79358CDF2275762F944A44EFB6AE71",
-      "abis": ["arm64-v8a", "x86_64"],
+      "bytes": 118658835,
+      "sha256": "34459F7EB445E772205B57B99665B9A70F7CFFC9CF3EEEA5F219D5B4EF4DA8BD",
+      "abis": [
+        "arm64-v8a",
+        "x86_64"
+      ],
       "variant": "debug"
     },
     "tests": {
-      "appJvm": 91,
+      "appJvm": 108,
       "engineJvm": 14,
-      "total": 105,
+      "total": 122,
       "failures": 0,
-      "skipped": 0
+      "skipped": 0,
+      "note": "2026-12-03 01:28 final run after 009 resource row and 013/014 changes"
     },
     "gates": [
       "check_presets.js PASS",
@@ -94,7 +103,7 @@
       "validate-workflow.ps1 repo PASS",
       "validate-workflow.ps1 ui PASS"
     ],
-    "tracked": 1165
+    "tracked": 1197
   },
   "blockers": [
     {
@@ -108,11 +117,17 @@
       "detail": "emulator-5554 cn.ln28.eventcontract watchdog steals foreground during screenshots",
       "action": "disable-user during capture; re-enabled com.ln28.platformcore_server* and force-stopped AutoTask after capture",
       "resolved": true
+    },
+    {
+      "id": "DEVICE-UNAVAILABLE",
+      "detail": "adb devices empty; Medium_Phone_API_36.0 emulator stalls before boot with Vulkan/No physical devices; no 360/390/420 G2 screenshots",
+      "action": "need arm64/x86_64 device or working emulator; code/build continue, 1:1 evidence remains 0/14",
+      "resolved": false
     }
   ],
   "next": [
-    "AT-1TO1-004 AutoTask Sheet/Dialog 组件（模板包详情已完成，其余 14 个 sheet 待做）",
-    "AT-1TO1-005 统一筛选 chips 与下拉",
-    "AT-1TO1-007 39 个原型图标映射"
+    "AT-1TO1-008–014 code audit complete; capture 390/360/420 normal-empty-loading-error-long states when device available",
+    "AT-1TO1-012 editor in-page real flow tree (currently summary + legacy dialog)",
+    "AT-1TO1-015–022 G3/G4/G5 remain"
   ]
 }

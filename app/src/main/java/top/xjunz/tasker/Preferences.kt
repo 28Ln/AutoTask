@@ -76,6 +76,9 @@ object Preferences {
 
     var enableWakeLock by global.primitive("enable_wake_lock", false)
 
+    /** 待机保活前台服务；关闭后 App 启动与开机自启都不再拉起该服务。 */
+    var standbyServiceEnabled by global.primitive("standby_service_enabled", true)
+
     var recordedVersionCode by global.primitive("recorded_version_code", -1)
 
     var llmBaseUrl by global.string("llm_base_url", AppConfig.Llm.DEFAULT_BASE_URL)

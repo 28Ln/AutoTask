@@ -1,0 +1,421 @@
+{
+  "version": "1.0.0",
+  "prototype": "design/final/autotask-ui-final-v2.html",
+  "generatedBy": "tools/generate_autotask_icons.js",
+  "symbols": [
+    {
+      "symbol": "i-back",
+      "drawable": "ic_autotask_back",
+      "pages": [
+        "detail",
+        "editor",
+        "logs",
+        "settings",
+        "signal"
+      ],
+      "sha256": "13162a6cd30d527379202d23df29452b1ef5f4f27343bc51b0e82fe97b4b186a",
+      "bytes": 444
+    },
+    {
+      "symbol": "i-check",
+      "drawable": "ic_autotask_check",
+      "pages": [
+        "templates",
+        "inbox",
+        "settings"
+      ],
+      "sha256": "560ff3a7270e64371807c286b29716b17ddea435dafba069ffdf10a1364d6049",
+      "bytes": 436
+    },
+    {
+      "symbol": "i-info",
+      "drawable": "ic_autotask_info",
+      "pages": [
+        "home",
+        "detail",
+        "settings"
+      ],
+      "sha256": "924009105899cb3ff3e38ca5bb549b26013737990372638362f164d24a49fe50",
+      "bytes": 674
+    },
+    {
+      "symbol": "i-eye",
+      "drawable": "ic_autotask_eye",
+      "pages": [
+        "detail",
+        "signal"
+      ],
+      "sha256": "4ed04c146e1f01a30e8ab1d8857b57fff322de0429096e0982791a8d4e6d924f",
+      "bytes": 703
+    },
+    {
+      "symbol": "i-edit",
+      "drawable": "ic_autotask_edit",
+      "pages": [
+        "detail",
+        "editor",
+        "tasks"
+      ],
+      "sha256": "c003c6e2a8fc6fd4398e3ef2449759b1cab233e92ff43ac8d481671bf9c1d228",
+      "bytes": 656
+    },
+    {
+      "symbol": "i-layers",
+      "drawable": "ic_autotask_layers",
+      "pages": [
+        "templates",
+        "home"
+      ],
+      "sha256": "bb9752f985fae75738f1a8aa5f492dfb2dee7b8764987527454047ea30d6d967",
+      "bytes": 656
+    },
+    {
+      "symbol": "i-search",
+      "drawable": "ic_autotask_search",
+      "pages": [
+        "tasks",
+        "templates"
+      ],
+      "sha256": "ea9d4e4d9c89e9bb218c082e95a1fe550b29507798a18b01cf2f1a6722bc4cdf",
+      "bytes": 667
+    },
+    {
+      "symbol": "i-shield",
+      "drawable": "ic_autotask_shield",
+      "pages": [
+        "settings",
+        "permissions",
+        "signal"
+      ],
+      "sha256": "73893b6be32bf93a3cf06ed409d19b1820f6adea5e56b8ccb07d97ef055f0cfb",
+      "bytes": 681
+    },
+    {
+      "symbol": "i-chev",
+      "drawable": "ic_autotask_chevron",
+      "pages": [
+        "templates",
+        "tools",
+        "settings"
+      ],
+      "sha256": "e842fc1dc5a9b40765e8a0a17ca8204c52ef573fe8f473997b273245b00169a5",
+      "bytes": 435
+    },
+    {
+      "symbol": "i-play",
+      "drawable": "ic_autotask_play",
+      "pages": [
+        "run",
+        "detail"
+      ],
+      "sha256": "d2b6158d4e3ac7e0a6ed3293ec93c2860bb28fed30c95e24b63320da59964582",
+      "bytes": 438
+    },
+    {
+      "symbol": "i-alert",
+      "drawable": "ic_autotask_alert",
+      "pages": [
+        "logs",
+        "inbox",
+        "home"
+      ],
+      "sha256": "b775aabba52c17dd85f55f03bcb17b3746f54cf3f6999b4fd273d9a147311685",
+      "bytes": 651
+    },
+    {
+      "symbol": "i-bell",
+      "drawable": "ic_autotask_bell",
+      "pages": [
+        "home",
+        "inbox"
+      ],
+      "sha256": "633e1e4a80c40516bf4bb737bc56629102d6ba379961bfca176067e5368a4b9a",
+      "bytes": 502
+    },
+    {
+      "symbol": "i-signal",
+      "drawable": "ic_autotask_signal",
+      "pages": [
+        "signal",
+        "home"
+      ],
+      "sha256": "c21724145fe8651343f99c61e6e772372e922fcbb12bc6ad7198733771d59690",
+      "bytes": 458
+    },
+    {
+      "symbol": "i-download",
+      "drawable": "ic_autotask_download",
+      "pages": [
+        "logs",
+        "tools"
+      ],
+      "sha256": "fc2957ff4716b7208a87a731b13e30b17eaa6ca79c331817cd5750a43ebf3469",
+      "bytes": 452
+    },
+    {
+      "symbol": "i-drag",
+      "drawable": "ic_autotask_drag",
+      "pages": [
+        "editor",
+        "tasks"
+      ],
+      "sha256": "de13ee4749bfd674214b92a0a6806781d0a1265754cdbf0f3548544f6b0f7a77",
+      "bytes": 488
+    },
+    {
+      "symbol": "i-file",
+      "drawable": "ic_autotask_file",
+      "pages": [
+        "templates",
+        "tools"
+      ],
+      "sha256": "fd45afe61dcf60fddf75b24c4a541fdb6b5bb7bd6c3bfe83b8f8600d661b3059",
+      "bytes": 646
+    },
+    {
+      "symbol": "i-share",
+      "drawable": "ic_autotask_share",
+      "pages": [
+        "detail",
+        "tools"
+      ],
+      "sha256": "5e78df30962a7fb6111691c6285731e1e7f099979443449b0114ec4e4320dc06",
+      "bytes": 1141
+    },
+    {
+      "symbol": "i-settings",
+      "drawable": "ic_autotask_settings",
+      "pages": [
+        "settings",
+        "tools"
+      ],
+      "sha256": "1ff0d65bc72b1204907f4768631f110b8a44a51066ed8c3e248e70b994e98d4e",
+      "bytes": 747
+    },
+    {
+      "symbol": "i-activity",
+      "drawable": "ic_autotask_activity",
+      "pages": [
+        "home",
+        "logs"
+      ],
+      "sha256": "2cfa69cd41ed3b761248608df6ee248be5086c0b665b51e5211cf592d1508c0a",
+      "bytes": 446
+    },
+    {
+      "symbol": "i-upload",
+      "drawable": "ic_autotask_upload",
+      "pages": [
+        "templates",
+        "tools"
+      ],
+      "sha256": "7a7541e69cd1ce9433c462de9e5202a97252f8a227a039143bd2bc4ccc766e49",
+      "bytes": 452
+    },
+    {
+      "symbol": "i-list",
+      "drawable": "ic_autotask_list",
+      "pages": [
+        "tasks",
+        "logs"
+      ],
+      "sha256": "9f52612881090d27a275f82f2aacdf961f9a0064f1afbb50309fffb602fe92b7",
+      "bytes": 471
+    },
+    {
+      "symbol": "i-cpu",
+      "drawable": "ic_autotask_cpu",
+      "pages": [
+        "tools",
+        "home"
+      ],
+      "sha256": "72e38672843648e8115726ff2c5b8c491f37e141323c1e391010e860520d7127",
+      "bytes": 903
+    },
+    {
+      "symbol": "i-tasks",
+      "drawable": "ic_autotask_tasks",
+      "pages": [
+        "nav:tasks"
+      ],
+      "sha256": "2b3cc191a6f467f32b475132934253af009333f901c07d7ab46efc321176a83e",
+      "bytes": 521
+    },
+    {
+      "symbol": "i-plus",
+      "drawable": "ic_autotask_plus",
+      "pages": [
+        "tasks",
+        "templates"
+      ],
+      "sha256": "8e34be1c70c853b818d013999c2424b6c75ab4a2a16a4c730bab7af202a532ff",
+      "bytes": 407
+    },
+    {
+      "symbol": "i-tools",
+      "drawable": "ic_autotask_tools",
+      "pages": [
+        "nav:tools"
+      ],
+      "sha256": "f5a012f63321521a42be3eda92ae45de9868617a3c1096f3fd3c2ea9aa6f4e2a",
+      "bytes": 655
+    },
+    {
+      "symbol": "i-refresh",
+      "drawable": "ic_autotask_refresh",
+      "pages": [
+        "home",
+        "logs"
+      ],
+      "sha256": "8fafdbe985e1445dc99084ae8cc468a267cee891fb8c354a0f723e678a9252f0",
+      "bytes": 458
+    },
+    {
+      "symbol": "i-zap",
+      "drawable": "ic_autotask_zap",
+      "pages": [
+        "home",
+        "templates"
+      ],
+      "sha256": "1ea57e613be6c555689a18e28d180b699a53c750a56c50323b4a5e5ee978d8b0",
+      "bytes": 449
+    },
+    {
+      "symbol": "i-x",
+      "drawable": "ic_autotask_close",
+      "pages": [
+        "inbox",
+        "tasks"
+      ],
+      "sha256": "66f44579ecfa0275529ad7e4fba8c268239316cb8b6f7ac1845c1c1b71a9e082",
+      "bytes": 442
+    },
+    {
+      "symbol": "i-home",
+      "drawable": "ic_autotask_home",
+      "pages": [
+        "nav:home"
+      ],
+      "sha256": "04697319da689ee3475c07a6d10ae639d3cb78795b9ace3b81a6b0e46a221424",
+      "bytes": 866
+    },
+    {
+      "symbol": "i-clock",
+      "drawable": "ic_autotask_clock",
+      "pages": [
+        "logs",
+        "run"
+      ],
+      "sha256": "6381b0cc7ad357000b96be94140ce5d4f68d848b51af248efcb25544065c1f1a",
+      "bytes": 668
+    },
+    {
+      "symbol": "i-more",
+      "drawable": "ic_autotask_more",
+      "pages": [
+        "tasks",
+        "detail"
+      ],
+      "sha256": "634c61da28922f3babb423e59b968d799ccebb45363393d4df8b980786b6bf42",
+      "bytes": 451
+    },
+    {
+      "symbol": "i-moon",
+      "drawable": "ic_autotask_moon",
+      "pages": [
+        "home",
+        "settings"
+      ],
+      "sha256": "7432ba2d209c751caa6aaa2bd42ed005725ff43b2a77559510be04a3867caf6e",
+      "bytes": 469
+    },
+    {
+      "symbol": "i-message",
+      "drawable": "ic_autotask_message",
+      "pages": [
+        "inbox"
+      ],
+      "sha256": "bb9abdfecb07b4757527ede4f529a0e717beeaf4e1e695c340ea1014a3de2277",
+      "bytes": 440
+    },
+    {
+      "symbol": "i-folder",
+      "drawable": "ic_autotask_folder",
+      "pages": [
+        "templates"
+      ],
+      "sha256": "ffadea92ea5c901e62e20ad25ad2ff494b433e73f495326e078e9f487a8fa159",
+      "bytes": 440
+    },
+    {
+      "symbol": "i-battery",
+      "drawable": "ic_autotask_battery",
+      "pages": [
+        "home"
+      ],
+      "sha256": "20c6559f81343eca0c96680d7df5a97d4b3988b1725b9c52973d1a6c63b332e0",
+      "bytes": 852
+    },
+    {
+      "symbol": "i-arrowright",
+      "drawable": "ic_autotask_arrow_right",
+      "pages": [
+        "home",
+        "tools"
+      ],
+      "sha256": "a3f5bf120f0e2447da34c3ec4f0f1f7ebb1950aa6ed8a784bbb127852b25a545",
+      "bytes": 444
+    },
+    {
+      "symbol": "i-terminal",
+      "drawable": "ic_autotask_terminal",
+      "pages": [
+        "tools"
+      ],
+      "sha256": "8cd09577c592c5aafb460bdbb48eb30ca7b133ea9c4dd8eb8c5cbd543dae7065",
+      "bytes": 655
+    },
+    {
+      "symbol": "i-app",
+      "drawable": "ic_autotask_app",
+      "pages": [
+        "templates",
+        "tools"
+      ],
+      "sha256": "dcbd9eeb04e5e8ad886b985c3883f686dee794adc071d1ad311fd44863eb0e93",
+      "bytes": 472
+    },
+    {
+      "symbol": "i-trash",
+      "drawable": "ic_autotask_trash",
+      "pages": [
+        "tasks",
+        "detail"
+      ],
+      "sha256": "10f923c493721cf4992cc64592f93ba34309cab9874fbb3aff45b66567c0d252",
+      "bytes": 473
+    }
+  ],
+  "bottomNav": [
+    {
+      "menuId": "nav_home",
+      "label": "工作台",
+      "drawable": "ic_autotask_home"
+    },
+    {
+      "menuId": "nav_tasks",
+      "label": "任务",
+      "drawable": "ic_autotask_tasks"
+    },
+    {
+      "menuId": "nav_templates",
+      "label": "模板",
+      "drawable": "ic_autotask_templates"
+    },
+    {
+      "menuId": "nav_tools",
+      "label": "工具",
+      "drawable": "ic_autotask_tools"
+    }
+  ]
+}

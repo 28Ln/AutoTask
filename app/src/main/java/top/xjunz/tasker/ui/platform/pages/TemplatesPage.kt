@@ -113,14 +113,23 @@ class TemplatesPage(
             R.color.autotask_accent
         ), kit.cardParams(10))
 
-        // 筛选。
-        addView(kit.segmented(
-            Filter.values().map { ctx.getString(it.label, all.count(it.match)) },
-            ctx.getString(filter.label, all.count(filter.match))
-        ) { label ->
-            filter = Filter.values().first { ctx.getString(it.label, all.count(it.match)) == label }
+        // 筛选：AT-1TO1-005 与任务/日志共用同一套 chips。
+        val filterRow = PlatformFilterRow(ctx) { key ->
+            filter = runCatching { Filter.valueOf(key) }.getOrDefault(Filter.ALL)
             rebuild()
-        }, kit.cardParams(10))
+        }
+        filterRow.render(
+            Filter.values().map { item ->
+                val count = all.count(item.match)
+                PlatformFilterRow.Option(
+                    item.name,
+                    ctx.getString(item.label, count).substringBefore(' '),
+                    count
+                )
+            },
+            filter.name
+        )
+        addView(filterRow, kit.cardParams(10))
 
         visible.forEach { addView(packCard(it), kit.cardParams(10)) }
 

@@ -10,15 +10,19 @@ import android.graphics.Color
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.annotation.ColorRes
+import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.core.content.ContextCompat
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.materialswitch.MaterialSwitch
 import top.xjunz.tasker.R
+import top.xjunz.tasker.ui.motion.Motion
+import top.xjunz.tasker.ui.platform.sheet.PlatformChoiceSheet
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -309,6 +313,66 @@ class PlatformPageKit(private val ctx: Context) {
             setOnClickListener { onClick() }
         }
 
+    /**
+     * AT-1TO1-005：AutoTask 下拉选择。点击打开统一 choice sheet，
+     * 不使用 Material 默认 popup；[options] 为 key → 展示文案。
+     */
+    fun dropdown(
+        label: String,
+        options: List<Pair<String, String>>,
+        selectedKey: String?,
+        onSelect: (String) -> Unit
+    ): MaterialButton = MaterialButton(ctx).apply {
+        text = options.firstOrNull { it.first == selectedKey }?.second ?: label
+        isAllCaps = false
+        textSize = 12f
+        minWidth = 0
+        minHeight = 0
+        insetTop = 0
+        insetBottom = 0
+        cornerRadius = dp(12)
+        setPadding(dp(14), 0, dp(14), 0)
+        layoutParams = LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.WRAP_CONTENT,
+            dp(40)
+        )
+        setTextColor(color(R.color.autotask_text))
+        strokeWidth = dp(1)
+        strokeColor = ColorStateList.valueOf(color(R.color.autotask_line))
+        backgroundTintList = ColorStateList.valueOf(Color.TRANSPARENT)
+        stateListAnimator = null
+        contentDescription = label
+        setOnClickListener {
+            PlatformChoiceSheet.show(
+                ctx,
+                label,
+                options.map { PlatformChoiceSheet.Option(it.first, it.second) },
+                selectedKey,
+                onSelect
+            )
+        }
+    }
+
+    /**
+     * AT-1TO1-007：统一图标入口。尺寸只允许 16/20/24dp 三档，
+     * 颜色默认走次级文字 token，由调用方传 contentDescription。
+     */
+    fun icon(
+        @DrawableRes res: Int,
+        sizeDp: Int = 20,
+        tint: Int? = null
+    ): ImageView = ImageView(ctx).apply {
+        val safeSize = when {
+            sizeDp <= 16 -> 16
+            sizeDp <= 20 -> 20
+            else -> 24
+        }
+        setImageResource(res)
+        scaleType = ImageView.ScaleType.FIT_CENTER
+        imageTintList = ColorStateList.valueOf(tint ?: color(R.color.autotask_text_2))
+        layoutParams = LinearLayout.LayoutParams(dp(safeSize), dp(safeSize))
+    }
+
     fun body(text: CharSequence, secondary: Boolean = true): TextView = TextView(ctx).apply {
         setTextAppearance(R.style.AutoTask_Text_Body)
         this.text = text
@@ -388,7 +452,7 @@ class PlatformPageKit(private val ctx: Context) {
             contentDescription = ctx.getString(R.string.autotask_state_loading)
         }
         val heights = if (placeholderHeightsDp.isEmpty()) intArrayOf(20, 14, 72, 72, 72) else placeholderHeightsDp
-        val pulseOn = shouldAnimate()
+        val pulseOn = Motion.enabled(ctx)
         heights.forEachIndexed { i, h ->
             val line = View(ctx).apply {
                 background = android.graphics.drawable.GradientDrawable().apply {
@@ -406,22 +470,12 @@ class PlatformPageKit(private val ctx: Context) {
         return container
     }
 
-    private fun shouldAnimate(): Boolean {
-        // 平台动效开关 + 系统 animator scale 双重判定
-        val systemScale = runCatching {
-            android.provider.Settings.Global.getFloat(ctx.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f)
-        }.getOrDefault(1f)
-        val platform = runCatching { top.xjunz.tasker.Preferences.uiMotionEnabled }.getOrDefault(true)
-        return platform && systemScale > 0f
-    }
-
     private fun animatePulse(v: View) {
         val anim = android.animation.ObjectAnimator.ofFloat(v, View.ALPHA, 0.45f, 1f).apply {
-            duration = 1_800L
+            duration = Motion.durationMs(ctx, R.integer.autotask_motion_pulse)
             repeatCount = android.animation.ValueAnimator.INFINITE
             repeatMode = android.animation.ValueAnimator.REVERSE
         }
-        v.animate().withEndAction { }.start()
         anim.start()
     }
 

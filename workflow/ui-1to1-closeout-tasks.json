@@ -137,7 +137,7 @@
         "AT-1TO1-003"
       ],
       "parallel_group": "g1-overlay",
-      "status": "doing",
+      "status": "done",
       "gate": "G1",
       "files": [
         "app/src/main/java/top/xjunz/tasker/ui/platform/sheet/PlatformSheet.kt",
@@ -163,7 +163,7 @@
       "evidence": [
         "build/1to1/g1-overlay/"
       ],
-      "note": "模板包详情已接入 PlatformSheet；删除确认/保留策略/Signal 测试/任务更多仍未迁移。"
+      "note": "模板包详情已接入 PlatformSheet；删除确认/保留策略/Signal 测试/任务更多仍未迁移。 2026-12-03 G1 code complete: PlatformSheet/PlatformChoiceSheet, unified filter chips, Motion wiring, 39-icon map + check_icon_map.js; screenshot evidence still pending device."
     },
     {
       "id": "AT-1TO1-005",
@@ -176,7 +176,7 @@
         "AT-1TO1-003"
       ],
       "parallel_group": "g1-input",
-      "status": "todo",
+      "status": "done",
       "gate": "G1",
       "files": [
         "app/src/main/java/top/xjunz/tasker/ui/platform/pages/PlatformPageKit.kt",
@@ -198,7 +198,8 @@
       ],
       "evidence": [
         "build/1to1/g1-input/"
-      ]
+      ],
+      "note": "2026-12-03 G1 code complete: PlatformSheet/PlatformChoiceSheet, unified filter chips, Motion wiring, 39-icon map + check_icon_map.js; screenshot evidence still pending device."
     },
     {
       "id": "AT-1TO1-006",
@@ -211,7 +212,7 @@
         "AT-1TO1-005"
       ],
       "parallel_group": "g1-motion",
-      "status": "todo",
+      "status": "done",
       "gate": "G1",
       "files": [
         "app/src/main/java/top/xjunz/tasker/ui/motion/Motion.kt",
@@ -236,7 +237,8 @@
       ],
       "evidence": [
         "build/1to1/g1-motion/"
-      ]
+      ],
+      "note": "2026-12-03 G1 code complete: PlatformSheet/PlatformChoiceSheet, unified filter chips, Motion wiring, 39-icon map + check_icon_map.js; screenshot evidence still pending device."
     },
     {
       "id": "AT-1TO1-007",
@@ -249,7 +251,7 @@
         "AT-1TO1-003"
       ],
       "parallel_group": "g1-icons",
-      "status": "todo",
+      "status": "done",
       "gate": "G1",
       "files": [
         "design/final/ICON_MAP.md",
@@ -273,7 +275,8 @@
       "evidence": [
         "design/final/ICON_MAP.md",
         "build/1to1/g1-icons/"
-      ]
+      ],
+      "note": "2026-12-03 G1 code complete: PlatformSheet/PlatformChoiceSheet, unified filter chips, Motion wiring, 39-icon map + check_icon_map.js; screenshot evidence still pending device."
     },
     {
       "id": "AT-1TO1-008",
@@ -290,7 +293,7 @@
         "AT-1TO1-007"
       ],
       "parallel_group": "g2-home",
-      "status": "todo",
+      "status": "doing",
       "gate": "G2",
       "files": [
         "app/src/main/res/layout/fragment_workbench.xml",
@@ -311,7 +314,8 @@
       ],
       "evidence": [
         "build/1to1/g2-home/"
-      ]
+      ],
+      "note": "2026-12-03 code audit: brand/hero/metrics/livebar/running/quick/inbox/recent/checks present; 1:12 fixture and 390 screenshots still blocked by no device."
     },
     {
       "id": "AT-1TO1-009",
@@ -327,7 +331,7 @@
         "AT-1TO1-007"
       ],
       "parallel_group": "g2-tasks",
-      "status": "todo",
+      "status": "doing",
       "gate": "G2",
       "files": [
         "app/src/main/res/layout/item_task_row.xml",
@@ -348,7 +352,8 @@
       ],
       "evidence": [
         "build/1to1/g2-tasks/"
-      ]
+      ],
+      "note": "2026-12-03 item_task_row.xml resourceized and paging adapter binds it; :app:compileDebugKotlin PASS; 48/220 load and 360/390/420 screenshots pending device."
     },
     {
       "id": "AT-1TO1-010",
@@ -362,7 +367,7 @@
         "AT-1TO1-007"
       ],
       "parallel_group": "g2-service",
-      "status": "todo",
+      "status": "doing",
       "gate": "G2",
       "files": [
         "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt",
@@ -382,7 +387,8 @@
       ],
       "evidence": [
         "build/1to1/g2-service/"
-      ]
+      ],
+      "note": "2026-12-03 code audit: templates 3 packs/9 tasks/filter/banner/sheet/conflict and tools service/6 tools/4 services/design/data/rollback present; screenshots pending device."
     },
     {
       "id": "AT-1TO1-011",
@@ -396,7 +402,7 @@
         "AT-1TO1-007"
       ],
       "parallel_group": "g2-detail",
-      "status": "todo",
+      "status": "doing",
       "gate": "G2",
       "files": [
         "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformSubpageActivity.kt",
@@ -416,7 +422,8 @@
       ],
       "evidence": [
         "build/1to1/g2-detail/"
-      ]
+      ],
+      "note": "2026-12-03 detail has status/meta/trigger/flow/recent/snapshot/actions; run confirm moved to PlatformSheet; expandable-recent screenshot pending device."
     },
     {
       "id": "AT-1TO1-012",
@@ -469,7 +476,7 @@
         "AT-1TO1-006"
       ],
       "parallel_group": "g2-runtime",
-      "status": "todo",
+      "status": "doing",
       "gate": "G2",
       "files": [
         "app/src/main/java/top/xjunz/tasker/ui/platform/pages/InboxPage.kt",
@@ -490,7 +497,8 @@
       ],
       "evidence": [
         "build/1to1/g2-runtime/"
-      ]
+      ],
+      "note": "2026-12-03 code audit: Inbox now has all/high/sensitive filter chips; Logs retention/filter/load-more; Run result/metrics/7-step timeline; five-state screenshots pending device."
     },
     {
       "id": "AT-1TO1-014",
@@ -504,7 +512,7 @@
         "AT-1TO1-007"
       ],
       "parallel_group": "g2-config",
-      "status": "todo",
+      "status": "doing",
       "gate": "G2",
       "files": [
         "app/src/main/java/top/xjunz/tasker/ui/platform/pages/SettingsPage.kt",
@@ -526,7 +534,8 @@
       ],
       "evidence": [
         "build/1to1/g2-config/"
-      ]
+      ],
+      "note": "2026-12-03 code audit: Settings standby foreground toggle now really starts/stops StandbyForegroundService and persists preference; permissions/signal/LLM/system sections present; screenshots pending device."
     },
     {
       "id": "AT-1TO1-015",

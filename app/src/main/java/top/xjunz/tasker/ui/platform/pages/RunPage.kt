@@ -12,12 +12,12 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import top.xjunz.tasker.R
 import top.xjunz.tasker.ui.platform.PlatformUiState
 import top.xjunz.tasker.ui.platform.data.RunItem
 import top.xjunz.tasker.ui.platform.data.TaskType
 import top.xjunz.tasker.ui.platform.navigation.PlatformRoute
+import top.xjunz.tasker.ui.platform.sheet.PlatformSheet
 
 /**
  * AT-UI-012 运行详情：时间线（按真实步骤数）、失败步高亮、界面快照占位、
@@ -199,16 +199,18 @@ class RunPage(
         } else {
             ctx.getString(R.string.autotask_run_retry_confirm, 1)
         }
-        MaterialAlertDialogBuilder(ctx)
-            .setTitle(R.string.autotask_run_retry_confirm_title)
-            .setMessage(message)
-            .setPositiveButton(R.string.autotask_run_retry) { _, _ ->
+        PlatformSheet.show(
+            ctx,
+            ctx.getString(R.string.autotask_run_retry_confirm_title),
+            message,
+            primaryLabel = ctx.getString(R.string.autotask_run_retry),
+            onPrimary = {
                 // 打开真实任务并刷新结果；新运行由引擎创建，不覆盖旧记录。
                 host.openSubpage(PlatformRoute.DETAIL, run.taskId)
                 host.toast(ctx.getString(R.string.autotask_run_retry_confirm, failedStep.coerceAtLeast(1)))
-            }
-            .setNegativeButton(R.string.autotask_action_cancel, null)
-            .show()
+            },
+            secondaryLabel = ctx.getString(R.string.autotask_action_cancel)
+        )
     }
 
     private fun traceIdOf(run: RunItem): String =

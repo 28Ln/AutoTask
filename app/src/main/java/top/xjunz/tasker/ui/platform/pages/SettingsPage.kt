@@ -9,12 +9,13 @@ import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatDelegate
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import top.xjunz.tasker.BuildConfig
 import top.xjunz.tasker.Preferences
 import top.xjunz.tasker.R
+import top.xjunz.tasker.service.StandbyForegroundService
 import top.xjunz.tasker.ui.platform.PlatformUiState
 import top.xjunz.tasker.ui.platform.navigation.PlatformRoute
+import top.xjunz.tasker.ui.platform.sheet.PlatformChoiceSheet
 
 /**
  * AT-UI-013 平台设置：主题三态 / 列表密度 / 动效即时生效；运行与服务、
@@ -96,10 +97,16 @@ class SettingsPage(
         addView(kit.switchRow(
             ctx.getString(R.string.autotask_set_foreground),
             ctx.getString(R.string.autotask_set_foreground_desc),
-            s?.service?.running == true
+            Preferences.standbyServiceEnabled
         ) { value ->
-            // 前台服务通知随服务运行状态；这里只给出说明，不伪造开关。
-            host.toast(if (value) "前台通知随服务运行自动出现" else "前台通知无法单独关闭")
+            Preferences.standbyServiceEnabled = value
+            if (value) {
+                StandbyForegroundService.start(ctx)
+                host.toast(ctx.getString(R.string.autotask_set_foreground_on))
+            } else {
+                StandbyForegroundService.stop(ctx)
+                host.toast(ctx.getString(R.string.autotask_set_foreground_off))
+            }
             rebuild()
         }, kit.cardParams(2))
 
@@ -215,13 +222,19 @@ class SettingsPage(
             ctx.getString(R.string.autotask_set_log_value, current)
         ) {
             val options = intArrayOf(3, 7, 14, 30)
-            MaterialAlertDialogBuilder(ctx)
-                .setTitle(titleRes)
-                .setItems(options.map { ctx.getString(R.string.autotask_set_log_value, it) }.toTypedArray()) { _, which ->
-                    onPick(options[which])
-                }
-                .setNegativeButton(R.string.autotask_action_cancel, null)
-                .show()
+            PlatformChoiceSheet.show(
+                ctx,
+                ctx.getString(titleRes),
+                options.map {
+                    PlatformChoiceSheet.Option(
+                        it.toString(),
+                        ctx.getString(R.string.autotask_set_log_value, it)
+                    )
+                },
+                current.toString()
+            ) { key ->
+                key.toIntOrNull()?.let(onPick)
+            }
         }
     }
 

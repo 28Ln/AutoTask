@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "project_id": "PRJ-AUTOTASK-001",
   "generated_by": "tools/governance/build_registry.js",
-  "generated_at": "2026-12-02T15:51:47.377Z",
+  "generated_at": "2026-12-02T17:29:52.518Z",
   "source_root": "design/final",
   "assets": [
     {
@@ -10,8 +10,8 @@
       "asset_type": "prototype",
       "filename": "autotask-ui-final-v2.html",
       "source_path": "design/final/autotask-ui-final-v2.html",
-      "file_hash": "4f885f2630cb8f97829699a282b569a7c4ff5faad14f6e5539d3ca424b6bcf21",
-      "bytes": 191868,
+      "file_hash": "b8d21fb2b66ac32e73fb9c581648f890a140bd0bffa5ee91751680a9cc86dc38",
+      "bytes": 191999,
       "format": "html",
       "dimensions": null,
       "version": "1.0.0",
@@ -67,8 +67,8 @@
       "asset_type": "spec",
       "filename": "UI_STATE_MATRIX.md",
       "source_path": "design/final/UI_STATE_MATRIX.md",
-      "file_hash": "8f7680b8c49ac8be2c4447c548110260e34025509716d5decf611cfda7a007f4",
-      "bytes": 11813,
+      "file_hash": "b9d2df3e02f666b7e5579fdc62fb89ce048f77ecaf196cebeda4109970483e03",
+      "bytes": 12099,
       "format": "md",
       "dimensions": null,
       "version": "1.0.0",
@@ -124,8 +124,8 @@
       "asset_type": "spec",
       "filename": "ICON_MAP.md",
       "source_path": "design/final/ICON_MAP.md",
-      "file_hash": "45a3329ff714671c5eda8cc66177be04eb1151f1bbbb279e9ed0c3ecf5cd37de",
-      "bytes": 675,
+      "file_hash": "5869c9f29f1cbc2a04340c76e034947f7e5914b0ad403782372d9ea9cc3ccdd4",
+      "bytes": 4329,
       "format": "md",
       "dimensions": null,
       "version": "1.0.0",
@@ -143,8 +143,8 @@
       "asset_type": "starter-bundle",
       "filename": "design/final/android/res",
       "source_path": "design/final/android/res",
-      "file_hash": "7b2eb0b72602ae870d62590ce381711ada0dd4f70ed88db68c97efb0a9e63f8e",
-      "bytes": 27963,
+      "file_hash": "eb2aa7628e65b30a8348a7bd235ef610e01a2226a41bbe10c2e08c6e8de4b9d9",
+      "bytes": 47321,
       "format": "xml-bundle",
       "dimensions": null,
       "version": "1.0.0",
@@ -181,11 +181,130 @@
           "sha256": "5aceb288a046ea9c8ba9b265e8a8f8c793a21f5fd5159a46a06769847066416b"
         },
         {
+          "path": "design/final/android/res/drawable/ic_autotask_activity.xml",
+          "bytes": 446,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "2cfa69cd41ed3b761248608df6ee248be5086c0b665b51e5211cf592d1508c0a"
+        },
+        {
+          "path": "design/final/android/res/drawable/ic_autotask_alert.xml",
+          "bytes": 651,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "b775aabba52c17dd85f55f03bcb17b3746f54cf3f6999b4fd273d9a147311685"
+        },
+        {
+          "path": "design/final/android/res/drawable/ic_autotask_app.xml",
+          "bytes": 472,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "dcbd9eeb04e5e8ad886b985c3883f686dee794adc071d1ad311fd44863eb0e93"
+        },
+        {
+          "path": "design/final/android/res/drawable/ic_autotask_arrow_right.xml",
+          "bytes": 444,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "a3f5bf120f0e2447da34c3ec4f0f1f7ebb1950aa6ed8a784bbb127852b25a545"
+        },
+        {
+          "path": "design/final/android/res/drawable/ic_autotask_back.xml",
+          "bytes": 444,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "13162a6cd30d527379202d23df29452b1ef5f4f27343bc51b0e82fe97b4b186a"
+        },
+        {
+          "path": "design/final/android/res/drawable/ic_autotask_battery.xml",
+          "bytes": 852,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "20c6559f81343eca0c96680d7df5a97d4b3988b1725b9c52973d1a6c63b332e0"
+        },
+        {
           "path": "design/final/android/res/drawable/ic_autotask_bell.xml",
           "bytes": 502,
           "format": "xml",
           "dimensions": null,
           "sha256": "633e1e4a80c40516bf4bb737bc56629102d6ba379961bfca176067e5368a4b9a"
+        },
+        {
+          "path": "design/final/android/res/drawable/ic_autotask_check.xml",
+          "bytes": 436,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "560ff3a7270e64371807c286b29716b17ddea435dafba069ffdf10a1364d6049"
+        },
+        {
+          "path": "design/final/android/res/drawable/ic_autotask_chevron.xml",
+          "bytes": 435,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "e842fc1dc5a9b40765e8a0a17ca8204c52ef573fe8f473997b273245b00169a5"
+        },
+        {
+          "path": "design/final/android/res/drawable/ic_autotask_clock.xml",
+          "bytes": 668,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "6381b0cc7ad357000b96be94140ce5d4f68d848b51af248efcb25544065c1f1a"
+        },
+        {
+          "path": "design/final/android/res/drawable/ic_autotask_close.xml",
+          "bytes": 442,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "66f44579ecfa0275529ad7e4fba8c268239316cb8b6f7ac1845c1c1b71a9e082"
+        },
+        {
+          "path": "design/final/android/res/drawable/ic_autotask_cpu.xml",
+          "bytes": 903,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "72e38672843648e8115726ff2c5b8c491f37e141323c1e391010e860520d7127"
+        },
+        {
+          "path": "design/final/android/res/drawable/ic_autotask_download.xml",
+          "bytes": 452,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "fc2957ff4716b7208a87a731b13e30b17eaa6ca79c331817cd5750a43ebf3469"
+        },
+        {
+          "path": "design/final/android/res/drawable/ic_autotask_drag.xml",
+          "bytes": 488,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "de13ee4749bfd674214b92a0a6806781d0a1265754cdbf0f3548544f6b0f7a77"
+        },
+        {
+          "path": "design/final/android/res/drawable/ic_autotask_edit.xml",
+          "bytes": 656,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "c003c6e2a8fc6fd4398e3ef2449759b1cab233e92ff43ac8d481671bf9c1d228"
+        },
+        {
+          "path": "design/final/android/res/drawable/ic_autotask_eye.xml",
+          "bytes": 703,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "4ed04c146e1f01a30e8ab1d8857b57fff322de0429096e0982791a8d4e6d924f"
+        },
+        {
+          "path": "design/final/android/res/drawable/ic_autotask_file.xml",
+          "bytes": 646,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "fd45afe61dcf60fddf75b24c4a541fdb6b5bb7bd6c3bfe83b8f8600d661b3059"
+        },
+        {
+          "path": "design/final/android/res/drawable/ic_autotask_folder.xml",
+          "bytes": 440,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "ffadea92ea5c901e62e20ad25ad2ff494b433e73f495326e078e9f487a8fa159"
         },
         {
           "path": "design/final/android/res/drawable/ic_autotask_home.xml",
@@ -195,11 +314,102 @@
           "sha256": "04697319da689ee3475c07a6d10ae639d3cb78795b9ace3b81a6b0e46a221424"
         },
         {
+          "path": "design/final/android/res/drawable/ic_autotask_info.xml",
+          "bytes": 674,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "924009105899cb3ff3e38ca5bb549b26013737990372638362f164d24a49fe50"
+        },
+        {
+          "path": "design/final/android/res/drawable/ic_autotask_layers.xml",
+          "bytes": 656,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "bb9752f985fae75738f1a8aa5f492dfb2dee7b8764987527454047ea30d6d967"
+        },
+        {
+          "path": "design/final/android/res/drawable/ic_autotask_list.xml",
+          "bytes": 471,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "9f52612881090d27a275f82f2aacdf961f9a0064f1afbb50309fffb602fe92b7"
+        },
+        {
+          "path": "design/final/android/res/drawable/ic_autotask_message.xml",
+          "bytes": 440,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "bb9abdfecb07b4757527ede4f529a0e717beeaf4e1e695c340ea1014a3de2277"
+        },
+        {
+          "path": "design/final/android/res/drawable/ic_autotask_moon.xml",
+          "bytes": 469,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "7432ba2d209c751caa6aaa2bd42ed005725ff43b2a77559510be04a3867caf6e"
+        },
+        {
+          "path": "design/final/android/res/drawable/ic_autotask_more.xml",
+          "bytes": 451,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "634c61da28922f3babb423e59b968d799ccebb45363393d4df8b980786b6bf42"
+        },
+        {
+          "path": "design/final/android/res/drawable/ic_autotask_play.xml",
+          "bytes": 438,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "d2b6158d4e3ac7e0a6ed3293ec93c2860bb28fed30c95e24b63320da59964582"
+        },
+        {
           "path": "design/final/android/res/drawable/ic_autotask_plus.xml",
           "bytes": 407,
           "format": "xml",
           "dimensions": null,
           "sha256": "8e34be1c70c853b818d013999c2424b6c75ab4a2a16a4c730bab7af202a532ff"
+        },
+        {
+          "path": "design/final/android/res/drawable/ic_autotask_refresh.xml",
+          "bytes": 458,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "8fafdbe985e1445dc99084ae8cc468a267cee891fb8c354a0f723e678a9252f0"
+        },
+        {
+          "path": "design/final/android/res/drawable/ic_autotask_search.xml",
+          "bytes": 667,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "ea9d4e4d9c89e9bb218c082e95a1fe550b29507798a18b01cf2f1a6722bc4cdf"
+        },
+        {
+          "path": "design/final/android/res/drawable/ic_autotask_settings.xml",
+          "bytes": 747,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "1ff0d65bc72b1204907f4768631f110b8a44a51066ed8c3e248e70b994e98d4e"
+        },
+        {
+          "path": "design/final/android/res/drawable/ic_autotask_share.xml",
+          "bytes": 1141,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "5e78df30962a7fb6111691c6285731e1e7f099979443449b0114ec4e4320dc06"
+        },
+        {
+          "path": "design/final/android/res/drawable/ic_autotask_shield.xml",
+          "bytes": 681,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "73893b6be32bf93a3cf06ed409d19b1820f6adea5e56b8ccb07d97ef055f0cfb"
+        },
+        {
+          "path": "design/final/android/res/drawable/ic_autotask_signal.xml",
+          "bytes": 458,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "c21724145fe8651343f99c61e6e772372e922fcbb12bc6ad7198733771d59690"
         },
         {
           "path": "design/final/android/res/drawable/ic_autotask_tasks.xml",
@@ -216,11 +426,39 @@
           "sha256": "f4e49a4042a2e5514a9aceb9ef023705a5ea0dcc4f8cf0fbcd58cdb645d5c5ca"
         },
         {
+          "path": "design/final/android/res/drawable/ic_autotask_terminal.xml",
+          "bytes": 655,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "8cd09577c592c5aafb460bdbb48eb30ca7b133ea9c4dd8eb8c5cbd543dae7065"
+        },
+        {
           "path": "design/final/android/res/drawable/ic_autotask_tools.xml",
           "bytes": 655,
           "format": "xml",
           "dimensions": null,
           "sha256": "f5a012f63321521a42be3eda92ae45de9868617a3c1096f3fd3c2ea9aa6f4e2a"
+        },
+        {
+          "path": "design/final/android/res/drawable/ic_autotask_trash.xml",
+          "bytes": 473,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "10f923c493721cf4992cc64592f93ba34309cab9874fbb3aff45b66567c0d252"
+        },
+        {
+          "path": "design/final/android/res/drawable/ic_autotask_upload.xml",
+          "bytes": 452,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "7a7541e69cd1ce9433c462de9e5202a97252f8a227a039143bd2bc4ccc766e49"
+        },
+        {
+          "path": "design/final/android/res/drawable/ic_autotask_zap.xml",
+          "bytes": 449,
+          "format": "xml",
+          "dimensions": null,
+          "sha256": "1ea57e613be6c555689a18e28d180b699a53c750a56c50323b4a5e5ee978d8b0"
         },
         {
           "path": "design/final/android/res/layout/activity_autotask_shell.xml",

@@ -56,6 +56,9 @@
     <string name="autotask_tasks_empty_body">从模板开始，或新建一个。任务不会凭空出现。</string>
     <string name="autotask_tasks_empty_filter">没有匹配的任务。换个关键词，或清除筛选。任务不会因为搜索而消失。</string>
     <string name="autotask_tasks_clear_filter">清除筛选</string>
+    <string name="autotask_tasks_more">更多操作</string>
+    <string name="autotask_tasks_toggle_a11y">启用或停用任务</string>
+    <string name="autotask_tasks_actions_body">选择对「%1$s」的操作。删除会移出任务库，历史运行日志保留。</string>
     <string name="autotask_tasks_error">任务列表读取失败。任务文件仍在本地；重试或从备份导入。</string>
     <string name="autotask_tasks_group_risk">高风险 · 需逐条确认</string>
     <string name="autotask_tasks_status_run">RUN</string>
@@ -466,6 +469,9 @@
     <string name="autotask_inbox_rule_body">每条独立勾选；确认几条执行几条，未选项保留在队列。高风险操作没有“批量放行”。</string>
     <string name="autotask_inbox_group_high">HIGH RISK / %1$d</string>
     <string name="autotask_inbox_group_sensitive">SENSITIVE / %1$d</string>
+    <string name="autotask_inbox_filter_all">全部</string>
+    <string name="autotask_inbox_filter_high">高风险</string>
+    <string name="autotask_inbox_filter_sensitive">普通</string>
     <string name="autotask_inbox_ttl_group">%1$s 失效</string>
     <string name="autotask_inbox_undo_group">5 秒可撤销</string>
     <string name="autotask_inbox_amount_real">%1$s · 不是模拟金额</string>
@@ -554,7 +560,9 @@
     <string name="autotask_set_motion_desc">页面过渡 / 进度 / 按压反馈</string>
     <string name="autotask_set_run_services">运行与服务</string>
     <string name="autotask_set_foreground">前台服务通知</string>
-    <string name="autotask_set_foreground_desc">长期运行时常驻通知栏</string>
+    <string name="autotask_set_foreground_desc">长期运行时常驻通知栏；可手动开启或关闭</string>
+    <string name="autotask_set_foreground_on">已开启待机保活</string>
+    <string name="autotask_set_foreground_off">已关闭待机保活</string>
     <string name="autotask_set_data">数据与记录</string>
     <string name="autotask_set_log_retention">日志保留</string>
     <string name="autotask_set_log_retention_desc">自动清理最旧记录，不删除任务</string>

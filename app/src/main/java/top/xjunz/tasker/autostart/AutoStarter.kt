@@ -32,7 +32,7 @@ class AutoStarter : BroadcastReceiver() {
             || intent.action == Intent.ACTION_LOCKED_BOOT_COMPLETED
         ) {
             // 启动待机保活壳服务，将进程锚定为前台服务（仅当用户开启了开机自启时）
-            if (AutoStartUtil.isMyAutoStartComponentEnabled) {
+            if (AutoStartUtil.isMyAutoStartComponentEnabled && top.xjunz.tasker.Preferences.standbyServiceEnabled) {
                 StandbyForegroundService.start(context)
             }
             Shizuku.addBinderReceivedListenerSticky(oneShotBinderReceivedListener)

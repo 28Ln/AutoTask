@@ -16,7 +16,6 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.widget.doAfterTextChanged
 import com.google.android.material.button.MaterialButton
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -27,6 +26,7 @@ import top.xjunz.tasker.task.signal.SignalHub
 import top.xjunz.tasker.task.signal.SignalPayload
 import top.xjunz.tasker.ui.platform.PlatformUiState
 import top.xjunz.tasker.ui.platform.data.SignalStatus
+import top.xjunz.tasker.ui.platform.sheet.PlatformSheet
 
 /**
  * AT-UI-015 SignalHub：endpoint / token 掩码与复制 / 发送测试信号 /
@@ -110,13 +110,15 @@ class SignalPage(
             })
             if (token.isNotBlank()) {
                 addView(kit.outlineButton(R.string.autotask_sig_token_copy) {
-                    MaterialAlertDialogBuilder(ctx)
-                        .setMessage(R.string.autotask_sig_token_confirm)
-                        .setPositiveButton(R.string.autotask_sig_token_copy) { _, _ ->
-                            copyText(token, R.string.autotask_sig_token_copied)
-                        }
-                        .setNegativeButton(R.string.autotask_action_cancel, null)
-                        .show()
+                    PlatformSheet.show(
+                        ctx,
+                        ctx.getString(R.string.autotask_sig_token),
+                        ctx.getString(R.string.autotask_sig_token_confirm),
+                        primaryLabel = ctx.getString(R.string.autotask_sig_token_copy),
+                        onPrimary = { copyText(token, R.string.autotask_sig_token_copied) },
+                        secondaryLabel = ctx.getString(R.string.autotask_action_cancel),
+                        risk = true
+                    )
                 })
             }
         }, kit.cardParams(8))
@@ -220,17 +222,24 @@ class SignalPage(
             setText("test")
             isSingleLine = true
             setPadding(kit.dp(12), kit.dp(8), kit.dp(12), kit.dp(8))
+            background = androidx.core.content.ContextCompat.getDrawable(
+                ctx,
+                R.drawable.bg_autotask_task_row
+            )
         }
-        MaterialAlertDialogBuilder(ctx)
-            .setTitle(R.string.autotask_sig_test_title)
-            .setMessage(R.string.autotask_sig_test_body)
-            .setView(input)
-            .setPositiveButton(R.string.autotask_sig_test) { _, _ ->
-                val group = input.text.toString().trim().ifBlank { "test" }
-                sendTest(group)
-            }
-            .setNegativeButton(R.string.autotask_action_cancel, null)
-            .show()
+        PlatformSheet.showActions(
+            ctx,
+            ctx.getString(R.string.autotask_sig_test_title),
+            ctx.getString(R.string.autotask_sig_test_body),
+            listOf(
+                PlatformSheet.Action(ctx.getString(R.string.autotask_action_cancel)) {},
+                PlatformSheet.Action(ctx.getString(R.string.autotask_sig_test), primary = true) {
+                    val group = input.text.toString().trim().ifBlank { "test" }
+                    sendTest(group)
+                }
+            ),
+            content = input
+        )
     }
 
     private fun sendTest(group: String) {
