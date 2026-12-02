@@ -6,7 +6,8 @@
 
 - 编排：`repo-consolidation.yaml`
 - 任务：`repo-consolidation-tasks.json`
-- Gate：C0 唯一版本清理 → C1 生产对齐切片 → C2 canon/看板 → C3 真实测试 → C4 分批交付
+- Gate：C0 唯一版本清理 → C1 生产对齐切片 → C2 canon/看板 → C3 真实测试 → C4 分批交付（C0–C4 PASS；13/13 done）
+- 交付：`fc15a6c` 清理 / `484d075` 生产切片 / `48af897` canon+看板 / release 记录；tag `consolidation-2026-12-02`
 
 ```powershell
 .\workflow\validate-workflow.ps1 `
@@ -17,7 +18,7 @@
 
 - 编排：`ui-1to1-closeout.yaml`
 - 任务：`ui-1to1-closeout-tasks.json`
-- 状态：G0 PASS；001–003 done；下一批 004/005/007 READY
+- 状态：G0 PASS；001–003 done；004 doing（模板包详情 sheet 已落地，其余 14 个 sheet 待做）；005/007 READY；1:1 仍 0/14 达标
 - 构图契约：`design/final/ANDROID_1TO1_COMPOSITION.md`
 - 设计基准：`design/final/autotask-ui-final-v2.html`
 

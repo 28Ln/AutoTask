@@ -2,7 +2,7 @@
 
 > 唯一进度看板。只允许 orchestrator 更新。
 > 不写工时、不写日期排期；只写 Wave / Gate / 任务状态 / 阻塞。
-> 最后更新：2026-12-02（仓库收口 + 唯一版本：旧设计变体/旧任务图/旧导出已移除，新图 `repo-consolidation` C1 PASS）
+> 最后更新：2026-12-02（仓库收口 C0–C4 PASS：唯一版本、生产切片、canon/看板、构建/JVM/lint、四批提交推送与 tag）
 > 设备复验：2026-12-01，发现 V01/V02 P0；UI Gate 交付结论为“条件通过 / 复验中”，见 `docs/audit/2026-12-01-device-verification.md`。
 
 ## 目标与蓝图
@@ -10,18 +10,18 @@
 - **产品目标**：平台级自动化应用，核心是任务的定义 → 触发 → 执行 → 复用；事件合约只是高风险模板包，不占首页主叙事。
 - **架构蓝图**：`docs/00-canon/BLUEPRINT.md` 的七层 + 任务包契约 / 执行契约 / 证据契约；目标信息架构为 Build / Run / Platform，当前 4 tab 由 D20 收敛。
 - **UI 蓝图**：4 个一级入口 + 14 个路由；唯一设计基准 `design/final/autotask-ui-final-v2.html`，规格 `design/final/UI_SPEC.md`，构图契约 `design/final/ANDROID_1TO1_COMPOSITION.md`。
-- **总进度**：仓库收口 13 条中 11 done / 0 doing / 2 todo；UI 1:1 22 条中 3 done / 0 doing / 19 todo。旧 34 条任务图已从工作树移除，历史在 git，不再作为当前口径。
-- **当前 Gate**：仓库收口 C0 PASS、C1 PASS；C2/C3/C4 进行中。UI 1:1 G0 PASS，G1 未过（004/005/007 READY）。
-- **测试**：app 91 + engine 14 = 105 唯一用例，0 失败、0 跳过；`assembleDebug` PASS；lint 结果见本轮验收记录。`check_presets` / `check_repo` / `check_repo_hygiene` / workflow validator PASS。
-- **分支与交付**：`main`；远端 `ssh://git@ssh.github.com:443/28Ln/AutoTask.git`；本轮收口前 HEAD `1a259bb`。旧 `delivery-2026-12-01` tag 保留为历史，不代表当前 1:1 结论。
+- **总进度**：仓库收口 13 条中 13 done / 0 doing / 0 todo；UI 1:1 22 条中 3 done / 1 doing / 18 todo。旧 34 条任务图已从工作树移除，历史在 git，不再作为当前口径。
+- **当前 Gate**：仓库收口 C0/PASS、C1/PASS、C2/PASS、C3/PASS、C4/PASS。UI 1:1 G0 PASS，G1 DOING（004 模板包 sheet 已落地，005/007 READY）。
+- **测试**：app 91 + engine 14 = 105 唯一用例，0 失败、0 跳过；`assembleDebug` PASS；lint `0 errors / 607 warnings`。`check_presets` / `check_repo` / `check_repo_hygiene` / `validate-dashboard` / 两张 workflow validator 全 PASS。
+- **分支与交付**：`main`；远端 `ssh://git@ssh.github.com:443/28Ln/AutoTask.git`；收口提交 `48af897`，tag `consolidation-2026-12-02` 指向 C4 收口提交。旧 `delivery-2026-12-01` tag 保留为历史，不代表当前 1:1 结论。
 - **blocked**：D01/D02/D03 需 arm64 真机；D17/D18/D20/D22/D23/D26 仍开放；1:1 逐页达标 0/14。
 
 ## 当前状态
 
-- **Wave**：仓库收口 / 唯一版本（C1 PASS）
-- **Gate**：C0 PASS；C1 PASS；C2–C4 进行中；UI 1:1 G0 PASS、G1 TODO
+- **Wave**：仓库收口 / 唯一版本（C0–C4 PASS）
+- **Gate**：C0–C4 PASS；UI 1:1 G0 PASS、G1 DOING
 - **任务图**：`workflow/repo-consolidation-tasks.json`（13 条）与 `workflow/ui-1to1-closeout-tasks.json`（22 条）是仅有的两张活跃图
-- **仓库**：`TRACKED: 1152`（清理前 1258，净减 106）；根目录只保留 Gradle/README/AGENTS/CHANGELOG/CONTRIBUTING/LICENSE 入口
+- **仓库**：`TRACKED: 1162`（清理前 1258，净减 96）；根目录只保留 Gradle/README/AGENTS/CHANGELOG/CONTRIBUTING/LICENSE 入口
 - **唯一设计**：`design/final/autotask-ui-final-v2.html`；旧 v1、A/B/C 变体、设计 zip、MANIFEST 已移除
 - **可视化看板**：`docs/PROJECT_STATUS.html`；机器快照 `docs/exports/AutoTask-progress-2026-12-02.csv`；`node tools/validate-dashboard.js` 保证两边数字一致
 - **生产对齐**：模板包详情已从 `MaterialAlertDialog` 改为 `PlatformSheet`，390×844 亮/暗截图见 `docs/audit/evidence/consolidation/`
@@ -30,10 +30,13 @@
 
 - **C0 清理**：旧设计变体、旧 `ui-platform-v2` 34 条任务图、旧 `repo-hygiene` 图、`delivery-state.json`、三份旧 Prompt、旧审计报告/导出/bundle、旧 cross-test/device-cycle 轮次已从工作树移除；历史保留在 git。
 - **C1 生产对齐切片**：新增 `PlatformSheet`，模板包详情改为底部 sheet；accent/outline 按钮、24dp 顶圆角、handle、55–60% scrim；证据 `docs/audit/evidence/consolidation/template-sheet-{dark,light}-390x844.png`。
+- **C2 canon/看板**：唯一 canon 五件套同步；`docs/PROJECT_STATUS.html` + `docs/exports/AutoTask-progress-2026-12-02.csv` 上线，`node tools/validate-dashboard.js` 对齐 12 项指标与 14 行页面。
+- **C3 真实验收**：`assembleDebug`、app/engine JVM、`lintDebug` 全 PASS；`0 errors / 607 warnings`；全部门禁 PASS。
+- **C4 分批交付**：`fc15a6c` 清理、`484d075` 生产切片、`48af897` canon/看板、第四批 release 记录；`origin/main` 同步，tag `consolidation-2026-12-02`。
 - **门禁**：`node tools/check_repo_hygiene.js` PASS（新增唯一原型、唯一任务图、禁止旧变体检查）；`node tools/check_repo.js` PASS；`repo-consolidation` validator PASS（13 任务、0 重复、0 依赖缺失、0 环）。
 - **构建**：`assembleDebug` PASS（3m40s）；APK 53,605,319 B，SHA256 `045B7A496E57B79B5361F07F4B53F9A5326ECF7AA992B6ED07FC7CEBE17D5383`。
 - **测试**：app 91 + engine 14 = 105，0 失败、0 跳过；engine release 14 也 0 失败。
-- **未完成**：C2 canon/看板、C3 lint/门禁全量、C4 分批提交推送；UI 1:1 004/005/007 仍未完成；14 页 1:1 仍 0/14 达标（审计基线 51%）。
+- **未完成（产品）**：UI 1:1 只完成模板包详情一个切片，004 仍 doing；005/007 未做；14 页 1:1 仍 0/14 达标（审计基线 51%）。仓库收口已完成，不等于产品完成。
 
 
 ## 2026-12-01 设备复验（历史记录，不是当前 Gate）

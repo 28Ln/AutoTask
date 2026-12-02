@@ -6,6 +6,8 @@
 - 设备：`emulator-5558`（Android 16 / x86_64 / 420dpi）
 - 审计对象：`design/final/autotask-ui-final-v2.html` 的 14 个路由 + 当前 APK 的平台壳
 
+> 快照说明：本文件是 C1 生产切片之前的 1:1 审计，页面分数与 0/14 达标结论继续作为基线；其中“模板包仍是默认 Material AlertDialog”已在 C1 关闭，lint 606 为当次口径，最新为 `0 errors / 607 warnings`；APK 字节数相同但重构建 hash 为 `045B...`，以 `TRUTH.md` 为准。当前结论以 `docs/00-canon/TRUTH.md` 与 `docs/audit/2026-12-02-consolidation-verification.md` 为准。
+
 ## 0. 结论
 
 **不是 1:1。基础 token 和资源在，页面级素材、动效、弹层、下拉、展开、状态没有逐页同构。**

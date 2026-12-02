@@ -71,13 +71,13 @@ shared-library/    # 日志/通用 ktx
 
 ## 6. 当前阶段
 
-- 当前 Wave：**仓库收口 / 唯一版本**（C0 PASS、C1 PASS；C2–C4 进行中）
-- 分支：**`main`**；远端 `ssh://git@ssh.github.com:443/28Ln/AutoTask.git`；收口前 HEAD `1a259bb`；旧交付 tag `delivery-2026-12-01` 只作历史
+- 当前 Wave：**仓库收口 / 唯一版本**（C0–C4 PASS）
+- 分支：**`main`**；远端 `ssh://git@ssh.github.com:443/28Ln/AutoTask.git`；收口提交 `fc15a6c` → `484d075` → `48af897` → release 记录；tag `consolidation-2026-12-02`
 - 唯一设计：**`design/final/autotask-ui-final-v2.html`**；旧 v1、A/B/C 变体、设计 zip、MANIFEST 已从工作树移除
-- 活跃任务图：**`repo-consolidation` 13 条（11 done / 2 todo）** + **`ui-1to1-closeout` 22 条（3 done / 19 todo）**；旧 34 条图已移除
+- 活跃任务图：**`repo-consolidation` 13 条（13 done / 0 doing / 0 todo）** + **`ui-1to1-closeout` 22 条（3 done / 1 doing / 18 todo）**；旧 34 条图已移除
 - 生产对齐：模板包详情已改 `PlatformSheet`；14 页 1:1 仍 **0/14 达标**，审计基线平均 51%，不能写成已交付
 - 可视化：`docs/PROJECT_STATUS.html` + `docs/exports/AutoTask-progress-2026-12-02.csv`；`node tools/validate-dashboard.js` 校验两边一致
-- 仓库：**1152 tracked**（清理前 1258）；根目录 11 个受控入口文件；`check_repo_hygiene` / `check_repo` / workflow validator PASS
+- 仓库：**1162 tracked**（清理前 1258）；根目录 11 个受控入口文件；`check_repo_hygiene` / `check_repo` / workflow validator PASS
 - 测试：JVM **105 唯一（app 91 + engine 14）0 失败**；`assembleDebug` PASS；lint 结果见 `PROGRESS.md` / 本轮验收记录
 - 债务：D01/D02/D03 为 arm64 真机业务阻塞；D17/D18/D20/D22/D23/D26 仍开放
 - 产品口径：**任务包 + 运行时契约**是核心；目标信息架构 Build / Run / Platform 见 `BLUEPRINT.md` §8

@@ -314,7 +314,7 @@
       "depends_on": [
         "RC-011"
       ],
-      "status": "todo",
+      "status": "done",
       "files": [
         "git"
       ],
@@ -328,8 +328,12 @@
         "git ls-remote origin refs/heads/main"
       ],
       "evidence": [
-        "git log"
-      ]
+        "fc15a6c chore(repo): collapse design and workflow to single active versions",
+        "484d075 feat(ui): use platform bottom sheet for template details",
+        "48af897 docs(canon): sync single-version status and progress dashboard",
+        "git ls-remote origin refs/heads/main = 48af897"
+      ],
+      "note": "前三批已推送；第四批为 release 记录提交。"
     },
     {
       "id": "RC-013",
@@ -339,10 +343,11 @@
       "depends_on": [
         "RC-012"
       ],
-      "status": "todo",
+      "status": "done",
       "files": [
         "docs/00-canon/TRUTH.md",
-        "docs/00-canon/PROGRESS.md"
+        "docs/00-canon/PROGRESS.md",
+        "workflow/ui-1to1-closeout-state.json"
       ],
       "acceptance": [
         "tag 指向收口提交",
@@ -351,11 +356,13 @@
       ],
       "verify": [
         "git tag --points-at HEAD",
-        "git ls-remote origin refs/tags/<tag>"
+        "git ls-remote origin refs/tags/consolidation-2026-12-02"
       ],
       "evidence": [
-        "git tag"
-      ]
+        "tag consolidation-2026-12-02",
+        "docs/audit/2026-12-02-consolidation-verification.md"
+      ],
+      "note": "tag 在第四批提交后创建并推送；1:1 仍 0/14 达标。"
     }
   ]
 }

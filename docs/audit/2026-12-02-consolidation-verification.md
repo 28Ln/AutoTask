@@ -32,7 +32,7 @@ lint 通过不等于视觉/交互通过；607 warnings 仍是债务，不写成 
 |---|---|
 | `node tools/check_presets.js app/src/main/assets/presets.xtsks` | ALL INVARIANTS PASS（5 个 .xtsk） |
 | `node tools/check_repo.js` | ALL CHECKS PASS |
-| `node tools/check_repo_hygiene.js` | PASS，TRACKED: 1152 |
+| `node tools/check_repo_hygiene.js` | PASS，TRACKED: 1162 |
 | `node tools/validate-dashboard.js` | PASS，12 metrics / 21 CSV rows / 14 page rows |
 | `workflow/validate-workflow.ps1 -TasksFile workflow/repo-consolidation-tasks.json` | 13 tasks / 0 duplicate / 0 missing dep / 0 cycle |
 | `workflow/validate-workflow.ps1 -TasksFile workflow/ui-1to1-closeout-tasks.json` | 22 tasks / 0 duplicate / 0 missing dep / 0 cycle |
@@ -53,8 +53,21 @@ lint 通过不等于视觉/交互通过；607 warnings 仍是债务，不写成 
 - 编辑器树/拖拽、39 图标、8 动效、15 sheet 的其余 14 个、日志步骤展开、任务行动画仍未完成。
 - 本轮未跑 androidTest；未跑完整 14 页横屏/长内容截图矩阵。
 
-## 6. 结论
+## 6. 分批交付
 
-- **仓库收口 C0/C1/C2/C3：PASS。**
+| 批次 | 提交 | 内容 |
+|---|---|---|
+| 1 | `fc15a6c` | 设计/工作流唯一化，移除旧变体、旧图、旧 Prompt、旧导出 |
+| 2 | `484d075` | `PlatformSheet` + 模板包详情生产切片 |
+| 3 | `48af897` | canon 同步、看板/CSV、验收记录、sheet 证据 |
+| 4 | C4 release 记录 | 任务图 13/13、UI state 同步、收口 tag |
+
+- 远端：`ssh://ssh.github.com:443/28Ln/AutoTask.git`；前三批已推送，`origin/main` 与本地一致。
+- tag：`consolidation-2026-12-02`，指向 C4 最终提交。
+- 在线看板：`https://icn55tlljywx.doubao.link/app/app_17k5y7ak0y2`。
+
+## 7. 结论
+
+- **仓库收口 C0/C1/C2/C3/C4：PASS。**
 - **产品 1:1：未通过。** 页面 1:1 平均 51%，0/14 达标；不能把仓库干净写成产品完成。
 - **加权交付度：69%**，公式见 `docs/exports/AutoTask-progress-2026-12-02.csv`；不是 Gate 通过率，也不是 1:1 达标率。

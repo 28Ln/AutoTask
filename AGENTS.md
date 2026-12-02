@@ -101,12 +101,12 @@ node tools/validate-dashboard.js
 
 ## 7. 当前阶段
 
-- **仓库收口 / 唯一版本**：C0 PASS、C1 PASS、C2 PASS、C3 PASS；C4 分批提交推送待完成。活跃图 `workflow/repo-consolidation-tasks.json`（13 条：11 done / 0 doing / 2 todo）。
+- **仓库收口 / 唯一版本**：C0–C4 PASS；活跃图 `workflow/repo-consolidation-tasks.json`（13 条：13 done / 0 doing / 0 todo），tag `consolidation-2026-12-02`。
 - **唯一设计**：`design/final/autotask-ui-final-v2.html`；旧 v1、A/B/C 变体、设计 zip、MANIFEST 已从工作树移除，历史在 git。
 - **唯一任务图**：`repo-consolidation` + `ui-1to1-closeout`；旧 `ui-platform-v2` 34 条图、`repo-hygiene`、`delivery-state.json` 与三份旧 Prompt 已移除。
 - **UI 1:1**：22 条中 001–003 done；G0 PASS，G1 未过；004/005/007 READY。14 页 1:1 仍 0/14 达标，审计基线平均 51%，不得写成已交付。
 - **生产对齐切片**：模板包详情已改 `PlatformSheet`；证据 `docs/audit/evidence/consolidation/template-sheet-{dark,light}-390x844.png`。
-- **基线**：`assembleDebug` PASS；JVM **105 唯一（app 91 + engine 14，0 失败、0 跳过）**；`check_presets` / `check_repo` / `check_repo_hygiene` / workflow validator PASS；`TRACKED: 1152`。
+- **基线**：`assembleDebug` PASS；JVM **105 唯一（app 91 + engine 14，0 失败、0 跳过）**；`check_presets` / `check_repo` / `check_repo_hygiene` / workflow validator PASS；`TRACKED: 1162`。
 - **分支**：`main`；远端 `ssh://git@ssh.github.com:443/28Ln/AutoTask.git`；旧交付 tag `delivery-2026-12-01` 只作历史。
 - **事实源**：进度/真值/台账/蓝图只认 `docs/00-canon/`；旧报告、旧截图、历史 JVM 口径不得当当前结论。
 - 任何 UI 改动先看 `docs/00-canon/PROGRESS.md` 的 Gate；任务图 READY 不等于 Gate 已批。

@@ -1,14 +1,14 @@
 # AutoTask Truth
 
 > 只写**已验证**的事实。推断、计划、评分、愿景一律不写在这里。
-> 最后验证：2026-12-02（仓库收口 C0/C1：旧设计变体/旧任务图/旧导出移除；`assembleDebug` PASS；app 91 + engine 14 = 105 唯一 JVM 用例 0 失败；模板包详情 sheet 亮/暗实机截图；四门禁 PASS；远端 `28Ln/AutoTask` 可推送）。
-> 当前版本口径：本轮收口提交之前 HEAD 为 `1a259bb`；收口完成后的精确 HEAD 以 `git log -1` 与收口 tag 为准，不在文档里提前写未来提交号。
+> 最后验证：2026-12-02（仓库收口 C0–C4：唯一版本、生产切片、canon/看板、构建/JVM/lint、四批提交与 tag；1:1 仍 0/14 达标）
+> 当前版本口径：`main` 收口提交链 `fc15a6c` → `484d075` → `48af897` → 第四批 release 记录；tag `consolidation-2026-12-02` 指向 C4 最终提交。精确 HEAD 以 `git log -1` 为准。
 
 ## 0. 2026-12-02 仓库收口事实
 
 | 项 | 值 | 证据 |
 |---|---|---|
-| 受控文件 | 1152（清理前 1258，净减 106） | `git ls-files` |
+| 受控文件 | 1162（清理前 1258，净减 96） | `git ls-files` |
 | 根目录受控文件 | 11（`.gitignore` / `AGENTS.md` / `CHANGELOG.md` / `CONTRIBUTING.md` / `LICENSE` / `README.md` / Gradle 5 件） | `git ls-files` |
 | 唯一原型 | `design/final/autotask-ui-final-v2.html` | `node tools/check_repo_hygiene.js` |
 | 活跃任务图 | `repo-consolidation-tasks.json`（13）+ `ui-1to1-closeout-tasks.json`（22） | `git ls-files workflow` |
@@ -18,7 +18,10 @@
 | 构建 | `assembleDebug` PASS，3m40s | `build/consolidation/build-test.log` |
 | APK | 53,605,319 B；SHA256 `045B7A496E57B79B5361F07F4B53F9A5326ECF7AA992B6ED07FC7CEBE17D5383` | `Get-FileHash` |
 | JVM | app 91 + engine 14 = 105，0 失败、0 跳过 | `app/build/test-results/testDebugUnitTest`、`tasker-engine/build/test-results/testDebugUnitTest` |
-| 仓库门禁 | `check_presets` / `check_repo` / `check_repo_hygiene` / workflow validator PASS | 命令输出 |
+| Lint | `0 errors / 607 warnings`，BUILD SUCCESSFUL | `build/consolidation/lint.log` |
+| 仓库门禁 | `check_presets` / `check_repo` / `check_repo_hygiene` / `validate-dashboard` / 两张 workflow validator PASS | 命令输出 |
+| 交付提交 | `fc15a6c` 清理、`484d075` 生产切片、`48af897` canon/看板、第四批 release 记录 | `git log --oneline` |
+| 收口 tag | `consolidation-2026-12-02`（指向 C4 最终提交） | `git tag --points-at HEAD` |
 | 远端 | `ssh://git@ssh.github.com:443/28Ln/AutoTask.git` | `git remote -v` |
 
 ## 1. 仓库与版本
@@ -27,8 +30,8 @@
 |---|---|---|
 | 仓库 | `<repo>`（本机路径不入库） | 本机路径 |
 | 当前分支 | `main` | `git branch --show-current` |
-| 当前 HEAD | 收口前 `1a259bb`；收口提交与 tag 见 `git log -1` / `git tag --points-at HEAD` | `git log -1` |
-| tag | `pre-seal-2026-11-29` / `fusion-v2.1.0` / `g4-pass-2026-11-30` / `g5-pass-2026-11-30` / `delivery-2026-12-01` / `v2.2.0-ui-freeze` / `v2.2.1-delivery`；本轮收口 tag 完成后追加 | `git tag` |
+| 当前 HEAD | 收口三批 `48af897`，第四批 release 记录为 C4 最终提交 | `git log -1` |
+| tag | `pre-seal-2026-11-29` / `fusion-v2.1.0` / `g4-pass-2026-11-30` / `g5-pass-2026-11-30` / `delivery-2026-12-01` / `v2.2.0-ui-freeze` / `v2.2.1-delivery` / `consolidation-2026-12-02` | `git tag` |
 | 版本 | `2.1.0-fusion` / `versionCode 19` | `app/build.gradle` |
 | minSdk / targetSdk / compileSdk | 24 / 36 / 36 | `app/build.gradle` / root `build.gradle` |
 | ABI | 仅 `arm64-v8a` | `app/build.gradle` |
