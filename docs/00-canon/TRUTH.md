@@ -8,7 +8,7 @@
 
 | 项 | 值 | 证据 |
 |---|---|---|
-| 受控文件 | 1164（清理前 1258，净减 94；含 `tools/progress.js` / `workflow/progress-state.json`） | `git ls-files` |
+| 受控文件 | 1165（清理前 1258，净减 93；含 `tools/progress.js` / `workflow/progress-state.json`） | `git ls-files` |
 | 根目录受控文件 | 11（`.gitignore` / `AGENTS.md` / `CHANGELOG.md` / `CONTRIBUTING.md` / `LICENSE` / `README.md` / Gradle 5 件） | `git ls-files` |
 | 唯一原型 | `design/final/autotask-ui-final-v2.html` | `node tools/check_repo_hygiene.js` |
 | 活跃任务图 | `repo-consolidation-tasks.json`（13）+ `ui-1to1-closeout-tasks.json`（22） | `git ls-files workflow` |

@@ -1,12 +1,12 @@
 {
   "schema": "autotask.progress/v1",
   "source": {
-    "head": "c4962196f90fe58c40a5300404994e872ef18b92",
-    "shortHead": "c496219",
+    "head": "62d6207215512e3d07830ce4199f4191f83beb01",
+    "shortHead": "62d6207",
     "branch": "main",
-    "tag": null,
-    "tagCommit": null,
-    "tracked": 1164
+    "tag": "consolidation-2026-12-02",
+    "tagCommit": "593220e310ca38872847c1efcc391f402dd45c2b",
+    "tracked": 1165
   },
   "taskGraphs": [
     {
@@ -58,7 +58,7 @@
   "dashboard": {
     "csv": "docs/exports/AutoTask-progress-2026-12-02.csv",
     "metrics": {
-      "repo_tracked_files": "1164",
+      "repo_tracked_files": "1165",
       "design_single_source": "1",
       "active_task_graphs": "2",
       "build_pass": "100",

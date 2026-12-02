@@ -1,5 +1,5 @@
 metric,label,value,unit,source,note
-repo_tracked_files,受控文件,1164,files,git ls-files,清理前 1258；净减 94；含进度工具 2 个
+repo_tracked_files,受控文件,1165,files,git ls-files,清理前 1258；净减 93；含进度工具 2 个
 design_single_source,唯一原型,1,count,check_repo_hygiene,design/final/autotask-ui-final-v2.html
 active_task_graphs,活跃任务图,2,count,git ls-files workflow,repo-consolidation + ui-1to1-closeout
 build_pass,构建,100,percent,gradle assembleDebug,PASS 3m40s

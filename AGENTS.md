@@ -111,7 +111,7 @@ node tools/progress.js --check
 - **UI 1:1**：22 条中 001–003 done；G0 PASS，G1 未过；004 doing，005/007 READY。14 页 1:1 仍 0/14 达标，审计基线平均 51%，不得写成已交付。
 - **进度机器源**：`workflow/progress-state.json`（`node tools/progress.js` 生成；`--check` 门禁）；人读入口仍是 `docs/00-canon/PROGRESS.md`。
 - **生产对齐切片**：模板包详情已改 `PlatformSheet`；证据 `docs/audit/evidence/consolidation/template-sheet-{dark,light}-390x844.png`。
-- **基线**：`assembleDebug` PASS；JVM **105 唯一（app 91 + engine 14，0 失败、0 跳过）**；`check_presets` / `check_repo` / `check_repo_hygiene` / workflow validator PASS；`TRACKED: 1164`。
+- **基线**：`assembleDebug` PASS；JVM **105 唯一（app 91 + engine 14，0 失败、0 跳过）**；`check_presets` / `check_repo` / `check_repo_hygiene` / workflow validator PASS；`TRACKED: 1165`。
 - **分支**：`main`；远端 `ssh://git@ssh.github.com:443/28Ln/AutoTask.git`；旧交付 tag `delivery-2026-12-01` 只作历史。
 - **事实源**：进度/真值/台账/蓝图只认 `docs/00-canon/`；旧报告、旧截图、历史 JVM 口径不得当当前结论。
 - 任何 UI 改动先看 `docs/00-canon/PROGRESS.md` 的 Gate；任务图 READY 不等于 Gate 已批。

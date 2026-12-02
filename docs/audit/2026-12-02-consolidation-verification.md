@@ -32,7 +32,7 @@ lint 通过不等于视觉/交互通过；607 warnings 仍是债务，不写成 
 |---|---|
 | `node tools/check_presets.js app/src/main/assets/presets.xtsks` | ALL INVARIANTS PASS（5 个 .xtsk） |
 | `node tools/check_repo.js` | ALL CHECKS PASS |
-| `node tools/check_repo_hygiene.js` | PASS，TRACKED: 1164 |
+| `node tools/check_repo_hygiene.js` | PASS，TRACKED: 1165 |
 | `node tools/validate-dashboard.js` | PASS，12 metrics / 21 CSV rows / 14 page rows |
 | `workflow/validate-workflow.ps1 -TasksFile workflow/repo-consolidation-tasks.json` | 13 tasks / 0 duplicate / 0 missing dep / 0 cycle |
 | `workflow/validate-workflow.ps1 -TasksFile workflow/ui-1to1-closeout-tasks.json` | 22 tasks / 0 duplicate / 0 missing dep / 0 cycle |

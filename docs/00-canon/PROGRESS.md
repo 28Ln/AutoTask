@@ -2,7 +2,7 @@
 
 <!-- progress:auto:begin -->
 > **自动进度（唯一机器源）**：`workflow/progress-state.json`；生成 `node tools/progress.js`；校验 `node tools/progress.js --check`。
-> HEAD `c496219`（生成锚点）· tag `—` · TRACKED `1164`
+> HEAD `62d6207`（生成锚点）· tag `consolidation-2026-12-02` · TRACKED `1165`
 > 任务图：`repo-consolidation` 13/13 done, 0 doing, 0 todo；`ui-1to1-closeout` 3/22 done, 1 doing, 18 todo
 > Gate：G0 PASS / G1 DOING / G2 TODO / G3 TODO / G4 TODO / G5 TODO
 > 证据：8/8 存在；缺失 0
@@ -29,7 +29,7 @@
 - **Wave**：仓库收口 / 唯一版本（C0–C4 PASS）
 - **Gate**：C0–C4 PASS；UI 1:1 G0 PASS、G1 DOING
 - **任务图**：`workflow/repo-consolidation-tasks.json`（13 条）与 `workflow/ui-1to1-closeout-tasks.json`（22 条）是仅有的两张活跃图
-- **仓库**：`TRACKED: 1164`（清理前 1258，净减 94；含进度工具 2 个）；根目录只保留 Gradle/README/AGENTS/CHANGELOG/CONTRIBUTING/LICENSE 入口
+- **仓库**：`TRACKED: 1165`（清理前 1258，净减 93；含进度工具 2 个）；根目录只保留 Gradle/README/AGENTS/CHANGELOG/CONTRIBUTING/LICENSE 入口
 - **唯一设计**：`design/final/autotask-ui-final-v2.html`；旧 v1、A/B/C 变体、设计 zip、MANIFEST 已移除
 - **可视化看板**：`docs/PROJECT_STATUS.html`；机器快照 `docs/exports/AutoTask-progress-2026-12-02.csv`；`node tools/validate-dashboard.js` 保证两边数字一致
 - **生产对齐**：模板包详情已从 `MaterialAlertDialog` 改为 `PlatformSheet`，390×844 亮/暗截图见 `docs/audit/evidence/consolidation/`

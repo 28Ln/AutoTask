@@ -96,8 +96,14 @@ function buildState() {
   const head = git(['rev-parse', 'HEAD']);
   const shortHead = git(['rev-parse', '--short', 'HEAD']);
   const branch = git(['branch', '--show-current']);
-  const tags = git(['tag', '--points-at', 'HEAD']).split(/\r?\n/).filter(Boolean);
-  const tag = tags.find((t) => t.startsWith('consolidation-')) || tags[0] || null;
+  // Use the nearest reachable tag, not only tags pointing at HEAD: progress-state is
+  // committed after the tagged delivery, so an exact-tag lookup would immediately go null.
+  let tag = null;
+  try {
+    tag = git(['describe', '--tags', '--abbrev=0']) || null;
+  } catch {
+    tag = null;
+  }
   let tagCommit = null;
   if (tag) {
     try {

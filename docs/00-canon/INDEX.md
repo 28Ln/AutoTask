@@ -78,7 +78,7 @@ shared-library/    # 日志/通用 ktx
 - 进度单一源：`workflow/progress-state.json`（`node tools/progress.js` 生成；`--check` 门禁）；人读 `PROGRESS.md`；看板/CSV 是派生快照
 - 生产对齐：模板包详情已改 `PlatformSheet`；14 页 1:1 仍 **0/14 达标**，审计基线平均 51%，不能写成已交付
 - 可视化：`docs/PROJECT_STATUS.html` + `docs/exports/AutoTask-progress-2026-12-02.csv`；`node tools/validate-dashboard.js` 校验两边一致
-- 仓库：**1164 tracked**（清理前 1258；净减 94；含进度工具 2 个）；根目录 11 个受控入口文件；`check_repo_hygiene` / `check_repo` / workflow validator PASS
+- 仓库：**1165 tracked**（清理前 1258；净减 93；含进度工具 2 个）；根目录 11 个受控入口文件；`check_repo_hygiene` / `check_repo` / workflow validator PASS
 - 测试：JVM **105 唯一（app 91 + engine 14）0 失败**；`assembleDebug` PASS；lint 结果见 `PROGRESS.md` / 本轮验收记录
 - 债务：D01/D02/D03 为 arm64 真机业务阻塞；D17/D18/D20/D22/D23/D26 仍开放
 - 产品口径：**任务包 + 运行时契约**是核心；目标信息架构 Build / Run / Platform 见 `BLUEPRINT.md` §8
