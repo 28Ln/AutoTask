@@ -129,7 +129,7 @@
 - **任务图**：`workflow/ui-1to1-closeout-tasks.json`（22 条）+ `workflow/ui-1to1-closeout.yaml`（G0–G5）；构图契约 `design/final/ANDROID_1TO1_COMPOSITION.md`。
 - **G0 done**：`AT-1TO1-001` 构图契约；`AT-1TO1-002` livebar/4 指标/主题切换；`AT-1TO1-003` 字阶与 micro 纠偏。证据：`docs/audit/evidence/1to1/g0/home-empty-{dark,light}-390x844.png`、`home-empty-dark-360x800.png`、`home-empty-dark-420x900.png`。
 - **G0 实测**：390 暗/亮、360、420 四张截图；livebar 四段可见（360 仅末尾省略），指标标签 `RUNS/SUCCESS/INBOX/RESIDENT` 单行，值 22sp；主题切换写入 `night_mode=2`。
-- **门禁**：`assembleDebug` PASS；app JVM 91 + engine 14 = 105 用例 PASS；`check_presets` / `check_repo` / `check_repo_hygiene` / workflow validator PASS；`TRACKED: 1252`。
+- **门禁（G0 时点）**：`assembleDebug` PASS；app JVM 91 + engine 14 = 105 用例 PASS（P1 后为 122）；`check_presets` / `check_repo` / `check_repo_hygiene` / workflow validator PASS；`TRACKED: 1252`。
 - **下一批 READY**：`AT-1TO1-004`（Sheet/Dialog）、`AT-1TO1-005`（chips/下拉）、`AT-1TO1-007`（39 图标映射）。
 
 > 下方“2026-12-01 最终交付收口”保留为历史记录；其中“UI 33/33 done / G0–G5 全 PASS”是任务/Gate 口径，不代表当前 APK 的 1:1 交付状态。
@@ -293,13 +293,13 @@
 ## 风险 / 环境限制（当前 blocked：D01/D02/D03）
 
 - `emulator-5554` 上的 `cn.ln28.eventcontract` EventContract 测试台会反复安装、抢占前台、改 `wm size/density`，长时间连续截图不稳定；`pm disable-user` + 短窗口取证可完成关键截图。本轮已恢复原始 9 个任务文件，并删除临时 `5e726b60.xtsk`。
-- G1 三个任务已全 done，owner 已批准；G1 Gate PASS 已同步到 `TRUTH.md` / `INDEX.md` / `AGENTS.md`，无待审批项。
+- 历史：旧 UI 图 G1 三任务已 done、owner 批准；当前 1:1 图 G1 仍 DOING，以 `workflow/ui-1to1-closeout-tasks.json` 为准，不能把旧 G1 写成当前 Gate PASS。
 - 工作区已在 2026-11-29 封板清零；后续每轮改动必须当轮提交，禁止再累积未入库修复。D09 已关闭。
 - `design/ui-variants` 被浏览器占用，未物理移动；只读，不再扩展。
 - `RH-014` 旧路径已修正为 `workflow/ui-platform-v2.yaml`；无第二份 UI 任务图。
 - `AT-UI-003` / `UI_SPEC §10.4` 已按“新壳 4 tab、旧 MainActivity 5 tab 回滚”修正。
 - `AT-UI-026` 的“筛选状态保留”依赖 `AT-UI-005`；本轮只验证滚动位置保留，不把筛选 UI 的缺失算作 026 已完成项。
-- 当前 JVM 实际 **105 个唯一用例（app 91 + engine 14，0 失败，0 跳过）**；engine debug/release 双跑，执行次数高于唯一数。历史 42/49/50/51/63/64 口径不复用；D08 已关闭。
+- 当前 JVM 实际 **122 个唯一用例（app 108 + engine 14，0 失败，0 跳过）**；engine debug/release 双跑，执行次数高于唯一数。历史 105（app 91 + engine 14）、42/49/50/51/63/64 口径不复用；D08 已关闭。
 
 ## 变更记录
 
