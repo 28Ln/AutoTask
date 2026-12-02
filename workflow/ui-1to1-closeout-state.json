@@ -1,7 +1,8 @@
 {
   "wave": "CLOSEOUT-G0",
-  "updatedAt": "2026-12-02T10:40:40+08:00",
+  "updatedAt": "2026-12-02T10:55:31+08:00",
   "head": "3503008",
+  "remote": "ssh://git@ssh.github.com:443/28Ln/AutoTask.git",
   "workflow": "workflow/ui-1to1-closeout.yaml",
   "tasksFile": "workflow/ui-1to1-closeout-tasks.json",
   "composition": "design/final/ANDROID_1TO1_COMPOSITION.md",
@@ -85,9 +86,9 @@
   "blockers": [
     {
       "id": "PUSH-403",
-      "detail": "origin ssh://git@ssh.github.com:443/xjunz/AutoTask.git ; 28Ln no write access",
-      "action": "local commit/tag/bundle; push not claimed",
-      "resolved": false
+      "detail": "old origin xjunz/AutoTask denied to 28Ln; origin moved to ssh://git@ssh.github.com:443/28Ln/AutoTask.git",
+      "action": "unshallowed from old master, pushed main + 7 tags; remote HEAD 63a054d",
+      "resolved": true
     },
     {
       "id": "DEVICE-WATCHDOG",
