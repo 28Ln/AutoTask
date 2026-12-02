@@ -32,7 +32,7 @@
 |---|---|---|
 | 仓库 | `<repo>`（本机路径不入库） | 本机路径 |
 | 当前分支 | `main` | `git branch --show-current` |
-| 当前 HEAD | `319d5de`（进度机器源 + x86_64 debug；tag 仍指 `593220e`） | `git log -1` |
+| 最近交付提交 | `319d5de`（进度机器源 + x86_64 debug；精确 HEAD 以 `git log -1` 为准） | `git log -1` |
 | tag | `pre-seal-2026-11-29` / `fusion-v2.1.0` / `g4-pass-2026-11-30` / `g5-pass-2026-11-30` / `delivery-2026-12-01` / `v2.2.0-ui-freeze` / `v2.2.1-delivery` / `consolidation-2026-12-02` | `git tag` |
 | 版本 | `2.1.0-fusion` / `versionCode 19` | `app/build.gradle` |
 | minSdk / targetSdk / compileSdk | 24 / 36 / 36 | `app/build.gradle` / root `build.gradle` |
