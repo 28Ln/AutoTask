@@ -13,7 +13,6 @@ import androidx.annotation.StringRes
 import androidx.core.content.ContextCompat
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -23,6 +22,7 @@ import top.xjunz.tasker.task.import.ImportConflict
 import top.xjunz.tasker.task.import.TaskImporter
 import top.xjunz.tasker.ui.platform.data.TemplatePackageItem
 import top.xjunz.tasker.ui.platform.navigation.PlatformRoute
+import top.xjunz.tasker.ui.platform.sheet.PlatformSheet
 import top.xjunz.tasker.ui.platform.data.TemplateRisk
 
 /**
@@ -266,16 +266,23 @@ class TemplatesPage(
             append("\n\n")
             append(ctx.getString(R.string.autotask_tpl_install_note))
         }
-        val builder = MaterialAlertDialogBuilder(ctx)
-            .setTitle("${item.code} · ${item.title}")
-            .setMessage(message)
-            .setNegativeButton(R.string.autotask_action_cancel, null)
-        if (item.installable) {
-            builder.setPositiveButton(
+        PlatformSheet.show(
+            context = ctx,
+            title = "${item.code} · ${item.title}",
+            body = message,
+            secondaryLabel = ctx.getString(R.string.autotask_action_cancel),
+            primaryLabel = if (item.installable) {
                 ctx.getString(R.string.autotask_tpl_import_action, item.taskCount)
-            ) { _, _ -> install(item) }
-        }
-        builder.show()
+            } else {
+                null
+            },
+            onPrimary = if (item.installable) {
+                { install(item) }
+            } else {
+                null
+            },
+            risk = item.risk == TemplateRisk.HIGH
+        )
     }
 
     private fun install(item: TemplatePackageItem) {
