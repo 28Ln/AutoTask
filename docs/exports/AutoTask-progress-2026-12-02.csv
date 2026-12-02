@@ -19,4 +19,4 @@ skeleton_pages,骨架页,21,percent,1to1 audit,3/14
 full_chain,全链路,59,percent,1to1 audit,页面链路 73% × 60% + E2E 38% × 40%
 real_e2e,真实 E2E,0,percent,1to1 audit,无 arm64 真机样本
 preset_business,预置任务业务验收,0,percent,audit,D01–D03 arm64 阻塞
-weighted_delivery,加权交付度,69,percent,derived,15% 卫生 + 15% 构建 + 20% 路由功能 + 25% 1:1 + 15% 状态 + 10% E2E
+weighted_delivery,加权交付度,69,percent,1to1 audit 3D weights,30% 原型完整度 90 + 35% 实际实现度 70 + 35% 1:1 50 = 69%
