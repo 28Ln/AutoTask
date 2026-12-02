@@ -21,8 +21,13 @@ const required = [
   'docs/00-canon/TRUTH.md',
   'docs/00-canon/LEDGER.md',
   'docs/00-canon/PROGRESS.md',
-  'workflow/repo-hygiene.yaml',
-  'workflow/repo-hygiene-tasks.json',
+  'design/final/autotask-ui-final-v2.html',
+  'design/final/UI_SPEC.md',
+  'design/final/ANDROID_1TO1_COMPOSITION.md',
+  'workflow/repo-consolidation.yaml',
+  'workflow/repo-consolidation-tasks.json',
+  'workflow/ui-1to1-closeout.yaml',
+  'workflow/ui-1to1-closeout-tasks.json',
 ];
 for (const rel of required) {
   if (!fs.existsSync(path.join(root, rel))) failures.push(`missing required: ${rel}`);
@@ -42,10 +47,34 @@ const forbidden = [
   ['.agents local skills', /^\.agents\//],
   ['skills-lock.json', /^skills-lock\.json$/],
   ['debug.keystore', /(^|\/)debug\.keystore$/],
+  ['old design variants', /^design\/(archive|ui-variants)\//],
+  ['old prototype v1', /^design\/final\/autotask-ui-final\.html$/],
+  ['packaged design zip', /^design\/final\/autotask-ui-kit\.zip$/],
+  ['design manifest duplicate', /^design\/final\/MANIFEST\.json$/],
+  ['old UI task graph', /^workflow\/ui-platform-v2/],
+  ['old repo-hygiene graph', /^workflow\/repo-hygiene/],
+  ['old delivery state', /^workflow\/delivery-state\.json$/],
+  ['old delivery prompts', /^workflow\/(AUTOTASK_|CLAUDE_CODE_)/],
 ];
 for (const [label, re] of forbidden) {
   const hits = tracked.filter(f => re.test(f));
   if (hits.length) failures.push(`tracked ${label}: ${hits.slice(0, 8).join(', ')}${hits.length > 8 ? ` (+${hits.length - 8})` : ''}`);
+}
+
+// Exactly one active prototype HTML; no final-v3 / copy variants.
+const activePrototypes = tracked.filter(f => /^design\/final\/autotask-ui-.*\.html$/.test(f));
+if (activePrototypes.length !== 1 || activePrototypes[0] !== 'design/final/autotask-ui-final-v2.html') {
+  failures.push(`prototype must be exactly design/final/autotask-ui-final-v2.html: ${activePrototypes.join(', ') || '(none)'}`);
+}
+
+// Only one repo consolidation graph and one UI closeout graph.
+const graphs = tracked.filter(f => /^workflow\/.*-tasks\.json$/.test(f));
+const allowedGraphs = new Set([
+  'workflow/repo-consolidation-tasks.json',
+  'workflow/ui-1to1-closeout-tasks.json',
+]);
+for (const g of graphs) {
+  if (!allowedGraphs.has(g)) failures.push(`extra task graph must be archived: ${g}`);
 }
 
 // Canonical doc uniqueness: these names must exist only under docs/00-canon.

@@ -1,0 +1,361 @@
+{
+  "meta": {
+    "name": "autotask-repo-consolidation",
+    "version": "1.0.0",
+    "objective": "One final design/prototype, one active workflow per domain, one canon, one dashboard; clean old variants and prove percentages with real tests.",
+    "baseRef": "1a259bb",
+    "branch": "main",
+    "policy": "AI-native; gate + evidence only; no effort estimates."
+  },
+  "tasks": [
+    {
+      "id": "RC-001",
+      "phase": "C0",
+      "title": "仓库盘点与唯一版本规则",
+      "owner": "orchestrator",
+      "depends_on": [],
+      "status": "done",
+      "files": [
+        "docs/audit/2026-12-02-repo-consolidation-inventory.md",
+        "design/README.md"
+      ],
+      "acceptance": [
+        "列出根目录、design、docs、workflow 的保留/删除清单",
+        "明确唯一原型与唯一任务图规则",
+        "清单中的删除项都有 git 历史可追溯"
+      ],
+      "verify": [
+        "git ls-files",
+        "Test-Path design/final/autotask-ui-final-v2.html"
+      ],
+      "evidence": [
+        "docs/audit/2026-12-02-repo-consolidation-inventory.md"
+      ]
+    },
+    {
+      "id": "RC-002",
+      "phase": "C0",
+      "title": "设计目录唯一化",
+      "owner": "foundation",
+      "depends_on": [
+        "RC-001"
+      ],
+      "status": "done",
+      "files": [
+        "design/",
+        "tools/design/package-ui-kit.ps1"
+      ],
+      "acceptance": [
+        "只保留 design/final/autotask-ui-final-v2.html",
+        "旧 v1、A/B/C 变体、设计 zip 与 MANIFEST 不在工作树",
+        "starter 资源与预览保留"
+      ],
+      "verify": [
+        "git ls-files design",
+        "node tools/check_repo_hygiene.js"
+      ],
+      "evidence": [
+        "git diff --stat",
+        "design/README.md"
+      ]
+    },
+    {
+      "id": "RC-003",
+      "phase": "C0",
+      "title": "工作流唯一化",
+      "owner": "foundation",
+      "depends_on": [
+        "RC-001"
+      ],
+      "status": "done",
+      "files": [
+        "workflow/",
+        "AGENTS.md",
+        "docs/RELEASE.md"
+      ],
+      "acceptance": [
+        "旧 ui-platform-v2 / repo-hygiene / delivery-state 不再活跃",
+        "只保留 repo-consolidation 与 ui-1to1-closeout 两个任务图",
+        "旧提示词不进入活跃目录"
+      ],
+      "verify": [
+        "git ls-files workflow",
+        ".\\workflow\\validate-workflow.ps1 -TasksFile .\\workflow\\repo-consolidation-tasks.json"
+      ],
+      "evidence": [
+        "workflow/README.md"
+      ]
+    },
+    {
+      "id": "RC-004",
+      "phase": "C0",
+      "title": "文档与导出收敛",
+      "owner": "foundation",
+      "depends_on": [
+        "RC-001"
+      ],
+      "status": "done",
+      "files": [
+        "docs/archive/README.md",
+        "docs/exports/README.md",
+        "docs/audit/"
+      ],
+      "acceptance": [
+        "旧审计报告/旧交付报表/旧 bundle 不进入工作树",
+        "docs/exports 只保留当前快照与 README",
+        "archive 只作历史说明"
+      ],
+      "verify": [
+        "Get-ChildItem docs/exports",
+        "node tools/check_repo.js"
+      ],
+      "evidence": [
+        "docs/exports/README.md"
+      ]
+    },
+    {
+      "id": "RC-005",
+      "phase": "C0",
+      "title": "证据去重与保留最新",
+      "owner": "foundation",
+      "depends_on": [
+        "RC-001"
+      ],
+      "status": "done",
+      "files": [
+        "docs/audit/evidence/"
+      ],
+      "acceptance": [
+        "cross-test 只保留最新一轮",
+        "device-cycle 只保留最新一轮",
+        "旧 RSI round-1/2/3 不进入工作树"
+      ],
+      "verify": [
+        "Get-ChildItem docs/audit/evidence/cross-test",
+        "Get-ChildItem docs/audit/evidence/device-cycle"
+      ],
+      "evidence": [
+        "docs/audit/evidence/"
+      ]
+    },
+    {
+      "id": "RC-006",
+      "phase": "C0",
+      "title": "卫生门禁升级为唯一版本门禁",
+      "owner": "foundation",
+      "depends_on": [
+        "RC-002",
+        "RC-003"
+      ],
+      "status": "done",
+      "files": [
+        "tools/check_repo_hygiene.js"
+      ],
+      "acceptance": [
+        "检查唯一原型 HTML",
+        "检查唯一活跃任务图",
+        "禁止旧变体/旧任务图/旧交付状态/旧提示词",
+        "保留 canon 与生成物检查"
+      ],
+      "verify": [
+        "node tools/check_repo_hygiene.js"
+      ],
+      "evidence": [
+        "tools/check_repo_hygiene.js"
+      ]
+    },
+    {
+      "id": "RC-007",
+      "phase": "C0",
+      "title": "根目录与目录结构收口",
+      "owner": "foundation",
+      "depends_on": [
+        "RC-001"
+      ],
+      "status": "done",
+      "files": [
+        "README.md",
+        "AGENTS.md",
+        ".gitignore"
+      ],
+      "acceptance": [
+        "根目录只保留 Gradle/许可证/README/CHANGELOG/AGENTS 等入口文件",
+        "脚本、设计、文档、工作流各归其目录",
+        "生成物与本地配置不进入版本库"
+      ],
+      "verify": [
+        "git ls-files | Where-Object { $_ -notmatch '/' }",
+        "node tools/check_repo_hygiene.js"
+      ],
+      "evidence": [
+        "git ls-files"
+      ]
+    },
+    {
+      "id": "RC-008",
+      "phase": "C1",
+      "title": "模板包详情改用 PlatformSheet",
+      "owner": "ui",
+      "depends_on": [
+        "RC-006"
+      ],
+      "status": "done",
+      "files": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/sheet/PlatformSheet.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt"
+      ],
+      "acceptance": [
+        "模板包详情是底部 sheet，不是 MaterialAlertDialog",
+        "按钮使用 accent/outline，不用默认紫色",
+        "高风险包使用 red 语义色",
+        "编译通过"
+      ],
+      "verify": [
+        ".\\gradlew.bat :app:compileDebugKotlin"
+      ],
+      "evidence": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/sheet/PlatformSheet.kt"
+      ]
+    },
+    {
+      "id": "RC-009",
+      "phase": "C2",
+      "title": "canon 四件套同步",
+      "owner": "orchestrator",
+      "depends_on": [
+        "RC-008"
+      ],
+      "status": "done",
+      "files": [
+        "docs/00-canon/INDEX.md",
+        "docs/00-canon/BLUEPRINT.md",
+        "docs/00-canon/TRUTH.md",
+        "docs/00-canon/LEDGER.md",
+        "docs/00-canon/PROGRESS.md",
+        "AGENTS.md"
+      ],
+      "acceptance": [
+        "四件套只引用当前存在的文件",
+        "记录新 HEAD、远端、测试、任务图与开放缺口",
+        "旧 34 条任务图不再作为当前口径"
+      ],
+      "verify": [
+        "node tools/check_repo_hygiene.js",
+        "node tools/check_repo.js"
+      ],
+      "evidence": [
+        "docs/00-canon/PROGRESS.md"
+      ]
+    },
+    {
+      "id": "RC-010",
+      "phase": "C2",
+      "title": "可视化进度看板与百分比快照",
+      "owner": "orchestrator",
+      "depends_on": [
+        "RC-009"
+      ],
+      "status": "done",
+      "files": [
+        "docs/PROJECT_STATUS.html",
+        "docs/exports/AutoTask-progress-2026-12-02.csv",
+        "tools/validate-dashboard.js"
+      ],
+      "acceptance": [
+        "14 页、模块、方向、Gate 均可见",
+        "每个百分比有来源列",
+        "看板与 canon 数字一致",
+        "无外链依赖，单文件可打开"
+      ],
+      "verify": [
+        "node tools/validate-dashboard.js"
+      ],
+      "evidence": [
+        "docs/PROJECT_STATUS.html"
+      ]
+    },
+    {
+      "id": "RC-011",
+      "phase": "C3",
+      "title": "真实构建、测试、lint 与门禁",
+      "owner": "qa",
+      "depends_on": [
+        "RC-010"
+      ],
+      "status": "done",
+      "files": [
+        "docs/00-canon/TRUTH.md",
+        "docs/00-canon/PROGRESS.md",
+        "docs/exports/AutoTask-progress-2026-12-02.csv"
+      ],
+      "acceptance": [
+        "assembleDebug PASS",
+        "app + engine JVM 全 PASS",
+        "lint 0 error",
+        "四个仓库门禁 PASS",
+        "APK 大小/hash 记录"
+      ],
+      "verify": [
+        ".\\gradlew.bat :app:assembleDebug :app:testDebugUnitTest :tasker-engine:test",
+        ".\\gradlew.bat :app:lintDebug",
+        "node tools/check_presets.js app/src/main/assets/presets.xtsks",
+        "node tools/check_repo.js",
+        "node tools/check_repo_hygiene.js"
+      ],
+      "evidence": [
+        "docs/audit/evidence/consolidation/"
+      ]
+    },
+    {
+      "id": "RC-012",
+      "phase": "C4",
+      "title": "分批次提交并推送",
+      "owner": "release",
+      "depends_on": [
+        "RC-011"
+      ],
+      "status": "todo",
+      "files": [
+        "git"
+      ],
+      "acceptance": [
+        "清理、生产对齐、canon/看板、验收分四次提交",
+        "origin/main 与本地一致",
+        "推送结果有 ls-remote 证据"
+      ],
+      "verify": [
+        "git log --oneline -5",
+        "git ls-remote origin refs/heads/main"
+      ],
+      "evidence": [
+        "git log"
+      ]
+    },
+    {
+      "id": "RC-013",
+      "phase": "C4",
+      "title": "收口 tag 与交付记录",
+      "owner": "release",
+      "depends_on": [
+        "RC-012"
+      ],
+      "status": "todo",
+      "files": [
+        "docs/00-canon/TRUTH.md",
+        "docs/00-canon/PROGRESS.md"
+      ],
+      "acceptance": [
+        "tag 指向收口提交",
+        "TRUTH 记录 APK/test/remote",
+        "不把未完成 1:1 写成已完成"
+      ],
+      "verify": [
+        "git tag --points-at HEAD",
+        "git ls-remote origin refs/tags/<tag>"
+      ],
+      "evidence": [
+        "git tag"
+      ]
+    }
+  ]
+}

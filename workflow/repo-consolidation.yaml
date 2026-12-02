@@ -1,0 +1,146 @@
+schema: autotask.workflow/v1
+name: autoTask-repo-consolidation
+version: 1.0.0
+generated: 2026-12-02
+
+objective: >
+  Collapse AutoTask to one final design/prototype, one active workflow per domain,
+  one canon set, and one traceable progress dashboard. Remove old variants,
+  duplicate exports, stale reports and debug artifacts; keep source, styles,
+  starter resources and final evidence. Every claim must be backed by a command,
+  a tracked file, or a same-route screenshot.
+
+source_of_truth:
+  canonical: docs/00-canon/INDEX.md
+  blueprint: docs/00-canon/BLUEPRINT.md
+  truth: docs/00-canon/TRUTH.md
+  ledger: docs/00-canon/LEDGER.md
+  progress: docs/00-canon/PROGRESS.md
+  design: design/final/autotask-ui-final-v2.html
+  composition: design/final/ANDROID_1TO1_COMPOSITION.md
+  ui_tasks: workflow/ui-1to1-closeout-tasks.json
+  dashboard: docs/PROJECT_STATUS.html
+  agent_contract: AGENTS.md
+
+scope:
+  in:
+    - "one final prototype; no v1/v2/v3 copies or packaged zip"
+    - "one repo consolidation graph + one UI 1:1 graph"
+    - "root/dir hygiene, old task graphs, old prompts, duplicate exports"
+    - "production sheet alignment for template package detail"
+    - "canon sync, dashboard, real test percentages, batch commits/push"
+  out:
+    - tasker-engine semantics or .xtsk schema
+    - trading risk logic / real-money execution
+    - full 14-page 1:1 rewrite in this graph (owned by ui-1to1-closeout)
+    - deleting source to make the tree look clean
+
+execution:
+  base_ref: 1a259bb
+  branch: main
+  task_branch_pattern: consolidate/{task_id}-{slug}
+  max_parallel_tasks: 2
+  require_gate_approval: true
+  no_time_estimates: true
+  rollback: "git revert the consolidation commit; old variants remain in git history"
+  stop_the_line:
+    - build or JVM failure
+    - check_repo_hygiene failure
+    - duplicate canon/prototype/task graph
+    - a tracked generated file
+    - a percentage without a test or evidence source
+
+agents:
+  - id: orchestrator
+    role: owns task order, canon, dashboard, final gate
+    tasks: [RC-001, RC-009, RC-010, RC-013]
+  - id: foundation
+    role: owns design/workflow/docs cleanup and hygiene gate
+    tasks: [RC-002, RC-003, RC-004, RC-005, RC-006, RC-007]
+  - id: ui
+    role: owns production alignment changes that are directly verifiable
+    tasks: [RC-008]
+  - id: qa
+    role: owns build/test/lint/gates and percentage evidence
+    tasks: [RC-011]
+  - id: release
+    role: owns batch commits, push, tag and delivery record
+    tasks: [RC-012]
+
+stages:
+  - id: C0
+    name: Single-source cleanup
+    goal: remove old design variants, old graphs, stale exports and duplicate evidence
+    tasks: [RC-001, RC-002, RC-003, RC-004, RC-005, RC-006, RC-007]
+    gate:
+      commands:
+        - node tools/check_repo_hygiene.js
+        - node tools/check_repo.js
+      criteria:
+        - exactly one prototype HTML
+        - exactly two active task graphs (repo consolidation + UI 1:1)
+        - no tracked old variants, packaged zip, delivery state or prompt copies
+        - docs/exports has no superseded report
+
+  - id: C1
+    name: Production alignment slice
+    goal: replace the most visible default Material surface with the platform sheet
+    tasks: [RC-008]
+    depends_on_gate: C0
+    gate:
+      commands:
+        - .\gradlew.bat :app:compileDebugKotlin
+      criteria:
+        - template package detail is a bottom sheet
+        - accent/outline buttons, no default purple
+        - compile passes
+
+  - id: C2
+    name: Canon and dashboard
+    goal: make progress/truth/ledger/blueprint and the visual dashboard agree
+    tasks: [RC-009, RC-010]
+    depends_on_gate: C1
+    gate:
+      commands:
+        - node tools/check_repo_hygiene.js
+        - node tools/validate-dashboard.js
+      criteria:
+        - canon references only active files
+        - dashboard reads the same counts as canon
+        - every percentage has a source column
+
+  - id: C3
+    name: Real verification
+    goal: run build, JVM, lint and all repository gates on the consolidated tree
+    tasks: [RC-011]
+    depends_on_gate: C2
+    gate:
+      commands:
+        - .\gradlew.bat :app:assembleDebug :app:testDebugUnitTest :tasker-engine:test
+        - .\gradlew.bat :app:lintDebug
+        - node tools/check_presets.js app/src/main/assets/presets.xtsks
+        - node tools/check_repo.js
+        - node tools/check_repo_hygiene.js
+      criteria:
+        - all commands PASS
+        - test count and APK hash recorded
+        - percentage CSV generated from the recorded facts
+
+  - id: C4
+    name: Batch delivery
+    goal: commit in reviewable batches, push main, tag the consolidation point
+    tasks: [RC-012, RC-013]
+    depends_on_gate: C3
+    gate:
+      commands:
+        - git status --short
+        - git ls-remote origin refs/heads/main
+      criteria:
+        - commits are split by cleanup / production / docs / verification
+        - remote main matches local
+        - tag points to the consolidation commit
+
+ready_policy:
+  - "READY = all depends_on done and the previous Gate PASS"
+  - "Do not start C2 until C1 compile passes"
+  - "Do not claim a percentage without a command output or tracked evidence"

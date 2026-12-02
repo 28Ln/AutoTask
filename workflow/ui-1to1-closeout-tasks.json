@@ -137,16 +137,14 @@
         "AT-1TO1-003"
       ],
       "parallel_group": "g1-overlay",
-      "status": "todo",
+      "status": "doing",
       "gate": "G1",
       "files": [
-        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/PlatformPageKit.kt",
-        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/PlatformSheet.kt",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/sheet/PlatformSheet.kt",
         "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt",
         "app/src/main/java/top/xjunz/tasker/ui/platform/pages/SettingsPage.kt",
         "app/src/main/java/top/xjunz/tasker/ui/platform/pages/LogsPage.kt",
         "app/src/main/java/top/xjunz/tasker/ui/platform/pages/InboxPage.kt",
-        "app/src/main/res/layout/view_autotask_sheet.xml",
         "app/src/main/res/values/strings_autotask.xml"
       ],
       "acceptance": [
@@ -164,7 +162,8 @@
       ],
       "evidence": [
         "build/1to1/g1-overlay/"
-      ]
+      ],
+      "note": "模板包详情已接入 PlatformSheet；删除确认/保留策略/Signal 测试/任务更多仍未迁移。"
     },
     {
       "id": "AT-1TO1-005",

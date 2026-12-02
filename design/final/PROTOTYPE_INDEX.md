@@ -1,7 +1,7 @@
 # 原型索引（PROTOTYPE_INDEX）
 
 > 打开 `design/final/autotask-ui-final-v2.html` 即逐页验收。右下 `DEV · 页面状态` 可切页/状态/方向/宽度/主题。
-> 证据截图：`docs/audit/evidence/ui-states/`（同时打进 `autotask-ui-kit.zip` 的 `evidence/ui-states/`）。
+> 证据截图：`docs/audit/evidence/ui-states/`。仓库只保留这一份原型，不再打第二份 zip。
 
 ## 1. URL 参数
 
@@ -56,8 +56,8 @@ http:// 也可用 `file:///…/design/final/autotask-ui-final-v2.html?...`。
 
 `design/final/previews/`：`01-home-{light,dark}` … `14-system-{light,dark}`。
 
-## 5. 设计包校验
+## 5. 唯一版本规则
 
-- `design/final/autotask-ui-kit.zip`（80 entries，含 22 张状态/交互截图、android starter、icons、previews、v1+v2 原型）。
-- `design/final/MANIFEST.json`：逐文件 SHA256 / bytes + zip SHA256 + entryCount。
-- 校验：`entryCount=80`；`Expand-Archive` 后文件数 80；无绝对路径、无 `.DS_Store`。
+- 原型只认 `design/final/autotask-ui-final-v2.html`；旧 v1、旧 A/B/C 变体、80 entries 设计包 zip 已从工作树移除，历史保留在 git。
+- 预览图只作静态对照；状态证据只认同路由、同主题、同视口、同数据态的截图。
+- `MANIFEST.json` 与打包脚本已删除，避免“源文件 + 打包副本”两套版本。

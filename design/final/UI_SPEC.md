@@ -1,7 +1,7 @@
-# AutoTask 平台版 UI 规范（Final v1.0）
+# AutoTask 平台版 UI 规范（Final v2.0）
 
-> 基础方案：`design/platform-variants/01-workbench.html`（A / 深色控制台）
-> 最终原型：`design/final/autotask-ui-final.html`
+> 基础方案：方案 A（深色控制台）；旧变体已从工作树移除
+> 最终原型：`design/final/autotask-ui-final-v2.html`
 > 适用：Android 端一次完整视觉与交互改造；事件合约只是模板包，不是产品中心。
 > 本文档是“改造口径”，不是营销文案。凡与现有代码冲突处，以本文的 IA 和交互规则为准；执行语义、数据格式、任务引擎行为不在本次 UI 改造范围内。
 
@@ -11,14 +11,14 @@
 
 | 文件 | 用途 |
 |---|---|
-| `autotask-ui-final.html` | 最终高保真原型，14 个页面/子页，可切亮暗、密度、动效 |
+| `autotask-ui-final-v2.html` | 最终高保真原型，14 个页面/子页，可切亮暗、密度、动效 |
 | `tokens.json` | 语义 token，亮/暗双主题、字号、间距、圆角、动效、密度 |
 | `UI_SPEC.md` | 本文件：逐页规格、状态、文案、Android 映射 |
 | `android/` | Material3 Views starter 资源，不覆盖 app 源码 |
-| `../../workflow/ui-platform-v2.yaml` | 改造流程、依赖、验收、回滚（根 workflow） |
-| `../../workflow/ui-platform-v2-tasks.json` | 30 条可执行任务，含依赖、文件、验收、验证命令 |
+| `../../workflow/ui-1to1-closeout.yaml` | 改造流程、依赖、验收、回滚（根 workflow） |
+| `../../workflow/ui-1to1-closeout-tasks.json` | 22 条 1:1 收口任务，含依赖、文件、验收、验证命令 |
 | `previews/` | 28 张 600×960 亮/暗预览图 |
-| `autotask-ui-kit.zip` | 以上设计资源的打包版；不含根 workflow |
+
 
 ---
 
@@ -705,16 +705,16 @@ AutoTask 是一个 **平台级自动化应用**：
   --run-all-compositor-stages-before-draw --virtual-time-budget=3000 `
   --force-device-scale-factor=1 --window-size=600,960 `
   --screenshot="...\previews\01-home-dark.png" `
-  "file:///.../autotask-ui-final.html?screen=home&theme=dark"
+  "file:///.../autotask-ui-final-v2.html?screen=home&theme=dark"
 ```
 
 ### 11.3 完成定义（DoD）
 
-1. `autotask-ui-final.html` 与 `tokens.json` 一致；颜色/字号/间距无硬编码。
+1. `autotask-ui-final-v2.html` 与 `tokens.json` 一致；颜色/字号/间距无硬编码。
 2. Android starter 资源可编译（单独复制到 app 后 `assembleDebug` 通过）。
 3. 4 个一级页 + 10 个二级/三级页全部实现，无“更多”占位。
 4. 亮/暗、密度、动效三组开关工作；系统主题跟随。
 5. 48 任务 / 2,000 日志 / 7 天保留的边界有加载更多/空/错误状态。
 6. 收件箱逐条确认、撤销、TTL 文案正确；无全选。
-7. `../../workflow/ui-platform-v2-tasks.json` 的 30 条任务全部完成或有明确 blocked 原因。
+7. `../../workflow/ui-1to1-closeout-tasks.json` 的 22 条任务全部完成或有明确 blocked 原因。
 8. 回归：42 个 JVM 用例 + `check_presets.js` + `check_repo.js` 全过；androidTest 至少补 3 个新用例。

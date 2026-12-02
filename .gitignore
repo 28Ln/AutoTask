@@ -33,6 +33,7 @@ screen*.png
 docs/audit/evidence/**/*.png
 !docs/audit/evidence/ui-states/*.png
 !docs/audit/evidence/1to1/**/*.png
+!docs/audit/evidence/consolidation/*.png
 # transient probe/scratch screenshots (never evidence)
 docs/audit/evidence/**/_probe*.png
 docs/audit/evidence/theme/*.log

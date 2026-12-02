@@ -3,7 +3,7 @@
 > 结论：**可以全量实现，但不应把“全量”做成一个一次性 workflow。**
 > 正确做法是 6 个 Gate、3 条并行工程线、30 个可验收任务；每个 Gate 编译/回归通过才允许合流。
 > 规模：**30 个任务 / 6 个 Gate**；按 Gate 顺序推进，不做工时估算或日期排期。
-> 本文是执行方案；机器可读任务见根 `workflow/ui-platform-v2-tasks.json`，编排见根 `workflow/ui-platform-v2.yaml`。
+> 本文是执行方案；机器可读任务见根 `workflow/ui-1to1-closeout-tasks.json`，编排见根 `workflow/ui-1to1-closeout.yaml`。
 
 ---
 
@@ -204,7 +204,7 @@ Launcher
 ## 4. 执行顺序（无人工排期）
 
 - 按 `G0 → G1 → G2 → G3 → G4 → G5` 串行；Gate 未过不进入下一阶段。
-- 同一 Gate 内只按 `workflow/ui-platform-v2.yaml` 的 `parallel_groups` 并行，最多 2 条工程线。
+- 同一 Gate 内只按 `workflow/ui-1to1-closeout.yaml` 的 `parallel_groups` 并行，最多 2 条工程线。
 - 任务粒度以 `acceptance` 和 `verify` 为准；不做工时估算、不做日期排期、不按日期催办。
 - G0/G1 先冻结壳与共享组件；G2 起禁止 mock 数据；G4 必须完成性能、长运行、A11Y、截图回归。
 - 回滚路径始终保留：`ui_platform_v2=false` → 旧 5 tab。
@@ -249,7 +249,7 @@ Launcher
   -TasksFile .\workflow\ui-platform-v2-tasks.json
 
 # 2. 建集成分支
-git switch -c feature/ui-platform-v2 d7e5211
+git switch -c feature/ui-1to1-closeout 1a259bb
 
 # 3. 按 READY 任务开子分支
 git switch -c ui/AT-UI-000-baseline
@@ -264,7 +264,7 @@ node .\tools\check_presets.js
 node .\tools\check_repo.js
 ```
 
-PR 描述直接复制 `workflow/ui-platform-v2-tasks.json` 的 `acceptance`；Gate 未过不合流。
+PR 描述直接复制 `workflow/ui-1to1-closeout-tasks.json` 的 `acceptance`；Gate 未过不合流。
 
 ---
 
