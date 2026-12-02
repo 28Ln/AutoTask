@@ -1,0 +1,104 @@
+{
+  "wave": "CLOSEOUT-G0",
+  "updatedAt": "2026-12-02T10:40:40+08:00",
+  "head": "3503008",
+  "workflow": "workflow/ui-1to1-closeout.yaml",
+  "tasksFile": "workflow/ui-1to1-closeout-tasks.json",
+  "composition": "design/final/ANDROID_1TO1_COMPOSITION.md",
+  "gates": {
+    "G0": "PASS",
+    "G1": "TODO",
+    "G2": "TODO",
+    "G3": "TODO",
+    "G4": "TODO",
+    "G5": "TODO"
+  },
+  "tasks": {
+    "done": [
+      "AT-1TO1-001",
+      "AT-1TO1-002",
+      "AT-1TO1-003"
+    ],
+    "doing": [],
+    "todo": [
+      "AT-1TO1-004",
+      "AT-1TO1-005",
+      "AT-1TO1-006",
+      "AT-1TO1-007",
+      "AT-1TO1-008",
+      "AT-1TO1-009",
+      "AT-1TO1-010",
+      "AT-1TO1-011",
+      "AT-1TO1-012",
+      "AT-1TO1-013",
+      "AT-1TO1-014",
+      "AT-1TO1-015",
+      "AT-1TO1-016",
+      "AT-1TO1-017",
+      "AT-1TO1-018",
+      "AT-1TO1-019",
+      "AT-1TO1-020",
+      "AT-1TO1-021",
+      "AT-1TO1-022"
+    ],
+    "blocked": []
+  },
+  "ready": [
+    "AT-1TO1-004",
+    "AT-1TO1-005",
+    "AT-1TO1-007"
+  ],
+  "counts": {
+    "total": 22,
+    "done": 3,
+    "doing": 0,
+    "todo": 19,
+    "blocked": 0
+  },
+  "evidence": {
+    "g0": [
+      "docs/audit/evidence/1to1/g0/home-empty-dark-390x844.png",
+      "docs/audit/evidence/1to1/g0/home-empty-light-390x844.png",
+      "docs/audit/evidence/1to1/g0/home-empty-dark-360x800.png",
+      "docs/audit/evidence/1to1/g0/home-empty-dark-420x900.png"
+    ],
+    "build": {
+      "apk": "app/build/outputs/apk/debug/app-debug.apk",
+      "bytes": 53605319,
+      "sha256": "D45BF28D7BE7A104EA79C80D092625957C3223B35B04BCC22D0009D6DB0ADC90"
+    },
+    "tests": {
+      "appJvm": 91,
+      "engineJvm": 14,
+      "total": 105,
+      "failures": 0,
+      "skipped": 0
+    },
+    "gates": [
+      "check_presets.js PASS",
+      "check_repo.js PASS",
+      "check_repo_hygiene.js PASS",
+      "validate-workflow.ps1 PASS"
+    ],
+    "tracked": 1252
+  },
+  "blockers": [
+    {
+      "id": "PUSH-403",
+      "detail": "origin ssh://git@ssh.github.com:443/xjunz/AutoTask.git ; 28Ln no write access",
+      "action": "local commit/tag/bundle; push not claimed",
+      "resolved": false
+    },
+    {
+      "id": "DEVICE-WATCHDOG",
+      "detail": "emulator-5554 cn.ln28.eventcontract watchdog steals foreground; disable during verification, restore after",
+      "action": "disable-user during capture; restore 1080x2400/420dpi/night no after",
+      "resolved": false
+    }
+  ],
+  "next": [
+    "AT-1TO1-004 AutoTask Sheet/Dialog 组件",
+    "AT-1TO1-005 统一筛选 chips 与下拉",
+    "AT-1TO1-007 39 个原型图标映射"
+  ]
+}
