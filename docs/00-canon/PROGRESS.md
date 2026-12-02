@@ -2,7 +2,7 @@
 
 <!-- progress:auto:begin -->
 > **自动进度（唯一机器源）**：`workflow/progress-state.json`；生成 `node tools/progress.js`；校验 `node tools/progress.js --check`。
-> HEAD `593220e`（生成锚点）· tag `consolidation-2026-12-02` · TRACKED `1164`
+> HEAD `319d5de`（生成锚点）· tag `—` · TRACKED `1164`
 > 任务图：`repo-consolidation` 13/13 done, 0 doing, 0 todo；`ui-1to1-closeout` 3/22 done, 1 doing, 18 todo
 > Gate：G0 PASS / G1 DOING / G2 TODO / G3 TODO / G4 TODO / G5 TODO
 > 证据：7/7 存在；缺失 0
@@ -21,7 +21,7 @@
 - **总进度**：仓库收口 13 条中 13 done / 0 doing / 0 todo；UI 1:1 22 条中 3 done / 1 doing / 18 todo。旧 34 条任务图已从工作树移除，历史在 git，不再作为当前口径。
 - **当前 Gate**：仓库收口 C0/PASS、C1/PASS、C2/PASS、C3/PASS、C4/PASS。UI 1:1 G0 PASS，G1 DOING（004 doing，模板包 sheet 切片已落地；005/007 READY）。
 - **测试**：app 91 + engine 14 = 105 唯一用例，0 失败、0 跳过；`assembleDebug` PASS；lint `0 errors / 607 warnings`。`check_presets` / `check_repo` / `check_repo_hygiene` / `validate-dashboard` / 两张 workflow validator 全 PASS。
-- **分支与交付**：`main`；远端 `ssh://git@ssh.github.com:443/28Ln/AutoTask.git`；收口提交链 `fc15a6c` → `484d075` → `48af897` → `24858c5` → `593220e`，tag `consolidation-2026-12-02` 指向 `593220e`。旧 `delivery-2026-12-01` tag 保留为历史，不代表当前 1:1 结论。
+- **分支与交付**：`main`；远端 `ssh://git@ssh.github.com:443/28Ln/AutoTask.git`；收口提交链 `fc15a6c` → `484d075` → `48af897` → `24858c5` → `593220e` → `319d5de`，tag `consolidation-2026-12-02` 指向 `593220e`。旧 `delivery-2026-12-01` tag 保留为历史，不代表当前 1:1 结论。
 - **blocked**：D01/D02/D03 需 arm64 真机；D17/D18/D20/D22/D23/D26 仍开放；1:1 逐页达标 0/14。
 
 ## 当前状态
@@ -40,6 +40,7 @@
 - **人读进度**：本文件；自动块由同一脚本维护，`node tools/progress.js --check` 发现状态/任务数/证据/HEAD 漂移即失败。
 - **口径**：仓库收口 13/13、UI 1:1 3 done / 1 doing / 18 todo、G0 PASS / G1 DOING；1:1 0/14、真实 E2E 0 不变。
 - **旧 59% 全链路作废**：不再把估算的 E2E 38% 写成已验证结果；真实 E2E 仍为 0 样本。
+- **落地提交**：`319d5de`（进度机器源 + x86_64 debug）；`origin/main` 已同步。
 
 ## 2026-12-02 debug ABI 解阻（新增）
 

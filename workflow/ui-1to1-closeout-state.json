@@ -1,7 +1,7 @@
 {
   "wave": "CLOSEOUT-G1",
-  "updatedAt": "2026-12-02T17:01:23+08:00",
-  "head": "593220e",
+  "updatedAt": "2026-12-02T17:06:25+08:00",
+  "head": "319d5de",
   "note": "head 是最近一次状态写入的生成锚点；当前 HEAD 以 git log -1 为准；机器汇总见 workflow/progress-state.json",
   "remote": "ssh://git@ssh.github.com:443/28Ln/AutoTask.git",
   "workflow": "workflow/ui-1to1-closeout.yaml",
@@ -97,7 +97,7 @@
     {
       "id": "PUSH-403",
       "detail": "old origin xjunz/AutoTask denied to 28Ln; origin moved to ssh://git@ssh.github.com:443/28Ln/AutoTask.git",
-      "action": "unshallowed from old master; pushed main + tags; remote main now 593220e",
+      "action": "unshallowed from old master; pushed main + tags; remote main now 319d5de",
       "resolved": true
     },
     {

@@ -2,7 +2,7 @@
 
 > 只写**已验证**的事实。推断、计划、评分、愿景一律不写在这里。
 > 最后验证：2026-12-02（仓库收口 C0–C4：唯一版本、生产切片、canon/看板、构建/JVM/lint、四批提交与 tag；1:1 仍 0/14 达标）
-> 当前版本口径：`main` 收口提交链 `fc15a6c` → `484d075` → `48af897` → `24858c5` → `593220e`；tag `consolidation-2026-12-02` 指向 `593220e`。精确 HEAD 以 `git log -1` 为准。
+> 当前版本口径：`main` 收口提交链 `fc15a6c` → `484d075` → `48af897` → `24858c5` → `593220e` → `319d5de`；tag `consolidation-2026-12-02` 指向 `593220e`。精确 HEAD 以 `git log -1` 为准。
 
 ## 0. 2026-12-02 仓库收口事实
 
@@ -21,7 +21,7 @@
 | JVM | app 91 + engine 14 = 105，0 失败、0 跳过 | `app/build/test-results/testDebugUnitTest`、`tasker-engine/build/test-results/testDebugUnitTest` |
 | Lint | `0 errors / 607 warnings`，BUILD SUCCESSFUL | `build/consolidation/lint.log` |
 | 仓库门禁 | `check_presets` / `check_repo` / `check_repo_hygiene` / `validate-dashboard` / 两张 workflow validator PASS | 命令输出 |
-| 交付提交 | `fc15a6c` 清理、`484d075` 生产切片、`48af897` canon/看板、`24858c5` C4 记录、`593220e` 加权公式修正 | `git log --oneline` |
+| 交付提交 | `fc15a6c` 清理、`484d075` 生产切片、`48af897` canon/看板、`24858c5` C4 记录、`593220e` 加权公式修正、`319d5de` 进度机器源 + x86_64 debug | `git log --oneline` |
 | 进度机器源 | `workflow/progress-state.json`；`node tools/progress.js --check` 校验任务数/HEAD/证据/看板漂移 | `tools/progress.js` |
 | 收口 tag | `consolidation-2026-12-02`（指向 C4 最终提交） | `git tag --points-at HEAD` |
 | 远端 | `ssh://git@ssh.github.com:443/28Ln/AutoTask.git` | `git remote -v` |
@@ -32,7 +32,7 @@
 |---|---|---|
 | 仓库 | `<repo>`（本机路径不入库） | 本机路径 |
 | 当前分支 | `main` | `git branch --show-current` |
-| 当前 HEAD | `593220e`（收口链第五个提交） | `git log -1` |
+| 当前 HEAD | `319d5de`（进度机器源 + x86_64 debug；tag 仍指 `593220e`） | `git log -1` |
 | tag | `pre-seal-2026-11-29` / `fusion-v2.1.0` / `g4-pass-2026-11-30` / `g5-pass-2026-11-30` / `delivery-2026-12-01` / `v2.2.0-ui-freeze` / `v2.2.1-delivery` / `consolidation-2026-12-02` | `git tag` |
 | 版本 | `2.1.0-fusion` / `versionCode 19` | `app/build.gradle` |
 | minSdk / targetSdk / compileSdk | 24 / 36 / 36 | `app/build.gradle` / root `build.gradle` |

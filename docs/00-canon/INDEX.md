@@ -72,7 +72,7 @@ shared-library/    # 日志/通用 ktx
 ## 6. 当前阶段
 
 - 当前 Wave：**仓库收口 / 唯一版本**（C0–C4 PASS）
-- 分支：**`main`**；远端 `ssh://git@ssh.github.com:443/28Ln/AutoTask.git`；收口提交链 `fc15a6c` → `484d075` → `48af897` → `24858c5` → `593220e`；tag `consolidation-2026-12-02` 指向 `593220e`
+- 分支：**`main`**；远端 `ssh://git@ssh.github.com:443/28Ln/AutoTask.git`；收口提交链 `fc15a6c` → `484d075` → `48af897` → `24858c5` → `593220e` → `319d5de`；tag `consolidation-2026-12-02` 指向 `593220e`
 - 唯一设计：**`design/final/autotask-ui-final-v2.html`**；旧 v1、A/B/C 变体、设计 zip、MANIFEST 已从工作树移除
 - 活跃任务图：**`repo-consolidation` 13 条（13 done / 0 doing / 0 todo）** + **`ui-1to1-closeout` 22 条（3 done / 1 doing / 18 todo）**；旧 34 条图已移除
 - 进度单一源：`workflow/progress-state.json`（`node tools/progress.js` 生成；`--check` 门禁）；人读 `PROGRESS.md`；看板/CSV 是派生快照
