@@ -11,7 +11,7 @@
       "status": "done",
       "acceptance": "check_core.py 0 FAIL；AGENTS ≤120 行；业务代码零改动；STATUS 由 STATE 生成",
       "evidence": "EVIDENCE/2026-12-03/v2-core/",
-      "updated_at": "2026-12-03T22:58:31+08:00"
+      "updated_at": "2026-12-03T23:36:03+08:00"
     }
   ],
   "tasks": [
@@ -27,13 +27,13 @@
     "decisions": "docs/00-canon/"
   },
   "last_verified": {
-    "commit": "8c4e74f168914c4cd35daf000b39cfa7ffccbe3e",
-    "at": "2026-12-03T22:58:31+08:00",
-    "by": "AI + check_core.py"
+    "commit": "2c035da97081879d1adaf3c0c6f0ef26e0845e7b",
+    "at": "2026-12-03T23:36:03+08:00",
+    "by": "AI + check_core.py + CI 47139295636"
   },
   "next_actions": [
     "人工确认 PROJECT.md 的意图与不做范围",
-    "在干净副本复跑 check_core.py 与现有数据链门禁",
+    "保持 CI V2.0 Core gate 绿（run 47139295636）",
     "恢复 AT-1TO1-011（G2 详情页 1:1）"
   ]
 }
