@@ -72,16 +72,8 @@ shared-library/    # 日志/通用 ktx
 
 ## 6. 当前阶段
 
-- 当前 Wave：**UI 1:1 收口**（G0 PASS / G1 PASS / G2 DOING）
-- 分支：**`main`**；远端 `ssh://git@ssh.github.com:443/28Ln/AutoTask.git`；精确 HEAD 以 `git log -1` 为准；tag `consolidation-2026-12-02` 指向 `593220e`
-- 治理：**`docs/governance/README.md`**；项目身份 `PRJ-AUTOTASK-001`，`governance_version: 1.0.0`；P0 注册表/清单/检查、P0.5 文档漂移、P1-01–05 数据/接口/证据契约、P2-01 组件登记、P2-02 图标映射已完成，P2 逐页截图/P3 视觉回归/P4 发布仍开放；`check_governance` 23/23 PASS，标准判定仍 `PARTIAL`
-- 唯一设计：**`design/final/autotask-ui-final-v2.html`**；旧 v1、A/B/C 变体、设计 zip、MANIFEST 已从工作树移除
-- 活跃任务图：**`repo-consolidation` 14 条（14 done / 0 doing / 0 todo）** + **`ui-1to1-closeout` 22 条（7 done / 6 doing / 9 todo）**；旧 34 条图已移除
-- 进度单一源：`workflow/progress-state.json`（`node tools/progress.js` 生成；`--check` 门禁）；人读 `PROGRESS.md`；看板/CSV 是派生快照
-- 生产对齐：`PlatformSheet` / `PlatformFilterRow` / `PlatformChoiceSheet` / `Motion` 已接生产，39/39 图标映射；14 页 1:1 仍 **0/14 达标**，审计基线平均 51.3%，不能写成已交付
-- 可视化：`docs/PROJECT_STATUS.html` + `docs/exports/AutoTask-progress-2026-12-02.csv`；`node tools/validate-dashboard.js` 校验两边一致
-- 仓库：**TRACKED 1282（提交前暂存口径，最终提交后重算）**；根目录只保留受控入口文件；`check_repo_hygiene` / `check_repo` / `check_presets` / `validate_xtsk` / 两张 workflow validator PASS
-- 测试：JVM **122 唯一（app 108 + engine 14）0 失败**；`assembleDebug` PASS，APK 118,658,835 B；`lintDebug` **0 errors / 626 warnings**，BUILD SUCCESSFUL
-- 债务：D01/D02/D03 为 arm64 真机业务阻塞；D20/D22/D23/D26/D29 仍开放；D17/D18 已于 2026-12-03 关闭
-- 产品口径：**任务包 + 运行时契约**是核心；目标信息架构 Build / Run / Platform 见 `BLUEPRINT.md` §8
-- 任务口径：AI-native，按 Gate 和证据推进；**不做工时估算、不写人工排期**
+- 治理入口：`docs/governance/README.md`；项目身份 `PRJ-AUTOTASK-001`，标准判定 `PARTIAL`（29 / 22 / 2 / 1）。
+- 当前 Wave / Gate / 任务图：见 `PROGRESS.md` 顶部自动块与 `workflow/progress-state.json`。
+- 当前指标（交付度、1:1、JVM、lint、证据分级）：见 `workflow/metrics.json`；看板/CSV 只是派生快照。
+- 当前事实（版本、模块、构建、限制）：见 `TRUTH.md`。
+- 本页不再复制当前数字；复制即视为漂移，`check_freshness` 会拒绝旧值。

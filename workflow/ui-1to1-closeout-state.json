@@ -1,7 +1,7 @@
 {
   "wave": "CLOSEOUT-G2",
-  "updatedAt": "2026-12-03T02:07:10+08:00",
-  "head": "80c6bbe",
+  "updatedAt": "2026-12-03T19:00:00+08:00",
+  "head": "d54d615",
   "note": "head 是最近一次状态写入的生成锚点；当前 HEAD 以 git log -1 为准；机器汇总见 workflow/progress-state.json",
   "remote": "ssh://git@ssh.github.com:443/28Ln/AutoTask.git",
   "workflow": "workflow/ui-1to1-closeout.yaml",
@@ -120,8 +120,7 @@
       "progress.js --check PASS",
       "validate-workflow.ps1 repo PASS",
       "validate-workflow.ps1 ui PASS"
-    ],
-    "tracked": 1271
+    ]
   },
   "blockers": [
     {

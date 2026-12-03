@@ -28,3 +28,9 @@ jobs:
           node tools/check_repo.js
           node tools/check_repo_hygiene.js
           node tools/governance/check_governance.js
+      - name: Data chain gates
+        run: |
+          node tools/check_root_whitelist.js
+          node tools/validate-dashboard.js
+          node tools/check_freshness.js
+          node tools/progress.js --check

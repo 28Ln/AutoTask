@@ -6,8 +6,8 @@
  *   - active *-tasks.json graphs
  *   - workflow/ui-1to1-closeout-state.json (gates/ready)
  *   - git HEAD/tag/tracked files
- *   - referenced evidence paths
- *   - dashboard CSV snapshot
+ *   - referenced evidence paths (tracked E1 required; local E0 allowed missing)
+ *   - workflow/metrics.json (single current metrics object)
  *
  * Generated:
  *   - workflow/progress-state.json
@@ -28,7 +28,7 @@ const failures = [];
 const progressFile = 'workflow/progress-state.json';
 const progressDoc = 'docs/00-canon/PROGRESS.md';
 const uiStateFile = 'workflow/ui-1to1-closeout-state.json';
-const dashboardCsv = 'docs/exports/AutoTask-progress-2026-12-02.csv';
+const metricsFile = 'workflow/metrics.json';
 const graphs = [
   { name: 'repo-consolidation', file: 'workflow/repo-consolidation-tasks.json' },
   { name: 'ui-1to1-closeout', file: 'workflow/ui-1to1-closeout-tasks.json' },
@@ -81,15 +81,13 @@ function collectStateEvidence(uiState) {
   return [...new Set(refs)].sort();
 }
 
-function readDashboardMetrics() {
-  const rows = readText(dashboardCsv).trim().split(/\r?\n/).slice(1);
+function readMetrics() {
+  const data = readJson(metricsFile);
   const metrics = {};
-  for (const line of rows) {
-    const parts = line.split(',');
-    if (parts.length < 3) continue;
-    metrics[parts[0]] = parts[2];
+  for (const [key, item] of Object.entries(data.metrics || {})) {
+    metrics[key] = String(item.value);
   }
-  return metrics;
+  return { data, metrics };
 }
 
 function buildState() {
@@ -113,7 +111,9 @@ function buildState() {
     }
   }
 
-  const tracked = git(['ls-files']).split(/\r?\n/).filter(Boolean).length;
+  const trackedFiles = git(['ls-files']).split(/\r?\n/).filter(Boolean);
+  const tracked = trackedFiles.length;
+  const trackedSet = new Set(trackedFiles);
   const graphStates = [];
   for (const graph of graphs) {
     const data = readJson(graph.file);
@@ -133,7 +133,11 @@ function buildState() {
   }
 
   const evidenceRefs = collectStateEvidence(uiState);
-  const missingEvidence = evidenceRefs.filter((rel) => !fs.existsSync(path.join(root, rel)));
+  const trackedEvidence = evidenceRefs.filter((rel) => trackedSet.has(rel));
+  const localEvidence = evidenceRefs.filter((rel) => !trackedSet.has(rel));
+  const missingTracked = trackedEvidence.filter((rel) => !fs.existsSync(path.join(root, rel)));
+  const missingLocal = localEvidence.filter((rel) => !fs.existsSync(path.join(root, rel)));
+  const metricsData = readMetrics();
 
   return {
     schema: 'autotask.progress/v1',
@@ -150,11 +154,17 @@ function buildState() {
     ready: uiState.ready || [],
     evidence: {
       refs: evidenceRefs,
-      missing: missingEvidence,
+      tracked: trackedEvidence,
+      local: localEvidence,
+      missing: [...missingTracked, ...missingLocal],
+      missingTracked,
+      missingLocal,
     },
     dashboard: {
-      csv: dashboardCsv,
-      metrics: readDashboardMetrics(),
+      source: metricsFile,
+      asOf: metricsData.data.as_of,
+      metricsHead: metricsData.data.head,
+      metrics: metricsData.metrics,
     },
   };
 }
@@ -166,14 +176,26 @@ function renderDocBlock(state) {
   const gateText = Object.entries(state.gates)
     .map(([gate, status]) => `${gate} ${status}`)
     .join(' / ');
-  const evidencePresent = state.evidence.refs.length - state.evidence.missing.length;
+  const requiredPresent = state.evidence.tracked.length - state.evidence.missingTracked.length;
+  const localPresent = state.evidence.local.length - state.evidence.missingLocal.length;
+  const metrics = state.dashboard.metrics;
+  const metricText = [
+    `JVM ${metrics.jvm_tests || '—'}`,
+    `lint ${metrics.lint_errors || '—'}/${metrics.lint_warnings || '—'}`,
+    `1:1 ${metrics.page_1to1_pass || '—'}/14 达标`,
+    `加权 ${metrics.weighted_delivery || '—'}%`,
+  ].join(' · ');
+  const missingTrackedText = state.evidence.missingTracked.length
+    ? `；缺失 ${state.evidence.missingTracked.join(', ')}`
+    : '';
   return [
     '<!-- progress:auto:begin -->',
     '> **自动进度（唯一机器源）**：`workflow/progress-state.json`；生成 `node tools/progress.js`；校验 `node tools/progress.js --check`。',
     `> HEAD \`${state.source.shortHead}\`（生成锚点）· tag \`${state.source.tag || '—'}\` · TRACKED \`${state.source.tracked}\``,
     `> 任务图：${graphText}`,
     `> Gate：${gateText}`,
-    `> 证据：${evidencePresent}/${state.evidence.refs.length} 存在；缺失 ${state.evidence.missing.length}`,
+    `> 指标：${metricText}（源 \`workflow/metrics.json\`）`,
+    `> 证据：入库 ${requiredPresent}/${state.evidence.tracked.length} 存在（冷启动必查）；本机 E0 ${localPresent}/${state.evidence.local.length}（构建产物，允许缺失）${missingTrackedText}`,
     '<!-- progress:auto:end -->',
   ].join('\n');
 }
@@ -259,8 +281,21 @@ if (checkOnly) {
     failures.push(`${uiStateFile}: head ${uiState.head} is not an ancestor of HEAD`);
   }
 
-  if (state.evidence.missing.length) {
-    failures.push(`missing evidence: ${state.evidence.missing.join(', ')}`);
+  if (state.evidence.missingTracked.length) {
+    failures.push(`missing required evidence: ${state.evidence.missingTracked.join(', ')}`);
+  }
+  if (state.evidence.missingLocal.length) {
+    console.warn(`WARN local E0 evidence missing (allowed): ${state.evidence.missingLocal.join(', ')}`);
+  }
+
+  const metrics = readJson(metricsFile);
+  if (!metrics.as_of) failures.push(`${metricsFile}: missing as_of`);
+  if (!metrics.head) failures.push(`${metricsFile}: missing head`);
+  if (metrics.head && !isAncestor(metrics.head)) {
+    failures.push(`${metricsFile}: head ${metrics.head} is not an ancestor of HEAD`);
+  }
+  if (existing && existing.dashboard && existing.dashboard.metricsHead !== metrics.head) {
+    failures.push(`${progressFile}: dashboard.metricsHead=${existing.dashboard.metricsHead} != metrics.head=${metrics.head}`);
   }
   for (const hit of staleActiveRefs()) failures.push(`stale active reference: ${hit}`);
 
@@ -282,7 +317,7 @@ for (const graph of state.taskGraphs) {
   console.log(`${graph.name}: ${graph.done}/${graph.total} done, ${graph.doing} doing, ${graph.todo} todo, ${graph.blocked} blocked`);
 }
 console.log(`gates: ${Object.entries(state.gates).map(([k, v]) => `${k}=${v}`).join(' ')}`);
-console.log(`evidence: ${state.evidence.refs.length - state.evidence.missing.length}/${state.evidence.refs.length} present`);
+console.log(`evidence: tracked ${state.evidence.tracked.length - state.evidence.missingTracked.length}/${state.evidence.tracked.length} present; local E0 ${state.evidence.local.length - state.evidence.missingLocal.length}/${state.evidence.local.length}`);
 if (failures.length) {
   console.error('BUILD STATE FAILED');
   for (const failure of failures) console.error(`  - ${failure}`);

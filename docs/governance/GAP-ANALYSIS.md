@@ -2,10 +2,10 @@
 
 > 标准：`AI 多项目统一工程治理标准 V1.0`
 > 项目：`PRJ-AUTOTASK-001`
-> 基线：`main` @ `879fef9`，2026-12-02；当前快照：`2026-12-03`（HEAD `b35c606`）
+> 基线：`main` @ `0540203`，2026-12-03；当前快照：`2026-12-03`（R2 `d54d615`）
 > 方法：当前对象 → 标准对象 → 当前状态 → 差距 → 改造动作 → 优先级。
 > 状态只使用 `PASS / PARTIAL / FAIL / BLOCKED / NOT_APPLICABLE`，不用百分比代替结论。
-> **当前快照**：`check_governance` 23/23 PASS；资产 96 文件；JVM 122 用例；LEDGER 8 活跃 / 34 关闭；G1 PASS、G2 DOING；下表已把 B6、D7、H4 按 2026-12-03 证据改为 PASS，其余仍按基线保留。
+> **当前快照**：`check_governance` 23/23 PASS；标准判定 **PARTIAL**（29 PASS / 22 PARTIAL / 2 FAIL / 1 BLOCKED）。交付指标见 `workflow/metrics.json`，不在本文件重复。
 
 ## 0. 总览
 

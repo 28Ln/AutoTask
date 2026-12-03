@@ -155,7 +155,7 @@
 |---|---|
 | `assembleDebug` PASS | 安装包能编出来 |
 | JVM 105 用例通过 | 自检全部通过 |
-| lint 0 errors / 607 warnings | 静态检查无错误，警告另记 |
+| lint 0 errors / 626 warnings | 静态检查无错误，警告另记 |
 | APK 一百多 MB | 安装包能装 |
 | mock provider | 演示模式，还没接真模型 |
 | 1:1 平均 51% | 按能不能交货算，约一半 |
@@ -297,16 +297,13 @@ node tools/governance/validate_xtsk.js app/src/main/assets/presets.xtsks --self-
 .\workflow\validate-workflow.ps1 -TasksFile .\workflow\ui-1to1-closeout-tasks.json
 ```
 
-### 7.6 当前阶段（快照，不构成事实源）
+### 7.6 当前阶段（只给入口，不复制数字）
 
-- 事实以 `docs/00-canon/PROGRESS.md` 和 `workflow/progress-state.json` 为准；本节只是入口索引，数字会过期，汇报前必须重算。
-- 当前 Wave：仓库收口 / 唯一版本（C0–C5 PASS）；活跃图 `repo-consolidation`（14 条）+ `ui-1to1-closeout`（22 条）。
-- UI 1:1：G0 PASS，G1 PASS，G2 DOING；004–007 done；008–011、013、014 代码审计/局部改造完成；012 仍缺页内真实流程树；14 页 1:1 仍 0/14 达标，不得写成已交付。任务图 READY 不等于 Gate 已批。
-- 唯一设计：`design/final/autotask-ui-final-v2.html`；唯一任务图就是上面两张，旧 34 条图已移除。
-- 分支 `main`；远端 `ssh://git@ssh.github.com:443/28Ln/AutoTask.git`；精确 HEAD 以 `git log -1` 为准。
-- 当前基线：`assembleDebug` PASS；JVM 122 唯一（app 108 + engine 14）0 失败；静态检查 0 error / 626 warning；`check_presets` / `check_repo` / `check_repo_hygiene` / `check_icon_map` / governance / progress / dashboard / workflow validator PASS；`TRACKED: 1282`。
-- 治理：`PRJ-AUTOTASK-001`；P0 身份/注册/唯一性、P0.5 文档漂移、P1-01–05 数据/接口/证据契约、P2-01 组件登记、P2-02 图标映射已完成（`registry/` + `manifests/` + `docs/governance/` + `tools/governance/`）；P2 逐页截图、P3 视觉回归、P4 发布/备份仍开放。
-- 阻塞：D01/D02/D03 需 arm64 真机；D20/D22/D23/D26/D29 仍开放；D17/D18 已关闭。
+- 当前 Wave / Gate / 任务图：`docs/00-canon/PROGRESS.md` 顶部自动块 + `workflow/progress-state.json`。
+- 当前指标（交付度、1:1、JVM、lint、证据分级）：`workflow/metrics.json`；看板/CSV 是派生快照。
+- 当前事实（版本、模块、构建、限制）：`docs/00-canon/TRUTH.md`。
+- 根审计：R1/R2 已完成，R3 进行中；R4 前不恢复 011/012；见 `docs/audit/2026-12-03-r2-adversarial-audit.md`。
+- 本节不再复制当前数字；复制即视为漂移，`check_freshness` 会拒绝旧值。
 
 ### 7.7 停止条件
 

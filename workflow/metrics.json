@@ -1,0 +1,254 @@
+{
+  "schema": "autotask.metrics/v1",
+  "as_of": "2026-12-03",
+  "head": "d54d615",
+  "note": "唯一当前指标对象。每项带 value / unit / source / evidence_tier；看板、CSV、progress-state 只做派生视图，不得各写一套当前值。E0=本地命令/构建输出，E1=入库证据，E2=本地未入库证据，E3=合成数据。",
+  "metrics": {
+    "weighted_delivery": {
+      "value": 75.7,
+      "unit": "percent",
+      "source": "design/final/autotask-ui-final-v2.html + UI_STATE_MATRIX.md + PROGRESS.md",
+      "evidence_tier": "E1",
+      "note": "30% 原型 100 + 35% 实现 79.3 + 35% 1:1 51.3 = 75.7；不是验收阶段通过率"
+    },
+    "page_function_avg": {
+      "value": 79.3,
+      "unit": "percent",
+      "source": "docs/audit/2026-12-03-g2-device-verification.md",
+      "evidence_tier": "E1",
+      "note": "14 页功能分算术平均；G1/G2 后未逐页重评"
+    },
+    "page_1to1_avg": {
+      "value": 51.3,
+      "unit": "percent",
+      "source": "docs/audit/2026-12-03-g2-device-verification.md",
+      "evidence_tier": "E1",
+      "note": "1:1 审计基线平均；硬门槛是单页 10/10"
+    },
+    "page_1to1_pass": {
+      "value": 0,
+      "unit": "pages",
+      "source": "workflow/ui-1to1-closeout-state.json",
+      "evidence_tier": "E1",
+      "note": "0/14 达到 10/10；不得写成已交付"
+    },
+    "state_coverage": {
+      "value": 100,
+      "unit": "percent",
+      "source": "design/final/autotask-ui-final-v2.html",
+      "evidence_tier": "E1",
+      "note": "84/84 原型状态可切；生产状态证据只有 5/84"
+    },
+    "production_state_evidence": {
+      "value": "5/84",
+      "unit": "ratio",
+      "source": "docs/audit/evidence/1to1/g2-2026-12-03/390/",
+      "evidence_tier": "E1",
+      "note": "templates / tasks / tools / inbox / logs，390 暗色空态或停止态"
+    },
+    "route_coverage": {
+      "value": 100,
+      "unit": "percent",
+      "source": "docs/audit/2026-12-03-g2-device-verification.md",
+      "evidence_tier": "E1",
+      "note": "14/14 路由可进入；不等于 14 页 1:1 达标"
+    },
+    "sheet_parity": {
+      "value": 47,
+      "unit": "percent",
+      "source": "docs/audit/2026-12-03-g2-device-verification.md",
+      "evidence_tier": "E1",
+      "note": "15 个原型 sheet 中 7 个入口已接 PlatformSheet"
+    },
+    "icon_mapping": {
+      "value": 100,
+      "unit": "percent",
+      "source": "tools/check_icon_map.js",
+      "evidence_tier": "E1",
+      "note": "39/39 使用点映射；4 个底栏逐字节一致"
+    },
+    "motion_keyframes": {
+      "value": 88,
+      "unit": "percent",
+      "source": "app/src/main/java/top/xjunz/tasker/ui/motion/Motion.kt",
+      "evidence_tier": "E1",
+      "note": "8 类动效中 7 类有调用点"
+    },
+    "skeleton_pages": {
+      "value": 21,
+      "unit": "percent",
+      "source": "docs/audit/2026-12-03-g2-device-verification.md",
+      "evidence_tier": "E1",
+      "note": "3/14 页有骨架态"
+    },
+    "full_chain": {
+      "value": 0,
+      "unit": "percent",
+      "source": "docs/audit/2026-12-03-root-integrity-audit.md",
+      "evidence_tier": "E1",
+      "note": "旧 59% 估算作废；真实 E2E 0 样本"
+    },
+    "real_e2e": {
+      "value": 0,
+      "unit": "samples",
+      "source": "docs/audit/2026-12-03-root-integrity-audit.md",
+      "evidence_tier": "E1",
+      "note": "无 arm64 真机执行样本"
+    },
+    "preset_business": {
+      "value": 0,
+      "unit": "percent",
+      "source": "docs/00-canon/LEDGER.md",
+      "evidence_tier": "E1",
+      "note": "D01–D03 arm64 真机阻塞"
+    },
+    "build_pass": {
+      "value": 100,
+      "unit": "percent",
+      "source": "gradlew :app:assembleDebug",
+      "evidence_tier": "E0",
+      "note": "PASS；APK 118,658,835 B；E0 本地构建输出，不入库"
+    },
+    "jvm_tests": {
+      "value": 122,
+      "unit": "cases",
+      "source": "gradlew :app:testDebugUnitTest :tasker-engine:test",
+      "evidence_tier": "E0",
+      "note": "app 108 + engine 14；0 失败 / 0 跳过"
+    },
+    "jvm_failures": {
+      "value": 0,
+      "unit": "cases",
+      "source": "gradlew :app:testDebugUnitTest :tasker-engine:test",
+      "evidence_tier": "E0"
+    },
+    "lint_errors": {
+      "value": 0,
+      "unit": "count",
+      "source": "app/build/reports/lint-results-debug.txt",
+      "evidence_tier": "E0"
+    },
+    "lint_warnings": {
+      "value": 626,
+      "unit": "count",
+      "source": "app/build/reports/lint-results-debug.txt",
+      "evidence_tier": "E0",
+      "note": "不阻断构建，保留为债务"
+    },
+    "design_single_source": {
+      "value": 1,
+      "unit": "count",
+      "source": "tools/check_repo_hygiene.js",
+      "evidence_tier": "E1",
+      "note": "design/final/autotask-ui-final-v2.html"
+    },
+    "active_task_graphs": {
+      "value": 2,
+      "unit": "count",
+      "source": "git ls-files workflow",
+      "evidence_tier": "E1",
+      "note": "repo-consolidation + ui-1to1-closeout"
+    },
+    "repo_hygiene": {
+      "value": 100,
+      "unit": "percent",
+      "source": "tools/check_repo.js + check_repo_hygiene.js + check_root_whitelist.js",
+      "evidence_tier": "E0",
+      "note": "根目录 11 个受控入口 + 8 个本地忽略项；R3 起有根白名单"
+    },
+    "governance_checks": {
+      "value": "23/23",
+      "unit": "ratio",
+      "source": "tools/governance/check_governance.js",
+      "evidence_tier": "E0"
+    },
+    "standard_status": {
+      "value": "PARTIAL",
+      "unit": "status",
+      "source": "docs/governance/GAP-ANALYSIS.md",
+      "evidence_tier": "E1",
+      "note": "29 PASS / 22 PARTIAL / 2 FAIL / 1 BLOCKED；不是已完成"
+    },
+    "evidence_required_present": {
+      "value": "19/19",
+      "unit": "ratio",
+      "source": "workflow/ui-1to1-closeout-state.json + git ls-files",
+      "evidence_tier": "E1",
+      "note": "入库证据；2 个构建产物为 E0 本地，不参与冷启动"
+    },
+    "evidence_local_e0": {
+      "value": 2,
+      "unit": "files",
+      "source": "app/build/",
+      "evidence_tier": "E0",
+      "note": "APK + lint report；干净副本不要求存在"
+    },
+    "ui_tasks_done": {
+      "value": 7,
+      "unit": "tasks",
+      "source": "workflow/ui-1to1-closeout-tasks.json",
+      "evidence_tier": "E0"
+    },
+    "ui_tasks_doing": {
+      "value": 6,
+      "unit": "tasks",
+      "source": "workflow/ui-1to1-closeout-tasks.json",
+      "evidence_tier": "E0"
+    },
+    "ui_tasks_todo": {
+      "value": 9,
+      "unit": "tasks",
+      "source": "workflow/ui-1to1-closeout-tasks.json",
+      "evidence_tier": "E0"
+    },
+    "repo_tasks_done": {
+      "value": 14,
+      "unit": "tasks",
+      "source": "workflow/repo-consolidation-tasks.json",
+      "evidence_tier": "E0"
+    },
+    "repo_tasks_total": {
+      "value": 14,
+      "unit": "tasks",
+      "source": "workflow/repo-consolidation-tasks.json",
+      "evidence_tier": "E0"
+    }
+  },
+  "gates": {
+    "G0": "PASS",
+    "G1": "PASS",
+    "G2": "DOING",
+    "G3": "TODO",
+    "G4": "TODO",
+    "G5": "TODO"
+  },
+  "task_graphs": {
+    "repo": {
+      "total": 14,
+      "done": 14,
+      "doing": 0,
+      "todo": 0,
+      "blocked": 0
+    },
+    "ui": {
+      "total": 22,
+      "done": 7,
+      "doing": 6,
+      "todo": 9,
+      "blocked": 0
+    }
+  },
+  "standard": {
+    "status": "PARTIAL",
+    "pass": 29,
+    "partial": 22,
+    "fail": 2,
+    "blocked": 1
+  },
+  "root_audit": {
+    "R1": "complete",
+    "R2": "complete_fail",
+    "R3": "complete",
+    "R4": "pending"
+  }
+}

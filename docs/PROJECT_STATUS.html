@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AutoTask · 项目进度看板 · 2026-12-02</title>
+<meta name="snapshot-as-of" content="2026-12-03">
+<title>AutoTask · 项目进度看板 · 2026-12-03</title>
 <style>
   :root{
     --bg:#070c10; --bg-2:#0b1218; --panel:#0f171d; --panel-2:#121d24;
@@ -64,7 +65,7 @@
   .dot.amber{background:var(--amber);box-shadow:0 0 0 4px var(--amber-soft)}
   .dot.red{background:var(--red);box-shadow:0 0 0 4px var(--red-soft)}
   .score-card{background:linear-gradient(160deg,var(--panel),var(--panel-2));border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);text-align:center}
-  .ring{--v:69;width:150px;height:150px;margin:4px auto 12px;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--v)*1%),var(--line) 0);display:grid;place-items:center;position:relative}
+  .ring{--v:75.7;width:150px;height:150px;margin:4px auto 12px;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--v)*1%),var(--line) 0);display:grid;place-items:center;position:relative}
   .ring::after{content:"";position:absolute;inset:10px;border-radius:50%;background:var(--panel)}
   .ring b{position:relative;z-index:1;font-size:38px;letter-spacing:-.05em}
   .ring b small{font-size:14px;color:var(--text-2);font-weight:500}
@@ -188,7 +189,7 @@
       </div>
     </div>
     <aside class="score-card">
-      <div class="ring" style="--v:69" data-metric="weighted_delivery" data-value="69"><b>69<small>%</small></b></div>
+      <div class="ring" style="--v:75.7" data-metric="weighted_delivery" data-value="75.7"><b>75.7<small>%</small></b></div>
       <p>加权交付度</p>
       <strong>不是 Gate 通过率，也不是 1:1 达标率</strong>
     </aside>
@@ -200,14 +201,14 @@
   </div>
 
   <section class="grid" aria-label="核心指标">
-    <article class="metric" data-metric="repo_hygiene" data-value="100"><div class="k">仓库卫生</div><div class="v">100<small>%</small></div><div class="n">1197 tracked · 根目录 11 个入口文件</div><div class="mbar"><i style="width:100%"></i></div></article>
-    <article class="metric" data-metric="design_single_source" data-value="100"><div class="k">设计唯一版本</div><div class="v">1<small> 份</small></div><div class="n">v2 原型；旧 v1/变体/zip 已移除</div><div class="mbar"><i style="width:100%"></i></div></article>
+    <article class="metric" data-metric="repo_hygiene" data-value="100"><div class="k">仓库卫生</div><div class="v">100<small>%</small></div><div class="n">根目录 11 个入口文件 · 本地忽略 8 项</div><div class="mbar"><i style="width:100%"></i></div></article>
+    <article class="metric" data-metric="design_single_source" data-value="1"><div class="k">设计唯一版本</div><div class="v">1<small> 份</small></div><div class="n">v2 原型；旧 v1/变体/zip 已移除</div><div class="mbar"><i style="width:100%"></i></div></article>
     <article class="metric" data-metric="build_pass" data-value="100"><div class="k">构建</div><div class="v">PASS</div><div class="n">assembleDebug · 6m36s · APK 118.7 MB</div><div class="mbar"><i style="width:100%"></i></div></article>
     <article class="metric" data-metric="jvm_tests" data-value="122"><div class="k">JVM 用例</div><div class="v">122<small> / 0 失败</small></div><div class="n">app 108 + engine 14</div><div class="mbar"><i style="width:100%"></i></div></article>
     <article class="metric" data-metric="route_coverage" data-value="100"><div class="k">路由覆盖</div><div class="v">100<small>%</small></div><div class="n">14/14 路由可进入</div><div class="mbar"><i style="width:100%"></i></div></article>
-    <article class="metric" data-metric="page_function_avg" data-value="86"><div class="k">页面功能均值</div><div class="v">86<small>%</small></div><div class="n">14 页功能分算术平均</div><div class="mbar"><i class="warn" style="width:86%"></i></div></article>
-    <article class="metric" data-metric="state_coverage" data-value="100"><div class="k">状态覆盖（原型）</div><div class="v">100<small>%</small></div><div class="n">84/84 可切 · 生产证据 22/84</div><div class="mbar"><i style="width:100%"></i></div></article>
-    <article class="metric bad" data-metric="page_1to1_avg" data-value="51"><div class="k">页面 1:1 均值</div><div class="v">51<small>%</small></div><div class="n">0/14 页达到 10/10</div><div class="mbar"><i style="width:51%"></i></div></article>
+    <article class="metric" data-metric="page_function_avg" data-value="79.3"><div class="k">页面功能均值</div><div class="v">79.3<small>%</small></div><div class="n">14 页功能分算术平均</div><div class="mbar"><i class="warn" style="width:79.3%"></i></div></article>
+    <article class="metric" data-metric="state_coverage" data-value="100"><div class="k">状态覆盖（原型）</div><div class="v">100<small>%</small></div><div class="n">84/84 可切 · 生产证据 5/84</div><div class="mbar"><i style="width:100%"></i></div></article>
+    <article class="metric bad" data-metric="page_1to1_avg" data-value="51.3"><div class="k">页面 1:1 均值</div><div class="v">51.3<small>%</small></div><div class="n">0/14 页达到 10/10</div><div class="mbar"><i style="width:51.3%"></i></div></article>
     <article class="metric bad" data-metric="full_chain" data-value="0"><div class="k">全链路</div><div class="v">0<small>%</small></div><div class="n">旧 59% 估算作废；真实 E2E 0 样本</div><div class="mbar"><i style="width:0%"></i></div></article>
     <article class="metric bad" data-metric="real_e2e" data-value="0"><div class="k">真实 E2E</div><div class="v">0<small>%</small></div><div class="n">无 arm64 真机执行样本</div><div class="mbar"><i style="width:0%"></i></div></article>
   </section>
@@ -303,14 +304,13 @@
         <div class="brow"><span>构建/单测</span><div class="track"><i style="width:100%"></i></div><b>100%</b></div>
         <div class="brow"><span>lint（0 error）</span><div class="track"><i style="width:100%"></i></div><b>0 error</b></div>
         <div class="brow"><span>路由覆盖</span><div class="track"><i style="width:100%"></i></div><b>100%</b></div>
-        <div class="brow"><span>页面功能</span><div class="track"><i class="warn" style="width:86%"></i></div><b>86%</b></div>
-        <div class="brow"><span>状态/交互</span><div class="track"><i class="warn" style="width:51%"></i></div><b>51%</b></div>
-        <div class="brow"><span>页面 1:1</span><div class="track"><i class="bad" style="width:51%"></i></div><b>51%</b></div>
+        <div class="brow"><span>页面功能</span><div class="track"><i class="warn" style="width:79.3%"></i></div><b>79.3%</b></div>
+        <div class="brow"><span>页面 1:1</span><div class="track"><i class="bad" style="width:51.3%"></i></div><b>51.3%</b></div>
         <div class="brow"><span>全链路</span><div class="track"><i class="bad" style="width:0%"></i></div><b>0%</b></div>
         <div class="brow"><span>真实 E2E</span><div class="track"><i class="bad" style="width:0%"></i></div><b>0%</b></div>
         <div class="brow"><span>预置任务业务验收</span><div class="track"><i class="bad" style="width:0%"></i></div><b>0%</b></div>
       </div>
-      <p style="margin-top:14px">lint 通过但仍有 <b class="mono">607 warnings</b>；不把 warning 清零写成 100% 质量。</p>
+      <p style="margin-top:14px">lint 通过但仍有 <b class="mono">626 warnings</b>；不把 warning 清零写成 100% 质量。</p>
     </div>
   </section>
 
@@ -353,22 +353,22 @@
       <table style="min-width:780px">
         <thead><tr><th>指标</th><th>值</th><th>来源</th><th>说明</th></tr></thead>
         <tbody>
-          <tr><td><span>受控文件</span></td><td class="num"><span>1197</span></td><td><span class="mono">git ls-files</span></td><td><span>C4 时点 1165；P1 治理与最终收敛新增 32</span></td></tr>
+          <tr><td><span>根目录</span></td><td class="num"><span>11 + 8</span></td><td><span class="mono">git ls-files + .gitignore</span></td><td><span>11 个受控入口 + 8 个本地忽略项；R3 起有根白名单</span></td></tr>
           <tr><td><span>构建</span></td><td><span class="tag ok">PASS</span></td><td><span class="mono">assembleDebug</span></td><td><span>6m36s build / 49s incremental；debug arm64+x86_64；APK 118,658,835 B</span></td></tr>
           <tr><td><span>JVM</span></td><td class="num"><span>122</span></td><td><span class="mono">test-results</span></td><td><span>app 108 + engine 14；0 失败 / 0 跳过</span></td></tr>
-          <tr><td><span>lint</span></td><td><span class="tag ok">0 error</span></td><td><span class="mono">lint-results-debug.txt</span></td><td><span>607 warnings；不阻塞构建</span></td></tr>
-          <tr><td><span>页面 1:1</span></td><td class="num"><span>51%</span></td><td><span>2026-12-02 1:1 审计</span></td><td><span>14 页算术平均；0/14 达到 10/10</span></td></tr>
-          <tr><td><span>状态覆盖</span></td><td class="num"><span>100%</span></td><td><span>UI_STATE_MATRIX</span></td><td><span>84/84 原型可切；生产证据 22/84</span></td></tr>
+          <tr><td><span>lint</span></td><td><span class="tag ok">0 error</span></td><td><span class="mono">lint-results-debug.txt</span></td><td><span>626 warnings；不阻塞构建</span></td></tr>
+          <tr><td><span>页面 1:1</span></td><td class="num"><span>51.3%</span></td><td><span>2026-12-03 1:1 审计</span></td><td><span>14 页算术平均；0/14 达到 10/10</span></td></tr>
+          <tr><td><span>状态覆盖</span></td><td class="num"><span>100%</span></td><td><span>UI_STATE_MATRIX</span></td><td><span>84/84 原型可切；生产证据 5/84</span></td></tr>
           <tr><td><span>全链路</span></td><td class="num"><span>0%</span></td><td><span>1:1 审计</span></td><td><span>旧 59% 估算作废；真实 E2E 0 样本</span></td></tr>
-          <tr><td><span>加权交付度</span></td><td class="num"><span>69%</span></td><td><span>1:1 审计三维权重</span></td><td><span>30% 原型完整度 90 + 35% 实际实现度 70 + 35% 1:1 50 = 69%</span></td></tr>
+          <tr><td><span>加权交付度</span></td><td class="num"><span>75.7%</span></td><td><span>1:1 审计三维权重</span></td><td><span>30% 原型 100 + 35% 实现 79.3 + 35% 1:1 51.3 = 75.7%</span></td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
   <div class="foot">
-    <span>AutoTask · 唯一事实源：docs/00-canon/ · 数据快照：docs/exports/AutoTask-progress-2026-12-02.csv</span>
-    <span>生成于 2026-12-02 · 不写工时/排期 · 所有百分比可回溯</span>
+    <span>AutoTask · 唯一事实源：docs/00-canon/ · 指标源：workflow/metrics.json · 数据快照：docs/exports/AutoTask-progress-2026-12-02.csv</span>
+    <span>生成于 2026-12-03 · 数据截至 2026-12-03 · 不写工时/排期 · 所有百分比可回溯</span>
   </div>
 </main>
 

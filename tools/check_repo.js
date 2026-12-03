@@ -180,5 +180,17 @@ if (!fs.existsSync(readmePath)) {
     if (missing === 0) ok(`README 引用的 ${refs.length} 个本地文件均存在`)
 }
 
+// ---------------------------------------------------------------- G. 根目录白名单
+console.log('\nG. 根目录白名单')
+const { checkRootWhitelist } = require('./check_root_whitelist')
+const extraRoot = checkRootWhitelist()
+if (extraRoot.length > 0) {
+    for (const entry of extraRoot) {
+        fail(`根目录存在未跟踪/未忽略项: ${entry}`)
+    }
+} else {
+    ok('根目录只有受控入口与本地忽略项')
+}
+
 console.log(failures === 0 ? '\nALL CHECKS PASS' : `\n${failures} FAILURE(S)`)
 process.exit(failures === 0 ? 0 : 1)
