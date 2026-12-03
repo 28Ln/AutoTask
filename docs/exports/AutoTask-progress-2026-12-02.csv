@@ -3,13 +3,13 @@ snapshot_as_of,数据截至,2026-12-04,date,workflow/metrics.json,派生快照�
 design_single_source,唯一原型,1,count,check_repo_hygiene,design/final/autotask-ui-final-v2.html
 active_task_graphs,活跃任务图,2,count,git ls-files workflow,repo-consolidation + ui-1to1-closeout
 build_pass,构建,100,percent,gradle assembleDebug,PASS；APK 118,658,835 B；E0 本地输出
-jvm_tests,JVM 用例,131,cases,test-results,app 117 + engine 14
+jvm_tests,JVM 用例,129,cases,test-results,app 117 + engine 12
 jvm_failures,JVM 失败,0,cases,test-results,0 failed / 0 skipped
 lint_errors,lint error,0,count,lint-results-debug.txt,0 errors
 lint_warnings,lint warning,626,count,lint-results-debug.txt,不阻塞构建，保留为债务
 route_coverage,路由覆盖,100,percent,1to1 audit,14/14 可进入；不等于 1:1 达标
 page_function_avg,页面功能均值,79.3,percent,1to1 audit,14 页算术平均；G1/G2 后未逐页重评
-state_coverage,状态覆盖,100,percent,prototype states,84/84 原型可切；生产证据 5/84
+state_coverage,状态覆盖,100,percent,prototype states,84/84 原型可切；生产证据 13/84
 page_1to1_avg,页面 1:1 均值,51.3,percent,1to1 audit,0/14 页达到 10/10
 page_1to1_pass,1:1 达标页,0,pages,1to1 audit,硬门槛 10/10
 sheet_parity,底部 sheet 同构,47,percent,1to1 audit + consolidation,15 个原型 sheet 中 7 个入口已接入 PlatformSheet
@@ -20,7 +20,7 @@ full_chain,全链路,0,percent,1to1 audit,旧 59% 估算作废；真实 E2E 0 �
 real_e2e,真实 E2E,0,percent,1to1 audit,无 arm64 真机样本
 preset_business,预置任务业务验收,0,percent,audit,D01–D03 arm64 阻塞
 repo_hygiene,仓库卫生,100,percent,check_repo + check_repo_hygiene + check_root_whitelist,根目录 11 个受控入口 + 8 个本地忽略项
-production_state_evidence,生产状态证据,5/84,ratio,g2 device evidence,templates/tasks/tools/inbox/logs 390 暗色空态或停止态
+production_state_evidence,生产状态证据,13/84,ratio,g2 device evidence,5 张 G2 基线 + 8 张新增 normal；run SIMULATED 不计
 governance_checks,治理检查,29/29,ratio,check_governance,29 PASS / 0 WARNING / 0 FAIL
 standard_status,标准判定,PARTIAL,status,GAP-ANALYSIS,29 PASS / 22 PARTIAL / 2 FAIL / 1 BLOCKED
 evidence_required_present,入库证据,24/24,ratio,ui-state + git ls-files,冷启动必查；2 个构建产物为 E0 本地

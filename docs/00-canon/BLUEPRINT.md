@@ -65,19 +65,24 @@ docs/archive/           历史材料，只读
 docs/exports/           生成物，只读
 workflow/               活跃任务图
 design/                 UI 设计基准与 Android starter
-tools/                  可复现脚本
+tools/                  可复现脚本（构建/校验/导入导出）
+scripts/                治理入口与门禁（check_core/check_evidence/check_all）
+TASKS/                  一任务一卡，必须带验收
+EVIDENCE/               只增不改的验证证据
 app/                    Android 平台壳
 tasker-engine/          引擎
 shared-library/         共享基础
 ...                     assists / automation 模块
 ```
 
+根目录只保留唯一入口与当前状态：`PROJECT.md`、`AGENTS.md`、`STATE.json`、`STATUS.md`、`HANDOFF.md`、`README.md`。`STATUS.md` 只由 `render_status.py` 生成，不手写。
+
 ### 3.3 收敛规则
 
 - `app/src/main/java/top/xjunz/tasker/` 内新增 `core/`，只放 **config / logging / error** 三类基础设施；不把业务塞进 core。
 - 旧 `ui/` 保留为 legacy；新平台壳进 `ui/platform/`，通过 `EntryRouterActivity` 切换。
 - `tasker-engine` 允许 Android framework 依赖；禁止新增 `app` 的 Activity/Service/UI 依赖。当前已有的 `appcompat` 与 `:ui-automator` 依赖登记为待收敛项，不在 H0–H3 强行移除。
-- 脚本只放 `tools/`；一次性临时文件放 `build/` 或 `tmp/`，不提交。
+- 治理门禁只放 `scripts/governance/`；构建、校验、导入导出脚本留 `tools/`；两处不互搬。一次性临时文件放 `build/` 或 `tmp/`，不提交。
 - 所有活跃 workflow 只放 `workflow/`；design 包内只保留设计说明，不复制任务图。
 
 ## 4. 平台信息架构

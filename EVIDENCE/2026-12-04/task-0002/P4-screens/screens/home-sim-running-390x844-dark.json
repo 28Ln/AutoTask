@@ -1,0 +1,12 @@
+{
+  "route": "home",
+  "theme": "dark",
+  "width": 390,
+  "height": 844,
+  "fontScale": 1.0,
+  "fixture": true,
+  "fixtureMode": "running:1796323197886",
+  "capturedAt": "2026-12-04T02:40:14+08:00",
+  "appVersion": "2.1.0-fusion-debug",
+  "state": "sim-running"
+}

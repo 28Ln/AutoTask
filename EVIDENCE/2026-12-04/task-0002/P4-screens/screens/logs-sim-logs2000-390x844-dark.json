@@ -1,0 +1,12 @@
+{
+  "route": "logs",
+  "theme": "dark",
+  "width": 390,
+  "height": 844,
+  "fontScale": 1.0,
+  "fixture": true,
+  "fixtureMode": "logs2000",
+  "capturedAt": "2026-12-04T02:39:47+08:00",
+  "appVersion": "2.1.0-fusion-debug",
+  "state": "sim-logs2000"
+}

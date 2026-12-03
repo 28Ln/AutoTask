@@ -1,0 +1,7 @@
+coroutine-ui-automator/src/androidTest/java/top/xjunz/tasker/uiautomator/ExampleInstrumentedTest.kt	docs\archive\2026-12-04\example-tests\coroutine-ui-automator__src__androidTest__java__top__xjunz__tasker__uiautomator__ExampleInstrumentedTest.kt
+coroutine-ui-automator/src/test/java/top/xjunz/tasker/uiautomator/ExampleUnitTest.kt	docs\archive\2026-12-04\example-tests\coroutine-ui-automator__src__test__java__top__xjunz__tasker__uiautomator__ExampleUnitTest.kt
+shared-library/src/androidTest/java/top/xjunz/shared/ExampleInstrumentedTest.kt	docs\archive\2026-12-04\example-tests\shared-library__src__androidTest__java__top__xjunz__shared__ExampleInstrumentedTest.kt
+shared-library/src/test/java/top/xjunz/shared/ExampleUnitTest.kt	docs\archive\2026-12-04\example-tests\shared-library__src__test__java__top__xjunz__shared__ExampleUnitTest.kt
+tasker-engine/src/androidTest/java/top/xjunz/tasker/ExampleInstrumentedTest.kt	docs\archive\2026-12-04\example-tests\tasker-engine__src__androidTest__java__top__xjunz__tasker__ExampleInstrumentedTest.kt
+tasker-engine/src/test/java/top/xjunz/tasker/ExampleUnitTest.kt	docs\archive\2026-12-04\example-tests\tasker-engine__src__test__java__top__xjunz__tasker__ExampleUnitTest.kt
+assists/src/androidTest/java/com/ven/assists_base/ExampleInstrumentedTest.kt	docs\archive\2026-12-04\example-tests\assists__src__androidTest__java__com__ven__assists_base__ExampleInstrumentedTest.kt

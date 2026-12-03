@@ -55,12 +55,17 @@ docs/
   exports/         # 生成物，只读
 workflow/          # 活跃任务图与校验脚本
 design/            # UI 设计基准、预览、Android starter
-tools/             # 可复现脚本；不放一次性临时文件
+tools/             # 构建/校验/导入导出脚本；不放一次性临时文件
+scripts/           # 治理门禁（check_core/check_evidence/check_all）
+TASKS/             # 一任务一卡，必须有验收
+EVIDENCE/          # 只增不改的验证证据
 app/               # Android 壳与业务
 tasker-engine/     # 任务引擎
 shared-library/    # 日志/通用 ktx
 ...                # 其余 Gradle 模块保持可构建
 ```
+
+根入口：`PROJECT.md`（意图）、`AGENTS.md`（AI 入口）、`STATE.json`（机器状态）、`STATUS.md`（生成看板）、`HANDOFF.md`（交接）。五个文件各司其职，不复制整份事实。
 
 禁止新增：
 

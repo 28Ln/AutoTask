@@ -1,4 +1,4 @@
-﻿=== check_core ===
+=== check_core ===
 {
   "ok": true,
   "gate_version": "2.0.1",
@@ -343,7 +343,7 @@ bn_4_down.xtsk  (ty=0)
 ALL INVARIANTS PASS
 === progress_check ===
 PROGRESS CHECK: PASS
-HEAD: 960eaea
+HEAD: 866ba8a
 repo-consolidation: 14/14 done, 0 doing, 0 todo, 0 blocked
 ui-1to1-closeout: 3/22 done, 10 doing, 9 todo, 0 blocked
 gates: G0=PASS G1=DOING G2=DOING G3=TODO G4=TODO G5=TODO

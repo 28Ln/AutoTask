@@ -1,8 +1,8 @@
 {
   "schema": "autotask.progress/v1",
   "source": {
-    "head": "960eaea68642214beb7996c7f70554b8e1912a5a",
-    "shortHead": "960eaea",
+    "head": "866ba8ae8bb7d1bef0755e577db02a21ff7702cf",
+    "shortHead": "866ba8a",
     "branch": "main",
     "tag": "consolidation-2026-12-02",
     "tagCommit": "593220e310ca38872847c1efcc391f402dd45c2b",
@@ -110,7 +110,7 @@
       "page_1to1_avg": "51.3",
       "page_1to1_pass": "0",
       "state_coverage": "100",
-      "production_state_evidence": "5/84",
+      "production_state_evidence": "13/84",
       "route_coverage": "100",
       "sheet_parity": "47",
       "icon_mapping": "100",
@@ -120,7 +120,7 @@
       "real_e2e": "0",
       "preset_business": "0",
       "build_pass": "100",
-      "jvm_tests": "131",
+      "jvm_tests": "129",
       "jvm_failures": "0",
       "lint_errors": "0",
       "lint_warnings": "626",

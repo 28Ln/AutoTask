@@ -40,11 +40,11 @@
       "note": "84/84 原型状态可切；生产状态证据只有 5/84"
     },
     "production_state_evidence": {
-      "value": "5/84",
+      "value": "13/84",
       "unit": "ratio",
-      "source": "docs/audit/evidence/1to1/g2-2026-12-03/390/",
+      "source": "docs/audit/evidence/1to1/g2-2026-12-03/390/ + EVIDENCE/2026-12-04/task-0002/P4-screens/screens",
       "evidence_tier": "E1",
-      "note": "templates / tasks / tools / inbox / logs，390 暗色空态或停止态"
+      "note": "5 张 G2 基线 + 8 张新增 normal（home/detail/editor/settings/permissions/signal/llm/system）；run 为 SIMULATED，不计入"
     },
     "route_coverage": {
       "value": 100,
@@ -110,11 +110,11 @@
       "note": "PASS；APK 118,658,835 B；E0 本地构建输出，不入库"
     },
     "jvm_tests": {
-      "value": 131,
+      "value": 129,
       "unit": "cases",
       "source": "gradlew :app:testDebugUnitTest :tasker-engine:test",
       "evidence_tier": "E0",
-      "note": "app 108 + engine 14；0 失败 / 0 跳过"
+      "note": "app 117 + engine 12；7 个 Example 模板已归档，唯一用例数从 131 降到 129"
     },
     "jvm_failures": {
       "value": 0,

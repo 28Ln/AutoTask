@@ -3,7 +3,7 @@
 - 日期：2026-12-04（设备时区为 2026-12-03 UTC）
 - 起点：`main @ dcde891 chore(night): freeze M-V2.1 baseline`
 - 代码/证据提交：`main @ 960eaea feat(observability): persist runs and logs, gate evidence`
-- 范围：P0 基线、P1 证据门禁、P2 运行/日志持久化、P3 密钥收口、P6 收口；P4/P5 未完成。
+- 范围：P0 基线、P1 证据门禁、P2 运行/日志持久化、P3 密钥收口、P4 部分设备证据、P5 清理、P6 收口；P4 仍缺 `run` normal。
 - 结论：**可审计链路已从口号变成可运行代码与设备证据；但项目还不是 done**。UI 任务 3/22 done，G1 仍 `DOING`，1:1 仍 0/14，真实 E2E 仍 0。
 
 ## 1. 做了什么
@@ -36,11 +36,21 @@
 - `LogSanitizer` 覆盖 `Bearer` / `api_key` / `token` / `password` / `secret` / `sk-*`；日志、run、诊断包统一脱敏。
 - 决策记录：`docs/audit/2026-12-04-security-decisions.md`（cleartext / backup / 签名只记录，不改行为）。
 
+### P4 设备证据（部分）
+- 390×844 暗色下抓 14 条路由：13 张 normal（home/tasks/templates/tools/detail/editor/inbox/logs/settings/permissions/signal/llm/system）。
+- `run` 只有 `running` fixture 的 SIMULATED 截图；没有真实引擎运行，不冒充 normal。
+- 4 个关键 fixture：`tasks48`、`tasks220`、`logs2000`、`running:<epochMs>`；文件名 `-sim-`，JSON `fixture=true`。
+- 真实任务 `P4CheckTask` 通过 UI 新建，detail/editor 用它做 normal 证据。
+- 证据：`EVIDENCE/2026-12-04/task-0002/P4-screens/`。
+
 ### P5/P6 文档与收口
+- P5：7 个 `Example*` 模板测试归档到 `docs/archive/2026-12-04/example-tests/`，带 SHA-256 manifest；JVM 唯一用例 131→129。
+- P5：从 lint XML 生成 `docs/audit/2026-12-04-unused-resources.md`（474 条，只列不删）。
+- P5：`BLUEPRINT`/`INDEX` 补 `scripts/`、`TASKS/`、`EVIDENCE/`、`STATE.json`、`PROJECT.md`、`HANDOFF.md`、`STATUS.md` 目录目标。
 - `scripts/README.md`、`scripts/governance/check_all.ps1`（一键 10 个门禁）。
 - `docs/audit/INDEX.md` 区分当前/历史；`README` 补运行记录/诊断包/备份/明文 HTTP 限制。
-- `workflow/metrics.json`、`workflow/progress-state.json`、`docs/PROJECT_STATUS.html`、`docs/exports/*.csv` 同步：jvm_tests 131、G1=DOING、UI 3/10/9、evidence 24/24。
-- `STATE.json`、`STATUS.md`、`HANDOFF.md` 已更新：milestone `M-V2.1` 为 `in_progress`，last_verified `960eaea`，P4/P5 仍留在 next_actions。
+- `workflow/metrics.json`、`workflow/progress-state.json`、`docs/PROJECT_STATUS.html`、`docs/exports/*.csv` 同步：jvm_tests 129、G1=DOING、UI 3/10/9、evidence 24/24、production_state_evidence 13/84。
+- `STATE.json`、`STATUS.md`、`HANDOFF.md` 已更新：milestone `M-V2.1` 为 `in_progress`，last_verified `960eaea`，P4 run normal 留在 next_actions。
 
 ## 2. 证明了什么
 
@@ -49,7 +59,7 @@
 | Core 门禁 0 FAIL | `P6-check-core.json` | PASS 20 / WARN 0 / FAIL 0 |
 | 证据门禁 0 FAIL | `P1-evidence/gate-after.json` | FAIL 0 / WARN 25 / milestone FAIL 0 |
 | 8 个 node 门禁 | `P6-check_*.txt` | 8/8 exit 0 |
-| JVM 测试 | `P6-unit-tests-full.txt` + XML | 131 tests / 0 failures（app 117 + engine 14） |
+| JVM 测试 | `P5-unit-tests.txt` + XML | 129 unique / 0 failures（app 117 + engine 12；Example 模板归档后） |
 | 新代码单测 | `P2-unit-tests.txt` | 9 tests / 0 failures（RunStore 5 + Sanitizer 4） |
 | 模拟器 instrumented | `P2-instrumented-tests.txt` / `adb am instrument` | 4 tests / 0 failures |
 | lint | `P6-lint.txt` / lint XML | 0 error / 626 warning（与基线持平） |
@@ -60,20 +70,22 @@
 | 诊断包不含测试 key | `P3-security/diagnostics-key.zip` | `llmConfigured=true`，`llmApiKey="***"`，zip 内无 `sk-test-secret` |
 | 保留策略 | `RunStoreTest`、`fileLogSinkPrunesExpiredFile` | 7 天过期删除、2000 条上限逻辑通过 |
 | UI 证据不再造假 | `workflow/ui-1to1-closeout-tasks.json` | 5 个不合格 done → 1 个补证据、4 个降级 |
+| P4 截图 | `P4-screens/screens/` | 13 normal + 1 SIMULATED run + 4 fixture；无假图 |
+| 生产状态证据 | `workflow/metrics.json` | 5/84 → 13/84（只加 8 个新 normal 路由） |
 
 ## 3. 没做什么 / 卡在哪
 
-1. **P4 设备证据未做**：390×844 的 14 页 normal 截图、4 个 fixture 态没有重抓；`production_state_evidence` 仍 5/84，1:1 仍 0/14。
+1. **P4 只到 13/14 normal**：14 条路由里 `run` 只有 `running` fixture 的 SIMULATED 截图；其余 13 张 normal 已入库，4 个 fixture 态已标 `SIMULATED`。`production_state_evidence` 从 5/84 提到 13/84（只加 8 个新 normal 路由），1:1 仍 0/14。
 2. **真实 E2E 仍 0**：没有真实 arm64 设备；`runs.jsonl` 的样本来自 instrumented test，不是真实点击流程。
-3. **Logs/Run 页面复读未验**：文件层已证明跨 force-stop；页面层因模拟器上 `tools/verify/run_test_page_sweep.py`/测试 App 反复抢占前台，没有稳定抓到截图。`TASK-0002` 该验收保持未勾。
-4. **P5 未完成**：7 个 `Example*` 空模板未归档；474 个 `UnusedResources` 只记入 lint，没有批量删除；`BLUEPRINT` 目录目标未补全。
+3. **Logs/Run 页面真实复读未验**：Logs normal 空态和 logs2000 fixture 已截图；但 force-stop 后打开 Logs/Run 页面复读真实 run 仍未稳定抓图。文件层已证明跨 force-stop，页面层保持未勾。
+4. **P5 已完成**：7 个 `Example*` 空模板已归档；474 个 `UnusedResources` 已生成清单但**没有批量删除**（避免反射/动态引用误删）；`BLUEPRINT`/`INDEX` 目录目标已补。
 5. **安全行为未改**：`usesCleartextTraffic=true`、`allowBackup=true`、release 签名仍是原状，只写了决策记录；需要产品/发布拍板。
 6. **无 arm64 真机**：D01-D03 仍阻塞 G2；模拟器是 x86_64，不等于真机通过。
 
 ## 4. 下一步 3 件
 
-1. **P4 设备证据**：先杀掉/禁用 `run_test_page_sweep.py` 与 `com.ln28.platformcore_server_app`，再按 RUN-PROMPT P4 抓 14 页 390×844 normal + 至少 4 个 fixture；每张图带 JSON 元数据，fixture 标 `SIMULATED`。
-2. **P5 清理**：写 `docs/archive/2026-12-04/example-tests/MANIFEST.md`，归档 7 个 `Example*` 空模板；从 lint XML 生成 `unused-resources.md`（只列不删）；补 `docs/00-canon/BLUEPRINT.md` 目录目标。
+1. **P4 收尾**：run normal 需要真实引擎跑一次任务；当前只有 SIMULATED。补 `run` normal 或在报告/看板永久标 13/14 normal，不刷成 14。
+2. **Unused 分批清理（可选）**：按 `docs/audit/2026-12-04-unused-resources.md` 先清 `drawable/` 低风险项；每批跑 lint/JVM/instrumented，不用一次大删。
 3. **真实 E2E / G2**：在 arm64 真机上跑一个非交易任务（系统设置 → 关于手机 → 返回），抓 run id、Logs 行、Run 页、诊断包；把 `real_e2e` 从 0 提到 1。没有真机就保持 0，不拿 fixture 冒充。
 
 ## 5. 复现命令
