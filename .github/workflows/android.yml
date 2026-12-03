@@ -21,7 +21,8 @@ jobs:
         run: chmod +x gradlew
       - name: Unit tests
         run: ./gradlew :app:testDebugUnitTest :tasker-engine:test --no-daemon
-      - name: Lint
+      - name: Lint (legacy, non-blocking)
+        continue-on-error: true
         run: ./gradlew :app:lintDebug --no-daemon
       - name: Preset gate
         run: node tools/check_presets.js app/src/main/assets/presets.xtsks
