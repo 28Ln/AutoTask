@@ -2,7 +2,7 @@
 
 <!-- progress:auto:begin -->
 > **自动进度（唯一机器源）**：`workflow/progress-state.json`；生成 `node tools/progress.js`；校验 `node tools/progress.js --check`。
-> HEAD `ec7450c`（生成锚点）· tag `consolidation-2026-12-02` · TRACKED `1282`
+> HEAD `0540203`（生成锚点）· tag `consolidation-2026-12-02` · TRACKED `1283`
 > 任务图：`repo-consolidation` 14/14 done, 0 doing, 0 todo；`ui-1to1-closeout` 7/22 done, 6 doing, 9 todo
 > Gate：G0 PASS / G1 PASS / G2 DOING / G3 TODO / G4 TODO / G5 TODO
 > 证据：21/21 存在；缺失 0
@@ -12,6 +12,13 @@
 > 不写工时、不写日期排期；只写 Wave / Gate / 任务状态 / 阻塞。
 > 最后更新：2026-12-03（G1 共享组件收口、G2 任务行/详情代码审计、原型 84/84 状态可切；设备截图仍阻塞）
 > 设备复验：2026-12-01，发现 V01/V02 P0；UI Gate 交付结论为“条件通过 / 复验中”，见 `docs/audit/2026-12-01-device-verification.md`。
+
+## 2026-12-03 R1 冻结盘点（完成）
+
+- **冻结基线**：`main` @ `0540203`；工作区干净；`TRACKED 1282`（不含本文件）；tag `consolidation-2026-12-02` → `593220e`。
+- **产出**：`docs/audit/2026-12-03-r1-freeze-inventory.md`，含受控文件、证据、数据来源、重复/冲突四张清单和关键文件哈希。
+- **R1 结论**：事实源文件唯一，但当前值不唯一；证据 590（入库 190 / 本地 400）；看板、旧表格、机器状态仍停在 12-02；根目录受控文件干净，本地忽略杂物仍在。
+- **边界**：R1 未改业务代码、未改任务图、未改 `tasker-engine`；下一阶段 R2 二次对抗，R4 前不恢复 011/012。
 
 ## 目标与蓝图
 
