@@ -208,6 +208,8 @@ const stalePatterns = [
   ['old G1 DOING', /\bG1\s+DOING\b/i],
   ['old tracked 1282', /\b1282\b/],
   ['old first task R1', /第一件事[^\n]*R1/],
+  ['old R4 freeze', /R4\s*前/],
+  ['old R4 pending', /R4\s*(待做|进行中)/],
 ];
 for (const rel of currentDocs) {
   const file = path.join(root, rel);
