@@ -49,6 +49,9 @@
     <dimen name="autotask_text_label">12sp</dimen>
     <dimen name="autotask_text_micro">10sp</dimen>
     <dimen name="autotask_text_mono">12sp</dimen>
+    <dimen name="autotask_text_icon">20sp</dimen>
+    <dimen name="autotask_metric_value">22sp</dimen>
+    <dimen name="autotask_metric_pad">4dp</dimen>
     <dimen name="autotask_line_height_display">36sp</dimen>
     <dimen name="autotask_line_height_body">20sp</dimen>
     <dimen name="autotask_line_height_small">18sp</dimen>

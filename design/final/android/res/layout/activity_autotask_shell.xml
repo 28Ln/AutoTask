@@ -31,5 +31,6 @@
         app:menu="@menu/menu_autotask_bottom"
         app:itemIconTint="@color/autotask_nav_item"
         app:itemTextColor="@color/autotask_nav_item"
-        app:labelVisibilityMode="labeled" />
+        app:labelVisibilityMode="labeled"
+        app:itemActiveIndicatorStyle="@style/Widget.AutoTask.BottomNav.Indicator" />
 </LinearLayout>

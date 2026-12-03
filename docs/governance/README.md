@@ -26,7 +26,7 @@
 
 | 标准文档 | AutoTask 权威/等效来源 | 状态 | 说明 |
 |---|---|---|---|
-| 00-START-HERE | `docs/00-canon/INDEX.md` + `AGENTS.md` | PASS | 入口、权威顺序、开工顺序 |
+| 00-START-HERE | `docs/00-canon/INDEX.md` + `AGENTS.md` + `docs/governance/AI-HANDOFF.md` | PASS | 入口、权威顺序、开工顺序、账户迁移交接 |
 | 01-PROJECT-BLUEPRINT | `docs/00-canon/BLUEPRINT.md` | PASS | 产品定位、7 层架构、三份契约 |
 | 02-AGENTS | `AGENTS.md` + `registry/agent-registry.json` | PARTIAL | 角色已注册；无自动调用运行时 |
 | 03-CODEX-AUDIT-TASK | `docs/governance/AUDIT-REPORT.md` + `docs/audit/` | PASS | Phase 0 审计与历史证据 |

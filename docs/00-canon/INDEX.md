@@ -37,6 +37,7 @@
 
 ```text
 AGENTS.md
+docs/governance/AI-HANDOFF.md   # 账户迁移/新 AI 交接单
 docs/00-canon/INDEX.md
 docs/00-canon/BLUEPRINT.md
 docs/00-canon/TRUTH.md
@@ -79,7 +80,7 @@ shared-library/    # 日志/通用 ktx
 - 进度单一源：`workflow/progress-state.json`（`node tools/progress.js` 生成；`--check` 门禁）；人读 `PROGRESS.md`；看板/CSV 是派生快照
 - 生产对齐：`PlatformSheet` / `PlatformFilterRow` / `PlatformChoiceSheet` / `Motion` 已接生产，39/39 图标映射；14 页 1:1 仍 **0/14 达标**，审计基线平均 51.3%，不能写成已交付
 - 可视化：`docs/PROJECT_STATUS.html` + `docs/exports/AutoTask-progress-2026-12-02.csv`；`node tools/validate-dashboard.js` 校验两边一致
-- 仓库：**TRACKED 1280（提交前暂存口径，最终提交后重算）**；根目录只保留受控入口文件；`check_repo_hygiene` / `check_repo` / `check_presets` / `validate_xtsk` / 两张 workflow validator PASS
+- 仓库：**TRACKED 1282（提交前暂存口径，最终提交后重算）**；根目录只保留受控入口文件；`check_repo_hygiene` / `check_repo` / `check_presets` / `validate_xtsk` / 两张 workflow validator PASS
 - 测试：JVM **122 唯一（app 108 + engine 14）0 失败**；`assembleDebug` PASS，APK 118,658,835 B；`lintDebug` **0 errors / 626 warnings**，BUILD SUCCESSFUL
 - 债务：D01/D02/D03 为 arm64 真机业务阻塞；D20/D22/D23/D26/D29 仍开放；D17/D18 已于 2026-12-03 关闭
 - 产品口径：**任务包 + 运行时契约**是核心；目标信息架构 Build / Run / Platform 见 `BLUEPRINT.md` §8

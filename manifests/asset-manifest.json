@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "project_id": "PRJ-AUTOTASK-001",
   "generated_by": "tools/governance/build_registry.js",
-  "generated_at": "2026-12-03T01:37:14.489Z",
+  "generated_at": "2026-12-03T06:04:43.871Z",
   "source_root": "design/final",
   "assets": [
     {
@@ -105,8 +105,8 @@
       "asset_type": "spec",
       "filename": "PROTOTYPE_INDEX.md",
       "source_path": "design/final/PROTOTYPE_INDEX.md",
-      "file_hash": "49831f5b7838c67af1a7f7f3e084986e4c3450435db2a4fb5d77a62c5c06232d",
-      "bytes": 3313,
+      "file_hash": "1997945017efcfbb6f602f58911d067bb04852c806da7f3039cbf7bd0489af13",
+      "bytes": 3487,
       "format": "md",
       "dimensions": null,
       "version": "1.0.0",
@@ -143,8 +143,8 @@
       "asset_type": "spec",
       "filename": "DESIGN-CHANGELOG.md",
       "source_path": "design/final/DESIGN-CHANGELOG.md",
-      "file_hash": "4a6866d279043b5712a81fe81d09591c3d89bd0d96586927e45cbb59d0b2cea8",
-      "bytes": 1745,
+      "file_hash": "d39d53ad592a3b677a6e53045194e450ee2712849e90463ad1f116463167622e",
+      "bytes": 2024,
       "format": "md",
       "dimensions": null,
       "version": "1.0.0",
@@ -162,8 +162,8 @@
       "asset_type": "starter-bundle",
       "filename": "design/final/android/res",
       "source_path": "design/final/android/res",
-      "file_hash": "eb2aa7628e65b30a8348a7bd235ef610e01a2226a41bbe10c2e08c6e8de4b9d9",
-      "bytes": 47321,
+      "file_hash": "6d7439162374873be3044ae4b70ae9c7340d1333b08719a7e29a9de823ff952f",
+      "bytes": 101169,
       "format": "xml-bundle",
       "dimensions": null,
       "version": "1.0.0",
@@ -481,24 +481,24 @@
         },
         {
           "path": "design/final/android/res/layout/activity_autotask_shell.xml",
-          "bytes": 1455,
+          "bytes": 1537,
           "format": "xml",
           "dimensions": null,
-          "sha256": "895cc7fe3bfd02c2deb194c1901c07ee3faf99c0f657332db278e57c5a1962bb"
+          "sha256": "adc52cfb75d24b0c76684e43338ea35591df4a1bb22685bfebfe8cd9c9a1c81f"
         },
         {
           "path": "design/final/android/res/layout/item_task_row.xml",
-          "bytes": 3087,
+          "bytes": 5044,
           "format": "xml",
           "dimensions": null,
-          "sha256": "2c12323ba001d9b21289b15a6681a6f043bf1ceac45590cc9cabe072e7b398e1"
+          "sha256": "7afc25820b00e70a1db1ed4ad094ce18a32904798e608c8e6ff7b127923da27d"
         },
         {
           "path": "design/final/android/res/layout/view_autotask_livebar.xml",
-          "bytes": 2600,
+          "bytes": 3093,
           "format": "xml",
           "dimensions": null,
-          "sha256": "15aae222902348cc8b0eb5407f797de21748c9e5ed28c8d4f4a82fa0c791d856"
+          "sha256": "6d1ffd79ce94bcd12c2bfd4b41f50107cfdea91e6a71889d79e3b9cfc1629002"
         },
         {
           "path": "design/final/android/res/menu/menu_autotask_bottom.xml",
@@ -516,10 +516,10 @@
         },
         {
           "path": "design/final/android/res/values/dimens_autotask.xml",
-          "bytes": 2531,
+          "bytes": 2684,
           "format": "xml",
           "dimensions": null,
-          "sha256": "ef00679181cc07057c28731e9e48d4241a257bdbbca7e7b96738f82e6de479ab"
+          "sha256": "d76a0d9bfe567c559fd01a8ccf86829f47a1515a149ca06207ce2b796d53549a"
         },
         {
           "path": "design/final/android/res/values/motion_autotask.xml",
@@ -530,17 +530,17 @@
         },
         {
           "path": "design/final/android/res/values/strings_autotask.xml",
-          "bytes": 3099,
+          "bytes": 53630,
           "format": "xml",
           "dimensions": null,
-          "sha256": "59d15e8969d08c029c3d6ca3e1053becc7b62c648891d367decafc1e6b2f9983"
+          "sha256": "88c77c4850d4b746b5ddf1a7f4f78fa8e326969b4a846f9fcbd99210c6335fc6"
         },
         {
           "path": "design/final/android/res/values/styles_autotask.xml",
-          "bytes": 5896,
+          "bytes": 6528,
           "format": "xml",
           "dimensions": null,
-          "sha256": "31eb1f3f0aba0e6dee96e1955dbf4356b8c38de4c871d5c17db7b3e89b353be0"
+          "sha256": "cd957ed3a595d0341a6f8936dd78dad83cf6d4b16a85dd338e7924cf4f816394"
         },
         {
           "path": "design/final/android/res/values-night/colors_autotask.xml",

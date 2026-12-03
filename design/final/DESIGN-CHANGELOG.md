@@ -6,6 +6,7 @@
 
 ## 2026-12-03 · v2.2.0
 
+- 设计 starter 与生产资源完成一次全量对账：53 个共享文件逐字节一致，其中 shell、任务行、Live Bar、字号/间距、文案、样式 6 个文件以生产收口版回写设计源；不再保留“设计 starter 比生产旧”的第二套资源。
 - 14/14 页启用长内容态切换，状态矩阵达到 84/84 可切换；长内容列改为通用“数据名称”压力测试。
 - 组件登记从 8 个扩到 15 个：新增 FilterRow、ChoiceSheet、Motion、TemplatesPage、LogsPage、InboxPage、SettingsPage；PlatformSheet/PageKit/TaskList 更新版本与使用点。
 - 图标映射固定为 39/39 使用点，4 个底栏图标与生产资源逐字节一致。

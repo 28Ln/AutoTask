@@ -2,7 +2,7 @@
 
 这是用户已选定方案 **A（01-workbench）** 的最终高保真版本与 Android 改造包。
 
-> 版本：v2.2.0 · 2026-12-02 唯一化。仓库只保留这一份原型；旧 v1、旧 A/B/C 变体与打包 zip 已从工作树移除，历史在 git。
+> 版本：v2.2.0 · 2026-12-02 唯一化；2026-12-03 完成 starter 与生产资源 53/53 逐字节对账。仓库只保留这一份原型；旧 v1、旧 A/B/C 变体与打包 zip 已从工作树移除，历史在 git。
 
 ## 1. 先看什么
 
@@ -39,7 +39,7 @@ autotask-ui-final-v2.html?screen=run&theme=dark
 | `../../workflow/ui-1to1-closeout.yaml` | 唯一当前 UI 1:1 任务图（22 条 `AT-1TO1-*`） |
 | `PROTOTYPE_INDEX.md` | 逐页 URL、状态、截图复现命令 |
 | `ICON_MAP.md` | 原型图标到 Android 资源的映射 |
-| `android/` | Material3 Views starter 资源（不覆盖 app） |
+| `android/` | Material3 Views starter 资源；2026-12-03 已与生产共享文件 53/53 对账，仍不直接覆盖 app |
 | `icons/README.md` | vector + Material Symbols 映射 |
 | `previews/` | 14 页 × 亮/暗，600×960 |
 

@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "project_id": "PRJ-AUTOTASK-001",
   "generated_by": "tools/governance/build_registry.js",
-  "generated_at": "2026-12-03T01:37:14.497Z",
+  "generated_at": "2026-12-03T06:04:43.880Z",
   "source_head": null,
   "source_head_policy": "volatile; read `git log -1`; registry content is generated from the two active task graphs",
   "source_graphs": [

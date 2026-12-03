@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Live status bar: 4 items only at 390dp. Copy to app/src/main/res/layout/. -->
+<!-- Live status bar: 4 equal slots at 390dp; no Space weight eating text width. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="@dimen/autotask_live_bar"
@@ -12,51 +12,65 @@
 
     <TextView
         android:id="@+id/live_a11y"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:background="?attr/selectableItemBackgroundBorderless"
         android:drawableStart="@drawable/bg_autotask_dot"
         android:drawablePadding="4dp"
+        android:ellipsize="end"
         android:fontFamily="monospace"
-        android:text="@string/autotask_status_a11y_ok"
+        android:maxLines="1"
+        android:padding="2dp"
+        android:text="@string/autotask_status_a11y_off"
         android:textColor="@color/autotask_text_3"
         android:textSize="@dimen/autotask_text_micro" />
-
-    <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
 
     <TextView
         android:id="@+id/live_engine"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:background="?attr/selectableItemBackgroundBorderless"
         android:drawableStart="@drawable/bg_autotask_dot"
         android:drawablePadding="4dp"
+        android:ellipsize="end"
         android:fontFamily="monospace"
-        android:text="@string/autotask_status_engine_running"
+        android:maxLines="1"
+        android:padding="2dp"
+        android:text="@string/autotask_status_engine_stopped"
         android:textColor="@color/autotask_text_3"
         android:textSize="@dimen/autotask_text_micro" />
-
-    <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
 
     <TextView
         android:id="@+id/live_signal"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:background="?attr/selectableItemBackgroundBorderless"
         android:drawableStart="@drawable/bg_autotask_dot"
         android:drawablePadding="4dp"
+        android:ellipsize="end"
         android:fontFamily="monospace"
-        android:text="@string/autotask_status_signal"
+        android:maxLines="1"
+        android:padding="2dp"
+        android:text="@string/autotask_status_signal_off"
         android:textColor="@color/autotask_text_3"
         android:textSize="@dimen/autotask_text_micro" />
 
-    <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
-
     <TextView
         android:id="@+id/live_queue"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:background="?attr/selectableItemBackgroundBorderless"
         android:drawableStart="@drawable/bg_autotask_dot"
         android:drawablePadding="4dp"
+        android:ellipsize="end"
         android:fontFamily="monospace"
-        android:text="QUEUE 2"
+        android:maxLines="1"
+        android:padding="2dp"
+        android:text="@string/autotask_status_queue_unknown"
         android:textColor="@color/autotask_text_3"
         android:textSize="@dimen/autotask_text_micro" />
 </LinearLayout>

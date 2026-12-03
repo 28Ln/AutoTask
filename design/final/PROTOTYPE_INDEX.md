@@ -36,7 +36,9 @@
 
 http:// 也可用 `file:///…/design/final/autotask-ui-final-v2.html?...`。
 
-## 3. 状态截图（22 张）
+## 3. 状态截图（当前目录 46 张，含历史/补充）
+
+`docs/audit/evidence/ui-states/` 当前 46 张；下列 22 个命名状态是最初的评审集合，后续补充截图以文件名为准。
 
 `tasks-empty-360` `tasks-loading-390` `tasks-error-390` `tasks-long-390` `tasks-land` `tasks-420`
 `home-normal-390` `home-loading-390` `detail-error-390` `detail-expanded-390` `editor-empty-390`
