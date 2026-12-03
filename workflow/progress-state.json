@@ -1,12 +1,12 @@
 {
   "schema": "autotask.progress/v1",
   "source": {
-    "head": "866ba8ae8bb7d1bef0755e577db02a21ff7702cf",
-    "shortHead": "866ba8a",
+    "head": "427ac787f22085643649b3d653f149c0eba6455f",
+    "shortHead": "427ac78",
     "branch": "main",
     "tag": "consolidation-2026-12-02",
     "tagCommit": "593220e310ca38872847c1efcc391f402dd45c2b",
-    "tracked": 1380
+    "tracked": 1424
   },
   "taskGraphs": [
     {
@@ -103,7 +103,7 @@
   "dashboard": {
     "source": "workflow/metrics.json",
     "asOf": "2026-12-04",
-    "metricsHead": "960eaea",
+    "metricsHead": "427ac787",
     "metrics": {
       "weighted_delivery": "75.7",
       "page_function_avg": "79.3",

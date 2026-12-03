@@ -2,7 +2,7 @@
 
 - 日期：2026-12-04（设备时区为 2026-12-03 UTC）
 - 起点：`main @ dcde891 chore(night): freeze M-V2.1 baseline`
-- 代码/证据提交：`main @ 960eaea feat(observability): persist runs and logs, gate evidence`
+- 代码/证据提交：`main @ 960eaea feat(observability): persist runs and logs, gate evidence`；`main @ 427ac787 test(cleanup): archive Example templates and capture P4 evidence`。
 - 范围：P0 基线、P1 证据门禁、P2 运行/日志持久化、P3 密钥收口、P4 部分设备证据、P5 清理、P6 收口；P4 仍缺 `run` normal。
 - 结论：**可审计链路已从口号变成可运行代码与设备证据；但项目还不是 done**。UI 任务 3/22 done，G1 仍 `DOING`，1:1 仍 0/14，真实 E2E 仍 0。
 

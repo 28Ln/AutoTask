@@ -328,7 +328,7 @@ G. 根目录白名单
 
 ALL CHECKS PASS
 === check_repo_hygiene ===
-TRACKED: 1380
+TRACKED: 1424
 
 RESULT: PASS
 === check_root_whitelist ===
@@ -343,7 +343,7 @@ bn_4_down.xtsk  (ty=0)
 ALL INVARIANTS PASS
 === progress_check ===
 PROGRESS CHECK: PASS
-HEAD: 866ba8a
+HEAD: 427ac78
 repo-consolidation: 14/14 done, 0 doing, 0 todo, 0 blocked
 ui-1to1-closeout: 3/22 done, 10 doing, 9 todo, 0 blocked
 gates: G0=PASS G1=DOING G2=DOING G3=TODO G4=TODO G5=TODO
@@ -354,7 +354,7 @@ metrics: 12; csv rows: 32; page rows: 14
 weighted_delivery: 75.7%; 1:1: 51.3%
 === check_freshness ===
 FRESHNESS: PASS
-as_of: 2026-12-04; head: 960eaea; metrics: 31; docs: 4
+as_of: 2026-12-04; head: 427ac787; metrics: 31; docs: 4
 === check_icon_map ===
 PASS icon map: 39 symbols, 4 bottom-nav byte checks, app/design hashes
 ALL GATES PASS
