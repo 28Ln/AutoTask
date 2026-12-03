@@ -1,0 +1,5 @@
+f0189e7 docs(plan): add M-V2.1 delivery hardening audit and night prompt
+f09348e docs(governance): record CI verification in closure report
+2c035da ci: fetch full history for freshness gate
+bf4a886 ci: keep legacy lint non-blocking while V2 gate runs
+dc33569 ci: make Gradle wrapper executable on runner

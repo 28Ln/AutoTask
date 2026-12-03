@@ -1,0 +1,2 @@
+FRESHNESS: PASS
+as_of: 2026-12-03; head: d54d615; metrics: 31; docs: 4
