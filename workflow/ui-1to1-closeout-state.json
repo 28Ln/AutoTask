@@ -1,7 +1,7 @@
 {
   "wave": "CLOSEOUT-G2",
   "updatedAt": "2026-12-04T00:40:00+08:00",
-  "head": "dcde891",
+  "head": "960eaea",
   "note": "head 是最近一次状态写入的生成锚点；当前 HEAD 以 git log -1 为准；机器汇总见 workflow/progress-state.json",
   "remote": "ssh://git@ssh.github.com:443/28Ln/AutoTask.git",
   "workflow": "workflow/ui-1to1-closeout.yaml",

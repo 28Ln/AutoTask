@@ -1,13 +1,13 @@
 # STATUS — AutoTask
 
 - Phase: migration
-- Milestone: V2.0 Core 迁移
-- Milestone status: done
-- Progress: 1/1 milestones done
-- Last verified: 2026-12-03T23:36:03+08:00 @ 2c035da97081879d1adaf3c0c6f0ef26e0845e7b
-- Blockers: 1
-- Next actions: 执行 TASK-0002 P0：冻结基线，登记 M-V2.1 可审计交付计划; 按 RUN-PROMPT P2 补 RunStore/LogFileSink/retention/诊断导出，并用 force-stop 验证; P1 修 21 条证据断链：补齐或降级，接入 check_evidence.py
-- Evidence: EVIDENCE/2026-12-03/v2-core/
+- Milestone: 可审计交付硬化
+- Milestone status: in_progress
+- Progress: 1/2 milestones done
+- Last verified: 2026-12-04T01:20:00+08:00 @ 960eaea68642214beb7996c7f70554b8e1912a5a
+- Blockers: 3
+- Next actions: P4：390×844 抓 14 页 normal + 至少 4 个 SIMULATED fixture，补 production_state_evidence; P5：写 manifest 归档 7 个 Example* 空模板；生成 unused-resources 清单；补 BLUEPRINT 目录目标; 真机 E2E：arm64 上跑一个非交易任务，抓 run id/Logs/Run/诊断包；没有真机就保持 real_e2e=0
+- Evidence: EVIDENCE/2026-12-04/task-0002/
 - Truth: intent=PROJECT.md; architecture=docs/00-canon/TRUTH.md; design=design/final/autotask-ui-final-v2.html; decisions=docs/00-canon/
 
 > Generated from STATE.json. Do not hand-edit.

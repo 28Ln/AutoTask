@@ -3,7 +3,7 @@
   "project_id": "PRJ-AUTOTASK-001",
   "name": "AutoTask",
   "phase": "migration",
-  "current_milestone": "M-V2-CORE",
+  "current_milestone": "M-V2.1",
   "milestones": [
     {
       "id": "M-V2-CORE",
@@ -12,6 +12,14 @@
       "acceptance": "check_core.py 0 FAIL；AGENTS ≤120 行；业务代码零改动；STATUS 由 STATE 生成",
       "evidence": "EVIDENCE/2026-12-03/v2-core/",
       "updated_at": "2026-12-03T23:36:03+08:00"
+    },
+    {
+      "id": "M-V2.1",
+      "title": "可审计交付硬化",
+      "status": "in_progress",
+      "acceptance": "RunStore/日志/诊断/LLM key/证据门禁可复现；P4 设备证据与 P5 清理完成前不标 done",
+      "evidence": "EVIDENCE/2026-12-04/task-0002/",
+      "updated_at": "2026-12-04T01:20:00+08:00"
     }
   ],
   "tasks": [
@@ -19,7 +27,9 @@
     "TASK-0002"
   ],
   "blockers": [
-    "D01/D02/D03: 缺 arm64 真机，影响 G2 设备证据；不阻塞 V2.0-Core 迁移"
+    "D01/D02/D03: 缺 arm64 真机，影响 G2 与真实 E2E；模拟器 x86_64 不能替代",
+    "P4/P5 未完成：14 页设备截图、Example 归档、unused resources 清单未收口",
+    "模拟器上 tools/verify/run_test_page_sweep.py 与测试 App 会抢前台，Logs/Run 页面复读未稳定抓图"
   ],
   "truth": {
     "intent": "PROJECT.md",
@@ -28,13 +38,13 @@
     "decisions": "docs/00-canon/"
   },
   "last_verified": {
-    "commit": "2c035da97081879d1adaf3c0c6f0ef26e0845e7b",
-    "at": "2026-12-03T23:36:03+08:00",
-    "by": "AI + check_core.py + CI 47139295636"
+    "commit": "960eaea68642214beb7996c7f70554b8e1912a5a",
+    "at": "2026-12-04T01:20:00+08:00",
+    "by": "check_core 20 PASS; check_evidence 0 FAIL; 8 node gates PASS; JVM 131 tests 0 fail; emulator instrumented 4 tests 0 fail; lint 0 error"
   },
   "next_actions": [
-    "执行 TASK-0002 P0：冻结基线，登记 M-V2.1 可审计交付计划",
-    "按 RUN-PROMPT P2 补 RunStore/LogFileSink/retention/诊断导出，并用 force-stop 验证",
-    "P1 修 21 条证据断链：补齐或降级，接入 check_evidence.py"
+    "P4：390×844 抓 14 页 normal + 至少 4 个 SIMULATED fixture，补 production_state_evidence",
+    "P5：写 manifest 归档 7 个 Example* 空模板；生成 unused-resources 清单；补 BLUEPRINT 目录目标",
+    "真机 E2E：arm64 上跑一个非交易任务，抓 run id/Logs/Run/诊断包；没有真机就保持 real_e2e=0"
   ]
 }

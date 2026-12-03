@@ -1,5 +1,38 @@
 # HANDOFF
 
+## 2026-12-04 凌晨：M-V2.1 可审计交付 P0-P3 + P6（P4/P5 未完成）
+
+- 分支/commit：`main @ 960eaea feat(observability): persist runs and logs, gate evidence`（本文件与 STATE/STATUS 的收口提交紧随其后）。
+- 目标：无 arm64 真机也先把 RunStore/日志落盘/retention/诊断导出/LLM key 加密/证据门禁做成可验证事实，严格更新文档并提交代码。
+- 做了什么：
+  - P1：新增 `scripts/governance/check_evidence.py`，UI 任务 done 必须有入库文件；004-007 无真实证据，诚实降级为 doing；G1 PASS→DOING；接进 Android CI。
+  - P2：`TaskRunHooks` + `RunStore` 把运行记录写到 `files/runs/runs.jsonl`；`FileLogSink` 写 `files/logs/autotask-YYYY-MM-DD.log`；`DiagnosticsExporter` 从 Tools 页导出脱敏 zip；crash 从 cacheDir 迁到 filesDir。
+  - P3：`llmApiKey` 改 `EncryptedSharedPreferences`，旧 `global.llm_api_key` 一次性迁移删除；`LogSanitizer` 覆盖 Bearer/api_key/token/password/secret/sk-*。
+  - P5/P6：补 `scripts/README.md`、`check_all.ps1`、`docs/audit/INDEX.md`、安全决策记录；同步 metrics/progress/CSV/HTML/STATE/STATUS。
+- 证明了什么：
+  - `check_core` 20 PASS/0 FAIL；`check_evidence` 0 FAIL/25 WARN；8 个 node 门禁 8/8 PASS；`check_all.ps1` exit 0。
+  - JVM 131 tests/0 fail；模拟器 instrumented 4 tests/0 fail；lint 0 error/626 warning。
+  - force-stop 后 `run-as cat files/runs/runs.jsonl` 仍返回 `instrumented-run`；诊断 zip 内 `llmApiKey="***"`，无 `sk-test-secret` 明文。
+  - 证据：`EVIDENCE/2026-12-04/task-0002/`（含 `REPORT.md`、P1/P2/P3/P6 目录）。
+- 没做什么 / 卡在哪：
+  - P4 未做：390×844 的 14 页 normal 截图、4 个 fixture 态没抓；1:1 仍 0/14，`production_state_evidence` 仍 5/84。
+  - 真实 E2E 仍 0：没有 arm64 真机；本轮 run 是 instrumented 测试，不是真实点击。
+  - Logs/Run 页面复读未验：文件层已证明；模拟器上 `tools/verify/run_test_page_sweep.py` 与 `com.ln28.platformcore_server_app` 会抢前台，UI 自动化不稳定。
+  - P5 未完成：7 个 `Example*` 未归档；474 个 `UnusedResources` 只记录未删；`BLUEPRINT` 目录目标未补。
+  - 安全行为未改：`usesCleartextTraffic=true`、`allowBackup=true`、release 签名原样；只有 `docs/audit/2026-12-04-security-decisions.md` 记录风险，待拍板。
+  - `llmApiKey` 在 Keystore 创建失败时安全失败为空 key，没有按 RUN-PROMPT 回退明文 `global`；这是更严格的偏离，已在 P3 README 写明。
+- 下一步 3 件：
+  1. 先停掉测试 App 抢占，再补 P4：14 页 390×844 normal + 至少 4 个 `SIMULATED` fixture，图片和 JSON 元数据一起入库。
+  2. 做 P5：写 manifest 归档 7 个 `Example*`；从 lint XML 生成 `unused-resources.md`；补 `BLUEPRINT` 目录目标。
+  3. 上 arm64 真机跑一个非交易任务，抓 run id/Logs/Run/诊断包；没有真机就保持 `real_e2e=0`，不拿 fixture 冒充。
+- 下一个 AI 必须先跑：
+  ```powershell
+  python scripts/governance/check_core.py --json
+  python scripts/governance/check_evidence.py --json
+  .\scripts\governance\check_all.ps1
+  ```
+  如果 FAIL，先修门禁，再改业务。
+
 ## 2026-12-03 深夜：交付盘点 + TASK-0002 计划（未执行）
 
 - 目标：盘点能力蓝图/运行/证据/架构/原型/测试/文档/脚本，设计今晚长任务。

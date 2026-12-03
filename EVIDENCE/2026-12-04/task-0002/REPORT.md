@@ -2,6 +2,7 @@
 
 - 日期：2026-12-04（设备时区为 2026-12-03 UTC）
 - 起点：`main @ dcde891 chore(night): freeze M-V2.1 baseline`
+- 代码/证据提交：`main @ 960eaea feat(observability): persist runs and logs, gate evidence`
 - 范围：P0 基线、P1 证据门禁、P2 运行/日志持久化、P3 密钥收口、P6 收口；P4/P5 未完成。
 - 结论：**可审计链路已从口号变成可运行代码与设备证据；但项目还不是 done**。UI 任务 3/22 done，G1 仍 `DOING`，1:1 仍 0/14，真实 E2E 仍 0。
 
@@ -39,7 +40,7 @@
 - `scripts/README.md`、`scripts/governance/check_all.ps1`（一键 10 个门禁）。
 - `docs/audit/INDEX.md` 区分当前/历史；`README` 补运行记录/诊断包/备份/明文 HTTP 限制。
 - `workflow/metrics.json`、`workflow/progress-state.json`、`docs/PROJECT_STATUS.html`、`docs/exports/*.csv` 同步：jvm_tests 131、G1=DOING、UI 3/10/9、evidence 24/24。
-- `STATE.json`、`STATUS.md`、`HANDOFF.md` 将在本报告后更新。
+- `STATE.json`、`STATUS.md`、`HANDOFF.md` 已更新：milestone `M-V2.1` 为 `in_progress`，last_verified `960eaea`，P4/P5 仍留在 next_actions。
 
 ## 2. 证明了什么
 

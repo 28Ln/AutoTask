@@ -1,7 +1,7 @@
 {
   "schema": "autotask.metrics/v1",
   "as_of": "2026-12-04",
-  "head": "dcde891",
+  "head": "960eaea",
   "note": "唯一当前指标对象。每项带 value / unit / source / evidence_tier；看板、CSV、progress-state 只做派生视图，不得各写一套当前值。E0=本地命令/构建输出，E1=入库证据，E2=本地未入库证据，E3=合成数据。",
   "metrics": {
     "weighted_delivery": {
