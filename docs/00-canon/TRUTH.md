@@ -8,7 +8,7 @@
 
 | 项 | 值 | 证据 | 等级 |
 |---|---|---|---|
-| 根审计 | R1 完成（`7f948a6`）；R2 完成，结果 FAIL（`d54d615`）；R3 进行中；R4 待做 | `docs/audit/2026-12-03-r1-freeze-inventory.md`、`docs/audit/2026-12-03-r2-adversarial-audit.md` | E1 |
+| 根审计 | R1 完成（`7f948a6`）；R2 完成，结果 FAIL（`d54d615`）；R3 完成；R4 待做 | `docs/audit/2026-12-03-r1-freeze-inventory.md`、`docs/audit/2026-12-03-r2-adversarial-audit.md` | E1 |
 | 当前阶段 | 仓库收口 C0–C5 PASS；UI G0 PASS / G1 PASS / G2 DOING；011/012 冻结至 R4 | `workflow/ui-1to1-closeout-state.json` | E0 |
 | 任务图 | repo 14/14；UI 7 done / 6 doing / 9 todo / 0 blocked | 两张 `workflow/*-tasks.json` | E0 |
 | 14 页 1:1 | **0/14 达标**；均值 51.3%；页面功能 79.3%；加权 75.7%；生产状态证据 5/84；真实 E2E 0 | `workflow/metrics.json`、1:1 审计、设备证据 | E1 |
