@@ -2,7 +2,7 @@
 
 <!-- progress:auto:begin -->
 > **自动进度（唯一机器源）**：`workflow/progress-state.json`；生成 `node tools/progress.js`；校验 `node tools/progress.js --check`。
-> HEAD `0540203`（生成锚点）· tag `consolidation-2026-12-02` · TRACKED `1283`
+> HEAD `7f948a6`（生成锚点）· tag `consolidation-2026-12-02` · TRACKED `1284`
 > 任务图：`repo-consolidation` 14/14 done, 0 doing, 0 todo；`ui-1to1-closeout` 7/22 done, 6 doing, 9 todo
 > Gate：G0 PASS / G1 PASS / G2 DOING / G3 TODO / G4 TODO / G5 TODO
 > 证据：21/21 存在；缺失 0
@@ -19,6 +19,13 @@
 - **产出**：`docs/audit/2026-12-03-r1-freeze-inventory.md`，含受控文件、证据、数据来源、重复/冲突四张清单和关键文件哈希。
 - **R1 结论**：事实源文件唯一，但当前值不唯一；证据 590（入库 190 / 本地 400）；看板、旧表格、机器状态仍停在 12-02；根目录受控文件干净，本地忽略杂物仍在。
 - **边界**：R1 未改业务代码、未改任务图、未改 `tasker-engine`；下一阶段 R2 二次对抗，R4 前不恢复 011/012。
+
+## 2026-12-03 R2 二次对抗审计（完成，结果 FAIL）
+
+- **方法**：干净克隆 R1 提交 `7f948a6`，不依赖本机缓存；机器、人工、冷启动、故障注入四路。
+- **结果**：冷启动 FAIL；`progress --check` 在干净副本因构建产物缺失而失败；190/590 证据可见；看板仍 69%/51%；交接单仍指向 R1。
+- **闸门**：任务状态、缺失证据、单指标漂移能拦住；根目录杂物、三处一致的旧数拦不住。
+- **产出**：`docs/audit/2026-12-03-r2-adversarial-audit.md`；R3 输入清单见该文件 §5。
 
 ## 目标与蓝图
 
