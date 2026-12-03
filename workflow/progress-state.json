@@ -1,8 +1,8 @@
 {
   "schema": "autotask.progress/v1",
   "source": {
-    "head": "d54d61530b39ccdae5ba1e55c4c4a689df0ce27e",
-    "shortHead": "d54d615",
+    "head": "594add7130006471474b0a966270951fb546cbfe",
+    "shortHead": "594add7",
     "branch": "main",
     "tag": "consolidation-2026-12-02",
     "tagCommit": "593220e310ca38872847c1efcc391f402dd45c2b",
@@ -88,9 +88,7 @@
       "app/build/outputs/apk/debug/app-debug.apk",
       "app/build/reports/lint-results-debug.txt"
     ],
-    "missing": [],
-    "missingTracked": [],
-    "missingLocal": []
+    "missingTracked": []
   },
   "dashboard": {
     "source": "workflow/metrics.json",

@@ -136,7 +136,6 @@ function buildState() {
   const trackedEvidence = evidenceRefs.filter((rel) => trackedSet.has(rel));
   const localEvidence = evidenceRefs.filter((rel) => !trackedSet.has(rel));
   const missingTracked = trackedEvidence.filter((rel) => !fs.existsSync(path.join(root, rel)));
-  const missingLocal = localEvidence.filter((rel) => !fs.existsSync(path.join(root, rel)));
   const metricsData = readMetrics();
 
   return {
@@ -156,9 +155,7 @@ function buildState() {
       refs: evidenceRefs,
       tracked: trackedEvidence,
       local: localEvidence,
-      missing: [...missingTracked, ...missingLocal],
       missingTracked,
-      missingLocal,
     },
     dashboard: {
       source: metricsFile,
@@ -177,7 +174,6 @@ function renderDocBlock(state) {
     .map(([gate, status]) => `${gate} ${status}`)
     .join(' / ');
   const requiredPresent = state.evidence.tracked.length - state.evidence.missingTracked.length;
-  const localPresent = state.evidence.local.length - state.evidence.missingLocal.length;
   const metrics = state.dashboard.metrics;
   const metricText = [
     `JVM ${metrics.jvm_tests || '—'}`,
@@ -195,7 +191,7 @@ function renderDocBlock(state) {
     `> 任务图：${graphText}`,
     `> Gate：${gateText}`,
     `> 指标：${metricText}（源 \`workflow/metrics.json\`）`,
-    `> 证据：入库 ${requiredPresent}/${state.evidence.tracked.length} 存在（冷启动必查）；本机 E0 ${localPresent}/${state.evidence.local.length}（构建产物，允许缺失）${missingTrackedText}`,
+    `> 证据：入库 ${requiredPresent}/${state.evidence.tracked.length} 存在（冷启动必查）；本机 E0 ${state.evidence.local.length} 个（构建产物，允许缺失）${missingTrackedText}`,
     '<!-- progress:auto:end -->',
   ].join('\n');
 }
@@ -284,9 +280,6 @@ if (checkOnly) {
   if (state.evidence.missingTracked.length) {
     failures.push(`missing required evidence: ${state.evidence.missingTracked.join(', ')}`);
   }
-  if (state.evidence.missingLocal.length) {
-    console.warn(`WARN local E0 evidence missing (allowed): ${state.evidence.missingLocal.join(', ')}`);
-  }
 
   const metrics = readJson(metricsFile);
   if (!metrics.as_of) failures.push(`${metricsFile}: missing as_of`);
@@ -317,7 +310,7 @@ for (const graph of state.taskGraphs) {
   console.log(`${graph.name}: ${graph.done}/${graph.total} done, ${graph.doing} doing, ${graph.todo} todo, ${graph.blocked} blocked`);
 }
 console.log(`gates: ${Object.entries(state.gates).map(([k, v]) => `${k}=${v}`).join(' ')}`);
-console.log(`evidence: tracked ${state.evidence.tracked.length - state.evidence.missingTracked.length}/${state.evidence.tracked.length} present; local E0 ${state.evidence.local.length - state.evidence.missingLocal.length}/${state.evidence.local.length}`);
+console.log(`evidence: tracked ${state.evidence.tracked.length - state.evidence.missingTracked.length}/${state.evidence.tracked.length} present; local E0 ${state.evidence.local.length} declared`);
 if (failures.length) {
   console.error('BUILD STATE FAILED');
   for (const failure of failures) console.error(`  - ${failure}`);
