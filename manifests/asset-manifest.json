@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "project_id": "PRJ-AUTOTASK-001",
   "generated_by": "tools/governance/build_registry.js",
-  "generated_at": "2026-12-02T18:08:45.187Z",
+  "generated_at": "2026-12-03T01:37:14.489Z",
   "source_root": "design/final",
   "assets": [
     {
@@ -136,7 +136,26 @@
       ],
       "usage_components": [],
       "status": "active",
-      "note": "Icon map; currently 4 nav icons only."
+      "note": "39/39 icon usage map; 4 bottom-nav icons byte-checked."
+    },
+    {
+      "asset_id": "AST-AUTOTASK-SPEC-006",
+      "asset_type": "spec",
+      "filename": "DESIGN-CHANGELOG.md",
+      "source_path": "design/final/DESIGN-CHANGELOG.md",
+      "file_hash": "4a6866d279043b5712a81fe81d09591c3d89bd0d96586927e45cbb59d0b2cea8",
+      "bytes": 1745,
+      "format": "md",
+      "dimensions": null,
+      "version": "1.0.0",
+      "source": "AutoTask design baseline",
+      "license": "project-internal",
+      "usage_pages": [
+        "all"
+      ],
+      "usage_components": [],
+      "status": "active",
+      "note": "Design source and state-matrix changelog v2.0-v2.2."
     },
     {
       "asset_id": "AST-AUTOTASK-STARTER-001",

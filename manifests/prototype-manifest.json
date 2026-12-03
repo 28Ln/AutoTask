@@ -16,13 +16,33 @@
         "design/final/previews/01-home-light.png",
         "design/final/previews/01-home-dark.png"
       ],
-      "component_ids": ["CMP-AUTOTASK-LIVEBAR-001", "CMP-AUTOTASK-BOTTOMNAV-001", "CMP-AUTOTASK-ROUTE-001"],
-      "asset_ids": ["AST-AUTOTASK-PROTOTYPE-001", "AST-AUTOTASK-TOKENS-001", "AST-AUTOTASK-PREVIEW-001", "AST-AUTOTASK-SPEC-001"],
+      "component_ids": [
+        "CMP-AUTOTASK-LIVEBAR-001",
+        "CMP-AUTOTASK-BOTTOMNAV-001",
+        "CMP-AUTOTASK-ROUTE-001"
+      ],
+      "asset_ids": [
+        "AST-AUTOTASK-PROTOTYPE-001",
+        "AST-AUTOTASK-TOKENS-001",
+        "AST-AUTOTASK-PREVIEW-001",
+        "AST-AUTOTASK-SPEC-001"
+      ],
       "implementation_version": "2.1.0-fusion",
-      "implementation_scores": {"function": 85, "state": 60, "one_to_one": 45},
-      "states": {"normal": true, "empty": true, "loading": true, "error": true, "denied": true, "long": false},
+      "implementation_scores": {
+        "function": 85,
+        "state": 60,
+        "one_to_one": 45
+      },
+      "states": {
+        "normal": true,
+        "empty": true,
+        "loading": true,
+        "error": true,
+        "denied": true,
+        "long": true
+      },
       "last_reviewed_at": "2026-12-02",
-      "note": "Header/hero/4 metrics are implemented; empty state still hides Hero/metrics, conflicting with UI_SPEC."
+      "note": "G1 shell baseline at 390x844 exists; current-build home re-capture blocked by third-party test page."
     },
     {
       "ui_page_id": "UI-AUTOTASK-TASKS-002",
@@ -34,13 +54,33 @@
         "design/final/previews/02-tasks-light.png",
         "design/final/previews/02-tasks-dark.png"
       ],
-      "component_ids": ["CMP-AUTOTASK-TASKLIST-001", "CMP-AUTOTASK-BOTTOMNAV-001", "CMP-AUTOTASK-ROUTE-001"],
-      "asset_ids": ["AST-AUTOTASK-PROTOTYPE-001", "AST-AUTOTASK-TOKENS-001", "AST-AUTOTASK-PREVIEW-001", "AST-AUTOTASK-SPEC-001"],
+      "component_ids": [
+        "CMP-AUTOTASK-TASKLIST-001",
+        "CMP-AUTOTASK-BOTTOMNAV-001",
+        "CMP-AUTOTASK-ROUTE-001"
+      ],
+      "asset_ids": [
+        "AST-AUTOTASK-PROTOTYPE-001",
+        "AST-AUTOTASK-TOKENS-001",
+        "AST-AUTOTASK-PREVIEW-001",
+        "AST-AUTOTASK-SPEC-001"
+      ],
       "implementation_version": "2.1.0-fusion",
-      "implementation_scores": {"function": 95, "state": 85, "one_to_one": 58},
-      "states": {"normal": true, "empty": true, "loading": true, "error": true, "denied": true, "long": true},
+      "implementation_scores": {
+        "function": 95,
+        "state": 85,
+        "one_to_one": 58
+      },
+      "states": {
+        "normal": true,
+        "empty": true,
+        "loading": true,
+        "error": true,
+        "denied": true,
+        "long": true
+      },
       "last_reviewed_at": "2026-12-02",
-      "note": "Closest page; task rows are Kotlin-built, not item_task_row.xml."
+      "note": "Task rows now use item_task_row.xml; 390 dark empty state captured; 48/220 long-list screenshot pending."
     },
     {
       "ui_page_id": "UI-AUTOTASK-TEMPLATES-003",
@@ -52,13 +92,34 @@
         "design/final/previews/05-templates-light.png",
         "design/final/previews/05-templates-dark.png"
       ],
-      "component_ids": ["CMP-AUTOTASK-TEMPLATELIST-001", "CMP-AUTOTASK-SHEET-001", "CMP-AUTOTASK-BOTTOMNAV-001", "CMP-AUTOTASK-ROUTE-001"],
-      "asset_ids": ["AST-AUTOTASK-PROTOTYPE-001", "AST-AUTOTASK-TOKENS-001", "AST-AUTOTASK-PREVIEW-001", "AST-AUTOTASK-SPEC-001"],
+      "component_ids": [
+        "CMP-AUTOTASK-TEMPLATELIST-001",
+        "CMP-AUTOTASK-SHEET-001",
+        "CMP-AUTOTASK-BOTTOMNAV-001",
+        "CMP-AUTOTASK-ROUTE-001"
+      ],
+      "asset_ids": [
+        "AST-AUTOTASK-PROTOTYPE-001",
+        "AST-AUTOTASK-TOKENS-001",
+        "AST-AUTOTASK-PREVIEW-001",
+        "AST-AUTOTASK-SPEC-001"
+      ],
       "implementation_version": "2.1.0-fusion",
-      "implementation_scores": {"function": 85, "state": 50, "one_to_one": 50},
-      "states": {"normal": true, "empty": true, "loading": true, "error": true, "denied": true, "long": false},
+      "implementation_scores": {
+        "function": 85,
+        "state": 50,
+        "one_to_one": 50
+      },
+      "states": {
+        "normal": true,
+        "empty": true,
+        "loading": true,
+        "error": true,
+        "denied": true,
+        "long": true
+      },
       "last_reviewed_at": "2026-12-02",
-      "note": "Pack detail now uses PlatformSheet (C1); filter/empty/loading still weak."
+      "note": "Pack detail uses PlatformSheet; 390 dark overview captured; filter/empty/loading still weak."
     },
     {
       "ui_page_id": "UI-AUTOTASK-TOOLS-004",
@@ -70,13 +131,33 @@
         "design/final/previews/06-tools-light.png",
         "design/final/previews/06-tools-dark.png"
       ],
-      "component_ids": ["CMP-AUTOTASK-PAGEKIT-001", "CMP-AUTOTASK-BOTTOMNAV-001", "CMP-AUTOTASK-ROUTE-001"],
-      "asset_ids": ["AST-AUTOTASK-PROTOTYPE-001", "AST-AUTOTASK-TOKENS-001", "AST-AUTOTASK-PREVIEW-001", "AST-AUTOTASK-SPEC-001"],
+      "component_ids": [
+        "CMP-AUTOTASK-PAGEKIT-001",
+        "CMP-AUTOTASK-BOTTOMNAV-001",
+        "CMP-AUTOTASK-ROUTE-001"
+      ],
+      "asset_ids": [
+        "AST-AUTOTASK-PROTOTYPE-001",
+        "AST-AUTOTASK-TOKENS-001",
+        "AST-AUTOTASK-PREVIEW-001",
+        "AST-AUTOTASK-SPEC-001"
+      ],
       "implementation_version": "2.1.0-fusion",
-      "implementation_scores": {"function": 85, "state": 40, "one_to_one": 55},
-      "states": {"normal": true, "empty": true, "loading": true, "error": true, "denied": true, "long": false},
+      "implementation_scores": {
+        "function": 85,
+        "state": 40,
+        "one_to_one": 55
+      },
+      "states": {
+        "normal": true,
+        "empty": true,
+        "loading": true,
+        "error": true,
+        "denied": true,
+        "long": true
+      },
       "last_reviewed_at": "2026-12-02",
-      "note": "No diagnostic bundle export; empty/loading states not implemented."
+      "note": "Service STOPPED state captured at 390 dark; diagnostic bundle export still missing."
     },
     {
       "ui_page_id": "UI-AUTOTASK-DETAIL-005",
@@ -88,11 +169,31 @@
         "design/final/previews/03-detail-light.png",
         "design/final/previews/03-detail-dark.png"
       ],
-      "component_ids": ["CMP-AUTOTASK-PAGEHOST-001", "CMP-AUTOTASK-PAGEKIT-001", "CMP-AUTOTASK-ROUTE-001"],
-      "asset_ids": ["AST-AUTOTASK-PROTOTYPE-001", "AST-AUTOTASK-TOKENS-001", "AST-AUTOTASK-PREVIEW-001", "AST-AUTOTASK-SPEC-001"],
+      "component_ids": [
+        "CMP-AUTOTASK-PAGEHOST-001",
+        "CMP-AUTOTASK-PAGEKIT-001",
+        "CMP-AUTOTASK-ROUTE-001"
+      ],
+      "asset_ids": [
+        "AST-AUTOTASK-PROTOTYPE-001",
+        "AST-AUTOTASK-TOKENS-001",
+        "AST-AUTOTASK-PREVIEW-001",
+        "AST-AUTOTASK-SPEC-001"
+      ],
       "implementation_version": "2.1.0-fusion",
-      "implementation_scores": {"function": 80, "state": 60, "one_to_one": 52},
-      "states": {"normal": true, "empty": true, "loading": true, "error": true, "denied": true, "long": false},
+      "implementation_scores": {
+        "function": 80,
+        "state": 60,
+        "one_to_one": 52
+      },
+      "states": {
+        "normal": true,
+        "empty": true,
+        "loading": true,
+        "error": true,
+        "denied": true,
+        "long": true
+      },
       "last_reviewed_at": "2026-12-02",
       "note": "No hero/action row/snapshot thumbnail."
     },
@@ -106,11 +207,31 @@
         "design/final/previews/04-editor-light.png",
         "design/final/previews/04-editor-dark.png"
       ],
-      "component_ids": ["CMP-AUTOTASK-PAGEHOST-001", "CMP-AUTOTASK-PAGEKIT-001", "CMP-AUTOTASK-ROUTE-001"],
-      "asset_ids": ["AST-AUTOTASK-PROTOTYPE-001", "AST-AUTOTASK-TOKENS-001", "AST-AUTOTASK-PREVIEW-001", "AST-AUTOTASK-SPEC-001"],
+      "component_ids": [
+        "CMP-AUTOTASK-PAGEHOST-001",
+        "CMP-AUTOTASK-PAGEKIT-001",
+        "CMP-AUTOTASK-ROUTE-001"
+      ],
+      "asset_ids": [
+        "AST-AUTOTASK-PROTOTYPE-001",
+        "AST-AUTOTASK-TOKENS-001",
+        "AST-AUTOTASK-PREVIEW-001",
+        "AST-AUTOTASK-SPEC-001"
+      ],
       "implementation_version": "2.1.0-fusion",
-      "implementation_scores": {"function": 55, "state": 30, "one_to_one": 25},
-      "states": {"normal": true, "empty": true, "loading": true, "error": true, "denied": true, "long": false},
+      "implementation_scores": {
+        "function": 55,
+        "state": 30,
+        "one_to_one": 25
+      },
+      "states": {
+        "normal": true,
+        "empty": true,
+        "loading": true,
+        "error": true,
+        "denied": true,
+        "long": true
+      },
       "last_reviewed_at": "2026-12-02",
       "note": "Only summary + legacy dialog entry; no in-page tree/palette/drag."
     },
@@ -124,11 +245,31 @@
         "design/final/previews/07-inbox-light.png",
         "design/final/previews/07-inbox-dark.png"
       ],
-      "component_ids": ["CMP-AUTOTASK-PAGEKIT-001", "CMP-AUTOTASK-PAGEHOST-001", "CMP-AUTOTASK-ROUTE-001"],
-      "asset_ids": ["AST-AUTOTASK-PROTOTYPE-001", "AST-AUTOTASK-TOKENS-001", "AST-AUTOTASK-PREVIEW-001", "AST-AUTOTASK-SPEC-001"],
+      "component_ids": [
+        "CMP-AUTOTASK-PAGEKIT-001",
+        "CMP-AUTOTASK-PAGEHOST-001",
+        "CMP-AUTOTASK-ROUTE-001"
+      ],
+      "asset_ids": [
+        "AST-AUTOTASK-PROTOTYPE-001",
+        "AST-AUTOTASK-TOKENS-001",
+        "AST-AUTOTASK-PREVIEW-001",
+        "AST-AUTOTASK-SPEC-001"
+      ],
       "implementation_version": "2.1.0-fusion",
-      "implementation_scores": {"function": 75, "state": 50, "one_to_one": 48},
-      "states": {"normal": true, "empty": true, "loading": true, "error": true, "denied": true, "long": false},
+      "implementation_scores": {
+        "function": 75,
+        "state": 50,
+        "one_to_one": 48
+      },
+      "states": {
+        "normal": true,
+        "empty": true,
+        "loading": true,
+        "error": true,
+        "denied": true,
+        "long": true
+      },
       "last_reviewed_at": "2026-12-02",
       "note": "Empty state is three lines of text; no loading skeleton."
     },
@@ -142,13 +283,33 @@
         "design/final/previews/08-logs-light.png",
         "design/final/previews/08-logs-dark.png"
       ],
-      "component_ids": ["CMP-AUTOTASK-PAGEKIT-001", "CMP-AUTOTASK-PAGEHOST-001", "CMP-AUTOTASK-ROUTE-001"],
-      "asset_ids": ["AST-AUTOTASK-PROTOTYPE-001", "AST-AUTOTASK-TOKENS-001", "AST-AUTOTASK-PREVIEW-001", "AST-AUTOTASK-SPEC-001"],
+      "component_ids": [
+        "CMP-AUTOTASK-PAGEKIT-001",
+        "CMP-AUTOTASK-PAGEHOST-001",
+        "CMP-AUTOTASK-ROUTE-001"
+      ],
+      "asset_ids": [
+        "AST-AUTOTASK-PROTOTYPE-001",
+        "AST-AUTOTASK-TOKENS-001",
+        "AST-AUTOTASK-PREVIEW-001",
+        "AST-AUTOTASK-SPEC-001"
+      ],
       "implementation_version": "2.1.0-fusion",
-      "implementation_scores": {"function": 75, "state": 55, "one_to_one": 55},
-      "states": {"normal": true, "empty": true, "loading": true, "error": true, "denied": true, "long": true},
+      "implementation_scores": {
+        "function": 75,
+        "state": 55,
+        "one_to_one": 55
+      },
+      "states": {
+        "normal": true,
+        "empty": true,
+        "loading": true,
+        "error": true,
+        "denied": true,
+        "long": true
+      },
       "last_reviewed_at": "2026-12-02",
-      "note": "No in-page step expansion; no skeleton."
+      "note": "390 dark zero-record state captured; long state remains a G3 screenshot task."
     },
     {
       "ui_page_id": "UI-AUTOTASK-RUN-009",
@@ -160,11 +321,31 @@
         "design/final/previews/09-run-light.png",
         "design/final/previews/09-run-dark.png"
       ],
-      "component_ids": ["CMP-AUTOTASK-PAGEKIT-001", "CMP-AUTOTASK-PAGEHOST-001", "CMP-AUTOTASK-ROUTE-001"],
-      "asset_ids": ["AST-AUTOTASK-PROTOTYPE-001", "AST-AUTOTASK-TOKENS-001", "AST-AUTOTASK-PREVIEW-001", "AST-AUTOTASK-SPEC-001"],
+      "component_ids": [
+        "CMP-AUTOTASK-PAGEKIT-001",
+        "CMP-AUTOTASK-PAGEHOST-001",
+        "CMP-AUTOTASK-ROUTE-001"
+      ],
+      "asset_ids": [
+        "AST-AUTOTASK-PROTOTYPE-001",
+        "AST-AUTOTASK-TOKENS-001",
+        "AST-AUTOTASK-PREVIEW-001",
+        "AST-AUTOTASK-SPEC-001"
+      ],
       "implementation_version": "2.1.0-fusion",
-      "implementation_scores": {"function": 60, "state": 50, "one_to_one": 45},
-      "states": {"normal": true, "empty": true, "loading": true, "error": true, "denied": true, "long": false},
+      "implementation_scores": {
+        "function": 60,
+        "state": 50,
+        "one_to_one": 45
+      },
+      "states": {
+        "normal": true,
+        "empty": true,
+        "loading": true,
+        "error": true,
+        "denied": true,
+        "long": true
+      },
       "last_reviewed_at": "2026-12-02",
       "note": "No real run sample; no loading skeleton."
     },
@@ -178,11 +359,31 @@
         "design/final/previews/10-settings-light.png",
         "design/final/previews/10-settings-dark.png"
       ],
-      "component_ids": ["CMP-AUTOTASK-PAGEKIT-001", "CMP-AUTOTASK-PAGEHOST-001", "CMP-AUTOTASK-ROUTE-001"],
-      "asset_ids": ["AST-AUTOTASK-PROTOTYPE-001", "AST-AUTOTASK-TOKENS-001", "AST-AUTOTASK-PREVIEW-001", "AST-AUTOTASK-SPEC-001"],
+      "component_ids": [
+        "CMP-AUTOTASK-PAGEKIT-001",
+        "CMP-AUTOTASK-PAGEHOST-001",
+        "CMP-AUTOTASK-ROUTE-001"
+      ],
+      "asset_ids": [
+        "AST-AUTOTASK-PROTOTYPE-001",
+        "AST-AUTOTASK-TOKENS-001",
+        "AST-AUTOTASK-PREVIEW-001",
+        "AST-AUTOTASK-SPEC-001"
+      ],
       "implementation_version": "2.1.0-fusion",
-      "implementation_scores": {"function": 90, "state": 40, "one_to_one": 60},
-      "states": {"normal": true, "empty": false, "loading": false, "error": true, "denied": true, "long": false},
+      "implementation_scores": {
+        "function": 90,
+        "state": 40,
+        "one_to_one": 60
+      },
+      "states": {
+        "normal": true,
+        "empty": true,
+        "loading": true,
+        "error": true,
+        "denied": true,
+        "long": true
+      },
       "last_reviewed_at": "2026-12-02",
       "note": "Foreground service toggle is still a Toast placeholder."
     },
@@ -196,11 +397,31 @@
         "design/final/previews/11-permissions-light.png",
         "design/final/previews/11-permissions-dark.png"
       ],
-      "component_ids": ["CMP-AUTOTASK-PAGEKIT-001", "CMP-AUTOTASK-PAGEHOST-001", "CMP-AUTOTASK-ROUTE-001"],
-      "asset_ids": ["AST-AUTOTASK-PROTOTYPE-001", "AST-AUTOTASK-TOKENS-001", "AST-AUTOTASK-PREVIEW-001", "AST-AUTOTASK-SPEC-001"],
+      "component_ids": [
+        "CMP-AUTOTASK-PAGEKIT-001",
+        "CMP-AUTOTASK-PAGEHOST-001",
+        "CMP-AUTOTASK-ROUTE-001"
+      ],
+      "asset_ids": [
+        "AST-AUTOTASK-PROTOTYPE-001",
+        "AST-AUTOTASK-TOKENS-001",
+        "AST-AUTOTASK-PREVIEW-001",
+        "AST-AUTOTASK-SPEC-001"
+      ],
       "implementation_version": "2.1.0-fusion",
-      "implementation_scores": {"function": 85, "state": 50, "one_to_one": 55},
-      "states": {"normal": true, "empty": true, "loading": true, "error": true, "denied": true, "long": false},
+      "implementation_scores": {
+        "function": 85,
+        "state": 50,
+        "one_to_one": 55
+      },
+      "states": {
+        "normal": true,
+        "empty": true,
+        "loading": true,
+        "error": true,
+        "denied": true,
+        "long": true
+      },
       "last_reviewed_at": "2026-12-02",
       "note": "No skeleton; denied visual layer incomplete."
     },
@@ -214,11 +435,31 @@
         "design/final/previews/12-signal-light.png",
         "design/final/previews/12-signal-dark.png"
       ],
-      "component_ids": ["CMP-AUTOTASK-PAGEKIT-001", "CMP-AUTOTASK-PAGEHOST-001", "CMP-AUTOTASK-ROUTE-001"],
-      "asset_ids": ["AST-AUTOTASK-PROTOTYPE-001", "AST-AUTOTASK-TOKENS-001", "AST-AUTOTASK-PREVIEW-001", "AST-AUTOTASK-SPEC-001"],
+      "component_ids": [
+        "CMP-AUTOTASK-PAGEKIT-001",
+        "CMP-AUTOTASK-PAGEHOST-001",
+        "CMP-AUTOTASK-ROUTE-001"
+      ],
+      "asset_ids": [
+        "AST-AUTOTASK-PROTOTYPE-001",
+        "AST-AUTOTASK-TOKENS-001",
+        "AST-AUTOTASK-PREVIEW-001",
+        "AST-AUTOTASK-SPEC-001"
+      ],
       "implementation_version": "2.1.0-fusion",
-      "implementation_scores": {"function": 75, "state": 45, "one_to_one": 55},
-      "states": {"normal": true, "empty": true, "loading": true, "error": true, "denied": true, "long": false},
+      "implementation_scores": {
+        "function": 75,
+        "state": 45,
+        "one_to_one": 55
+      },
+      "states": {
+        "normal": true,
+        "empty": true,
+        "loading": true,
+        "error": true,
+        "denied": true,
+        "long": true
+      },
       "last_reviewed_at": "2026-12-02",
       "note": "No external signal end-to-end sample."
     },
@@ -232,11 +473,31 @@
         "design/final/previews/13-llm-light.png",
         "design/final/previews/13-llm-dark.png"
       ],
-      "component_ids": ["CMP-AUTOTASK-PAGEKIT-001", "CMP-AUTOTASK-PAGEHOST-001", "CMP-AUTOTASK-ROUTE-001"],
-      "asset_ids": ["AST-AUTOTASK-PROTOTYPE-001", "AST-AUTOTASK-TOKENS-001", "AST-AUTOTASK-PREVIEW-001", "AST-AUTOTASK-SPEC-001"],
+      "component_ids": [
+        "CMP-AUTOTASK-PAGEKIT-001",
+        "CMP-AUTOTASK-PAGEHOST-001",
+        "CMP-AUTOTASK-ROUTE-001"
+      ],
+      "asset_ids": [
+        "AST-AUTOTASK-PROTOTYPE-001",
+        "AST-AUTOTASK-TOKENS-001",
+        "AST-AUTOTASK-PREVIEW-001",
+        "AST-AUTOTASK-SPEC-001"
+      ],
       "implementation_version": "2.1.0-fusion",
-      "implementation_scores": {"function": 70, "state": 45, "one_to_one": 55},
-      "states": {"normal": true, "empty": true, "loading": true, "error": true, "denied": true, "long": false},
+      "implementation_scores": {
+        "function": 70,
+        "state": 45,
+        "one_to_one": 55
+      },
+      "states": {
+        "normal": true,
+        "empty": true,
+        "loading": true,
+        "error": true,
+        "denied": true,
+        "long": true
+      },
       "last_reviewed_at": "2026-12-02",
       "note": "No real LLM call inside a task."
     },
@@ -250,11 +511,32 @@
         "design/final/previews/14-system-light.png",
         "design/final/previews/14-system-dark.png"
       ],
-      "component_ids": ["CMP-AUTOTASK-PAGEKIT-001", "CMP-AUTOTASK-PAGEHOST-001", "CMP-AUTOTASK-ROUTE-001"],
-      "asset_ids": ["AST-AUTOTASK-PROTOTYPE-001", "AST-AUTOTASK-TOKENS-001", "AST-AUTOTASK-PREVIEW-001", "AST-AUTOTASK-SPEC-001", "AST-AUTOTASK-SPEC-003"],
+      "component_ids": [
+        "CMP-AUTOTASK-PAGEKIT-001",
+        "CMP-AUTOTASK-PAGEHOST-001",
+        "CMP-AUTOTASK-ROUTE-001"
+      ],
+      "asset_ids": [
+        "AST-AUTOTASK-PROTOTYPE-001",
+        "AST-AUTOTASK-TOKENS-001",
+        "AST-AUTOTASK-PREVIEW-001",
+        "AST-AUTOTASK-SPEC-001",
+        "AST-AUTOTASK-SPEC-003"
+      ],
       "implementation_version": "2.1.0-fusion",
-      "implementation_scores": {"function": 95, "state": 0, "one_to_one": 60},
-      "states": {"normal": true, "empty": false, "loading": false, "error": false, "denied": false, "long": false},
+      "implementation_scores": {
+        "function": 95,
+        "state": 0,
+        "one_to_one": 60
+      },
+      "states": {
+        "normal": true,
+        "empty": true,
+        "loading": true,
+        "error": true,
+        "denied": true,
+        "long": true
+      },
       "last_reviewed_at": "2026-12-02",
       "note": "Spec page; state score is N/A in the audit and recorded as 0 here."
     }
@@ -263,5 +545,7 @@
     "14 pages, one prototype source, 14 unique ui_page_id values.",
     "Prototype status is APPROVED for the v2.2.0 design baseline; it is not a claim that Android implementation is complete.",
     "Long-state coverage is only tasks/logs; the other 12 pages are a known gap."
-  ]
+  ],
+  "states_updated_at": "2026-12-03",
+  "scores_baseline": "2026-12-02"
 }

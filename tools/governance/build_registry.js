@@ -106,7 +106,8 @@ function buildAssetManifest() {
     single('AST-AUTOTASK-SPEC-002', 'spec', 'design/final/UI_STATE_MATRIX.md', ['all'], 'project-internal', '14x6 state coverage matrix.'),
     single('AST-AUTOTASK-SPEC-003', 'spec', 'design/final/ANDROID_1TO1_COMPOSITION.md', ['all'], 'project-internal', '390dp composition contract.'),
     single('AST-AUTOTASK-SPEC-004', 'spec', 'design/final/PROTOTYPE_INDEX.md', ['all'], 'project-internal', 'Page URLs and screenshot reproduction.'),
-    single('AST-AUTOTASK-SPEC-005', 'spec', 'design/final/ICON_MAP.md', ['all'], 'project-internal', 'Icon map; currently 4 nav icons only.'),
+    single('AST-AUTOTASK-SPEC-005', 'spec', 'design/final/ICON_MAP.md', ['all'], 'project-internal', '39/39 icon usage map; 4 bottom-nav icons byte-checked.'),
+    single('AST-AUTOTASK-SPEC-006', 'spec', 'design/final/DESIGN-CHANGELOG.md', ['all'], 'project-internal', 'Design source and state-matrix changelog v2.0-v2.2.'),
     {
       asset_id: 'AST-AUTOTASK-STARTER-001',
       asset_type: 'starter-bundle',

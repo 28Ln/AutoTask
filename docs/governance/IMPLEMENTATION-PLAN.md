@@ -15,7 +15,7 @@
 | P0 身份/注册/唯一性 | 完成 | `registry/` + `manifests/` + `tools/governance/` |
 | P0.5 文档漂移 | 完成 | 6 处修正 |
 | P1 数据契约/Agent 调用 | 完成（契约层） | P1-01–05 全部落地；runId/traceId 运行接入待 P2/P3 |
-| P2 设计系统/素材/映射 | 部分 | 首版清单已建；深度待补 |
+| P2 设计系统/素材/映射 | 部分 | P2-01 组件登记 15 个、P2-02 图标 39/39 完成；逐页截图/许可以及映射粒度待补 |
 | P3 自动化/UI 追踪/视觉回归 | 未开始 | 截图 diff、14×9 追踪 |
 | P4 发布/备份/持续治理 | 未开始 | release manifest、backup policy |
 
@@ -29,7 +29,7 @@
 | GOV-P0-04 | 建立组件/API 注册 | `registry/component-registry.json`、`registry/api-registry.json` | 组件/API ID 唯一、代码位置存在 | done |
 | GOV-P0-05 | 建立任务快照 | `registry/task-registry.json` + `tools/governance/build_registry.js` | 36 条任务、依赖无环、HEAD 记录 | done |
 | GOV-P0-06 | 建立原型清单 | `manifests/prototype-manifest.json` | 14 页、14 路由、截图存在 | done |
-| GOV-P0-07 | 建立素材清单 | `manifests/asset-manifest.json` + builder | 17 资产/61 文件、SHA-256 匹配 | done |
+| GOV-P0-07 | 建立素材清单 | `manifests/asset-manifest.json` + builder | 18 资产/96 文件、SHA-256 匹配 | done |
 | GOV-P0-08 | 建立设计到代码映射 | `manifests/design-to-code-map.json` | 14 页、42 代码文件存在 | done |
 | GOV-P0-09 | 建立 Token 指针 | `manifests/design-tokens.json` | 单源、哈希、29/29 色、9 字阶、12 动效 | done |
 | GOV-P0-10 | 建立治理检查 | `tools/governance/check_governance.js` | 只读检查、FAIL 退出 1 | done |

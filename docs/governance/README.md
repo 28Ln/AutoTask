@@ -16,7 +16,7 @@
 | project_root | 仓库根目录 |
 | project_entry | `app/src/main/java/top/xjunz/tasker/ui/EntryRouterActivity.kt` |
 | governance_version | `1.0.0` |
-| 当前状态 | `PARTIAL`：P0 身份/注册、P1 数据/接口/证据契约、P2-01 组件登记已完成；P2 设计深化/P3 视觉回归/P4 发布仍开放 |
+| 当前状态 | `PARTIAL`：P0 身份/注册、P1 数据/接口/证据契约、P2-01 组件登记、P2-02 图标映射已完成；P2 逐页截图/P3 视觉回归/P4 发布仍开放 |
 
 机器可读身份：`registry/project-manifest.json`。
 
@@ -41,9 +41,9 @@
 | 12-PROJECT-REGISTRY | `registry/project-manifest.json` | PASS | 本地注册；无全局注册中心 |
 | 13-DESIGN-SYSTEM | `design/final/UI_SPEC.md` + `tokens.json` + `manifests/design-tokens.json` | PARTIAL | 29 色×亮暗、9 字阶、12 动效；15 个组件已登记 |
 | 14-PROTOTYPE-GOVERNANCE | `design/final/PROTOTYPE_INDEX.md` + `manifests/prototype-manifest.json` | PASS | 唯一原型、14 页、APPROVED |
-| 15-ASSET-MANIFEST | `manifests/asset-manifest.json` | PARTIAL | 17 个资产、61 个文件；来源/许可已登记，图标映射不足 |
+| 15-ASSET-MANIFEST | `manifests/asset-manifest.json` | PARTIAL | 18 个资产、96 个文件；图标 39/39 已映射；逐项许可仍待补 |
 | 16-DESIGN-TO-CODE-MAPPING | `manifests/design-to-code-map.json` | PARTIAL | 14 页→代码/测试；15 个共享组件与 39 个图标已映射 |
-| 17-RESPONSIVE-AND-INTERACTION-SPEC | `design/final/UI_SPEC.md` §5/§7/§8 + `UI_STATE_MATRIX.md` | PARTIAL | 360/390/420、六态；14/14 页可切长内容，生产截图仍 0/14 |
+| 17-RESPONSIVE-AND-INTERACTION-SPEC | `design/final/UI_SPEC.md` §5/§7/§8 + `UI_STATE_MATRIX.md` | PARTIAL | 360/390/420、六态；14/14 页可切长内容；生产设备截图 5 页 |
 | 18-VISUAL-REGRESSION-POLICY | `docs/audit/2026-12-02-prototype-1to1-audit.md` + `docs/audit/evidence/` | FAIL | 只有人工审计，无自动视觉回归 |
 | 19-UI-IMPLEMENTATION-TRACKER | `workflow/ui-1to1-closeout-tasks.json` + `docs/exports/AutoTask-progress-2026-12-02.csv` | PARTIAL | 任务图/CSV 有；无 14 页×9 阶段单页追踪 |
 | 20-DESIGN-CHANGELOG | git 历史 + `design/final/README.md` | FAIL | 无独立设计变更日志 |
@@ -63,7 +63,7 @@
 | `docs/governance/COMPATIBILITY.md` | `.xtsk/.xtsks` v1/v2 × App 2.1.0-fusion 的读写能力与回滚 | `check_governance.js` 的 `compatibility matrix` |
 | `docs/governance/EVIDENCE-CONTRACT.md` + `schemas/evidence.schema.json` | runId/traceId/taskId/signalId 四元组与证据样例 | `check_governance.js` 的 `evidence contract` |
 | `manifests/prototype-manifest.json` | 14 页原型：路由、section、截图、状态、分数 | 14/14、唯一 page ID |
-| `manifests/asset-manifest.json` | 17 个资产、61 个文件 | 路径存在、SHA-256 匹配 |
+| `manifests/asset-manifest.json` | 18 个资产、96 个文件 | 路径存在、SHA-256 匹配 |
 | `manifests/design-to-code-map.json` | 14 页→Android 文件/测试 | 14/14、代码路径存在 |
 | `manifests/design-tokens.json` | token 指针 + 哈希 + 计数 | 不复制 token 值，只验证权威源 |
 
@@ -96,7 +96,7 @@ node tools/governance/check_governance.js
 | Phase 3 P0 身份/注册/唯一性 | 完成 | 本目录 + `registry/` + `manifests/` + `tools/governance/` |
 | Phase 3 P0.5 文档漂移 | 完成 | 6 处漂移已收口；`check_governance` 的 drift 扫描为 PASS |
 | Phase 3 P1 Agent/任务/API/数据契约 | 完成（契约层） | P1-01–05 全部落地；runId/traceId 运行接入待 P2/P3 |
-| Phase 3 P2 设计系统/原型/素材/映射 | 部分 | 15 个组件、39/39 图标映射、14/14 页长内容可切；逐页生产截图仍开放 |
+| Phase 3 P2 设计系统/原型/素材/映射 | 部分 | 15 个组件、39/39 图标、18 资产/96 文件、14/14 页长内容可切；逐页生产截图仍开放 |
 | Phase 3 P3 自动化/UI 追踪/视觉回归 | 未开始 | 计划见 P3 |
 | Phase 3 P4 发布/备份/持续治理 | 未开始 | 计划见 P4 |
 

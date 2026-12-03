@@ -67,6 +67,7 @@
 | 组件登记 | `component-registry.json` 15 个组件，12 PASS / 3 PARTIAL | 文件 |
 | 任务行资源化 | `item_task_row.xml` 成为生产任务行；Paging 适配器按 viewType inflate；`itemAnimator` 为 `DefaultItemAnimator` | `PlatformTaskListSection.kt`、`item_task_row.xml` |
 | 原型状态 | 14/14 页均可切 long；14×6 = 84/84 可切换 | `design/final/autotask-ui-final-v2.html`、`UI_STATE_MATRIX.md` |
+| 三维口径 | 原型 100%；实际实现 79.3%（页面功能分均值）；1:1 51.3%；按 30/35/35 权重加权 75.7% | `prototype-manifest.json`、`UI_STATE_MATRIX.md`、`PROGRESS.md` |
 | 构建 | `:app:assembleDebug` PASS（全量 6m36s，最终增量重打 49s） | 命令输出 |
 | APK | 118,658,835 B；SHA256 `34459F7EB445E772205B57B99665B9A70F7CFFC9CF3EEEA5F219D5B4EF4DA8BD`；`arm64-v8a` + `x86_64` | `Get-FileHash`、APK zip |
 | JVM | app 108 + engine 14 = 122，0 失败；2026-12-03 01:28 在 G2 代码改造后最终重跑 | `test-results` XML、命令输出 |
@@ -80,12 +81,12 @@
 |---|---|---|
 | 仓库 | `<repo>`（本机路径不入库） | 本机路径 |
 | 当前分支 | `main` | `git branch --show-current` |
-| 最近交付提交 | `319d5de`（进度机器源 + x86_64 debug；精确 HEAD 以 `git log -1` 为准） | `git log -1` |
+| 最近交付提交 | `b35c606`（G2 设备证据）；代码收口 `59d176f`；精确 HEAD 以 `git log -1` 为准 | `git log -2` |
 | tag | `pre-seal-2026-11-29` / `fusion-v2.1.0` / `g4-pass-2026-11-30` / `g5-pass-2026-11-30` / `delivery-2026-12-01` / `v2.2.0-ui-freeze` / `v2.2.1-delivery` / `consolidation-2026-12-02` | `git tag` |
 | 版本 | `2.1.0-fusion` / `versionCode 19` | `app/build.gradle` |
 | minSdk / targetSdk / compileSdk | 24 / 36 / 36 | `app/build.gradle` / root `build.gradle` |
 | ABI | release `arm64-v8a`；debug `arm64-v8a` + `x86_64` | `app/build.gradle` / APK zip |
-| 验证设备 | `emulator-5554`，390×844 override，160dpi，x86_64 | `adb shell wm size` / `wm density` |
+| 验证设备 | `emulator-5554`，390×844 dp override（1170×2532 / 480 dpi），x86_64 | `adb shell wm size` / `wm density` |
 | JDK | 17 | `build.gradle` / README |
 | UI 栈 | Android Views + AppCompat + Material 1.10.0 + DataBinding + ViewPager2 + Fragment | `app/build.gradle` |
 | Compose | 未引入 | `app/build.gradle` |
