@@ -11,7 +11,7 @@
       "status": "done",
       "acceptance": "check_core.py 0 FAIL；AGENTS ≤120 行；业务代码零改动；STATUS 由 STATE 生成",
       "evidence": "EVIDENCE/2026-12-03/v2-core/",
-      "updated_at": "2026-12-03T21:48:28+08:00"
+      "updated_at": "2026-12-03T22:58:31+08:00"
     }
   ],
   "tasks": [
@@ -27,8 +27,8 @@
     "decisions": "docs/00-canon/"
   },
   "last_verified": {
-    "commit": "bf4d0c3a76da82ac548677a1f57f010f2d35f5d1",
-    "at": "2026-12-03T21:48:28+08:00",
+    "commit": "8c4e74f168914c4cd35daf000b39cfa7ffccbe3e",
+    "at": "2026-12-03T22:58:31+08:00",
     "by": "AI + check_core.py"
   },
   "next_actions": [
