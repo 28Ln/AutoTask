@@ -1,0 +1,9 @@
+JVM test summary after P5 archive (2026-12-04)
+executions: 141
+unique: 129
+app: 117
+engine: 12
+failures: 0
+errors: 0
+command: gradlew.bat :app:testDebugUnitTest :tasker-engine:test --console=plain
+note: tasker-engine testDebug + testRelease executions are de-duplicated; build XMLs are ignored build outputs.

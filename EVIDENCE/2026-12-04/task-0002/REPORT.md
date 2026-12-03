@@ -59,7 +59,7 @@
 | Core 门禁 0 FAIL | `P6-check-core.json` | PASS 20 / WARN 0 / FAIL 0 |
 | 证据门禁 0 FAIL | `P1-evidence/gate-after.json` | FAIL 0 / WARN 25 / milestone FAIL 0 |
 | 8 个 node 门禁 | `P6-check_*.txt` | 8/8 exit 0 |
-| JVM 测试 | `P5-unit-tests.txt` + XML | 129 unique / 0 failures（app 117 + engine 12；Example 模板归档后） |
+| JVM 测试 | `P5-unit-tests.txt` + `P5-test-count.txt` | 129 unique / 0 failures（app 117 + engine 12；Example 模板归档后） |
 | 新代码单测 | `P2-unit-tests.txt` | 9 tests / 0 failures（RunStore 5 + Sanitizer 4） |
 | 模拟器 instrumented | `P2-instrumented-tests.txt` / `adb am instrument` | 4 tests / 0 failures |
 | lint | `P6-lint.txt` / lint XML | 0 error / 626 warning（与基线持平） |
