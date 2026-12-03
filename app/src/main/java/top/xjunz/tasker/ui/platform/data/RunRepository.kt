@@ -4,6 +4,8 @@
 
 package top.xjunz.tasker.ui.platform.data
 
+import top.xjunz.tasker.Preferences
+import top.xjunz.tasker.core.AppConfig
 import top.xjunz.tasker.engine.applet.base.Applet
 import top.xjunz.tasker.engine.applet.base.Flow
 import top.xjunz.tasker.engine.task.TaskSnapshot
@@ -27,14 +29,41 @@ data class RunItem(
 )
 
 /**
- * 运行记录来自 [LocalTaskManager] 的 TaskSnapshot，与任务列表共用同一份任务对象。
+ * 运行记录优先读持久化 JSONL，再合并 [LocalTaskManager] 的内存快照。
+ *
+ * 内存快照只保留最近 10 条/任务且进程死亡即丢；RunStore 负责跨进程追溯。
+ * 同一 id 以内存快照为准（它可能有更新的 running/last-step 状态）。
  */
 class RunRepository {
 
     fun load(tasks: List<XTask> = TaskStorage.getAllTasks()): List<RunItem> {
-        return tasks.flatMap { task -> snapshotsOf(task) }
+        val snapshotDays = safeSetting(
+            { Preferences.snapshotRetentionDays },
+            AppConfig.Diagnostics.SNAPSHOT_RETENTION_DAYS
+        )
+        val logDays = safeSetting(
+            { Preferences.logRetentionDays },
+            AppConfig.Diagnostics.LOG_RETENTION_DAYS
+        )
+        val snapshotCutoff = System.currentTimeMillis() - snapshotDays.coerceAtLeast(1) * 86_400_000L
+        tasks.forEach { it.trimSnapshots(snapshotCutoff) }
+        val live = tasks.flatMap { task -> snapshotsOf(task) }
+        val persisted = RunStore.load(retentionDays = logDays)
+        return (persisted + live)
+            .distinctBy { it.id }
             .sortedByDescending { it.startedAt }
     }
+
+    /**
+     * JVM contract tests construct RunRepository without an Application. Fall
+     * back to AppConfig defaults instead of making the page unreadable.
+     */
+    private fun safeSetting(read: () -> Int, fallback: Int): Int =
+        try {
+            read()
+        } catch (_: Throwable) {
+            fallback
+        }
 
     fun projectSnapshot(task: XTask, snapshot: TaskSnapshot): RunItem {
         val flow = task.flow

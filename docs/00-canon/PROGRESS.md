@@ -2,11 +2,11 @@
 
 <!-- progress:auto:begin -->
 > **自动进度（唯一机器源）**：`workflow/progress-state.json`；生成 `node tools/progress.js`；校验 `node tools/progress.js --check`。
-> HEAD `f0189e7`（生成锚点）· tag `consolidation-2026-12-02` · TRACKED `1318`
-> 任务图：`repo-consolidation` 14/14 done, 0 doing, 0 todo；`ui-1to1-closeout` 7/22 done, 6 doing, 9 todo
-> Gate：G0 PASS / G1 PASS / G2 DOING / G3 TODO / G4 TODO / G5 TODO
-> 指标：JVM 122 · lint 0/626 · 1:1 0/14 达标 · 加权 75.7%（源 `workflow/metrics.json`）
-> 证据：入库 19/19 存在（冷启动必查）；本机 E0 2 个（构建产物，允许缺失）
+> HEAD `dcde891`（生成锚点）· tag `consolidation-2026-12-02` · TRACKED `1336`
+> 任务图：`repo-consolidation` 14/14 done, 0 doing, 0 todo；`ui-1to1-closeout` 3/22 done, 10 doing, 9 todo
+> Gate：G0 PASS / G1 DOING / G2 DOING / G3 TODO / G4 TODO / G5 TODO
+> 指标：JVM 131 · lint 0/626 · 1:1 0/14 达标 · 加权 75.7%（源 `workflow/metrics.json`）
+> 证据：入库 24/24 存在（冷启动必查）；本机 E0 2 个（构建产物，允许缺失）
 <!-- progress:auto:end -->
 
 > 唯一人读进度入口。机器状态见 `workflow/progress-state.json`（`node tools/progress.js` 生成，`--check` 校验）；数字以机器状态为准，本文件保留编排叙事。

@@ -1,0 +1,202 @@
+{
+  "ok": true,
+  "checked_all_refs": 56,
+  "checked_done_refs": 29,
+  "graphs": [
+    "workflow/repo-consolidation-tasks.json",
+    "workflow/ui-1to1-closeout-tasks.json"
+  ],
+  "fail": [],
+  "warn": [
+    {
+      "graph": "workflow/repo-consolidation-tasks.json",
+      "task": "RC-002",
+      "status": "done",
+      "evidence": "git diff --stat",
+      "detail": "legacy non-file evidence: missing: git diff --stat"
+    },
+    {
+      "graph": "workflow/repo-consolidation-tasks.json",
+      "task": "RC-007",
+      "status": "done",
+      "evidence": "git ls-files",
+      "detail": "legacy non-file evidence: missing: git ls-files"
+    },
+    {
+      "graph": "workflow/repo-consolidation-tasks.json",
+      "task": "RC-012",
+      "status": "done",
+      "evidence": "fc15a6c chore(repo): collapse design and workflow to single active versions",
+      "detail": "legacy non-file evidence: missing: fc15a6c chore(repo): collapse design and workflow to single active versions"
+    },
+    {
+      "graph": "workflow/repo-consolidation-tasks.json",
+      "task": "RC-012",
+      "status": "done",
+      "evidence": "484d075 feat(ui): use platform bottom sheet for template details",
+      "detail": "legacy non-file evidence: missing: 484d075 feat(ui): use platform bottom sheet for template details"
+    },
+    {
+      "graph": "workflow/repo-consolidation-tasks.json",
+      "task": "RC-012",
+      "status": "done",
+      "evidence": "48af897 docs(canon): sync single-version status and progress dashboard",
+      "detail": "legacy non-file evidence: missing: 48af897 docs(canon): sync single-version status and progress dashboard"
+    },
+    {
+      "graph": "workflow/repo-consolidation-tasks.json",
+      "task": "RC-012",
+      "status": "done",
+      "evidence": "24858c5 docs(canon): record C4 consolidation delivery",
+      "detail": "legacy non-file evidence: missing: 24858c5 docs(canon): record C4 consolidation delivery"
+    },
+    {
+      "graph": "workflow/repo-consolidation-tasks.json",
+      "task": "RC-012",
+      "status": "done",
+      "evidence": "593220e docs(canon): correct weighted delivery formula",
+      "detail": "legacy non-file evidence: missing: 593220e docs(canon): correct weighted delivery formula"
+    },
+    {
+      "graph": "workflow/repo-consolidation-tasks.json",
+      "task": "RC-012",
+      "status": "done",
+      "evidence": "git ls-remote origin refs/heads/main = 593220e",
+      "detail": "legacy non-file evidence: missing: git ls-remote origin refs/heads/main = 593220e"
+    },
+    {
+      "graph": "workflow/repo-consolidation-tasks.json",
+      "task": "RC-013",
+      "status": "done",
+      "evidence": "tag consolidation-2026-12-02",
+      "detail": "verifiable tag, not a clickable file"
+    },
+    {
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "task": "AT-1TO1-004",
+      "status": "doing",
+      "evidence": "docs/audit/evidence/ui-qa/sheet-task-more.png",
+      "detail": "exists but is not tracked by git: docs/audit/evidence/ui-qa/sheet-task-more.png"
+    },
+    {
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "task": "AT-1TO1-004",
+      "status": "doing",
+      "evidence": "docs/audit/evidence/ui-qa/sheet-signal-test.png",
+      "detail": "exists but is not tracked by git: docs/audit/evidence/ui-qa/sheet-signal-test.png"
+    },
+    {
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "task": "AT-1TO1-008",
+      "status": "doing",
+      "evidence": "build/1to1/g2-home/",
+      "detail": "not a repo-relative evidence path: 'build/1to1/g2-home/'"
+    },
+    {
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "task": "AT-1TO1-009",
+      "status": "doing",
+      "evidence": "build/1to1/g2-tasks/",
+      "detail": "not a repo-relative evidence path: 'build/1to1/g2-tasks/'"
+    },
+    {
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "task": "AT-1TO1-010",
+      "status": "doing",
+      "evidence": "build/1to1/g2-service/",
+      "detail": "not a repo-relative evidence path: 'build/1to1/g2-service/'"
+    },
+    {
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "task": "AT-1TO1-011",
+      "status": "doing",
+      "evidence": "build/1to1/g2-detail/",
+      "detail": "not a repo-relative evidence path: 'build/1to1/g2-detail/'"
+    },
+    {
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "task": "AT-1TO1-012",
+      "status": "todo",
+      "evidence": "build/1to1/g2-editor/",
+      "detail": "not a repo-relative evidence path: 'build/1to1/g2-editor/'"
+    },
+    {
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "task": "AT-1TO1-012",
+      "status": "todo",
+      "evidence": "docs/audit/evidence/ui-states/2026-12-02-editor-real-tree.png",
+      "detail": "missing: docs/audit/evidence/ui-states/2026-12-02-editor-real-tree.png"
+    },
+    {
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "task": "AT-1TO1-013",
+      "status": "doing",
+      "evidence": "build/1to1/g2-runtime/",
+      "detail": "not a repo-relative evidence path: 'build/1to1/g2-runtime/'"
+    },
+    {
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "task": "AT-1TO1-014",
+      "status": "doing",
+      "evidence": "build/1to1/g2-config/",
+      "detail": "not a repo-relative evidence path: 'build/1to1/g2-config/'"
+    },
+    {
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "task": "AT-1TO1-015",
+      "status": "todo",
+      "evidence": "build/1to1/g3-states/",
+      "detail": "not a repo-relative evidence path: 'build/1to1/g3-states/'"
+    },
+    {
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "task": "AT-1TO1-015",
+      "status": "todo",
+      "evidence": "docs/audit/evidence/1to1/states/",
+      "detail": "missing: docs/audit/evidence/1to1/states"
+    },
+    {
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "task": "AT-1TO1-016",
+      "status": "todo",
+      "evidence": "build/1to1/g3-viewports/",
+      "detail": "not a repo-relative evidence path: 'build/1to1/g3-viewports/'"
+    },
+    {
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "task": "AT-1TO1-018",
+      "status": "todo",
+      "evidence": "docs/audit/evidence/e2e/engine-run.md",
+      "detail": "missing: docs/audit/evidence/e2e/engine-run.md"
+    },
+    {
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "task": "AT-1TO1-019",
+      "status": "todo",
+      "evidence": "docs/audit/evidence/e2e/signal-llm.md",
+      "detail": "missing: docs/audit/evidence/e2e/signal-llm.md"
+    },
+    {
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "task": "AT-1TO1-020",
+      "status": "todo",
+      "evidence": "docs/audit/evidence/e2e/evidence-export.md",
+      "detail": "missing: docs/audit/evidence/e2e/evidence-export.md"
+    },
+    {
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "task": "AT-1TO1-021",
+      "status": "todo",
+      "evidence": "docs/audit/evidence/1to1/scorecard.md",
+      "detail": "missing: docs/audit/evidence/1to1/scorecard.md"
+    },
+    {
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "task": "AT-1TO1-022",
+      "status": "todo",
+      "evidence": "docs/exports/autotask-delivery-2026-12-02-1to1/",
+      "detail": "missing: docs/exports/autotask-delivery-2026-12-02-1to1"
+    }
+  ],
+  "milestone_fail": []
+}

@@ -112,7 +112,7 @@ class RunPage(
             host.openSubpage(PlatformRoute.EDITOR, run.taskId)
         }, kit.cardParams(6))
         addView(kit.outlineButton(R.string.autotask_run_export) {
-            host.toast(ctx.getString(R.string.autotask_run_export))
+            host.exportDiagnostics()
         }, kit.cardParams(6))
     }
 

@@ -42,5 +42,6 @@ object AppConfig {
         const val TAG = "AutoTask"
         const val LOG_RETENTION_DAYS = 7
         const val LOG_MAX_ENTRIES = 2_000
+        const val SNAPSHOT_RETENTION_DAYS = 30
     }
 }

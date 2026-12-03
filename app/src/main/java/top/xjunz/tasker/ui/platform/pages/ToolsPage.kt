@@ -100,6 +100,11 @@ class ToolsPage(
             ctx.getString(R.string.autotask_set_export_desc)
         ) { host.exportAll() }, kit.cardParams(4))
         addView(kit.clickableRow(
+            ctx.getString(R.string.autotask_diag_title),
+            ctx.getString(R.string.autotask_diag_desc),
+            "ZIP →"
+        ) { host.exportDiagnostics() }, kit.cardParams(4))
+        addView(kit.clickableRow(
             ctx.getString(R.string.autotask_set_import),
             ctx.getString(R.string.autotask_set_import_desc)
         ) { host.importFromFile() }, kit.cardParams(4))

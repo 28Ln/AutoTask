@@ -1,7 +1,7 @@
 {
   "wave": "CLOSEOUT-G2",
-  "updatedAt": "2026-12-03T19:00:00+08:00",
-  "head": "d54d615",
+  "updatedAt": "2026-12-04T00:40:00+08:00",
+  "head": "dcde891",
   "note": "head 是最近一次状态写入的生成锚点；当前 HEAD 以 git log -1 为准；机器汇总见 workflow/progress-state.json",
   "remote": "ssh://git@ssh.github.com:443/28Ln/AutoTask.git",
   "workflow": "workflow/ui-1to1-closeout.yaml",
@@ -10,7 +10,7 @@
   "composition": "design/final/ANDROID_1TO1_COMPOSITION.md",
   "gates": {
     "G0": "PASS",
-    "G1": "PASS",
+    "G1": "DOING",
     "G2": "DOING",
     "G3": "TODO",
     "G4": "TODO",
@@ -20,11 +20,7 @@
     "done": [
       "AT-1TO1-001",
       "AT-1TO1-002",
-      "AT-1TO1-003",
-      "AT-1TO1-004",
-      "AT-1TO1-005",
-      "AT-1TO1-006",
-      "AT-1TO1-007"
+      "AT-1TO1-003"
     ],
     "doing": [
       "AT-1TO1-008",
@@ -32,7 +28,11 @@
       "AT-1TO1-010",
       "AT-1TO1-011",
       "AT-1TO1-013",
-      "AT-1TO1-014"
+      "AT-1TO1-014",
+      "AT-1TO1-004",
+      "AT-1TO1-005",
+      "AT-1TO1-006",
+      "AT-1TO1-007"
     ],
     "todo": [
       "AT-1TO1-012",
@@ -50,8 +50,8 @@
   "ready": [],
   "counts": {
     "total": 22,
-    "done": 7,
-    "doing": 6,
+    "done": 3,
+    "doing": 10,
     "todo": 9,
     "blocked": 0
   },
@@ -120,6 +120,14 @@
       "progress.js --check PASS",
       "validate-workflow.ps1 repo PASS",
       "validate-workflow.ps1 ui PASS"
+    ],
+    "g1Partial": [
+      "docs/audit/evidence/ui-states/sheet-create-390.png",
+      "docs/audit/evidence/ui-states/sheet-retention-390.png",
+      "docs/audit/evidence/ui-states/templates-filter-daily-390.png",
+      "docs/audit/evidence/ui-states/logs-filter-fail-390.png",
+      "docs/audit/evidence/motion/motion-evidence.txt",
+      "design/final/ICON_MAP.md"
     ]
   },
   "blockers": [

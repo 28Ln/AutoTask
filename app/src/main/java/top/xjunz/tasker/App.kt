@@ -11,6 +11,9 @@ import android.os.Build
 import org.lsposed.hiddenapibypass.HiddenApiBypass
 import rikka.sui.Sui
 import com.blankj.utilcode.util.Utils
+import top.xjunz.tasker.core.logging.AppLogger
+import top.xjunz.tasker.core.logging.FileLogSink
+import top.xjunz.tasker.ui.platform.data.RunStore
 import java.io.File
 import java.lang.ref.WeakReference
 
@@ -51,6 +54,14 @@ class App : Application() {
     override fun onCreate() {
         super.onCreate()
         instance = this
+        // 先装日志/运行记录落盘，后面任何 init 失败都有文件可查。
+        FileLogSink.init(this)
+        RunStore.install()
+        AppLogger.i(
+            "App",
+            "onCreate v${BuildConfig.VERSION_NAME}(${BuildConfig.VERSION_CODE}) " +
+                "uiPlatformV2=${Preferences.uiPlatformV2}"
+        )
         Sui.init(BuildConfig.APPLICATION_ID)
         Utils.init(this)
         top.xjunz.tasker.task.llm.SafetyPolicy.init(this, Preferences.llmAllowSensitiveWrite)

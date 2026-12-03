@@ -1,12 +1,12 @@
 {
   "schema": "autotask.progress/v1",
   "source": {
-    "head": "f0189e71c27c17c07a03c762ab77b0b4da4606dd",
-    "shortHead": "f0189e7",
+    "head": "dcde8913e1511e62043afd2a1f7f00198d5c8255",
+    "shortHead": "dcde891",
     "branch": "main",
     "tag": "consolidation-2026-12-02",
     "tagCommit": "593220e310ca38872847c1efcc391f402dd45c2b",
-    "tracked": 1318
+    "tracked": 1336
   },
   "taskGraphs": [
     {
@@ -23,8 +23,8 @@
       "name": "ui-1to1-closeout",
       "file": "workflow/ui-1to1-closeout-tasks.json",
       "total": 22,
-      "done": 7,
-      "doing": 6,
+      "done": 3,
+      "doing": 10,
       "todo": 9,
       "blocked": 0,
       "other": 0
@@ -32,7 +32,7 @@
   ],
   "gates": {
     "G0": "PASS",
-    "G1": "PASS",
+    "G1": "DOING",
     "G2": "DOING",
     "G3": "TODO",
     "G4": "TODO",
@@ -61,6 +61,11 @@
       "docs/audit/evidence/1to1/g2-2026-12-03/390/06-logs-390.png",
       "docs/audit/evidence/consolidation/template-sheet-dark-390x844.png",
       "docs/audit/evidence/consolidation/template-sheet-light-390x844.png",
+      "docs/audit/evidence/motion/motion-evidence.txt",
+      "docs/audit/evidence/ui-states/logs-filter-fail-390.png",
+      "docs/audit/evidence/ui-states/sheet-create-390.png",
+      "docs/audit/evidence/ui-states/sheet-retention-390.png",
+      "docs/audit/evidence/ui-states/templates-filter-daily-390.png",
       "tools/check_icon_map.js"
     ],
     "tracked": [
@@ -82,6 +87,11 @@
       "docs/audit/evidence/1to1/g2-2026-12-03/390/06-logs-390.png",
       "docs/audit/evidence/consolidation/template-sheet-dark-390x844.png",
       "docs/audit/evidence/consolidation/template-sheet-light-390x844.png",
+      "docs/audit/evidence/motion/motion-evidence.txt",
+      "docs/audit/evidence/ui-states/logs-filter-fail-390.png",
+      "docs/audit/evidence/ui-states/sheet-create-390.png",
+      "docs/audit/evidence/ui-states/sheet-retention-390.png",
+      "docs/audit/evidence/ui-states/templates-filter-daily-390.png",
       "tools/check_icon_map.js"
     ],
     "local": [
@@ -92,8 +102,8 @@
   },
   "dashboard": {
     "source": "workflow/metrics.json",
-    "asOf": "2026-12-03",
-    "metricsHead": "d54d615",
+    "asOf": "2026-12-04",
+    "metricsHead": "dcde891",
     "metrics": {
       "weighted_delivery": "75.7",
       "page_function_avg": "79.3",
@@ -110,19 +120,19 @@
       "real_e2e": "0",
       "preset_business": "0",
       "build_pass": "100",
-      "jvm_tests": "122",
+      "jvm_tests": "131",
       "jvm_failures": "0",
       "lint_errors": "0",
       "lint_warnings": "626",
       "design_single_source": "1",
       "active_task_graphs": "2",
       "repo_hygiene": "100",
-      "governance_checks": "23/23",
+      "governance_checks": "29/29",
       "standard_status": "PARTIAL",
-      "evidence_required_present": "19/19",
+      "evidence_required_present": "24/24",
       "evidence_local_e0": "2",
-      "ui_tasks_done": "7",
-      "ui_tasks_doing": "6",
+      "ui_tasks_done": "3",
+      "ui_tasks_doing": "10",
       "ui_tasks_todo": "9",
       "repo_tasks_done": "14",
       "repo_tasks_total": "14"

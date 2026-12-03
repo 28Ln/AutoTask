@@ -35,6 +35,8 @@ jobs:
           node tools/governance/check_governance.js
       - name: V2.0 Core gate
         run: python scripts/governance/check_core.py --json
+      - name: Evidence gate
+        run: python scripts/governance/check_evidence.py --json
       - name: Data chain gates
         run: |
           node tools/check_root_whitelist.js

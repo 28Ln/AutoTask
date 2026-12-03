@@ -1,9 +1,9 @@
 metric,label,value,unit,source,note
-snapshot_as_of,数据截至,2026-12-03,date,workflow/metrics.json,派生快照；不是当前值的第二份事实源
+snapshot_as_of,数据截至,2026-12-04,date,workflow/metrics.json,派生快照；不是当前值的第二份事实源
 design_single_source,唯一原型,1,count,check_repo_hygiene,design/final/autotask-ui-final-v2.html
 active_task_graphs,活跃任务图,2,count,git ls-files workflow,repo-consolidation + ui-1to1-closeout
 build_pass,构建,100,percent,gradle assembleDebug,PASS；APK 118,658,835 B；E0 本地输出
-jvm_tests,JVM 用例,122,cases,test-results,app 108 + engine 14
+jvm_tests,JVM 用例,131,cases,test-results,app 117 + engine 14
 jvm_failures,JVM 失败,0,cases,test-results,0 failed / 0 skipped
 lint_errors,lint error,0,count,lint-results-debug.txt,0 errors
 lint_warnings,lint warning,626,count,lint-results-debug.txt,不阻塞构建，保留为债务
@@ -21,12 +21,12 @@ real_e2e,真实 E2E,0,percent,1to1 audit,无 arm64 真机样本
 preset_business,预置任务业务验收,0,percent,audit,D01–D03 arm64 阻塞
 repo_hygiene,仓库卫生,100,percent,check_repo + check_repo_hygiene + check_root_whitelist,根目录 11 个受控入口 + 8 个本地忽略项
 production_state_evidence,生产状态证据,5/84,ratio,g2 device evidence,templates/tasks/tools/inbox/logs 390 暗色空态或停止态
-governance_checks,治理检查,23/23,ratio,check_governance,23 PASS / 0 WARNING / 0 FAIL
+governance_checks,治理检查,29/29,ratio,check_governance,29 PASS / 0 WARNING / 0 FAIL
 standard_status,标准判定,PARTIAL,status,GAP-ANALYSIS,29 PASS / 22 PARTIAL / 2 FAIL / 1 BLOCKED
-evidence_required_present,入库证据,19/19,ratio,ui-state + git ls-files,冷启动必查；2 个构建产物为 E0 本地
+evidence_required_present,入库证据,24/24,ratio,ui-state + git ls-files,冷启动必查；2 个构建产物为 E0 本地
 evidence_local_e0,本地 E0 证据,2,files,app/build,APK + lint report；干净副本不要求存在
-ui_tasks_done,UI 任务完成,7,tasks,ui-1to1-closeout-tasks,7/22
-ui_tasks_doing,UI 任务进行,6,tasks,ui-1to1-closeout-tasks,6/22
+ui_tasks_done,UI 任务完成,3,tasks,ui-1to1-closeout-tasks,7/22
+ui_tasks_doing,UI 任务进行,10,tasks,ui-1to1-closeout-tasks,6/22
 ui_tasks_todo,UI 任务待做,9,tasks,ui-1to1-closeout-tasks,9/22
 repo_tasks_done,仓库任务完成,14,tasks,repo-consolidation-tasks,14/14
 repo_tasks_total,仓库任务总数,14,tasks,repo-consolidation-tasks,14/14

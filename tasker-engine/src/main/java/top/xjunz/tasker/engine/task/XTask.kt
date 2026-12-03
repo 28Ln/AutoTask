@@ -58,6 +58,19 @@ class XTask : ValueRegistry() {
 
     internal val snapshots = ConcurrentLinkedDeque<TaskSnapshot>()
 
+    /**
+     * 清理超过保留窗口的内存快照；运行中的快照（endTimestamp=0）不动。
+     * 只影响展示历史，不影响任务定义或执行语义。
+     */
+    fun trimSnapshots(cutoffTimestamp: Long) {
+        snapshots.removeIf {
+            it.endTimestamp in 1 until cutoffTimestamp
+        }
+        while (snapshots.size > MAX_SNAPSHOT_COUNT) {
+            snapshots.pollLast()
+        }
+    }
+
     inline val isOneshot get() = metadata.taskType == TYPE_ONESHOT
 
     inline val isResident get() = metadata.taskType == TYPE_RESIDENT
@@ -249,6 +262,9 @@ class XTask : ValueRegistry() {
             snapshot.endTimestamp = System.currentTimeMillis()
             snapshot.isSuccessful = runtime.isSuccessful
             snapshot.closeLog()
+            // 交付可审计：先让 app 侧落盘，再裁剪内存快照；回调不得改变 snapshot。
+            runCatching { TaskRunHooks.onRunFinished?.invoke(this, snapshot) }
+                .onFailure { it.logcatStackTrace() }
             snapshots.removeIf {
                 it.contentEquals(snapshot)
             }

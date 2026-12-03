@@ -123,7 +123,7 @@
       "evidence": [
         "docs/audit/evidence/1to1/g0/home-empty-dark-390x844.png",
         "docs/audit/evidence/1to1/g0/home-empty-light-390x844.png",
-        "grep textSize fragment_workbench.xml = 0 raw sp"
+        "docs/audit/evidence/1to1/g0/2026-12-04-textsize-tokens.md"
       ]
     },
     {
@@ -137,7 +137,7 @@
         "AT-1TO1-003"
       ],
       "parallel_group": "g1-overlay",
-      "status": "done",
+      "status": "doing",
       "gate": "G1",
       "files": [
         "app/src/main/java/top/xjunz/tasker/ui/platform/sheet/PlatformSheet.kt",
@@ -158,10 +158,12 @@
         ".\\gradlew.bat :app:assembleDebug",
         ".\\gradlew.bat :app:testDebugUnitTest",
         "capture 1to1/templates-sheet-{light,dark}.png",
-        "grep -R \"MaterialAlertDialogBuilder\" ui/platform/pages"
+        "grep -R \"MaterialAlertDialogBuilder\" ui/platform/pages",
+        "TODO: 390 横屏与其余 sheet 入口截图待补，补齐前保持 doing。"
       ],
       "evidence": [
-        "build/1to1/g1-overlay/"
+        "docs/audit/evidence/ui-states/sheet-create-390.png",
+        "docs/audit/evidence/ui-states/sheet-retention-390.png"
       ],
       "note": "模板包详情已接入 PlatformSheet；删除确认/保留策略/Signal 测试/任务更多仍未迁移。 2026-12-03 G1 code complete: PlatformSheet/PlatformChoiceSheet, unified filter chips, Motion wiring, 39-icon map + check_icon_map.js; screenshot evidence still pending device."
     },
@@ -176,7 +178,7 @@
         "AT-1TO1-003"
       ],
       "parallel_group": "g1-input",
-      "status": "done",
+      "status": "doing",
       "gate": "G1",
       "files": [
         "app/src/main/java/top/xjunz/tasker/ui/platform/pages/PlatformPageKit.kt",
@@ -194,10 +196,12 @@
       ],
       "verify": [
         ".\\gradlew.bat :app:assembleDebug",
-        "capture 1to1/{tasks,templates,logs,inbox}-filters-390.png"
+        "capture 1to1/{tasks,templates,logs,inbox}-filters-390.png",
+        "TODO: tasks/inbox filters 截图待补，补齐前保持 doing。"
       ],
       "evidence": [
-        "build/1to1/g1-input/"
+        "docs/audit/evidence/ui-states/templates-filter-daily-390.png",
+        "docs/audit/evidence/ui-states/logs-filter-fail-390.png"
       ],
       "note": "2026-12-03 G1 code complete: PlatformSheet/PlatformChoiceSheet, unified filter chips, Motion wiring, 39-icon map + check_icon_map.js; screenshot evidence still pending device."
     },
@@ -212,7 +216,7 @@
         "AT-1TO1-005"
       ],
       "parallel_group": "g1-motion",
-      "status": "done",
+      "status": "doing",
       "gate": "G1",
       "files": [
         "app/src/main/java/top/xjunz/tasker/ui/motion/Motion.kt",
@@ -233,10 +237,11 @@
         ".\\gradlew.bat :app:assembleDebug",
         ".\\gradlew.bat :app:testDebugUnitTest",
         "capture 1to1/motion/*.mp4 或逐帧 png",
-        "grep -R \"Motion\\.\" ui/platform"
+        "grep -R \"Motion\\.\" ui/platform",
+        "TODO: 2 帧 live motion 截图/mp4 待补；当前只有 code+tokens+reduced-motion 证据。"
       ],
       "evidence": [
-        "build/1to1/g1-motion/"
+        "docs/audit/evidence/motion/motion-evidence.txt"
       ],
       "note": "2026-12-03 G1 code complete: PlatformSheet/PlatformChoiceSheet, unified filter chips, Motion wiring, 39-icon map + check_icon_map.js; screenshot evidence still pending device."
     },
@@ -251,7 +256,7 @@
         "AT-1TO1-003"
       ],
       "parallel_group": "g1-icons",
-      "status": "done",
+      "status": "doing",
       "gate": "G1",
       "files": [
         "design/final/ICON_MAP.md",
@@ -270,11 +275,11 @@
       "verify": [
         ".\\gradlew.bat :app:assembleDebug",
         "node tools/check_icon_map.js（新增）",
-        "capture 1to1/icons/contact-sheet.png"
+        "capture 1to1/icons/contact-sheet.png",
+        "TODO: icons contact-sheet.png 待补；ICON_MAP 已过 check_icon_map。"
       ],
       "evidence": [
-        "design/final/ICON_MAP.md",
-        "build/1to1/g1-icons/"
+        "design/final/ICON_MAP.md"
       ],
       "note": "2026-12-03 G1 code complete: PlatformSheet/PlatformChoiceSheet, unified filter chips, Motion wiring, 39-icon map + check_icon_map.js; screenshot evidence still pending device."
     },

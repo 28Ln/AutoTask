@@ -1,0 +1,301 @@
+﻿
+> Configure project :app
+WARNING: The option setting 'android.experimental.legacyTransform.forceNonIncremental=true' is experimental.
+The current default is 'false'.
+
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :hidden-apis:preBuild UP-TO-DATE
+> Task :hidden-apis:preDebugBuild UP-TO-DATE
+> Task :hidden-apis:compileDebugAidl UP-TO-DATE
+> Task :tasker-engine:preBuild UP-TO-DATE
+> Task :tasker-engine:preDebugBuild UP-TO-DATE
+> Task :tasker-engine:compileDebugAidl UP-TO-DATE
+> Task :app:compileDebugAidl UP-TO-DATE
+> Task :app:dataBindingMergeDependencyArtifactsDebug UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :app:generateDebugResources
+> Task :assists:preBuild UP-TO-DATE
+> Task :assists:preDebugBuild UP-TO-DATE
+> Task :assists:generateDebugResValues UP-TO-DATE
+> Task :assists:generateDebugResources UP-TO-DATE
+> Task :assists:packageDebugResources UP-TO-DATE
+> Task :assists-log:preBuild UP-TO-DATE
+> Task :assists-log:preDebugBuild UP-TO-DATE
+> Task :assists-log:generateDebugResValues UP-TO-DATE
+> Task :assists-log:generateDebugResources UP-TO-DATE
+> Task :assists-log:packageDebugResources UP-TO-DATE
+> Task :assists-mp:preBuild UP-TO-DATE
+> Task :assists-mp:preDebugBuild UP-TO-DATE
+> Task :assists-mp:generateDebugResValues UP-TO-DATE
+> Task :assists-mp:generateDebugResources UP-TO-DATE
+> Task :assists-mp:packageDebugResources UP-TO-DATE
+> Task :assists-opcv:preBuild UP-TO-DATE
+> Task :assists-opcv:preDebugBuild UP-TO-DATE
+> Task :assists-opcv:generateDebugResValues UP-TO-DATE
+> Task :assists-opcv:generateDebugResources UP-TO-DATE
+> Task :assists-opcv:packageDebugResources UP-TO-DATE
+> Task :coroutine-ui-automator:preBuild UP-TO-DATE
+> Task :coroutine-ui-automator:preDebugBuild UP-TO-DATE
+> Task :coroutine-ui-automator:generateDebugResValues UP-TO-DATE
+> Task :coroutine-ui-automator:generateDebugResources UP-TO-DATE
+> Task :coroutine-ui-automator:packageDebugResources UP-TO-DATE
+> Task :shared-library:preBuild UP-TO-DATE
+> Task :shared-library:preDebugBuild UP-TO-DATE
+> Task :shared-library:generateDebugResValues UP-TO-DATE
+> Task :shared-library:generateDebugResources UP-TO-DATE
+> Task :shared-library:packageDebugResources UP-TO-DATE
+> Task :tasker-engine:generateDebugResValues UP-TO-DATE
+> Task :tasker-engine:generateDebugResources UP-TO-DATE
+> Task :tasker-engine:packageDebugResources UP-TO-DATE
+> Task :ui-automator:preBuild UP-TO-DATE
+> Task :ui-automator:preDebugBuild UP-TO-DATE
+> Task :ui-automator:generateDebugResValues UP-TO-DATE
+> Task :ui-automator:generateDebugResources UP-TO-DATE
+> Task :ui-automator:packageDebugResources UP-TO-DATE
+
+> Task :app:mergeDebugResources
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml: Multiple substitutions specified in non-positional format of string resource string/format_coordinate. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml: Multiple substitutions specified in non-positional format of string resource string/format_copy_file. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml: Multiple substitutions specified in non-positional format of string resource string/format_drag. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml: Multiple substitutions specified in non-positional format of string resource string/format_duration. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml: Multiple substitutions specified in non-positional format of string resource string/format_error_min_max_not_in_scope. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml: Multiple substitutions specified in non-positional format of string resource string/format_gesture_desc. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml: Multiple substitutions specified in non-positional format of string resource string/format_import_tasks_failed. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml: Multiple substitutions specified in non-positional format of string resource string/format_move_file. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml: Multiple substitutions specified in non-positional format of string resource string/format_perform_input_text. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml: Multiple substitutions specified in non-positional format of string resource string/format_pkg_collection_desc. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml: Multiple substitutions specified in non-positional format of string resource string/format_range. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml: Multiple substitutions specified in non-positional format of string resource string/format_scoped_distance_name. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml: Multiple substitutions specified in non-positional format of string resource string/format_scroll_args. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml: Multiple substitutions specified in non-positional format of string resource string/format_simple_vibration_pattern. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml: Multiple substitutions specified in non-positional format of string resource string/format_snapshot_filename. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml: Multiple substitutions specified in non-positional format of string resource string/format_swipe_args. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml: Multiple substitutions specified in non-positional format of string resource string/format_task_archive_name. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml: Multiple substitutions specified in non-positional format of string resource string/format_task_snapshot_info_1. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml: Multiple substitutions specified in non-positional format of string resource string/format_task_snapshots. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml: Multiple substitutions specified in non-positional format of string resource string/format_wait_for_idle_desc. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\options.xml: Multiple substitutions specified in non-positional format of string resource string/is_certain_app. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\options.xml: Multiple substitutions specified in non-positional format of string resource string/not_is_certain_app. Did you mean to add the formatted="false" attribute?
+
+> Task :app:packageDebugResources
+> Task :assists:processDebugNavigationResources UP-TO-DATE
+> Task :assists-log:processDebugNavigationResources UP-TO-DATE
+> Task :assists-mp:processDebugNavigationResources UP-TO-DATE
+> Task :assists-opcv:processDebugNavigationResources UP-TO-DATE
+> Task :coroutine-ui-automator:processDebugNavigationResources UP-TO-DATE
+> Task :shared-library:processDebugNavigationResources UP-TO-DATE
+> Task :tasker-engine:processDebugNavigationResources UP-TO-DATE
+> Task :ui-automator:processDebugNavigationResources UP-TO-DATE
+> Task :app:processDebugNavigationResources
+> Task :assists:dataBindingMergeDependencyArtifactsDebug UP-TO-DATE
+> Task :assists:parseDebugLocalResources UP-TO-DATE
+> Task :assists:dataBindingGenBaseClassesDebug UP-TO-DATE
+> Task :assists:generateDebugRFile UP-TO-DATE
+> Task :assists-log:parseDebugLocalResources UP-TO-DATE
+> Task :assists-log:generateDebugRFile UP-TO-DATE
+> Task :assists-mp:parseDebugLocalResources UP-TO-DATE
+> Task :assists-mp:generateDebugRFile UP-TO-DATE
+> Task :assists-opcv:parseDebugLocalResources UP-TO-DATE
+> Task :assists-opcv:generateDebugRFile UP-TO-DATE
+> Task :coroutine-ui-automator:parseDebugLocalResources UP-TO-DATE
+> Task :coroutine-ui-automator:generateDebugRFile UP-TO-DATE
+> Task :shared-library:parseDebugLocalResources UP-TO-DATE
+> Task :shared-library:generateDebugRFile UP-TO-DATE
+> Task :tasker-engine:parseDebugLocalResources UP-TO-DATE
+> Task :tasker-engine:generateDebugRFile UP-TO-DATE
+> Task :ui-automator:parseDebugLocalResources UP-TO-DATE
+> Task :ui-automator:generateDebugRFile UP-TO-DATE
+> Task :app:dataBindingTriggerDebug UP-TO-DATE
+> Task :app:generateDebugBuildConfig UP-TO-DATE
+> Task :assists:writeDebugAarMetadata UP-TO-DATE
+> Task :assists-log:writeDebugAarMetadata UP-TO-DATE
+> Task :assists-mp:writeDebugAarMetadata UP-TO-DATE
+> Task :assists-opcv:writeDebugAarMetadata UP-TO-DATE
+> Task :coroutine-ui-automator:writeDebugAarMetadata UP-TO-DATE
+> Task :shared-library:writeDebugAarMetadata UP-TO-DATE
+> Task :tasker-engine:writeDebugAarMetadata UP-TO-DATE
+> Task :ui-automator:writeDebugAarMetadata UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :assists:extractDeepLinksDebug UP-TO-DATE
+> Task :assists:processDebugManifest UP-TO-DATE
+> Task :assists-log:extractDeepLinksDebug UP-TO-DATE
+> Task :assists-log:processDebugManifest UP-TO-DATE
+> Task :assists-mp:extractDeepLinksDebug UP-TO-DATE
+> Task :assists-mp:processDebugManifest UP-TO-DATE
+> Task :assists-opcv:extractDeepLinksDebug UP-TO-DATE
+> Task :assists-opcv:processDebugManifest UP-TO-DATE
+> Task :coroutine-ui-automator:extractDeepLinksDebug UP-TO-DATE
+> Task :coroutine-ui-automator:processDebugManifest UP-TO-DATE
+> Task :shared-library:extractDeepLinksDebug UP-TO-DATE
+> Task :shared-library:processDebugManifest UP-TO-DATE
+> Task :tasker-engine:extractDeepLinksDebug UP-TO-DATE
+> Task :tasker-engine:processDebugManifest UP-TO-DATE
+> Task :ui-automator:extractDeepLinksDebug UP-TO-DATE
+> Task :ui-automator:processDebugManifest UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :assists:compileDebugLibraryResources UP-TO-DATE
+> Task :assists-log:compileDebugLibraryResources UP-TO-DATE
+> Task :assists-mp:compileDebugLibraryResources UP-TO-DATE
+> Task :assists-opcv:compileDebugLibraryResources UP-TO-DATE
+> Task :coroutine-ui-automator:compileDebugLibraryResources UP-TO-DATE
+> Task :shared-library:compileDebugLibraryResources UP-TO-DATE
+> Task :tasker-engine:compileDebugLibraryResources UP-TO-DATE
+> Task :ui-automator:compileDebugLibraryResources UP-TO-DATE
+> Task :assists:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :assists:compileDebugKotlin UP-TO-DATE
+> Task :assists:javaPreCompileDebug UP-TO-DATE
+> Task :assists:compileDebugJavaWithJavac UP-TO-DATE
+> Task :assists:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :assists-log:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :assists-log:generateDebugBuildConfig UP-TO-DATE
+> Task :assists-log:compileDebugKotlin UP-TO-DATE
+> Task :assists-log:javaPreCompileDebug UP-TO-DATE
+> Task :assists-log:compileDebugJavaWithJavac UP-TO-DATE
+> Task :assists-log:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :assists-mp:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :assists-mp:compileDebugKotlin UP-TO-DATE
+> Task :assists-mp:javaPreCompileDebug UP-TO-DATE
+> Task :assists-mp:compileDebugJavaWithJavac NO-SOURCE
+> Task :assists-mp:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :assists-opcv:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :assists-opcv:compileDebugKotlin UP-TO-DATE
+> Task :assists-opcv:javaPreCompileDebug UP-TO-DATE
+> Task :assists-opcv:compileDebugJavaWithJavac NO-SOURCE
+> Task :assists-opcv:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :coroutine-ui-automator:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :shared-library:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :shared-library:generateDebugBuildConfig UP-TO-DATE
+> Task :app:parseDebugLocalResources
+> Task :shared-library:compileDebugKotlin UP-TO-DATE
+> Task :app:dataBindingGenBaseClassesDebug
+> Task :shared-library:javaPreCompileDebug UP-TO-DATE
+> Task :shared-library:compileDebugJavaWithJavac UP-TO-DATE
+> Task :shared-library:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :ui-automator:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :ui-automator:compileDebugKotlin NO-SOURCE
+> Task :ui-automator:javaPreCompileDebug UP-TO-DATE
+> Task :ui-automator:compileDebugJavaWithJavac UP-TO-DATE
+> Task :ui-automator:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :coroutine-ui-automator:compileDebugKotlin UP-TO-DATE
+> Task :coroutine-ui-automator:javaPreCompileDebug UP-TO-DATE
+> Task :coroutine-ui-automator:compileDebugJavaWithJavac UP-TO-DATE
+> Task :coroutine-ui-automator:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :hidden-apis:generateDebugResValues UP-TO-DATE
+> Task :hidden-apis:generateDebugResources UP-TO-DATE
+> Task :hidden-apis:packageDebugResources UP-TO-DATE
+> Task :hidden-apis:processDebugNavigationResources UP-TO-DATE
+> Task :hidden-apis:parseDebugLocalResources UP-TO-DATE
+> Task :hidden-apis:generateDebugRFile UP-TO-DATE
+> Task :hidden-apis:javaPreCompileDebug UP-TO-DATE
+> Task :hidden-apis:compileDebugJavaWithJavac UP-TO-DATE
+> Task :hidden-apis:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :tasker-engine:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :tasker-engine:javaPreCompileDebug UP-TO-DATE
+> Task :app:processDebugResources
+> Task :tasker-engine:compileDebugKotlin
+> Task :tasker-engine:compileDebugJavaWithJavac UP-TO-DATE
+> Task :tasker-engine:bundleLibCompileToJarDebug
+> Task :app:kaptGenerateStubsDebugKotlin
+w: Support for language version 2.0+ in kapt is in Alpha and must be enabled explicitly. Falling back to 1.9.
+
+> Task :app:kaptDebugKotlin
+> Task :app:compileDebugKotlin
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/applet/option/registry/UiObjectCriterionRegistry.kt:273:16 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/inspector/overlay/GestureShowcaseOverlay.kt:49:45 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/inspector/overlay/GestureShowcaseOverlay.kt:67:31 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/inspector/overlay/GestureShowcaseOverlay.kt:85:40 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/inspector/overlay/NodeInfoOverlay.kt:46:41 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/inspector/overlay/NodeInfoOverlay.kt:52:43 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/inspector/overlay/NodeInfoOverlay.kt:89:18 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/inspector/overlay/NodeTreeOverlay.kt:41:75 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/inspector/overlay/NodeTreeOverlay.kt:54:56 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/inspector/overlay/NodeTreeOverlay.kt:59:58 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/inspector/overlay/TaskAssistantOverlay.kt:53:34 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/inspector/overlay/TaskAssistantOverlay.kt:56:63 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/risk/SignalHub.kt:380:18 'fun addAction(p0: Int, p1: CharSequence!, p2: PendingIntent!): Notification.Builder!' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/main/AboutFragment.kt:89:60 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/main/AboutFragment.kt:92:44 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/platform/PlatformMainActivity.kt:139:16 'var statusBarColor: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/platform/PlatformMainActivity.kt:140:16 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/platform/PlatformSubpageActivity.kt:223:16 'var statusBarColor: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/platform/PlatformSubpageActivity.kt:224:16 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/platform/PlatformSubpageActivity.kt:1208:43 'fun overridePendingTransition(p0: Int, p1: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/platform/data/RunStore.kt:55:9 This declaration needs opt-in. Its usage should be marked with '@kotlinx.serialization.ExperimentalSerializationApi' or '@OptIn(kotlinx.serialization.ExperimentalSerializationApi::class)'
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/FlowItemTouchHelperCallback.kt:121:24 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/FlowItemTouchHelperCallback.kt:122:45 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/FlowItemTouchHelperCallback.kt:133:24 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/FlowItemTouchHelperCallback.kt:134:45 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/FlowItemTouchHelperCallback.kt:148:35 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/FlowItemTouchHelperCallback.kt:168:47 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/FlowItemTouchHelperCallback.kt:186:31 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/FlowItemTouchHelperCallback.kt:188:25 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/FlowItemTouchHelperCallback.kt:209:46 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/FlowItemTouchHelperCallback.kt:250:28 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/FlowItemTouchHelperCallback.kt:252:25 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/FlowItemTouchHelperCallback.kt:270:30 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/TaskSnapshotSelectorDialog.kt:35:50 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/VarargTextEditorDialog.kt:107:32 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/VarargTextEditorDialog.kt:130:45 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/VarargTextEditorDialog.kt:139:52 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/VarargTextEditorDialog.kt:140:60 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/VarargTextEditorDialog.kt:144:37 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/VarargTextEditorDialog.kt:147:56 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/VarargTextEditorDialog.kt:149:60 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/VarargTextEditorDialog.kt:157:25 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/VarargTextEditorDialog.kt:160:44 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/VarargTextEditorDialog.kt:162:48 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/VarargTextEditorDialog.kt:176:36 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/VarargTextEditorDialog.kt:177:59 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/VarargTextEditorDialog.kt:178:47 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/VibrationPatternEditorDialog.kt:136:50 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/VibrationPatternEditorDialog.kt:140:50 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/VibrationPatternEditorDialog.kt:144:31 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/VibrationPatternEditorDialog.kt:168:31 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/selector/AppletCandidatesAdapter.kt:46:42 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/selector/AppletCandidatesAdapter.kt:50:43 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/selector/AppletCandidatesAdapter.kt:54:43 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/selector/AppletCandidatesAdapter.kt:59:42 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/selector/AppletCandidatesAdapter.kt:62:39 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/selector/AppletCandidatesAdapter.kt:66:39 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/selector/AppletSelectorDialog.kt:65:50 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/selector/AppletSelectorDialog.kt:84:32 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/selector/AppletSelectorDialog.kt:91:35 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/selector/AppletSelectorDialog.kt:92:48 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/selector/argument/ArgumentsEditorDialog.kt:389:27 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/selector/argument/ArgumentsEditorDialog.kt:398:45 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/selector/argument/ArgumentsEditorDialog.kt:398:79 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/selector/argument/ArgumentsEditorDialog.kt:401:32 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/selector/argument/ComponentSelectorDialog.kt:90:63 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/selector/argument/ComponentSelectorDialog.kt:114:65 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/selector/argument/EnumSelectorDialog.kt:70:43 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/showcase/BaseTaskShowcaseFragment.kt:98:25 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/showcase/BaseTaskShowcaseFragment.kt:103:25 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/showcase/BaseTaskShowcaseFragment.kt:108:25 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/showcase/BaseTaskShowcaseFragment.kt:113:36 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/showcase/BaseTaskShowcaseFragment.kt:121:25 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/showcase/BaseTaskShowcaseFragment.kt:126:36 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/showcase/BaseTaskShowcaseFragment.kt:139:27 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/showcase/BaseTaskShowcaseFragment.kt:149:27 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/showcase/BaseTaskShowcaseFragment.kt:181:27 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/showcase/BaseTaskShowcaseFragment.kt:263:39 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/showcase/BaseTaskShowcaseFragment.kt:264:33 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/showcase/TaskListDialog.kt:84:50 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+
+[Incubating] Problems report is available at: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.13/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 4m 24s
+147 actionable tasks: 13 executed, 134 up-to-date

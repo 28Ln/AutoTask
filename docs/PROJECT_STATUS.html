@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="snapshot-as-of" content="2026-12-03">
+<meta name="snapshot-as-of" content="2026-12-04">
 <title>AutoTask · 项目进度看板 · 2026-12-03</title>
 <style>
   :root{
@@ -204,7 +204,7 @@
     <article class="metric" data-metric="repo_hygiene" data-value="100"><div class="k">仓库卫生</div><div class="v">100<small>%</small></div><div class="n">根目录 11 个入口文件 · 本地忽略 8 项</div><div class="mbar"><i style="width:100%"></i></div></article>
     <article class="metric" data-metric="design_single_source" data-value="1"><div class="k">设计唯一版本</div><div class="v">1<small> 份</small></div><div class="n">v2 原型；旧 v1/变体/zip 已移除</div><div class="mbar"><i style="width:100%"></i></div></article>
     <article class="metric" data-metric="build_pass" data-value="100"><div class="k">构建</div><div class="v">PASS</div><div class="n">assembleDebug · 6m36s · APK 118.7 MB</div><div class="mbar"><i style="width:100%"></i></div></article>
-    <article class="metric" data-metric="jvm_tests" data-value="122"><div class="k">JVM 用例</div><div class="v">122<small> / 0 失败</small></div><div class="n">app 108 + engine 14</div><div class="mbar"><i style="width:100%"></i></div></article>
+    <article class="metric" data-metric="jvm_tests" data-value="131"><div class="k">JVM 用例</div><div class="v">131<small> / 0 失败</small></div><div class="n">app 117 + engine 14</div><div class="mbar"><i style="width:100%"></i></div></article>
     <article class="metric" data-metric="route_coverage" data-value="100"><div class="k">路由覆盖</div><div class="v">100<small>%</small></div><div class="n">14/14 路由可进入</div><div class="mbar"><i style="width:100%"></i></div></article>
     <article class="metric" data-metric="page_function_avg" data-value="79.3"><div class="k">页面功能均值</div><div class="v">79.3<small>%</small></div><div class="n">14 页功能分算术平均</div><div class="mbar"><i class="warn" style="width:79.3%"></i></div></article>
     <article class="metric" data-metric="state_coverage" data-value="100"><div class="k">状态覆盖（原型）</div><div class="v">100<small>%</small></div><div class="n">84/84 可切 · 生产证据 5/84</div><div class="mbar"><i style="width:100%"></i></div></article>
@@ -355,7 +355,7 @@
         <tbody>
           <tr><td><span>根目录</span></td><td class="num"><span>11 + 8</span></td><td><span class="mono">git ls-files + .gitignore</span></td><td><span>11 个受控入口 + 8 个本地忽略项；R3 起有根白名单</span></td></tr>
           <tr><td><span>构建</span></td><td><span class="tag ok">PASS</span></td><td><span class="mono">assembleDebug</span></td><td><span>6m36s build / 49s incremental；debug arm64+x86_64；APK 118,658,835 B</span></td></tr>
-          <tr><td><span>JVM</span></td><td class="num"><span>122</span></td><td><span class="mono">test-results</span></td><td><span>app 108 + engine 14；0 失败 / 0 跳过</span></td></tr>
+          <tr><td><span>JVM</span></td><td class="num"><span>122</span></td><td><span class="mono">test-results</span></td><td><span>app 117 + engine 14；0 失败 / 0 跳过</span></td></tr>
           <tr><td><span>lint</span></td><td><span class="tag ok">0 error</span></td><td><span class="mono">lint-results-debug.txt</span></td><td><span>626 warnings；不阻塞构建</span></td></tr>
           <tr><td><span>页面 1:1</span></td><td class="num"><span>51.3%</span></td><td><span>2026-12-03 1:1 审计</span></td><td><span>14 页算术平均；0/14 达到 10/10</span></td></tr>
           <tr><td><span>状态覆盖</span></td><td class="num"><span>100%</span></td><td><span>UI_STATE_MATRIX</span></td><td><span>84/84 原型可切；生产证据 5/84</span></td></tr>

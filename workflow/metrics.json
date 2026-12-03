@@ -1,7 +1,7 @@
 {
   "schema": "autotask.metrics/v1",
-  "as_of": "2026-12-03",
-  "head": "d54d615",
+  "as_of": "2026-12-04",
+  "head": "dcde891",
   "note": "唯一当前指标对象。每项带 value / unit / source / evidence_tier；看板、CSV、progress-state 只做派生视图，不得各写一套当前值。E0=本地命令/构建输出，E1=入库证据，E2=本地未入库证据，E3=合成数据。",
   "metrics": {
     "weighted_delivery": {
@@ -110,7 +110,7 @@
       "note": "PASS；APK 118,658,835 B；E0 本地构建输出，不入库"
     },
     "jvm_tests": {
-      "value": 122,
+      "value": 131,
       "unit": "cases",
       "source": "gradlew :app:testDebugUnitTest :tasker-engine:test",
       "evidence_tier": "E0",
@@ -157,7 +157,7 @@
       "note": "根目录 11 个受控入口 + 8 个本地忽略项；R3 起有根白名单"
     },
     "governance_checks": {
-      "value": "23/23",
+      "value": "29/29",
       "unit": "ratio",
       "source": "tools/governance/check_governance.js",
       "evidence_tier": "E0"
@@ -170,7 +170,7 @@
       "note": "29 PASS / 22 PARTIAL / 2 FAIL / 1 BLOCKED；不是已完成"
     },
     "evidence_required_present": {
-      "value": "19/19",
+      "value": "24/24",
       "unit": "ratio",
       "source": "workflow/ui-1to1-closeout-state.json + git ls-files",
       "evidence_tier": "E1",
@@ -184,13 +184,13 @@
       "note": "APK + lint report；干净副本不要求存在"
     },
     "ui_tasks_done": {
-      "value": 7,
+      "value": 3,
       "unit": "tasks",
       "source": "workflow/ui-1to1-closeout-tasks.json",
       "evidence_tier": "E0"
     },
     "ui_tasks_doing": {
-      "value": 6,
+      "value": 10,
       "unit": "tasks",
       "source": "workflow/ui-1to1-closeout-tasks.json",
       "evidence_tier": "E0"
@@ -216,7 +216,7 @@
   },
   "gates": {
     "G0": "PASS",
-    "G1": "PASS",
+    "G1": "DOING",
     "G2": "DOING",
     "G3": "TODO",
     "G4": "TODO",
@@ -232,8 +232,8 @@
     },
     "ui": {
       "total": 22,
-      "done": 7,
-      "doing": 6,
+      "done": 3,
+      "doing": 10,
       "todo": 9,
       "blocked": 0
     }

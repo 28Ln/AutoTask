@@ -1,0 +1,2 @@
+﻿FRESHNESS: PASS
+as_of: 2026-12-04; head: dcde891; metrics: 31; docs: 4

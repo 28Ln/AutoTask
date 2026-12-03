@@ -31,6 +31,7 @@ import kotlinx.coroutines.withContext
 import top.xjunz.tasker.BuildConfig
 import top.xjunz.tasker.Preferences
 import top.xjunz.tasker.R
+import top.xjunz.tasker.core.diagnostics.DiagnosticsExporter
 import top.xjunz.tasker.core.logging.AppLogger
 import top.xjunz.tasker.engine.task.XTask
 import top.xjunz.tasker.task.storage.TaskStorage
@@ -78,6 +79,8 @@ class PlatformPageFragment : Fragment() {
             override fun exportAll() = exportLauncher.launch(
                 "autotask-${System.currentTimeMillis()}${TaskStorage.X_TASK_FILE_ARCHIVE_SUFFIX}"
             )
+            override fun exportDiagnostics() =
+                diagnosticsLauncher.launch(DiagnosticsExporter.defaultName())
             override fun startService() {
                 ServiceStarterDialog().show(parentFragmentManager, "service-starter")
             }
@@ -95,6 +98,11 @@ class PlatformPageFragment : Fragment() {
     private val exportLauncher =
         registerForActivityResult(ActivityResultContracts.CreateDocument("*/*")) { uri ->
             handleExport(uri)
+        }
+
+    private val diagnosticsLauncher =
+        registerForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { uri ->
+            handleDiagnosticsExport(uri)
         }
 
     override fun onCreateView(
@@ -449,6 +457,35 @@ class PlatformPageFragment : Fragment() {
                     requireContext(),
                     getString(
                         R.string.autotask_shell_export_failed,
+                        error.localizedMessage ?: error.javaClass.simpleName
+                    ),
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+        }
+    }
+
+    private fun handleDiagnosticsExport(uri: Uri?) {
+        if (uri == null || !isAdded) return
+        val context = requireContext()
+        val resolver = context.contentResolver
+        lifecycleScope.launch {
+            val error = runCatching {
+                withContext(Dispatchers.IO) {
+                    DiagnosticsExporter.export(context, resolver, uri)
+                }
+            }.exceptionOrNull()
+            if (!isAdded) return@launch
+            if (error == null) {
+                Toast.makeText(
+                    requireContext(), R.string.autotask_diag_export_success, Toast.LENGTH_SHORT
+                ).show()
+            } else {
+                AppLogger.e("Diagnostics", "export failed", error)
+                Toast.makeText(
+                    requireContext(),
+                    getString(
+                        R.string.autotask_diag_export_failed,
                         error.localizedMessage ?: error.javaClass.simpleName
                     ),
                     Toast.LENGTH_LONG

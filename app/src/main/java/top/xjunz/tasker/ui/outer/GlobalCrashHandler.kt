@@ -33,7 +33,8 @@ object GlobalCrashHandler : Thread.UncaughtExceptionHandler {
                 currentService.destroy()
             }
             val date: String = formatCurrentTime()
-            val crashLogDir = File(app.cacheDir, CRASH_DIR_PATH)
+            // filesDir 不会被系统随手清掉；cacheDir 的 crash 在低存储时可能先被回收。
+            val crashLogDir = File(app.filesDir, CRASH_DIR_PATH)
             val crashLogFile = File(crashLogDir, "$date.txt")
             if ((crashLogDir.exists() || crashLogDir.mkdirs()) && crashLogFile.createNewFile()) {
                 FileOutputStream(crashLogFile, true).use {

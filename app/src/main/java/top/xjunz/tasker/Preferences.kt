@@ -70,9 +70,13 @@ object Preferences {
     var uiMotionEnabled by global.primitive("ui_motion_enabled", true)
 
     /** 日志保留天数（展示与策略）；快照保留天数。 */
-    var logRetentionDays by global.primitive("log_retention_days", 7)
+    var logRetentionDays by global.primitive(
+        "log_retention_days", AppConfig.Diagnostics.LOG_RETENTION_DAYS
+    )
 
-    var snapshotRetentionDays by global.primitive("snapshot_retention_days", 30)
+    var snapshotRetentionDays by global.primitive(
+        "snapshot_retention_days", AppConfig.Diagnostics.SNAPSHOT_RETENTION_DAYS
+    )
 
     var enableWakeLock by global.primitive("enable_wake_lock", false)
 
@@ -85,7 +89,33 @@ object Preferences {
 
     var llmModel by global.string("llm_model", AppConfig.Llm.DEFAULT_MODEL)
 
-    var llmApiKey by global.string("llm_api_key", "")
+    /**
+     * LLM API key 与 signal token 同级：高价值凭据，不能明文落 `global`。
+     * 旧值只读一次迁移到 EncryptedSharedPreferences，随后立即删除明文。
+     * Keystore 不可用时安全失败为空 key，不回退明文。
+     */
+    var llmApiKey: String
+        get() {
+            val secure = secureGlobal
+            if (secure != null) {
+                val encrypted = secure.getString("llm_api_key", "").orEmpty()
+                if (encrypted.isNotEmpty()) return encrypted
+                val legacy = global.getString("llm_api_key", "").orEmpty()
+                if (legacy.isNotEmpty()) {
+                    secure.edit { putString("llm_api_key", legacy) }
+                    global.edit { remove("llm_api_key") }
+                }
+                return legacy
+            }
+            return ""
+        }
+        set(value) {
+            val secure = secureGlobal
+            if (secure != null) {
+                secure.edit { putString("llm_api_key", value) }
+                global.edit { remove("llm_api_key") }
+            }
+        }
 
     var llmAllowSensitiveWrite by global.primitive("llm_allow_sensitive_write", false)
 

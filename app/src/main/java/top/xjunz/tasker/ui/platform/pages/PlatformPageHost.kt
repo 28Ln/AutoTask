@@ -32,6 +32,8 @@ interface PlatformPageHost {
     fun toast(message: CharSequence)
     fun importFromFile()
     fun exportAll()
+    /** 导出脱敏诊断包（日志/运行记录/崩溃/元信息）到 SAF。 */
+    fun exportDiagnostics()
     fun startService()
     suspend fun loadState(): PlatformUiState?
 }

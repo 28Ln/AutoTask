@@ -402,6 +402,9 @@ node tools/check_presets.js app/src/main/assets/presets.xtsks
 | **仅 release 为 arm64-v8a** | `abiFilters` 限定；debug 已含 arm64-v8a + x86_64，x86 模拟器可装 debug |
 | **信号服务为明文 HTTP** | 未启用 TLS，应仅在可信内网使用 |
 | **`/signal` 幂等依赖 `signal_id`** | 不传 `signal_id` 则不去重；无请求签名/重放时间窗 |
+| **运行记录与日志只在本机** | `files/runs/runs.jsonl`、`files/logs/autotask-*.log`，默认保留 7 天/最多 2000 条；不上传，诊断包需手动从 Tools 导出 |
+| **诊断包已脱敏但不是匿名** | 含设备型号/版本/任务标题；分享前仍需人工检查 |
+| **备份/明文 HTTP 待收口** | `allowBackup=true`、`usesCleartextTraffic=true` 仍保留，决策与风险见 `docs/audit/2026-12-04-security-decisions.md` |
 
 校准方法：在真机上打开目标页面，运行「BN-导出控件树」，取回 `Android/data/top.xjunz.tasker/files/probe/ui-tree.txt`，据此修正选择器。
 

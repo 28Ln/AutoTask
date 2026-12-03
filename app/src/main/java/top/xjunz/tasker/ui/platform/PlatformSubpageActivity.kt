@@ -42,6 +42,7 @@ import top.xjunz.tasker.BuildConfig
 import top.xjunz.tasker.Preferences
 import top.xjunz.tasker.R
 import top.xjunz.tasker.app
+import top.xjunz.tasker.core.diagnostics.DiagnosticsExporter
 import top.xjunz.tasker.core.logging.AppLogger
 import top.xjunz.tasker.engine.task.XTask
 import top.xjunz.tasker.ktx.makeContentUri
@@ -111,6 +112,11 @@ class PlatformSubpageActivity : AppCompatActivity() {
     private val exportLauncher =
         registerForActivityResult(ActivityResultContracts.CreateDocument("*/*")) { uri -> handleExport(uri) }
 
+    private val diagnosticsLauncher =
+        registerForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { uri ->
+            handleDiagnosticsExport(uri)
+        }
+
     /**
      * G3 页面宿主：子页通过本接口取数/导航/执行命令；不直接 new Activity。
      */
@@ -144,6 +150,8 @@ class PlatformSubpageActivity : AppCompatActivity() {
             override fun exportAll() = exportLauncher.launch(
                 "autotask-${System.currentTimeMillis()}${TaskStorage.X_TASK_FILE_ARCHIVE_SUFFIX}"
             )
+            override fun exportDiagnostics() =
+                diagnosticsLauncher.launch(DiagnosticsExporter.defaultName())
             override fun startService() {
                 ServiceStarterDialog().show(supportFragmentManager, "service-starter")
             }
@@ -973,6 +981,23 @@ class PlatformSubpageActivity : AppCompatActivity() {
                 toast(R.string.autotask_shell_export_success)
             } else {
                 toast(getString(R.string.autotask_shell_export_failed, error.localizedMessage ?: "?"))
+            }
+        }
+    }
+
+    private fun handleDiagnosticsExport(uri: Uri?) {
+        if (uri == null) return
+        lifecycleScope.launch {
+            val error = runCatching {
+                withContext(Dispatchers.IO) {
+                    DiagnosticsExporter.export(this@PlatformSubpageActivity, contentResolver, uri)
+                }
+            }.exceptionOrNull()
+            if (error == null) {
+                toast(R.string.autotask_diag_export_success)
+            } else {
+                AppLogger.e("Diagnostics", "export failed", error)
+                toast(getString(R.string.autotask_diag_export_failed, error.localizedMessage ?: "?"))
             }
         }
     }
