@@ -302,7 +302,7 @@ node tools/governance/validate_xtsk.js app/src/main/assets/presets.xtsks --self-
 - 当前 Wave / Gate / 任务图：`docs/00-canon/PROGRESS.md` 顶部自动块 + `workflow/progress-state.json`。
 - 当前指标（交付度、1:1、JVM、lint、证据分级）：`workflow/metrics.json`；看板/CSV 是派生快照。
 - 当前事实（版本、模块、构建、限制）：`docs/00-canon/TRUTH.md`。
-- 根审计：R1/R2 已完成，R3 进行中；R4 前不恢复 011/012；见 `docs/audit/2026-12-03-r2-adversarial-audit.md`。
+- 根审计：R1–R4 完成；下一件 011/012；G2 仍未过，1:1 仍 0/14。
 - 本节不再复制当前数字；复制即视为漂移，`check_freshness` 会拒绝旧值。
 
 ### 7.7 停止条件

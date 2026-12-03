@@ -2,7 +2,7 @@
 
 <!-- progress:auto:begin -->
 > **自动进度（唯一机器源）**：`workflow/progress-state.json`；生成 `node tools/progress.js`；校验 `node tools/progress.js --check`。
-> HEAD `594add7`（生成锚点）· tag `consolidation-2026-12-02` · TRACKED `1289`
+> HEAD `19770f6`（生成锚点）· tag `consolidation-2026-12-02` · TRACKED `1289`
 > 任务图：`repo-consolidation` 14/14 done, 0 doing, 0 todo；`ui-1to1-closeout` 7/22 done, 6 doing, 9 todo
 > Gate：G0 PASS / G1 PASS / G2 DOING / G3 TODO / G4 TODO / G5 TODO
 > 指标：JVM 122 · lint 0/626 · 1:1 0/14 达标 · 加权 75.7%（源 `workflow/metrics.json`）
@@ -34,6 +34,14 @@
 - **根白名单**：`tools/check_root_whitelist.js`；`check_repo.js` G 段与 CI 都调用。
 - **新鲜度**：`tools/check_freshness.js`；旧数字、过期 `as_of`、错误任务数 / 证据必须失败。
 - **文档**：`TRUTH` 当前快照置顶、历史移入 `docs/archive/TRUTH-history-2026-12.md`；本文件只留当前与 R1–R3，旧轮次移入 `docs/archive/PROGRESS-history-2026-12.md`。
+
+## 2026-12-03 R4 冷启动复审计（完成，PASS）
+
+- **干净克隆**：`19770f6`，无 `build/`、无本机缓存；`progress --check`、`validate-dashboard`、`check_freshness`、`check_root_whitelist`、`check_repo`、`check_repo_hygiene`、`governance` 全 PASS。
+- **冷启动**：入库证据 19/19；APK / lint 2 个 E0 本地缺失被允许；不再因构建产物失败。
+- **故障注入 6/6 拦住**：根目录杂物、错任务状态、缺引用证据、单指标漂移、`as_of` 过期、三处一致旧数。
+- **结论**：R2 四个硬伤关闭；根数据链可冷启动复现；业务冻结解除，下一件 011/012。
+- **边界**：未改业务代码、任务图、`tasker-engine`；R4 不是 G2 通过，1:1 仍 0/14。
 
 ## 目标与蓝图
 
