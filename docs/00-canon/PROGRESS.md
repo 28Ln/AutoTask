@@ -2,7 +2,7 @@
 
 <!-- progress:auto:begin -->
 > **自动进度（唯一机器源）**：`workflow/progress-state.json`；生成 `node tools/progress.js`；校验 `node tools/progress.js --check`。
-> HEAD `b35c606`（生成锚点）· tag `consolidation-2026-12-02` · TRACKED `1279`
+> HEAD `b35c606`（生成锚点）· tag `consolidation-2026-12-02` · TRACKED `1280`
 > 任务图：`repo-consolidation` 14/14 done, 0 doing, 0 todo；`ui-1to1-closeout` 7/22 done, 6 doing, 9 todo
 > Gate：G0 PASS / G1 PASS / G2 DOING / G3 TODO / G4 TODO / G5 TODO
 > 证据：21/21 存在；缺失 0

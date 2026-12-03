@@ -303,7 +303,7 @@ node tools/governance/validate_xtsk.js app/src/main/assets/presets.xtsks --self-
 - UI 1:1：G0 PASS，G1 PASS，G2 DOING；004–007 done；008–011、013、014 代码审计/局部改造完成；012 仍缺页内真实流程树；14 页 1:1 仍 0/14 达标，不得写成已交付。任务图 READY 不等于 Gate 已批。
 - 唯一设计：`design/final/autotask-ui-final-v2.html`；唯一任务图就是上面两张，旧 34 条图已移除。
 - 分支 `main`；远端 `ssh://git@ssh.github.com:443/28Ln/AutoTask.git`；精确 HEAD 以 `git log -1` 为准。
-- 当前基线：`assembleDebug` PASS；JVM 122 唯一（app 108 + engine 14）0 失败；静态检查 0 error / 626 warning；`check_presets` / `check_repo` / `check_repo_hygiene` / `check_icon_map` / governance / progress / dashboard / workflow validator PASS；`TRACKED: 1279`。
+- 当前基线：`assembleDebug` PASS；JVM 122 唯一（app 108 + engine 14）0 失败；静态检查 0 error / 626 warning；`check_presets` / `check_repo` / `check_repo_hygiene` / `check_icon_map` / governance / progress / dashboard / workflow validator PASS；`TRACKED: 1280`。
 - 治理：`PRJ-AUTOTASK-001`；P0 身份/注册/唯一性、P0.5 文档漂移、P1-01–05 数据/接口/证据契约、P2-01 组件登记、P2-02 图标映射已完成（`registry/` + `manifests/` + `docs/governance/` + `tools/governance/`）；P2 逐页截图、P3 视觉回归、P4 发布/备份仍开放。
 - 阻塞：D01/D02/D03 需 arm64 真机；D20/D22/D23/D26/D29 仍开放；D17/D18 已关闭。
 
