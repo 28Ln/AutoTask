@@ -28,6 +28,8 @@ jobs:
           node tools/check_repo.js
           node tools/check_repo_hygiene.js
           node tools/governance/check_governance.js
+      - name: V2.0 Core gate
+        run: python scripts/governance/check_core.py --json
       - name: Data chain gates
         run: |
           node tools/check_root_whitelist.js

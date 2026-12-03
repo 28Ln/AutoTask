@@ -1,12 +1,12 @@
 {
   "schema": "autotask.progress/v1",
   "source": {
-    "head": "19770f66f227e2dad5b9fce79ba148d7af9ff228",
-    "shortHead": "19770f6",
+    "head": "bf4d0c3a76da82ac548677a1f57f010f2d35f5d1",
+    "shortHead": "bf4d0c3",
     "branch": "main",
     "tag": "consolidation-2026-12-02",
     "tagCommit": "593220e310ca38872847c1efcc391f402dd45c2b",
-    "tracked": 1289
+    "tracked": 1306
   },
   "taskGraphs": [
     {

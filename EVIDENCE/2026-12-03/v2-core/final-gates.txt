@@ -1,0 +1,79 @@
+﻿=== check_core ===
+PASS required         AGENTS.md exists
+PASS required         PROJECT.md exists
+PASS required         STATE.json exists
+PASS required         HANDOFF.md exists
+PASS required         STATUS.md exists
+PASS required         TASKS/README.md exists
+PASS required         EVIDENCE/README.md exists
+PASS agents_size      AGENTS.md 87 lines
+PASS agents_entry     AGENTS.md declares single entry
+PASS agents_dual      no dual-entry claim in AGENTS.md
+PASS state_schema     STATE.json has required keys
+PASS project_sections PROJECT.md has 5 sections
+PASS tasks            1 task file(s)
+PASS task_sections    all tasks have 目标/验收/不做/证据
+PASS evidence         1 dated evidence dir(s)
+PASS handoff          HANDOFF.md has next actions
+PASS status_name      STATUS.md matches project name
+PASS status_verified  STATUS.md has Last verified
+WARN root_clutter     root has 13 non-contract items
+      ['assists/', 'assists-log/', 'assists-mp/', 'assists-opcv/', 'coroutine-ui-automator/', 'debug.keystore', 'hidden-apis/', 'local.properties', 'shared-library/', 'skills-lock.json', 'tasker-engine/', 'ui-automator/', 'workflow/']
+PASS duplicates       no duplicate STATE/STATUS
+
+SUMMARY 19 PASS / 1 WARN / 0 FAIL
+exit=0
+=== governance ===
+=== AutoTask governance check ===
+[PASS] project identity — project_id=PRJ-AUTOTASK-001, version=2.1.0-fusion, head=
+[PASS] canonical uniqueness — BLUEPRINT.md=1, TRUTH.md=1, LEDGER.md=1, PROGRESS.md=1
+[PASS] prototype uniqueness — design/final/autotask-ui-final-v2.html
+[PASS] active task-graph uniqueness — repo-consolidation-tasks.json, ui-1to1-closeout-tasks.json
+[PASS] agent registry — 5 agents: orchestrator, foundation, design, qa, release
+[PASS] module registry — app, tasker-engine, ui-automator, coroutine-ui-automator, hidden-apis, assists, assists-log, assists-mp, assists-opcv, shared-library
+[PASS] component registry — 15 components
+[PASS] api registry — 3 APIs: POST /signal, GET /poll, GET /healthz
+[PASS] prototype manifest — 14 pages, 14 routes, source=design/final/autotask-ui-final-v2.html
+[PASS] asset manifest — 18 assets, 96 verified files
+[PASS] design-to-code map — 14 pages mapped; 42 code files
+[PASS] design tokens pointer — 29/29 colors, 9 type levels, 12 motion tokens
+[PASS] task registry — 36 tasks (done 21, doing 6, todo 9, blocked 0)
+[PASS] task package contract — 4 schema/doc files; tasks 11 / warnings 0 / result PASS
+[PASS] signal contract — 3 endpoints; contract + test present; SignalHub uses 17 builders
+[PASS] agent invocation log — 3 records; 3 unique request_id
+[PASS] compatibility matrix — v1/v2 × App 2.1.0-fusion; v2 manifest read gap recorded
+[PASS] evidence contract — 4-tuple sample valid; task_id AT-1TO1-005 resolvable
+[PASS] governance docs present — docs/governance/README.md, docs/governance/AUDIT-REPORT.md, docs/governance/GAP-ANALYSIS.md, docs/governance/IMPLEMENTATION-PLAN.md
+[PASS] entry pointers — AGENTS.md + canon INDEX point to governance index
+[PASS] CI governance gate — governance check is in Android CI
+[PASS] tracked secrets — no tracked local.properties / keystore / .env / .jks
+[PASS] document drift scan — no known drift
+---
+SUMMARY: PASS 23 / WARNING 0 / FAIL 0 / BLOCKED 0
+RESULT: PASS
+exit=0
+=== repo hygiene ===
+TRACKED: 1306
+
+RESULT: PASS
+exit=0
+=== root whitelist ===
+ROOT WHITELIST: PASS
+exit=0
+=== progress ===
+PROGRESS CHECK: PASS
+HEAD: bf4d0c3
+repo-consolidation: 14/14 done, 0 doing, 0 todo, 0 blocked
+ui-1to1-closeout: 7/22 done, 6 doing, 9 todo, 0 blocked
+gates: G0=PASS G1=PASS G2=DOING G3=TODO G4=TODO G5=TODO
+evidence: tracked 19/19 present; local E0 2 declared
+exit=0
+=== dashboard ===
+DASHBOARD: PASS
+metrics: 12; csv rows: 32; page rows: 14
+weighted_delivery: 75.7%; 1:1: 51.3%
+exit=0
+=== freshness ===
+FRESHNESS: PASS
+as_of: 2026-12-03; head: d54d615; metrics: 31; docs: 4
+exit=0

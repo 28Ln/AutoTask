@@ -1,0 +1,22 @@
+﻿ .github/workflows/android.yml                      |   2 +
+ AGENTS.md                                          | 342 ++++-----------------
+ EVIDENCE/2026-12-03/v2-core/V2-MIGRATION-REPORT.md |  74 +++++
+ EVIDENCE/2026-12-03/v2-core/before-after.txt       |  24 ++
+ EVIDENCE/2026-12-03/v2-core/check_core.json        | 126 ++++++++
+ EVIDENCE/2026-12-03/v2-core/check_core.txt         |  23 ++
+ EVIDENCE/2026-12-03/v2-core/final-gates.txt        |  79 +++++
+ EVIDENCE/2026-12-03/v2-core/git-diff-stat.txt      |   0
+ EVIDENCE/2026-12-03/v2-core/git-status.txt         |  21 ++
+ EVIDENCE/README.md                                 |  15 +
+ HANDOFF.md                                         |  33 ++
+ PROJECT.md                                         |  50 +++
+ STATE.json                                         |  39 +++
+ STATUS.md                                          |  12 +
+ TASKS/README.md                                    |  12 +
+ TASKS/TASK-0001-v2-core.md                         |  33 ++
+ docs/00-canon/PROGRESS.md                          |   2 +-
+ docs/governance/AGENTS-DETAILS.md                  | 323 +++++++++++++++++++
+ scripts/governance/check_core.py                   | 226 ++++++++++++++
+ scripts/governance/render_status.py                |  42 +++
+ workflow/progress-state.json                       |   6 +-
+ 21 files changed, 1194 insertions(+), 290 deletions(-)

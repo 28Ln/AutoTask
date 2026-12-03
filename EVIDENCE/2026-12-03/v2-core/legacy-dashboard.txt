@@ -1,0 +1,3 @@
+﻿DASHBOARD: PASS
+metrics: 12; csv rows: 32; page rows: 14
+weighted_delivery: 75.7%; 1:1: 51.3%

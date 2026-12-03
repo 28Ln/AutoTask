@@ -1,0 +1,22 @@
+PASS required         AGENTS.md exists
+PASS required         PROJECT.md exists
+PASS required         STATE.json exists
+PASS required         HANDOFF.md exists
+PASS required         STATUS.md exists
+PASS required         TASKS/README.md exists
+PASS required         EVIDENCE/README.md exists
+PASS agents_size      AGENTS.md 87 lines
+PASS agents_entry     AGENTS.md declares single entry
+PASS agents_dual      no dual-entry claim in AGENTS.md
+PASS state_schema     STATE.json has required keys
+PASS project_sections PROJECT.md has 5 sections
+PASS tasks            1 task file(s)
+PASS task_sections    all tasks have 目标/验收/不做/证据
+PASS evidence         1 dated evidence dir(s)
+PASS handoff          HANDOFF.md has next actions
+PASS status_name      STATUS.md matches project name
+PASS status_verified  STATUS.md has Last verified
+PASS root_clutter     root clean
+PASS duplicates       no duplicate STATE/STATUS
+
+SUMMARY 20 PASS / 0 WARN / 0 FAIL

@@ -1,0 +1,39 @@
+{
+  "schema_version": "2.0",
+  "project_id": "PRJ-AUTOTASK-001",
+  "name": "AutoTask",
+  "phase": "migration",
+  "current_milestone": "M-V2-CORE",
+  "milestones": [
+    {
+      "id": "M-V2-CORE",
+      "title": "V2.0 Core 迁移",
+      "status": "done",
+      "acceptance": "check_core.py 0 FAIL；AGENTS ≤120 行；业务代码零改动；STATUS 由 STATE 生成",
+      "evidence": "EVIDENCE/2026-12-03/v2-core/",
+      "updated_at": "2026-12-03T21:48:28+08:00"
+    }
+  ],
+  "tasks": [
+    "TASK-0001"
+  ],
+  "blockers": [
+    "D01/D02/D03: 缺 arm64 真机，影响 G2 设备证据；不阻塞 V2.0-Core 迁移"
+  ],
+  "truth": {
+    "intent": "PROJECT.md",
+    "architecture": "docs/00-canon/TRUTH.md",
+    "design": "design/final/autotask-ui-final-v2.html",
+    "decisions": "docs/00-canon/"
+  },
+  "last_verified": {
+    "commit": "bf4d0c3a76da82ac548677a1f57f010f2d35f5d1",
+    "at": "2026-12-03T21:48:28+08:00",
+    "by": "AI + check_core.py"
+  },
+  "next_actions": [
+    "人工确认 PROJECT.md 的意图与不做范围",
+    "在干净副本复跑 check_core.py 与现有数据链门禁",
+    "恢复 AT-1TO1-011（G2 详情页 1:1）"
+  ]
+}

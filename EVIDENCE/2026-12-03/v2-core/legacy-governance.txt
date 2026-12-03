@@ -1,0 +1,27 @@
+﻿=== AutoTask governance check ===
+[PASS] project identity — project_id=PRJ-AUTOTASK-001, version=2.1.0-fusion, head=
+[PASS] canonical uniqueness — BLUEPRINT.md=1, TRUTH.md=1, LEDGER.md=1, PROGRESS.md=1
+[PASS] prototype uniqueness — design/final/autotask-ui-final-v2.html
+[PASS] active task-graph uniqueness — repo-consolidation-tasks.json, ui-1to1-closeout-tasks.json
+[PASS] agent registry — 5 agents: orchestrator, foundation, design, qa, release
+[PASS] module registry — app, tasker-engine, ui-automator, coroutine-ui-automator, hidden-apis, assists, assists-log, assists-mp, assists-opcv, shared-library
+[PASS] component registry — 15 components
+[PASS] api registry — 3 APIs: POST /signal, GET /poll, GET /healthz
+[PASS] prototype manifest — 14 pages, 14 routes, source=design/final/autotask-ui-final-v2.html
+[PASS] asset manifest — 18 assets, 96 verified files
+[PASS] design-to-code map — 14 pages mapped; 42 code files
+[PASS] design tokens pointer — 29/29 colors, 9 type levels, 12 motion tokens
+[PASS] task registry — 36 tasks (done 21, doing 6, todo 9, blocked 0)
+[PASS] task package contract — 4 schema/doc files; tasks 11 / warnings 0 / result PASS
+[PASS] signal contract — 3 endpoints; contract + test present; SignalHub uses 17 builders
+[PASS] agent invocation log — 3 records; 3 unique request_id
+[PASS] compatibility matrix — v1/v2 × App 2.1.0-fusion; v2 manifest read gap recorded
+[PASS] evidence contract — 4-tuple sample valid; task_id AT-1TO1-005 resolvable
+[PASS] governance docs present — docs/governance/README.md, docs/governance/AUDIT-REPORT.md, docs/governance/GAP-ANALYSIS.md, docs/governance/IMPLEMENTATION-PLAN.md
+[PASS] entry pointers — AGENTS.md + canon INDEX point to governance index
+[PASS] CI governance gate — governance check is in Android CI
+[PASS] tracked secrets — no tracked local.properties / keystore / .env / .jks
+[PASS] document drift scan — no known drift
+---
+SUMMARY: PASS 23 / WARNING 0 / FAIL 0 / BLOCKED 0
+RESULT: PASS

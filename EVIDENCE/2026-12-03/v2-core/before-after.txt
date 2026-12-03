@@ -1,0 +1,24 @@
+BEFORE (HEAD bf4d0c3a76da82ac548677a1f57f010f2d35f5d1)
+
+- AGENTS.md: 317 lines / 15,669 bytes
+- PROJECT.md / STATE.json / TASKS/ / EVIDENCE/ / HANDOFF.md / STATUS.md: absent
+- scripts/governance/: absent
+- CI V2.0 Core step: absent
+- tools/: 18 scripts, unchanged
+- root baseline: 11 controlled entries + 8 local-only entries
+- tracked files: 1289
+
+AFTER (same HEAD; no commit)
+
+- AGENTS.md: 87 lines / 3,671 bytes
+- PROJECT.md: 2,023 bytes
+- STATE.json: 1,156 bytes
+- STATUS.md: 499 bytes; generated from STATE.json
+- TASKS/: README + TASK-0001-v2-core.md
+- EVIDENCE/: README + 2026-12-03/v2-core/
+- HANDOFF.md: 1,352 bytes
+- scripts/governance/: check_core.py (226 lines) + render_status.py (42 lines)
+- CI: V2.0 Core gate added to android.yml
+- tools/: still 18 scripts, unchanged
+- tracked files in index (includes intent-to-add): 1306
+- check_core: 19 PASS / 1 WARN / 0 FAIL
