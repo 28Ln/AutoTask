@@ -1,4 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <item name="autotask_pulse_tag" type="id" />
+
+    <!-- TASK-0004: stable runtime ids for the code-assembled tasks page.
+         These are bridge keys for tools/ui-ir; they add no behavior or styling. -->
+    <item name="autotask_tasks_head" type="id" />
+    <item name="autotask_tasks_title" type="id" />
+    <item name="autotask_tasks_count" type="id" />
+    <item name="autotask_tasks_manage" type="id" />
+    <item name="autotask_tasks_new" type="id" />
+    <item name="autotask_tasks_search" type="id" />
+    <item name="autotask_tasks_search_input" type="id" />
+    <item name="autotask_tasks_search_clear" type="id" />
+    <item name="autotask_tasks_filters" type="id" />
+    <item name="autotask_tasks_meta" type="id" />
+    <item name="autotask_tasks_list" type="id" />
+    <item name="autotask_tasks_list_legacy" type="id" />
+    <item name="autotask_tasks_footer" type="id" />
+    <item name="autotask_tasks_empty" type="id" />
 </resources>

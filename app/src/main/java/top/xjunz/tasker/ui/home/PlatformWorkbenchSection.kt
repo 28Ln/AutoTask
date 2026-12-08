@@ -87,8 +87,14 @@ class PlatformWorkbenchSection(
     private val notificationAction: TextView
     private val notificationDismiss: TextView
     private val emptyCard: View
+    private val runningHeader: View
     private val runningDetail: TextView
     private val runningCard: View
+    private val quickHeader: View
+    private val quickGrid: View
+    private val inboxCard: View
+    private val recentHeader: View
+    private val checksHeader: View
     private val runningTitle: TextView
     private val runningChipCard: MaterialCardView
     private val runningChip: TextView
@@ -133,8 +139,14 @@ class PlatformWorkbenchSection(
         notificationAction = findViewById(R.id.workbench_notification_action)
         notificationDismiss = findViewById(R.id.workbench_notification_dismiss)
         emptyCard = findViewById(R.id.workbench_empty_card)
+        runningHeader = findViewById(R.id.workbench_running_header)
         runningDetail = findViewById(R.id.workbench_running_detail)
         runningCard = findViewById(R.id.workbench_running_card)
+        quickHeader = findViewById(R.id.workbench_quick_header)
+        quickGrid = findViewById(R.id.workbench_quick_grid)
+        inboxCard = findViewById(R.id.workbench_inbox_card)
+        recentHeader = findViewById(R.id.workbench_recent_header)
+        checksHeader = findViewById(R.id.workbench_checks_header)
         runningTitle = findViewById(R.id.workbench_running_title)
         runningChipCard = findViewById(R.id.workbench_running_chip_card)
         runningChip = findViewById(R.id.workbench_running_chip)
@@ -169,20 +181,38 @@ class PlatformWorkbenchSection(
     }
 
     fun render(state: PlatformUiState) {
+        val empty = state.tasks.isEmpty()
         errorCard.visibility = GONE
-        runningCard.visibility = VISIBLE
-        emptyCard.visibility = if (state.tasks.isEmpty()) VISIBLE else GONE
+        emptyCard.visibility = if (empty) VISIBLE else GONE
+        setContentSectionsVisible(!empty)
         bindHeroDesc(state)
         bindMetrics(state)
         bindNotification()
-        bindRunning(state)
-        bindInbox(state)
-        bindRecent(state.runs)
-        bindChecks()
+        if (!empty) {
+            bindRunning(state)
+            bindInbox(state)
+            bindRecent(state.runs)
+            bindChecks()
+        }
+    }
+
+    private fun setContentSectionsVisible(visible: Boolean) {
+        val visibility = if (visible) VISIBLE else GONE
+        runningHeader.visibility = visibility
+        runningCard.visibility = visibility
+        quickHeader.visibility = visibility
+        quickGrid.visibility = visibility
+        inboxCard.visibility = visibility
+        recentHeader.visibility = visibility
+        recentContainer.visibility = visibility
+        checksHeader.visibility = visibility
+        checksContainer.visibility = visibility
     }
 
     fun renderLoading() {
         errorCard.visibility = GONE
+        setContentSectionsVisible(false)
+        runningHeader.visibility = VISIBLE
         runningCard.visibility = VISIBLE
         emptyCard.visibility = GONE
         metricToday.text = ctx.getString(R.string.autotask_workbench_metric_unknown)
@@ -211,6 +241,7 @@ class PlatformWorkbenchSection(
     fun renderError() {
         runningTimer.stop()
         errorCard.visibility = VISIBLE
+        setContentSectionsVisible(false)
         runningCard.visibility = GONE
         emptyCard.visibility = GONE
         runningDetail.visibility = GONE
@@ -455,12 +486,12 @@ class PlatformWorkbenchSection(
             strokeColor = ColorStateList.valueOf(color(R.color.autotask_line_strong))
             strokeWidth = dp(1)
             cornerRadius = dp(12)
-            minHeight = dp(40)
+            minHeight = dp(48)
             minWidth = 0
             setPadding(dp(14), 0, dp(14), 0)
             layoutParams = LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT,
-                dp(40)
+                dp(48)
             ).apply { marginStart = dp(8) }
             setOnClickListener { action() }
         })

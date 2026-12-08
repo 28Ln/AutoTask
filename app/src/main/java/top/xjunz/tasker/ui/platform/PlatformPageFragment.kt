@@ -160,8 +160,8 @@ class PlatformPageFragment : Fragment() {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
             // 模板/工具页自带页头与左右留白，这里不再套统一的居中标题。
-            val horizontal = if (position == 2 || position == 3) 16.dp() else 20.dp()
-            val top = if (position == 2 || position == 3) 12.dp() else 20.dp()
+            val horizontal = if (position == 2 || position == 3) 16.dp() else if (position == 0) 16.dp() else 20.dp()
+            val top = if (position == 2 || position == 3) 12.dp() else if (position == 0) 6.dp() else 20.dp()
             setPadding(horizontal, top, horizontal, 24.dp())
             setBackgroundColor(ContextCompat.getColor(context, R.color.autotask_bg))
 
@@ -206,7 +206,8 @@ class PlatformPageFragment : Fragment() {
             val root = LinearLayout(context).apply {
                 orientation = LinearLayout.VERTICAL
                 setBackgroundColor(ContextCompat.getColor(context, R.color.autotask_bg))
-                setPadding(20.dp(), 20.dp(), 20.dp(), 0)
+                // TASK-0004: 16dp page inset matches the tasks contract and the home slice.
+                setPadding(16.dp(), 20.dp(), 16.dp(), 0)
             }
             root.addView(
                 section,

@@ -51,6 +51,9 @@ class PlatformMainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         app.setAppTheme(theme)
         installShell()
+        // TASK-0005: 服务从设置页返回后不会触发 Activity.onResume 的状态刷新，
+        // 直接观察 RUNNING_STATE，保证 livebar 与服务真实状态同源。
+        A11yAutomatorService.RUNNING_STATE.observe(this) { bindLiveBar() }
         handleRoute(intent)
         if (!Preferences.privacyPolicyAcknowledged) {
             PrivacyPolicyDialog().show(supportFragmentManager)

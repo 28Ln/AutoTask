@@ -322,7 +322,7 @@
 
     <string name="autotask_workbench_empty_title">还没有任务</string>
     <string name="autotask_workbench_empty_body">从模板开始，或新建一个。任务不会凭空出现。</string>
-    <string name="autotask_workbench_empty_templates">浏览模板</string>
+    <string name="autotask_workbench_empty_templates">去模板包</string>
     <string name="autotask_workbench_error_title">读取平台状态失败</string>
     <string name="autotask_workbench_error_body">数据没有写回；任务文件仍在本地。</string>
     <string name="autotask_workbench_error_retry">重试</string>

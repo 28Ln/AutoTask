@@ -17,7 +17,7 @@ import top.xjunz.tasker.R
 /**
  * G1 统一筛选 chips（AT-1TO1-005）。
  *
- * 任务、模板、日志三处不再各写一套 MaterialButton：高度 36dp、圆角 18dp、
+ * 任务、模板、日志三处不再各写一套 MaterialButton：高度 48dp（触控下限）、圆角 18dp、
  * 选中 accentSoft + accent 描边，未选中透明 + line 描边。横向滚动容器保证
  * 360dp 下不裁切；count 只作为文案的一部分，不改变点击语义。
  */
@@ -31,7 +31,7 @@ class PlatformFilterRow(
     private val row = LinearLayout(context).apply {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
-        setPadding(0, 2.dp(), 0, 2.dp())
+        setPadding(0, 0.dp(), 0, 0.dp())
     }
 
     init {
@@ -59,7 +59,7 @@ class PlatformFilterRow(
                 setPadding(14.dp(), 0, 14.dp(), 0)
                 layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.WRAP_CONTENT,
-                    36.dp()
+                    48.dp()
                 ).apply { marginEnd = 8.dp() }
                 contentDescription = label
                 setTextColor(

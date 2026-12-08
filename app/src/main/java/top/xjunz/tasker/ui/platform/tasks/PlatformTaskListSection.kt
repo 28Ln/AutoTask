@@ -134,6 +134,7 @@ class PlatformTaskListSection(
         addView(TextView(ctx).apply {
             setTextAppearance(R.style.AutoTask_Text_Micro)
             setPadding(0, 12.dp(), 0, 4.dp())
+            id = R.id.autotask_tasks_meta
         }.also { metaText = it })
         content = LinearLayout(ctx).apply {
             orientation = VERTICAL
@@ -141,6 +142,7 @@ class PlatformTaskListSection(
         legacyScroll = ScrollView(ctx).apply {
             isFillViewport = true
             isVerticalScrollBarEnabled = false
+            id = R.id.autotask_tasks_list_legacy
             addView(content)
             setOnScrollChangeListener { _, _, scrollY, _, _ -> onScrollReport(scrollY) }
         }
@@ -175,6 +177,7 @@ class PlatformTaskListSection(
             }
         }
         listHost = android.widget.FrameLayout(ctx).apply {
+            id = R.id.autotask_tasks_list
             addView(
                 legacyScroll,
                 android.widget.FrameLayout.LayoutParams(
@@ -226,6 +229,7 @@ class PlatformTaskListSection(
         val header = LinearLayout(ctx).apply {
             orientation = HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
+            id = R.id.autotask_tasks_head
         }
         val titleBlock = LinearLayout(ctx).apply {
             orientation = VERTICAL
@@ -234,15 +238,18 @@ class PlatformTaskListSection(
         titleBlock.addView(TextView(ctx).apply {
             setTextAppearance(R.style.AutoTask_Text_H1)
             text = ctx.getString(R.string.autotask_tasks_title)
+            id = R.id.autotask_tasks_title
         })
         headCount = TextView(ctx).apply {
             setTextAppearance(R.style.AutoTask_Text_Micro)
             setPadding(0, 4.dp(), 0, 0)
+            id = R.id.autotask_tasks_count
         }
         titleBlock.addView(headCount)
         header.addView(titleBlock)
         manageButton = outlineButton(R.string.autotask_tasks_manage) { toggleManage() }
-        manageButton.layoutParams = LayoutParams(LayoutParams.WRAP_CONTENT, 40.dp()).apply {
+        manageButton.id = R.id.autotask_tasks_manage
+        manageButton.layoutParams = LayoutParams(LayoutParams.WRAP_CONTENT, 48.dp()).apply {
             marginEnd = 4.dp()
         }
         header.addView(manageButton)
@@ -251,6 +258,7 @@ class PlatformTaskListSection(
             imageTintList = ColorStateList.valueOf(accent)
             backgroundTintList = ColorStateList.valueOf(Color.TRANSPARENT)
             contentDescription = ctx.getString(R.string.autotask_action_new_task)
+            id = R.id.autotask_tasks_new
             setOnClickListener {
                 PlatformSubpageActivity.start(ctx, PlatformRoute.EDITOR)
             }
@@ -261,6 +269,7 @@ class PlatformTaskListSection(
 
     private fun buildSearch() {
         val searchCard = MaterialCardView(ctx).apply {
+            id = R.id.autotask_tasks_search
             layoutParams = LayoutParams(LayoutParams.MATCH_PARENT, 48.dp()).apply {
                 topMargin = 8.dp()
             }
@@ -283,6 +292,7 @@ class PlatformTaskListSection(
             marginEnd = 8.dp()
         })
         searchInput = EditText(ctx).apply {
+            id = R.id.autotask_tasks_search_input
             background = null
             hint = ctx.getString(R.string.autotask_tasks_search_hint)
             setHintTextColor(textTertiary)
@@ -308,6 +318,7 @@ class PlatformTaskListSection(
             backgroundTintList = ColorStateList.valueOf(Color.TRANSPARENT)
             contentDescription = ctx.getString(R.string.autotask_tasks_clear_filter)
             visibility = GONE
+            id = R.id.autotask_tasks_search_clear
             setOnClickListener {
                 searchInput.setText("")
                 searchInput.requestFocus()
@@ -324,6 +335,7 @@ class PlatformTaskListSection(
             visibleCount = PAGE_SIZE
             rebuild()
         }.apply {
+            id = R.id.autotask_tasks_filters
             layoutParams = LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT).apply {
                 topMargin = 10.dp()
             }
@@ -396,7 +408,7 @@ class PlatformTaskListSection(
             content.addView(outlineButton(R.string.autotask_tasks_load_more, remaining) {
                 visibleCount += PAGE_SIZE
                 rebuild()
-            })
+            }.apply { id = R.id.autotask_tasks_footer })
         }
     }
 
@@ -515,7 +527,8 @@ class PlatformTaskListSection(
     private fun buildGroupHeader(group: String, total: Int): View {
         val block = LinearLayout(ctx).apply {
             orientation = VERTICAL
-            setPadding(0, 16.dp(), 0, 6.dp())
+            minimumHeight = 48.dp()
+            setPadding(0, 12.dp(), 0, 6.dp())
             isClickable = true
             setOnClickListener {
                 if (!collapsedGroups.add(group)) collapsedGroups.remove(group)
@@ -525,6 +538,7 @@ class PlatformTaskListSection(
         val row = LinearLayout(ctx).apply {
             orientation = HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
+            minimumHeight = 48.dp()
         }
         val title = TextView(ctx).apply {
             setTextAppearance(R.style.AutoTask_Text_H3)
@@ -578,7 +592,7 @@ class PlatformTaskListSection(
                     )
                 }
             }
-            row.addView(toggle, LayoutParams(56.dp(), 44.dp()))
+            row.addView(toggle, LayoutParams(56.dp(), 48.dp()))
         }
         block.addView(row)
         if (group == "事件合约") {
@@ -762,10 +776,14 @@ class PlatformTaskListSection(
     private fun addEmpty(filtered: Boolean) {
         val title = if (filtered) R.string.autotask_tasks_empty_filter else R.string.autotask_tasks_empty_title
         val body = if (filtered) 0 else R.string.autotask_tasks_empty_body
-        content.addView(message(title))
-        if (body != 0) content.addView(message(body))
+        val block = LinearLayout(ctx).apply {
+            orientation = VERTICAL
+            id = R.id.autotask_tasks_empty
+        }
+        block.addView(message(title))
+        if (body != 0) block.addView(message(body))
         if (filtered) {
-            content.addView(outlineButton(R.string.autotask_tasks_clear_filter) {
+            block.addView(outlineButton(R.string.autotask_tasks_clear_filter) {
                 query = ""
                 filter = FilterKey.ALL
                 searchInput.setText("")
@@ -773,13 +791,14 @@ class PlatformTaskListSection(
                 rebuild()
             })
         } else {
-            content.addView(outlineButton(R.string.autotask_action_new_task) {
+            block.addView(outlineButton(R.string.autotask_action_new_task) {
                 PlatformSubpageActivity.start(ctx, PlatformRoute.EDITOR)
             })
-            content.addView(outlineButton(R.string.autotask_templates) {
+            block.addView(outlineButton(R.string.autotask_templates) {
                 onBrowseTemplates()
             })
         }
+        content.addView(block)
     }
 
     private fun addLoadMore(remaining: Int) {
@@ -903,11 +922,11 @@ class PlatformTaskListSection(
             strokeWidth = 1.dp()
             cornerRadius = 12.dp()
             minWidth = 0
-            minHeight = 40.dp()
+            minHeight = 48.dp()
             insetTop = 0
             insetBottom = 0
             setPadding(14.dp(), 0, 14.dp(), 0)
-            layoutParams = LayoutParams(LayoutParams.WRAP_CONTENT, 40.dp()).apply {
+            layoutParams = LayoutParams(LayoutParams.WRAP_CONTENT, 48.dp()).apply {
                 topMargin = 4.dp()
             }
             setOnClickListener { onClick() }
