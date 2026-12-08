@@ -15,7 +15,6 @@ import top.xjunz.tasker.core.logging.AppLogger
 import top.xjunz.tasker.core.logging.FileLogSink
 import top.xjunz.tasker.ui.platform.data.RunStore
 import java.io.File
-import java.lang.ref.WeakReference
 
 
 /**
@@ -31,9 +30,12 @@ const val upForGrabs = true
 
 class App : Application() {
 
-    private lateinit var appThemeRef: WeakReference<Theme>
+    private var appThemeRef: Theme? = null
 
-    val appTheme get() = requireNotNull(appThemeRef.get())
+    val appTheme: Theme
+        get() = checkNotNull(appThemeRef) {
+            "App theme is not initialized; call App.setAppTheme() before reading it"
+        }
 
     companion object {
 
@@ -44,7 +46,7 @@ class App : Application() {
     }
 
     fun setAppTheme(theme: Theme) {
-        appThemeRef = WeakReference(theme)
+        appThemeRef = theme
     }
 
     fun getSharedFileCacheDir(): File {

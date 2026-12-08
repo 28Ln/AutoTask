@@ -79,6 +79,21 @@ abstract class BaseBottomSheetDialog<T : ViewBinding> : BottomSheetDialogFragmen
         super.dismiss()
     }
 
+    /**
+     * 服务启动等异步回调可能在 Activity 已保存状态后才返回。
+     * 普通 dismiss() 会抛 IllegalStateException；这里保留 DialogStack 清理，
+     * 但在状态已保存时走 allowStateLoss，避免进程被杀。
+     */
+    fun dismissSafely() {
+        if (!isAdded) return
+        if (isStateSaved) {
+            mixin.doOnDismissOrCancel()
+            dismissAllowingStateLoss()
+        } else {
+            dismiss()
+        }
+    }
+
     override fun onCancel(dialog: DialogInterface) {
         mixin.doOnDismissOrCancel()
         super.onCancel(dialog)

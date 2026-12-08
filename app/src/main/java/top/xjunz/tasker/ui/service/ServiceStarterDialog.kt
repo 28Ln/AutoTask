@@ -90,7 +90,7 @@ class ServiceStarterDialog : BaseBottomSheetDialog<DialogServiceStarterBinding>(
             repeat(120) {
                 if (serviceController.isServiceRunning) {
                     toast(R.string.service_started)
-                    dismiss()
+                    dismissSafely()
                     return@launch
                 }
                 delay(500)
