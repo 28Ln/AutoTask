@@ -27,13 +27,22 @@
 - 状态：G0 PASS；001–003 done；004 doing（模板包详情 sheet 已落地，其余 14 个 sheet 待做）；005/007 READY；1:1 仍 0/14 达标
 - 构图契约：`design/final/ANDROID_1TO1_COMPOSITION.md`
 - 设计基准：`design/final/autotask-ui-final-v2.html`
+- UI IR 桥：`G2.5` PASS；`workflow/ui-ir-align.ps1` 在 home empty、tasks normal+tasks48、tasks empty+0-tasks 各跑出 `missing=0 / geometry=0 / touch=0/0`，gate exit 0；仅代表三个单状态 vertical slice，下一步补 tasks 其余状态与真机证据。方案：`docs/audit/2026-12-04-ui-alignment-workflow.md`
 
 ```powershell
 .\workflow\validate-workflow.ps1 `
   -TasksFile .\workflow\ui-1to1-closeout-tasks.json
 ```
 
-## 3. 最终收敛：C5
+## 3. 单链路 E2E：8 小时冲刺
+
+- Runbook：`8h-sprint-2026-12-07.md`
+- 任务卡：`TASKS/TASK-0005-e2e-vertical-slice.md`
+- 评分：`EVIDENCE/2026-12-07/8h-sprint/SCORECARD.md`
+- 目标：一条非交易任务跑通 导入/定义 → 触发 → 执行 → 运行记录 → 日志/Run 展示；没有 `runs.jsonl` 不算通过。
+- 当前：G1 P0 已修，G2 编译安装 PASS；G3 livebar 状态源、G6–G8 真实记录仍未过。
+
+## 4. 最终收敛：C5
 
 - 任务：`RC-014`（`repo-consolidation` 最后一条）
 - 目标：`main` 已包含 `master` 并删除本地 `master`；旧 30 任务 UI 计划与 UI v2 发布说明移入 `docs/archive/`；canon + governance + 两张活跃图成为唯一当前真值；全门禁后提交推送。

@@ -18,6 +18,9 @@ source_of_truth:
   audit: docs/audit/2026-12-02-prototype-1to1-audit.md
   icons: design/final/ICON_MAP.md
   tokens: design/final/tokens.json
+  ui_ir_schema: design/final/ir/ui-ir.schema.json
+  ui_ir_readme: tools/ui-ir/README.md
+  ui_ir_plan: docs/audit/2026-12-04-ui-alignment-workflow.md
   backlog: workflow/ui-1to1-closeout-tasks.json
   progress: docs/00-canon/PROGRESS.md
 
@@ -158,11 +161,35 @@ stages:
         - all 14 routes reachable and no page is a placeholder
       approvals: [design, product]
 
+  - id: G2.5
+    name: UI IR bridge (home + tasks slices)
+    goal: >
+      Make HTML and Android produce the same autotask.ui-ir/v1 snapshot before
+      any state/viewport evidence or 1:1 score. This is a gate-only stage; it
+      reuses the QA harness and adds no duplicate task IDs.
+    tasks: []
+    depends_on_gate: G2
+    gate:
+      commands:
+        - .\workflow\ui-ir-align.ps1 -Screen home -State empty -Fixture 0-tasks -Width 390 -Height 844 -Theme dark -AndroidState empty -AndroidFixture 0-tasks -AndroidDump EVIDENCE/2026-12-04/task-0003/p4b/android-home-empty-0tasks.xml
+        - node tools/audit/check-ui-contract.js --contract design/final/contract/home.contract.json --out docs/audit/evidence/1to1/2026-12-04/home-contract.json
+        - .\workflow\ui-ir-align.ps1 -Screen tasks -State normal -Fixture tasks48 -Width 390 -Height 844 -Theme dark -AndroidState normal -AndroidFixture tasks48 -AndroidDump EVIDENCE/2026-12-05/task-0004/android-tasks-normal-tasks48.xml
+        - .\workflow\ui-ir-align.ps1 -Screen tasks -State empty -Fixture 0-tasks -Width 390 -Height 844 -Theme dark -AndroidState empty -AndroidFixture 0-tasks -AndroidDump EVIDENCE/2026-12-05/task-0004/android-tasks-empty-0tasks.xml
+        - node tools/audit/check-ui-contract.js --contract design/final/contract/tasks.contract.json --out docs/audit/evidence/1to1/2026-12-05/tasks-contract-check.json
+      criteria:
+        - HTML IR and Android IR are both emitted for home and tasks
+        - diff-ir reports comparable=true for at least one home and one tasks state/fixture pair
+        - missingSections=0, geometryMismatch=0 and touchFailures=0 on each comparable pair
+        - text/font mismatches are reported as WARN, not silently dropped
+        - no 1:1 score is claimed while comparable=false
+        - Android runtime visibility/bounds come from UIAutomator, not static XML guessing
+      approvals: [design, qa]
+
   - id: G3
     name: States, viewports, evidence harness
     goal: prove every page under every required state and width
     tasks: [AT-1TO1-015, AT-1TO1-016, AT-1TO1-017]
-    depends_on_gate: G2
+    depends_on_gate: G2.5
     parallel_groups: [g3-states, g3-viewport, g3-harness]
     gate:
       commands:
