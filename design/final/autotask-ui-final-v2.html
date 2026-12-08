@@ -117,7 +117,7 @@ html[data-theme="light"] .statusbar .notch{background:#0B1714}
 .btn.warn{background:var(--amber-soft);border-color:color-mix(in srgb,var(--amber) 45%,transparent);color:var(--amber)}
 .btn.danger{background:var(--red-soft);border-color:color-mix(in srgb,var(--red) 45%,transparent);color:var(--red)}
 .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
-.iconbtn{appearance:none;border:1px solid var(--line);background:var(--surface-2);color:var(--text-2);width:32px;height:32px;border-radius:var(--r-8);display:grid;place-items:center;position:relative;flex:none;transition:background var(--motion-base),border-color var(--motion-base),color var(--motion-base),transform var(--motion-fast)}
+.iconbtn{appearance:none;border:1px solid var(--line);background:var(--surface-2);color:var(--text-2);width:48px;height:48px;border-radius:var(--r-8);display:grid;place-items:center;position:relative;flex:none;transition:background var(--motion-base),border-color var(--motion-base),color var(--motion-base),transform var(--motion-fast)}
 .iconbtn:active{transform:scale(.94)}
 .iconbtn:hover{border-color:var(--line-strong);color:var(--text)}
 .iconbtn .badge{position:absolute;right:-5px;top:-5px;min-width:13px;height:13px;padding:0 3px;background:var(--accent);color:var(--on-accent);font:600 6px var(--font-mono);display:grid;place-items:center;border-radius:999px;border:1px solid var(--bg)}
@@ -195,7 +195,7 @@ html[data-theme="light"] .statusbar .notch{background:#0B1714}
 .hero h1{margin:7px 0 0;font:600 31px/1.16 var(--font-sans);letter-spacing:-.055em}
 .hero h1 em{font-style:normal;color:var(--accent)}
 .hero p{margin:8px 0 0;font:400 8.5px/1.65 var(--font-sans);color:var(--text-2);max-width:94%}
-.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 2px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0 2px}
 .metric{border:1px solid var(--line);background:linear-gradient(180deg,var(--surface),var(--surface-2));border-radius:var(--r-12);padding:8px 8px 7px;position:relative;overflow:hidden;transition:background var(--motion-base),border-color var(--motion-base)}
 .metric::after{content:"";position:absolute;right:-10px;top:-14px;width:38px;height:38px;border:1px solid color-mix(in srgb,var(--accent) 14%,transparent);border-radius:50%}
 .metric .k{font:500 6.5px var(--font-mono);letter-spacing:.08em;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -587,6 +587,77 @@ html[data-motion="off"] *{animation:none!important;transition:none!important;scr
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
 }
+
+/* =========================================================
+   PRODUCTION-SCALE HOME — 390x844 @ mdpi
+   Body 14px, micro 10px, metric card 86px, brand 57px.
+   This is the executable spec the Android home slice is measured against.
+   ========================================================= */
+#home .brandrow{margin:0 16px;height:57px;padding:0;border-radius:0}
+#home .brandrow .brandleft{gap:9px}
+#home .brandrow .brandname{font-size:16px;line-height:1}
+#home .brandrow .brandsub{font-size:10px;line-height:1;margin-top:3px}
+#home .hero{padding:1px 0 2px}
+#home .hero .kicker{font-size:10px;line-height:12px}
+#home .hero h1{font-size:31px;line-height:1.56}
+#home .hero p{font-size:14px;line-height:1.57;max-width:100%}
+#home .metrics{margin-top:16px;margin-bottom:2px;gap:6px}
+#home .metric{height:86px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:8px}
+#home .metric .k{font-size:10px;line-height:12px}
+#home .metric .v{font-size:22px;line-height:22px;margin-top:2px}
+#home .metric .v small{font-size:10px}
+#home .metric .s{font-size:12px;line-height:14px;margin-top:4px}
+#home .state-layer.home-empty{box-sizing:border-box;min-height:223px;margin-top:12px;padding:16px;gap:10px;justify-content:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+#home .state-layer.home-empty h2{font-size:18px;line-height:24px}
+#home .state-layer.home-empty p{font-size:14px;line-height:20px}
+#home .state-layer.home-empty .st-act button{font-size:12px}
+#home .state-layer.home-empty .st-act{margin-top:6px}
+
+/* =========================================================
+   PRODUCTION-SCALE TASKS — 390x844 @ mdpi
+   Search 48, chips 48, card rows 350x77 like item_task_row.xml.
+   Touch targets are 48dp; switch visual stays 34x18 inside a 48 hit box.
+   ========================================================= */
+#tasks .pagehead{padding:0 0 5px}
+#tasks .pagehead h1{font-size:24px;line-height:1.2}
+#tasks .pagehead .c{font-size:10px;margin-top:4px}
+#tasks .pagehead .actions .iconbtn{width:48px;height:48px}
+#tasks .searchbox{height:48px;border-radius:14px;padding:0 12px;margin-top:8px}
+#tasks .searchbox .ic{width:20px;height:20px}
+#tasks .searchbox input{font-size:14px}
+#tasks .searchbox kbd{display:none}
+#tasks .filters{gap:8px;margin:10px 0 0}
+#tasks .filters button{height:48px;padding:0 14px;font-size:12px;border-radius:24px;display:inline-flex;align-items:center}
+#tasks .listmeta{font-size:12px;line-height:18px;margin:0;padding:6px 0 7px}
+#tasks .taskrow{display:grid;grid-template-columns:36px minmax(0,1fr) auto 48px;gap:8px;align-items:center;margin-top:6px;padding:10px 12px;border:1px solid var(--line);border-radius:18px;background:var(--surface);min-height:77px;box-sizing:border-box}
+#tasks .taskrow .ticon{width:36px;height:36px;border-radius:10px;font-size:16px}
+#tasks .taskrow .ttl{font-size:16px}
+#tasks .taskrow .tmeta{font-size:12px;margin-top:2px}
+#tasks .taskrow .health{font-size:10px}
+#tasks .taskrow .health strong{font-size:12px}
+#tasks .taskrow .rowswitch{width:48px;height:48px;border:0;background:transparent;border-radius:0;justify-self:end}
+#tasks .taskrow .rowswitch::before{content:"";position:absolute;left:7px;top:15px;width:34px;height:18px;border:1px solid var(--line-strong);background:var(--bg-elev);border-radius:999px}
+#tasks .taskrow .rowswitch::after{left:9px;top:17px}
+#tasks .taskrow .rowswitch.on{background:transparent}
+#tasks .taskrow .rowswitch.on::before{border-color:color-mix(in srgb,var(--accent) 48%,transparent);background:var(--accent-soft)}
+#tasks .taskrow .rowswitch.on::after{left:26px}
+#tasks .grouphead{padding:14px 0 6px}
+#tasks .grouphead .g{font-size:16px}
+#tasks .grouphead .r{font-size:10px}
+#tasks .grouphead .gtoggle{width:48px;height:48px;border:0;background:transparent;border-radius:0}
+#tasks .grouphead .gtoggle::before{content:"";position:absolute;left:11px;top:17px;width:26px;height:14px;border:1px solid var(--line-strong);border-radius:99px;background:var(--bg-elev)}
+#tasks .grouphead .gtoggle::after{left:12px;top:18px}
+#tasks .grouphead .gtoggle.on{background:transparent}
+#tasks .grouphead .gtoggle.on::before{border-color:color-mix(in srgb,var(--accent) 45%,transparent);background:var(--accent-soft)}
+#tasks .grouphead .gtoggle.on::after{left:24px}
+#tasks .loadmore{min-height:48px;height:48px;margin-top:12px}
+#tasks .empty{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;padding:16px 0 0;border:0;border-radius:0;background:transparent;min-height:212px;box-sizing:border-box}
+#tasks .empty .orb{display:none}
+#tasks .empty b{font:600 18px/24px var(--font-sans);color:var(--text)}
+#tasks .empty p{margin:8px 0 0;max-width:100%;font:400 14px/20px var(--font-sans);color:var(--text-2)}
+#tasks .empty .empty-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+#tasks .empty .empty-actions .btn{height:48px;padding:0 14px;font-size:12px}
+#tasks .empty-list{min-height:448px}
 </style>
 </head>
 <body>
@@ -1637,9 +1708,13 @@ if(html.dataset.theme==='light') syncThemeUI();
 .state-layer h2{margin:0;font:600 20px/1.25 var(--font-sans);letter-spacing:-.03em}
 .state-layer p{margin:0;font:400 11px/1.7 var(--font-sans);color:var(--text-2);max-width:94%}
 .state-layer .st-act{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
-.state-layer .st-act button{height:34px;padding:0 14px;border-radius:10px;border:1px solid var(--line-strong);background:transparent;color:var(--text);font:500 11px var(--font-sans)}
+.state-layer .st-act button{height:48px;padding:0 14px;border-radius:10px;border:1px solid var(--line-strong);background:transparent;color:var(--text);font:500 11px var(--font-sans)}
 .state-layer .st-act button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .state-layer .st-hint{font:500 8px/1.6 var(--font-mono);letter-spacing:.06em;color:var(--text-3);text-transform:uppercase;border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
+.state-layer.home-empty{min-height:0;justify-content:flex-start;padding:22px 4px 28px}
+.state-layer.home-empty .st-ico{width:42px;height:42px;border-radius:12px}
+.state-layer.home-empty h2{font-size:18px}
+.state-layer.home-empty p{max-width:100%}
 
 /* 骨架 */
 .sk{height:10px;border-radius:6px;background:linear-gradient(90deg,var(--surface-2),var(--surface-3),var(--surface-2));background-size:200% 100%;animation:sk 1.2s linear infinite}
@@ -1745,6 +1820,7 @@ if(html.dataset.theme==='light') syncThemeUI();
   place-items:center;box-shadow:0 10px 28px var(--shadow);backdrop-filter:blur(14px);
 }
 .rail-toggle .rail-ico{width:18px;height:18px;color:currentColor}
+body.no-dev .rail-toggle{display:none!important}
 .rail-scrim{display:none;position:fixed;inset:0;z-index:10001;background:var(--scrim);backdrop-filter:blur(2px)}
 body.rail-open .rail-scrim{display:block}
 @media (max-width:1100px){
@@ -1799,6 +1875,7 @@ body.rail-open .rail-scrim{display:block}
 
   const frame=document.querySelector('.frame');
   const params={state:q.get('state')||'normal', orient:q.get('orient')||'port', w:q.get('w')||'390', dev:q.get('dev')!=='0'};
+  if(q.get('dev')==='0') document.body.classList.add('no-dev');
   let state=params.state;
 
   function currentId(){const s=document.querySelector('.screen.active');return s?s.id:'home';}
@@ -1806,8 +1883,12 @@ body.rail-open .rail-scrim{display:block}
   function clear(){
     document.querySelectorAll('.state-layer,.long-block').forEach(n=>n.remove());
     document.querySelectorAll('.st-hidden').forEach(n=>n.classList.remove('st-hidden'));
+    document.querySelectorAll('.metrics[data-orig-html]').forEach(n=>{n.innerHTML=n.dataset.origHtml;delete n.dataset.origHtml;});
+    document.querySelectorAll('.hero p[data-orig]').forEach(n=>{n.textContent=n.dataset.orig;delete n.dataset.orig;});
+    document.querySelectorAll('.brandright .badge[data-orig-display]').forEach(n=>{n.style.display=n.dataset.origDisplay;delete n.dataset.origDisplay;});
     document.querySelectorAll('.subhead small[data-orig]').forEach(n=>{n.textContent=n.dataset.orig;delete n.dataset.orig;});
     document.querySelectorAll('.screen.state-on').forEach(s=>s.classList.remove('state-on'));
+    document.querySelectorAll('#taskList.empty-list').forEach(n=>n.classList.remove('empty-list'));
   }
 
   function skeleton(){
@@ -1818,12 +1899,80 @@ body.rail-open .rail-scrim{display:block}
       '</div>';
   }
 
+  function renderHomeEmpty(scr,host){
+    // UI_SPEC 4.1: empty keeps the brand/hero and zeroes the metrics.
+    // Do not reuse the generic full-page state layer; it would hide the page identity.
+    const hero=host.querySelector('.hero');
+    const metrics=host.querySelector('.metrics');
+    if(!hero||!metrics){return false;}
+    const heroP=hero.querySelector('p');
+    const badge=scr.querySelector('.brandright .badge');
+    if(!metrics.dataset.origHtml)metrics.dataset.origHtml=metrics.innerHTML;
+    if(heroP&&!heroP.dataset.orig)heroP.dataset.orig=heroP.textContent;
+    if(badge&&!badge.dataset.origDisplay)badge.dataset.origDisplay=badge.style.display;
+    if(heroP)heroP.textContent='0 个任务 · 0 个常驻 · 今日 0 次运行。平台负责执行，你只处理例外。';
+    const metricValues=[
+      ['0','','0 完成'],
+      ['0','','0/0'],
+      ['0','','0 待确认'],
+      ['0','','0 分组']
+    ];
+    metrics.querySelectorAll('.metric').forEach((m,i)=>{
+      const v=m.querySelector('.v'),s=m.querySelector('.s');
+      if(v&&metricValues[i])v.innerHTML=metricValues[i][1]?metricValues[i][0]+'<small>'+metricValues[i][1]+'</small>':metricValues[i][0];
+      if(s&&metricValues[i])s.textContent=metricValues[i][2];
+    });
+    if(badge)badge.style.display='none';
+
+    const layer=document.createElement('div');
+    layer.className='state-layer home-empty';
+    layer.dataset.kind='empty';
+    layer.innerHTML=
+      '<div class="st-ico"><svg class="ic"><use href="#i-folder"/></svg></div>'+
+      '<h2>还没有任务</h2>'+
+      '<p>从模板开始，或新建一个。任务不会凭空出现。</p>'+
+      '<div class="st-act"><button class="primary" onclick="openCreate()">新建任务</button><button onclick="go(\'templates\')">去模板包</button></div>';
+    metrics.after(layer);
+    let rest=layer.nextElementSibling;
+    while(rest){rest.classList.add('st-hidden');rest=rest.nextElementSibling;}
+    scr.classList.add('state-on');
+    return true;
+  }
+
+  function renderTasksEmpty(scr,host){
+    // UI_SPEC tasks empty: keep head/search/filter/list chrome, zero the counts,
+    // and put the real empty state inside the list. Do not use the generic
+    // full-page state layer: it hides meta/list and produces the filtered-empty copy.
+    const list=host.querySelector('#taskList');
+    const footer=host.querySelector('#taskFooter');
+    const summary=host.querySelector('#listSummary');
+    const count=host.querySelector('#taskCount');
+    if(!list) return false;
+    if(count) count.textContent='0 TASKS · 0 GROUPS';
+    if(summary) summary.textContent='0 个任务 · 已显示 0';
+    const labels={all:'全部',resident:'常驻',oneshot:'一次性',fail:'异常',off:'已停用'};
+    host.querySelectorAll('#taskFilters button').forEach(b=>{
+      const f=b.dataset.filter;
+      if(labels[f]) b.textContent=labels[f]+' 0';
+      b.classList.toggle('on',f==='all');
+      b.setAttribute('aria-pressed',String(f==='all'));
+    });
+    list.classList.remove('managing');
+    list.classList.add('empty-list');
+    list.innerHTML='<div class="empty"><b>还没有任务</b><p>从模板开始，或新建一个。任务不会凭空出现。</p><div class="empty-actions"><button class="btn primary" onclick="openCreate()">新建任务</button><button class="btn" onclick="go(\'templates\')">模板</button></div></div>';
+    if(footer) footer.innerHTML='';
+    scr.classList.add('state-on');
+    return true;
+  }
+
   function render(){
     clear();
     const id=currentId(), scr=document.getElementById(id);
     if(!scr) return;
-    if(state==='normal') return;
+    if(state==='normal'){ if(id==='tasks') renderTasks(); return; }
     const host=scr.querySelector('.scroll')||scr;
+    if(state==='empty'&&id==='home'&&renderHomeEmpty(scr,host)) return;
+    if(state==='empty'&&id==='tasks'&&renderTasksEmpty(scr,host)) return;
 
     if(state==='long'){
       if(!(PAGES[id]&&PAGES[id].long)){state='normal';return render();}
