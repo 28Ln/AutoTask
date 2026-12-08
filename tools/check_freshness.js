@@ -1,25 +1,38 @@
 #!/usr/bin/env node
 /**
- * Freshness gate.
+ * Freshness gate（2026-12-08 起的 head 语义 + board _inputs 防漂移）。
  *
- * A green consistency check is not enough: the same stale number can appear in
- * the dashboard, CSV and progress-state and still be wrong. This gate checks:
- *   - metrics.json has as_of/head/source/evidence_tier for every claim;
- *   - as_of is not older than 3 days and head is an ancestor of HEAD;
- *   - progress-state, CSV and HTML carry the same values as metrics.json;
- *   - gates/task counts match the task graphs;
- *   - current canon/entry docs do not still contain the old 12-02 numbers.
+ * head 语义（重要）：
+ *   data JSON 顶层 `head` = 该数据“被测量/合并时”的 commit，允许落后于当前 HEAD；
+ *   本门禁只校验 head 是 HEAD 的 ancestor（含相等），**不再要求等于 HEAD**。
+ *   新鲜度不再靠“追上 HEAD”，而是靠 `_inputs` 记录的输入文件 sha256 与磁盘是否一致。
+ *
+ * 本门禁校验：
+ *   1. workflow/metrics.json 已标 status=historical / superseded_by：只校验它存在、可解析、
+ *      schema/as_of/head 自洽、31 个必备指标条目内部完整（value/source/evidence_tier）。
+ *      它不再是当前指标源，故不再与 progress-state/CSV/PROJECT_STATUS.html/ui-state/task graphs 做等值比对
+ *      （那些派生视图由 tools/progress.js、tools/board/validate_data.py、generate_baseline.py 各自门禁负责）。
+ *   2. docs/board/data/*.json 的 `_inputs`（输入文件相对路径 + sha256）：逐个重算比对；
+ *      缺失/不一致 -> FAIL，并提示 `run python tools/board/refresh.py`。
+ *   3. 每个 board JSON 的顶层 head（若有）是 HEAD 的 ancestor（含相等）。
+ *   4. 当前入口/真值文档不含已废弃的旧数字字面量（历史归档 EVIDENCE/ 不扫）。
+ *
+ * 输出契约（勿破坏）：
+ *   成功首行固定 `FRESHNESS: PASS`，随后 key=value 摘要；失败打印 `FRESHNESS CHECK FAILED` 并 exit 1。
+ *   调用方：.github/workflows/android.yml、scripts/governance/check_all.ps1（只看退出码与首行 token）。
  *
  * Usage:
  *   node tools/check_freshness.js
  */
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const { execFileSync } = require('child_process');
 
 const root = path.resolve(__dirname, '..');
 const failures = [];
 const metricsFile = 'workflow/metrics.json';
+const boardDataDir = path.join(root, 'docs', 'board', 'data');
 
 function readText(rel) {
   return fs.readFileSync(path.join(root, rel), 'utf8');
@@ -27,7 +40,19 @@ function readText(rel) {
 function readJson(rel) {
   return JSON.parse(readText(rel));
 }
+function sha256File(absPath) {
+  return crypto.createHash('sha256').update(fs.readFileSync(absPath)).digest('hex');
+}
+function isAncestorOfHead(head) {
+  try {
+    execFileSync('git', ['merge-base', '--is-ancestor', head, 'HEAD'], { cwd: root, stdio: 'ignore' });
+    return true;
+  } catch {
+    return false;
+  }
+}
 
+// ---------------------------------------------------------------- 1. metrics（historical 降级：只校验存在且自洽）
 if (!fs.existsSync(path.join(root, metricsFile))) {
   console.error(`FRESHNESS CHECK FAILED\n  - missing ${metricsFile}`);
   process.exit(1);
@@ -35,26 +60,25 @@ if (!fs.existsSync(path.join(root, metricsFile))) {
 const metrics = readJson(metricsFile);
 
 if (metrics.schema !== 'autotask.metrics/v1') failures.push(`${metricsFile}: schema must be autotask.metrics/v1`);
+if (metrics.status !== 'historical') {
+  failures.push(`${metricsFile}: status must be "historical"（该文件已降级为历史快照，当前指标源是 docs/board/data/*.json）`);
+}
+if (!metrics.superseded_by) {
+  failures.push(`${metricsFile}: 缺少 superseded_by（应指向 docs/board/data/*.json）`);
+}
 if (!metrics.as_of) failures.push(`${metricsFile}: missing as_of`);
 if (!metrics.head) failures.push(`${metricsFile}: missing head`);
 
+// historical 快照：as_of 只要求可解析、不在未来；不再做“3 天过期”硬失败。
 if (metrics.as_of) {
   const asOf = Date.parse(`${metrics.as_of}T00:00:00+08:00`);
-  if (Number.isNaN(asOf)) {
-    failures.push(`${metricsFile}: invalid as_of ${metrics.as_of}`);
-  } else {
-    const days = Math.floor((Date.now() - asOf) / 86400000);
-    if (days < 0) failures.push(`${metricsFile}: as_of ${metrics.as_of} is in the future`);
-    else if (days > 3) failures.push(`${metricsFile}: as_of ${metrics.as_of} is ${days} days old (max 3)`);
-  }
+  if (Number.isNaN(asOf)) failures.push(`${metricsFile}: invalid as_of ${metrics.as_of}`);
+  else if (asOf > Date.now() + 86400000) failures.push(`${metricsFile}: as_of ${metrics.as_of} is in the future`);
 }
 
-if (metrics.head) {
-  try {
-    execFileSync('git', ['merge-base', '--is-ancestor', metrics.head, 'HEAD'], { cwd: root });
-  } catch {
-    failures.push(`${metricsFile}: head ${metrics.head} is not an ancestor of HEAD`);
-  }
+// head 只做 ancestor（含相等）校验，不要求等于 HEAD。
+if (metrics.head && !isAncestorOfHead(metrics.head)) {
+  failures.push(`${metricsFile}: head ${metrics.head} is not an ancestor of HEAD`);
 }
 
 const required = [
@@ -91,6 +115,7 @@ const required = [
   'repo_tasks_total',
 ];
 
+// 内部自洽：每个必备指标条目有 value/source/合法 evidence_tier（不再与派生视图等值比对）。
 for (const key of required) {
   const item = metrics.metrics && metrics.metrics[key];
   if (!item) {
@@ -106,93 +131,63 @@ for (const key of required) {
   }
 }
 
-function stringValue(key) {
-  return String(metrics.metrics[key].value);
-}
+// ---------------------------------------------------------------- 2. board 数据新鲜度（_inputs digest）
+let boardFileCount = 0;
+let boardInputCount = 0;
+const boardHeads = [];
 
-const progress = readJson('workflow/progress-state.json');
-const progressMetrics = (progress.dashboard && progress.dashboard.metrics) || {};
-for (const key of required) {
-  if (progressMetrics[key] !== stringValue(key)) {
-    failures.push(`progress-state ${key}=${progressMetrics[key]} != metrics=${stringValue(key)}`);
-  }
-}
-if (progress.dashboard && progress.dashboard.metricsHead !== metrics.head) {
-  failures.push(`progress-state metricsHead=${progress.dashboard.metricsHead} != metrics.head=${metrics.head}`);
-}
+if (!fs.existsSync(boardDataDir)) {
+  failures.push(`missing board data dir: docs/board/data`);
+} else {
+  const boardFiles = fs.readdirSync(boardDataDir).filter((f) => f.endsWith('.json')).sort();
+  for (const file of boardFiles) {
+    const rel = `docs/board/data/${file}`;
+    let data;
+    try {
+      data = readJson(rel);
+    } catch (e) {
+      failures.push(`${rel}: JSON 解析失败：${e.message}`);
+      continue;
+    }
+    boardFileCount += 1;
 
-const csvRows = readText('docs/exports/AutoTask-progress-2026-12-02.csv').trim().split(/\r?\n/).slice(1);
-const csvMap = new Map();
-for (const line of csvRows) {
-  const parts = line.split(',');
-  if (parts.length >= 3) csvMap.set(parts[0], parts[2]);
-}
-for (const key of required) {
-  if (csvMap.get(key) !== stringValue(key)) {
-    failures.push(`CSV ${key}=${csvMap.get(key)} != metrics=${stringValue(key)}`);
-  }
-}
-if (csvMap.get('snapshot_as_of') !== metrics.as_of) {
-  failures.push(`CSV snapshot_as_of=${csvMap.get('snapshot_as_of')} != metrics.as_of=${metrics.as_of}`);
-}
+    // 顶层 head：ancestor（含相等）即可，允许落后 HEAD。
+    if (data.head) {
+      boardHeads.push(`${file}=${data.head}`);
+      if (!isAncestorOfHead(data.head)) {
+        failures.push(`${rel}: head ${data.head} is not an ancestor of HEAD（head=测量时 commit，允许落后，但必须在当前历史上）`);
+      }
+    }
 
-const html = readText('docs/PROJECT_STATUS.html');
-const htmlMetrics = new Map();
-const re = /data-metric="([^"]+)"\s+data-value="([^"]+)"/g;
-let match;
-while ((match = re.exec(html))) htmlMetrics.set(match[1], match[2]);
-const requiredHtml = [
-  'weighted_delivery',
-  'page_function_avg',
-  'page_1to1_avg',
-  'page_1to1_pass',
-  'state_coverage',
-  'route_coverage',
-  'full_chain',
-  'real_e2e',
-  'build_pass',
-  'jvm_tests',
-  'design_single_source',
-  'repo_hygiene',
-];
-for (const key of requiredHtml) {
-  if (!htmlMetrics.has(key)) failures.push(`HTML missing metric ${key}`);
-  else if (htmlMetrics.get(key) !== stringValue(key)) {
-    failures.push(`HTML ${key}=${htmlMetrics.get(key)} != metrics=${stringValue(key)}`);
-  }
-}
-const htmlAsOf = /<meta\s+name="snapshot-as-of"\s+content="([^"]+)"/.exec(html);
-if (!htmlAsOf) failures.push('HTML missing snapshot-as-of meta');
-else if (htmlAsOf[1] !== metrics.as_of) failures.push(`HTML as_of=${htmlAsOf[1]} != metrics.as_of=${metrics.as_of}`);
-
-const uiState = readJson('workflow/ui-1to1-closeout-state.json');
-for (const [gate, status] of Object.entries(metrics.gates || {})) {
-  if ((uiState.gates || {})[gate] !== status) {
-    failures.push(`ui-state gate ${gate}=${(uiState.gates || {})[gate]} != metrics=${status}`);
-  }
-}
-
-function countTasks(rel) {
-  const tasks = readJson(rel).tasks || [];
-  const counts = { total: tasks.length, done: 0, doing: 0, todo: 0, blocked: 0 };
-  for (const task of tasks) {
-    if (counts[task.status] !== undefined) counts[task.status] += 1;
-  }
-  return counts;
-}
-for (const [name, rel] of [
-  ['repo', 'workflow/repo-consolidation-tasks.json'],
-  ['ui', 'workflow/ui-1to1-closeout-tasks.json'],
-]) {
-  const counts = countTasks(rel);
-  for (const key of ['total', 'done', 'doing', 'todo', 'blocked']) {
-    const expected = metrics.task_graphs && metrics.task_graphs[name] && metrics.task_graphs[name][key];
-    if (counts[key] !== expected) {
-      failures.push(`${rel}: ${key}=${counts[key]} != metrics.task_graphs.${name}.${key}=${expected}`);
+    const inputs = data._inputs;
+    if (!Array.isArray(inputs) || inputs.length === 0) {
+      failures.push(`${rel}: 缺少 _inputs（输入文件 sha256 清单）；请运行 python tools/board/refresh.py`);
+      continue;
+    }
+    for (const entry of inputs) {
+      boardInputCount += 1;
+      if (!entry || typeof entry.path !== 'string' || typeof entry.sha256 !== 'string') {
+        failures.push(`${rel}: _inputs 条目非法（需 {path, sha256}）：${JSON.stringify(entry)}`);
+        continue;
+      }
+      const abs = path.join(root, entry.path);
+      if (!fs.existsSync(abs)) {
+        failures.push(`${rel}: _inputs 引用的输入文件不存在：${entry.path}；请运行 python tools/board/refresh.py`);
+        continue;
+      }
+      const actual = sha256File(abs);
+      if (actual.toLowerCase() !== String(entry.sha256).toLowerCase()) {
+        failures.push(
+          `${rel}: 输入 digest 不一致：${entry.path}\n` +
+          `        recorded=${String(entry.sha256).slice(0, 16)}… actual=${actual.slice(0, 16)}…\n` +
+          `        输入已变化但看板数据未刷新；请运行 python tools/board/refresh.py`,
+        );
+      }
     }
   }
 }
 
+// ---------------------------------------------------------------- 3. 当前文档旧数字扫描（独立文档漂移门禁，保留）
 const currentDocs = [
   'AGENTS.md',
   'docs/00-canon/INDEX.md',
@@ -211,6 +206,7 @@ const stalePatterns = [
   ['old R4 freeze', /R4\s*前/],
   ['old R4 pending', /R4\s*(待做|进行中)/],
 ];
+let staleDocHits = 0;
 for (const rel of currentDocs) {
   const file = path.join(root, rel);
   if (!fs.existsSync(file)) {
@@ -221,16 +217,22 @@ for (const rel of currentDocs) {
   for (let i = 0; i < lines.length; i += 1) {
     for (const [label, pattern] of stalePatterns) {
       if (pattern.test(lines[i])) {
+        staleDocHits += 1;
         failures.push(`${rel}:${i + 1} ${label}: ${lines[i].trim().slice(0, 120)}`);
       }
     }
   }
 }
 
+// ---------------------------------------------------------------- 输出
 if (failures.length) {
   console.error('FRESHNESS CHECK FAILED');
   for (const failure of failures) console.error(`  - ${failure}`);
   process.exit(1);
 }
 console.log('FRESHNESS: PASS');
-console.log(`as_of: ${metrics.as_of}; head: ${metrics.head}; metrics: ${required.length}; docs: ${currentDocs.length}`);
+console.log(
+  `metrics: status=${metrics.status} as_of=${metrics.as_of} head=${metrics.head} required=${required.length}`,
+);
+console.log(`board: files=${boardFileCount} inputs=${boardInputCount} heads=${boardHeads.join(',') || 'none'}`);
+console.log(`docs_stale: ${staleDocHits}`);
