@@ -23,6 +23,7 @@ local.properties
 *.jks
 *.keystore
 sign.properties
+.secrets/
 
 # ---- 构建产物与日志 ----
 build_*.log

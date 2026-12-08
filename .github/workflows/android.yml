@@ -43,3 +43,7 @@ jobs:
           node tools/validate-dashboard.js
           node tools/check_freshness.js
           node tools/progress.js --check
+      - name: Board anti-drift gate (refresh --check + data validation + generator self-check)
+        # 离线：refresh.py 只用本地 git + stdlib，不 fetch/不联网。
+        # 防漂移：_inputs digest / 派生字段不一致即红；HTML 只能由生成器重建。
+        run: python tools/board/refresh.py --check && python tools/board/validate_data.py --check && python docs/board/generate_baseline.py --check
