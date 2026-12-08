@@ -1,12 +1,12 @@
 {
   "schema": "autotask.progress/v1",
   "source": {
-    "head": "8c11463096f28e70f230d7141879bf0217649532",
-    "shortHead": "8c11463",
+    "head": "7749a52889d9de891453084ecddc3c43bf1b5147",
+    "shortHead": "7749a52",
     "branch": "main",
     "tag": "consolidation-2026-12-02",
     "tagCommit": "593220e310ca38872847c1efcc391f402dd45c2b",
-    "tracked": 1425
+    "tracked": 1632
   },
   "taskGraphs": [
     {
@@ -76,6 +76,7 @@
       "app/src/main/java/top/xjunz/tasker/ui/platform/sheet/PlatformChoiceSheet.kt",
       "app/src/main/java/top/xjunz/tasker/ui/platform/sheet/PlatformSheet.kt",
       "design/final/ICON_MAP.md",
+      "design/final/contract/tasks.contract.json",
       "design/final/icon-map.json",
       "docs/audit/2026-12-03-g2-device-verification.md",
       "docs/audit/evidence/1to1/g0/home-empty-dark-360x800.png",
@@ -98,8 +99,7 @@
     ],
     "local": [
       "app/build/outputs/apk/debug/app-debug.apk",
-      "app/build/reports/lint-results-debug.txt",
-      "design/final/contract/tasks.contract.json"
+      "app/build/reports/lint-results-debug.txt"
     ],
     "missingTracked": []
   },

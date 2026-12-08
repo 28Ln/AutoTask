@@ -26,7 +26,7 @@
       "title": "可视化进度全链路跟踪（六视图 + G1–G5 量尺）",
       "status": "in_progress",
       "acceptance": "六视图单文件看板可点开证据；G3 六分类与 G4 分母/2dp/CLIPPED 可机读；像素门禁校准后才能转正式；G4 至少 5 面全状态测完才算达线",
-      "evidence": "EVIDENCE/2026-12-08/g3-bindings/ · g4-eval/ · docs/board/AUTOTASK-BASELINE.html",
+      "evidence": "EVIDENCE/2026-12-08/",
       "updated_at": "2026-12-08T23:59:00+08:00"
     }
   ],
