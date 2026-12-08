@@ -1,0 +1,698 @@
+{
+  "schema": "autotask.ui-ir-diff/v1",
+  "generatedAt": "2026-12-04T04:11:19.454Z",
+  "html": "docs/audit/evidence/1to1/2026-12-04/ir/html-home-empty-390.json",
+  "android": "docs/audit/evidence/1to1/2026-12-04/ir/android-home-runtime-empty-0tasks-390.json",
+  "comparable": true,
+  "comparability": {
+    "comparable": true,
+    "reasons": [],
+    "note": "same screenState and dataFixture; structural diff is meaningful, pixel diff still needs screenshots"
+  },
+  "summary": {
+    "sections": 10,
+    "missingSections": [
+      "notification",
+      "quick",
+      "inbox",
+      "recent",
+      "checks"
+    ],
+    "textMismatchSections": 5,
+    "fontMismatchSections": 0,
+    "geometryMismatchSections": [
+      "brand",
+      "hero",
+      "metrics",
+      "empty"
+    ],
+    "geometryUnavailableSections": [
+      "notification",
+      "running",
+      "quick",
+      "inbox",
+      "recent",
+      "checks"
+    ],
+    "touchFailures": {
+      "html": 4,
+      "android": 4
+    },
+    "androidRuntimeStateUnknown": 0
+  },
+  "sections": [
+    {
+      "id": "brand",
+      "present": {
+        "html": true,
+        "android": true
+      },
+      "visible": {
+        "html": true,
+        "android": true
+      },
+      "nodeCount": {
+        "html": 17,
+        "android": 4
+      },
+      "bounds": {
+        "html": {
+          "x": 0,
+          "y": 70,
+          "w": 390,
+          "h": 57
+        },
+        "android": {
+          "x": 76,
+          "y": 104,
+          "w": 294,
+          "h": 48
+        },
+        "delta": {
+          "x": 76,
+          "y": 34,
+          "w": -96,
+          "h": -9
+        },
+        "comparable": true,
+        "mismatch": true,
+        "threshold": 4,
+        "unit": "dp/px"
+      },
+      "text": {
+        "shared": 2,
+        "onlyHtml": [
+          "0"
+        ],
+        "onlyAndroid": [],
+        "onlyHtmlCount": 1,
+        "onlyAndroidCount": 0
+      },
+      "fontSizes": {
+        "html": [
+          6,
+          7,
+          13
+        ],
+        "android": [],
+        "onlyHtml": [],
+        "onlyAndroid": [],
+        "unknown": true,
+        "note": "at least one side has no runtime font metrics; not a font mismatch, but not proof either"
+      },
+      "touch": {
+        "htmlUnder48": [
+          {
+            "id": null,
+            "class": "iconbtn",
+            "tag": "button",
+            "text": null,
+            "w": 32,
+            "h": 32,
+            "under48": true
+          },
+          {
+            "id": null,
+            "class": "iconbtn",
+            "tag": "button",
+            "text": null,
+            "w": 32,
+            "h": 32,
+            "under48": true
+          }
+        ],
+        "androidUnder48": [],
+        "htmlCount": 2,
+        "androidCount": 0
+      },
+      "runtimeStateUnknown": false
+    },
+    {
+      "id": "hero",
+      "present": {
+        "html": true,
+        "android": true
+      },
+      "visible": {
+        "html": true,
+        "android": true
+      },
+      "nodeCount": {
+        "html": 5,
+        "android": 3
+      },
+      "bounds": {
+        "html": {
+          "x": 16,
+          "y": 141,
+          "w": 358,
+          "h": 114
+        },
+        "android": {
+          "x": 20,
+          "y": 176,
+          "w": 350,
+          "h": 171
+        },
+        "delta": {
+          "x": 4,
+          "y": 35,
+          "w": -8,
+          "h": 57
+        },
+        "comparable": true,
+        "mismatch": true,
+        "threshold": 4,
+        "unit": "dp/px"
+      },
+      "text": {
+        "shared": 0,
+        "onlyHtml": [
+          "workbench · 2026.11.28",
+          "手机在跑，",
+          "你在掌控。",
+          "0 个任务 · 0 个常驻 · 今日 0 次运行。从模板包开始，或新建一个任务。"
+        ],
+        "onlyAndroid": [
+          "workbench · 2026.12.04",
+          "手机在跑， 你在掌控。",
+          "0 个任务 · 0 个常驻 · 今日 0 次运行。平台负责执行，你只处理例外。"
+        ],
+        "onlyHtmlCount": 4,
+        "onlyAndroidCount": 3
+      },
+      "fontSizes": {
+        "html": [
+          6.5,
+          9.5,
+          31
+        ],
+        "android": [],
+        "onlyHtml": [],
+        "onlyAndroid": [],
+        "unknown": true,
+        "note": "at least one side has no runtime font metrics; not a font mismatch, but not proof either"
+      },
+      "touch": {
+        "htmlUnder48": [],
+        "androidUnder48": [],
+        "htmlCount": 0,
+        "androidCount": 0
+      },
+      "runtimeStateUnknown": false
+    },
+    {
+      "id": "metrics",
+      "present": {
+        "html": true,
+        "android": true
+      },
+      "visible": {
+        "html": true,
+        "android": true
+      },
+      "nodeCount": {
+        "html": 21,
+        "android": 21
+      },
+      "bounds": {
+        "html": {
+          "x": 16,
+          "y": 267,
+          "w": 358,
+          "h": 67
+        },
+        "android": {
+          "x": 20,
+          "y": 363,
+          "w": 350,
+          "h": 86
+        },
+        "delta": {
+          "x": 4,
+          "y": 96,
+          "w": -8,
+          "h": 19
+        },
+        "comparable": true,
+        "mismatch": true,
+        "threshold": 4,
+        "unit": "dp/px"
+      },
+      "text": {
+        "shared": 5,
+        "onlyHtml": [
+          "today runs",
+          "次",
+          "0 次运行",
+          "%",
+          "0 成功 / 0 失败",
+          "条",
+          "个",
+          "0 个分组"
+        ],
+        "onlyAndroid": [
+          "runs",
+          "0 完成",
+          "—",
+          "0/0",
+          "0 分组"
+        ],
+        "onlyHtmlCount": 8,
+        "onlyAndroidCount": 5
+      },
+      "fontSizes": {
+        "html": [
+          7,
+          21
+        ],
+        "android": [],
+        "onlyHtml": [],
+        "onlyAndroid": [],
+        "unknown": true,
+        "note": "at least one side has no runtime font metrics; not a font mismatch, but not proof either"
+      },
+      "touch": {
+        "htmlUnder48": [],
+        "androidUnder48": [],
+        "htmlCount": 0,
+        "androidCount": 0
+      },
+      "runtimeStateUnknown": false
+    },
+    {
+      "id": "notification",
+      "present": {
+        "html": true,
+        "android": false
+      },
+      "visible": {
+        "html": false,
+        "android": false
+      },
+      "nodeCount": {
+        "html": 0,
+        "android": 0
+      },
+      "bounds": {
+        "html": null,
+        "android": null,
+        "delta": null,
+        "comparable": false,
+        "mismatch": false,
+        "threshold": 4,
+        "unit": "dp/px"
+      },
+      "text": {
+        "shared": 0,
+        "onlyHtml": [],
+        "onlyAndroid": [],
+        "onlyHtmlCount": 0,
+        "onlyAndroidCount": 0
+      },
+      "fontSizes": {
+        "html": [],
+        "android": [],
+        "onlyHtml": [],
+        "onlyAndroid": [],
+        "unknown": true,
+        "note": "at least one side has no runtime font metrics; not a font mismatch, but not proof either"
+      },
+      "touch": {
+        "htmlUnder48": [],
+        "androidUnder48": [],
+        "htmlCount": 0,
+        "androidCount": 0
+      },
+      "runtimeStateUnknown": false
+    },
+    {
+      "id": "empty",
+      "present": {
+        "html": true,
+        "android": true
+      },
+      "visible": {
+        "html": true,
+        "android": true
+      },
+      "nodeCount": {
+        "html": 9,
+        "android": 6
+      },
+      "bounds": {
+        "html": {
+          "x": 16,
+          "y": 335,
+          "w": 358,
+          "h": 209
+        },
+        "android": {
+          "x": 20,
+          "y": 461,
+          "w": 350,
+          "h": 128
+        },
+        "delta": {
+          "x": 4,
+          "y": 126,
+          "w": -8,
+          "h": -81
+        },
+        "comparable": true,
+        "mismatch": true,
+        "threshold": 4,
+        "unit": "dp/px"
+      },
+      "text": {
+        "shared": 2,
+        "onlyHtml": [
+          "从模板包安装，或新建一个任务开始。运行记录会出现在这里。",
+          "去模板包"
+        ],
+        "onlyAndroid": [
+          "从模板开始，或新建一个。任务不会凭空出现。",
+          "浏览模板"
+        ],
+        "onlyHtmlCount": 2,
+        "onlyAndroidCount": 2
+      },
+      "fontSizes": {
+        "html": [
+          11,
+          18
+        ],
+        "android": [],
+        "onlyHtml": [],
+        "onlyAndroid": [],
+        "unknown": true,
+        "note": "at least one side has no runtime font metrics; not a font mismatch, but not proof either"
+      },
+      "touch": {
+        "htmlUnder48": [
+          {
+            "id": null,
+            "class": "primary",
+            "tag": "button",
+            "text": "新建任务",
+            "w": 74,
+            "h": 34,
+            "under48": true
+          },
+          {
+            "id": null,
+            "class": null,
+            "tag": "button",
+            "text": "去模板包",
+            "w": 74,
+            "h": 34,
+            "under48": true
+          }
+        ],
+        "androidUnder48": [
+          {
+            "id": "workbench_empty_templates",
+            "class": "android.widget.Button",
+            "text": "浏览模板",
+            "contentDesc": null,
+            "w": 97,
+            "h": 40,
+            "under48": true
+          },
+          {
+            "id": "workbench_empty_new_task",
+            "class": "android.widget.Button",
+            "text": "新建任务",
+            "contentDesc": null,
+            "w": 97,
+            "h": 40,
+            "under48": true
+          }
+        ],
+        "htmlCount": 2,
+        "androidCount": 2
+      },
+      "runtimeStateUnknown": false
+    },
+    {
+      "id": "running",
+      "present": {
+        "html": true,
+        "android": true
+      },
+      "visible": {
+        "html": false,
+        "android": true
+      },
+      "nodeCount": {
+        "html": 0,
+        "android": 10
+      },
+      "bounds": {
+        "html": null,
+        "android": {
+          "x": 20,
+          "y": 646,
+          "w": 350,
+          "h": 110
+        },
+        "delta": null,
+        "comparable": false,
+        "mismatch": false,
+        "threshold": 4,
+        "unit": "dp/px"
+      },
+      "text": {
+        "shared": 0,
+        "onlyHtml": [],
+        "onlyAndroid": [
+          "引擎未运行",
+          "stopped",
+          "启动服务后才会执行任务；这里不会显示假进度。",
+          "启动服务",
+          "查看日志"
+        ],
+        "onlyHtmlCount": 0,
+        "onlyAndroidCount": 5
+      },
+      "fontSizes": {
+        "html": [],
+        "android": [],
+        "onlyHtml": [],
+        "onlyAndroid": [],
+        "unknown": true,
+        "note": "at least one side has no runtime font metrics; not a font mismatch, but not proof either"
+      },
+      "touch": {
+        "htmlUnder48": [],
+        "androidUnder48": [
+          {
+            "id": null,
+            "class": "android.widget.Button",
+            "text": "启动服务",
+            "contentDesc": null,
+            "w": 88,
+            "h": 35,
+            "under48": true
+          },
+          {
+            "id": null,
+            "class": "android.widget.Button",
+            "text": "查看日志",
+            "contentDesc": null,
+            "w": 88,
+            "h": 35,
+            "under48": true
+          }
+        ],
+        "htmlCount": 0,
+        "androidCount": 2
+      },
+      "runtimeStateUnknown": false
+    },
+    {
+      "id": "quick",
+      "present": {
+        "html": true,
+        "android": false
+      },
+      "visible": {
+        "html": false,
+        "android": false
+      },
+      "nodeCount": {
+        "html": 0,
+        "android": 0
+      },
+      "bounds": {
+        "html": null,
+        "android": null,
+        "delta": null,
+        "comparable": false,
+        "mismatch": false,
+        "threshold": 4,
+        "unit": "dp/px"
+      },
+      "text": {
+        "shared": 0,
+        "onlyHtml": [],
+        "onlyAndroid": [],
+        "onlyHtmlCount": 0,
+        "onlyAndroidCount": 0
+      },
+      "fontSizes": {
+        "html": [],
+        "android": [],
+        "onlyHtml": [],
+        "onlyAndroid": [],
+        "unknown": true,
+        "note": "at least one side has no runtime font metrics; not a font mismatch, but not proof either"
+      },
+      "touch": {
+        "htmlUnder48": [],
+        "androidUnder48": [],
+        "htmlCount": 0,
+        "androidCount": 0
+      },
+      "runtimeStateUnknown": false
+    },
+    {
+      "id": "inbox",
+      "present": {
+        "html": true,
+        "android": false
+      },
+      "visible": {
+        "html": false,
+        "android": false
+      },
+      "nodeCount": {
+        "html": 0,
+        "android": 0
+      },
+      "bounds": {
+        "html": null,
+        "android": null,
+        "delta": null,
+        "comparable": false,
+        "mismatch": false,
+        "threshold": 4,
+        "unit": "dp/px"
+      },
+      "text": {
+        "shared": 0,
+        "onlyHtml": [],
+        "onlyAndroid": [],
+        "onlyHtmlCount": 0,
+        "onlyAndroidCount": 0
+      },
+      "fontSizes": {
+        "html": [],
+        "android": [],
+        "onlyHtml": [],
+        "onlyAndroid": [],
+        "unknown": true,
+        "note": "at least one side has no runtime font metrics; not a font mismatch, but not proof either"
+      },
+      "touch": {
+        "htmlUnder48": [],
+        "androidUnder48": [],
+        "htmlCount": 0,
+        "androidCount": 0
+      },
+      "runtimeStateUnknown": false
+    },
+    {
+      "id": "recent",
+      "present": {
+        "html": true,
+        "android": false
+      },
+      "visible": {
+        "html": false,
+        "android": false
+      },
+      "nodeCount": {
+        "html": 0,
+        "android": 0
+      },
+      "bounds": {
+        "html": null,
+        "android": null,
+        "delta": null,
+        "comparable": false,
+        "mismatch": false,
+        "threshold": 4,
+        "unit": "dp/px"
+      },
+      "text": {
+        "shared": 0,
+        "onlyHtml": [],
+        "onlyAndroid": [],
+        "onlyHtmlCount": 0,
+        "onlyAndroidCount": 0
+      },
+      "fontSizes": {
+        "html": [],
+        "android": [],
+        "onlyHtml": [],
+        "onlyAndroid": [],
+        "unknown": true,
+        "note": "at least one side has no runtime font metrics; not a font mismatch, but not proof either"
+      },
+      "touch": {
+        "htmlUnder48": [],
+        "androidUnder48": [],
+        "htmlCount": 0,
+        "androidCount": 0
+      },
+      "runtimeStateUnknown": false
+    },
+    {
+      "id": "checks",
+      "present": {
+        "html": true,
+        "android": false
+      },
+      "visible": {
+        "html": false,
+        "android": false
+      },
+      "nodeCount": {
+        "html": 0,
+        "android": 0
+      },
+      "bounds": {
+        "html": null,
+        "android": null,
+        "delta": null,
+        "comparable": false,
+        "mismatch": false,
+        "threshold": 4,
+        "unit": "dp/px"
+      },
+      "text": {
+        "shared": 0,
+        "onlyHtml": [],
+        "onlyAndroid": [],
+        "onlyHtmlCount": 0,
+        "onlyAndroidCount": 0
+      },
+      "fontSizes": {
+        "html": [],
+        "android": [],
+        "onlyHtml": [],
+        "onlyAndroid": [],
+        "unknown": true,
+        "note": "at least one side has no runtime font metrics; not a font mismatch, but not proof either"
+      },
+      "touch": {
+        "htmlUnder48": [],
+        "androidUnder48": [],
+        "htmlCount": 0,
+        "androidCount": 0
+      },
+      "runtimeStateUnknown": false
+    }
+  ]
+}

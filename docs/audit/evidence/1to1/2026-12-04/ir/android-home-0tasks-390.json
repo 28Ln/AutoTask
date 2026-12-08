@@ -1,0 +1,484 @@
+{
+  "schema": "autotask.ui-ir/v1",
+  "platform": "android",
+  "route": "home",
+  "screenState": "normal",
+  "dataFixture": "0-tasks",
+  "theme": "dark",
+  "viewport": {
+    "w": 390,
+    "h": 844,
+    "unit": "dp"
+  },
+  "fontScale": 1,
+  "source": "app/src/main/res/layout/fragment_workbench.xml",
+  "generatedAt": "2026-12-04T03:40:51.894Z",
+  "sections": [
+    {
+      "id": "brand",
+      "role": "BrandHeader",
+      "present": true,
+      "visible": null,
+      "bounds": null,
+      "nodeCount": 4,
+      "texts": [
+        "AUTOTASK",
+        "PLATFORM · 2.1.0"
+      ],
+      "fontSizes": [
+        10,
+        16
+      ],
+      "colors": [
+        "#edf7f4",
+        "#73908c"
+      ],
+      "touchTargets": [
+        {
+          "id": "workbench_theme_button",
+          "class": "ImageButton",
+          "text": null,
+          "w": 48,
+          "h": 48,
+          "under48": false
+        },
+        {
+          "id": "workbench_notification_button",
+          "class": "ImageButton",
+          "text": null,
+          "w": 48,
+          "h": 48,
+          "under48": false
+        }
+      ],
+      "declaredVisibility": "visible",
+      "runtimeStateUnknown": true,
+      "meta": {
+        "androidIds": [
+          "workbench_brand_title",
+          "workbench_brand_platform",
+          "workbench_theme_button",
+          "workbench_notification_button"
+        ],
+        "missingIds": [],
+        "rootId": null,
+        "rootType": "LinearLayout",
+        "note": "static XML snapshot; runtime visibility/state must be verified by screenshot or instrumentation"
+      }
+    },
+    {
+      "id": "hero",
+      "role": "Hero",
+      "present": true,
+      "visible": null,
+      "bounds": null,
+      "nodeCount": 3,
+      "texts": [
+        "WORKBENCH · 2026.11.28",
+        "手机在跑，\\n你在掌控。",
+        "9 个任务 · 5 个常驻 · 今日 0 次运行。平台负责执行，你只处理例外。"
+      ],
+      "fontSizes": [
+        10,
+        14,
+        30
+      ],
+      "colors": [
+        "#73908c",
+        "#edf7f4",
+        "#a9c3be"
+      ],
+      "touchTargets": [],
+      "declaredVisibility": "visible",
+      "runtimeStateUnknown": true,
+      "meta": {
+        "androidIds": [
+          "workbench_kicker",
+          "workbench_hero",
+          "workbench_hero_desc"
+        ],
+        "missingIds": [],
+        "rootId": null,
+        "rootType": "merge",
+        "note": "static XML snapshot; runtime visibility/state must be verified by screenshot or instrumentation"
+      }
+    },
+    {
+      "id": "metrics",
+      "role": "MetricRow",
+      "present": true,
+      "visible": null,
+      "bounds": null,
+      "nodeCount": 21,
+      "texts": [
+        "RUNS",
+        "—",
+        "0 条已完成",
+        "SUCCESS",
+        "0 成功 / 0 失败",
+        "INBOX",
+        "0",
+        "0 条待人工确认",
+        "RESIDENT",
+        "0 个分组"
+      ],
+      "fontSizes": [
+        10,
+        12,
+        22
+      ],
+      "colors": [
+        "#a9c3be",
+        "#edf7f4",
+        "#7ee2b8",
+        "#ffb86b"
+      ],
+      "touchTargets": [
+        {
+          "id": "workbench_metric_today_card",
+          "class": "com.google.android.material.card.MaterialCardView",
+          "text": null,
+          "w": null,
+          "h": 86,
+          "under48": false
+        },
+        {
+          "id": "workbench_metric_success_card",
+          "class": "com.google.android.material.card.MaterialCardView",
+          "text": null,
+          "w": null,
+          "h": 86,
+          "under48": false
+        },
+        {
+          "id": "workbench_metric_inbox_card",
+          "class": "com.google.android.material.card.MaterialCardView",
+          "text": null,
+          "w": null,
+          "h": 86,
+          "under48": false
+        },
+        {
+          "id": "workbench_metric_resident_card",
+          "class": "com.google.android.material.card.MaterialCardView",
+          "text": null,
+          "w": null,
+          "h": 86,
+          "under48": false
+        }
+      ],
+      "declaredVisibility": "visible",
+      "runtimeStateUnknown": true,
+      "meta": {
+        "androidIds": [
+          "workbench_metric_row"
+        ],
+        "missingIds": [],
+        "rootId": null,
+        "rootType": "merge",
+        "note": "static XML snapshot; runtime visibility/state must be verified by screenshot or instrumentation"
+      }
+    },
+    {
+      "id": "notification",
+      "role": "PermissionBanner",
+      "present": true,
+      "visible": null,
+      "bounds": null,
+      "nodeCount": 7,
+      "texts": [
+        "通知权限未开启",
+        "×",
+        "后台任务完成、失败或等待确认时，系统不会提醒你。",
+        "去开启 →"
+      ],
+      "fontSizes": [
+        12,
+        16,
+        20
+      ],
+      "colors": [
+        "#ffb86b",
+        "#a9c3be"
+      ],
+      "touchTargets": [],
+      "declaredVisibility": "visible",
+      "runtimeStateUnknown": true,
+      "meta": {
+        "androidIds": [
+          "workbench_notification_banner"
+        ],
+        "missingIds": [],
+        "rootId": null,
+        "rootType": "merge",
+        "note": "static XML snapshot; runtime visibility/state must be verified by screenshot or instrumentation"
+      }
+    },
+    {
+      "id": "empty",
+      "role": "EmptyState",
+      "present": true,
+      "visible": null,
+      "bounds": null,
+      "nodeCount": 9,
+      "texts": [
+        "还没有任务",
+        "从模板开始，或新建一个。任务不会凭空出现。",
+        "浏览模板",
+        "新建任务",
+        "正在执行",
+        "任务详情 →"
+      ],
+      "fontSizes": [
+        10,
+        12,
+        16
+      ],
+      "colors": [
+        "#edf7f4",
+        "#a9c3be",
+        "#04231f",
+        "#5eead4"
+      ],
+      "touchTargets": [
+        {
+          "id": "workbench_empty_templates",
+          "class": "com.google.android.material.button.MaterialButton",
+          "text": "浏览模板",
+          "w": null,
+          "h": 40,
+          "under48": true
+        },
+        {
+          "id": "workbench_empty_new_task",
+          "class": "com.google.android.material.button.MaterialButton",
+          "text": "新建任务",
+          "w": null,
+          "h": 40,
+          "under48": true
+        }
+      ],
+      "declaredVisibility": "visible",
+      "runtimeStateUnknown": true,
+      "meta": {
+        "androidIds": [
+          "workbench_empty_card"
+        ],
+        "missingIds": [],
+        "rootId": null,
+        "rootType": "merge",
+        "note": "static XML snapshot; runtime visibility/state must be verified by screenshot or instrumentation"
+      }
+    },
+    {
+      "id": "running",
+      "role": "RunningCard",
+      "present": true,
+      "visible": null,
+      "bounds": null,
+      "nodeCount": 16,
+      "texts": [
+        "正在读取平台状态…",
+        "运行中",
+        "DAILY · 常驻任务",
+        "STEP -- / --",
+        "当前步骤读取中",
+        "离开页面会继续运行；结果写入运行日志。",
+        "快速开始"
+      ],
+      "fontSizes": [
+        10,
+        12,
+        16
+      ],
+      "colors": [
+        "#edf7f4",
+        "#7ee2b8",
+        "#73908c",
+        "#a9c3be"
+      ],
+      "touchTargets": [],
+      "declaredVisibility": "visible",
+      "runtimeStateUnknown": true,
+      "meta": {
+        "androidIds": [
+          "workbench_running_card"
+        ],
+        "missingIds": [],
+        "rootId": null,
+        "rootType": "merge",
+        "note": "static XML snapshot; runtime visibility/state must be verified by screenshot or instrumentation"
+      }
+    },
+    {
+      "id": "quick",
+      "role": "QuickStartGrid",
+      "present": true,
+      "visible": null,
+      "bounds": null,
+      "nodeCount": 25,
+      "texts": [
+        "新建任务",
+        "常驻 / 一次性",
+        "录制手势",
+        "点击 / 滑动 / 长按",
+        "点击自动化",
+        "控件拾取 / 连点",
+        "导入任务",
+        ".xtsk / .xtsks"
+      ],
+      "fontSizes": [
+        10,
+        14
+      ],
+      "colors": [
+        "#edf7f4",
+        "#73908c"
+      ],
+      "touchTargets": [
+        {
+          "id": "workbench_quick_new",
+          "class": "com.google.android.material.card.MaterialCardView",
+          "text": null,
+          "w": null,
+          "h": 64,
+          "under48": false
+        },
+        {
+          "id": "workbench_quick_gesture",
+          "class": "com.google.android.material.card.MaterialCardView",
+          "text": null,
+          "w": null,
+          "h": 64,
+          "under48": false
+        },
+        {
+          "id": "workbench_quick_click",
+          "class": "com.google.android.material.card.MaterialCardView",
+          "text": null,
+          "w": null,
+          "h": 64,
+          "under48": false
+        },
+        {
+          "id": "workbench_quick_import",
+          "class": "com.google.android.material.card.MaterialCardView",
+          "text": null,
+          "w": null,
+          "h": 64,
+          "under48": false
+        }
+      ],
+      "declaredVisibility": "visible",
+      "runtimeStateUnknown": true,
+      "meta": {
+        "androidIds": [
+          "workbench_quick_grid"
+        ],
+        "missingIds": [],
+        "rootId": null,
+        "rootType": "merge",
+        "note": "static XML snapshot; runtime visibility/state must be verified by screenshot or instrumentation"
+      }
+    },
+    {
+      "id": "inbox",
+      "role": "InboxCard",
+      "present": true,
+      "visible": null,
+      "bounds": null,
+      "nodeCount": 10,
+      "texts": [
+        "0",
+        "待确认 · 收件箱",
+        "REVIEW",
+        "最近运行",
+        "LAST 24H"
+      ],
+      "fontSizes": [
+        10,
+        16,
+        24
+      ],
+      "colors": [
+        "#ffb86b",
+        "#a9c3be",
+        "#edf7f4",
+        "#73908c"
+      ],
+      "touchTargets": [
+        {
+          "id": "workbench_inbox_card",
+          "class": "com.google.android.material.card.MaterialCardView",
+          "text": null,
+          "w": null,
+          "h": null,
+          "under48": false
+        }
+      ],
+      "declaredVisibility": "visible",
+      "runtimeStateUnknown": true,
+      "meta": {
+        "androidIds": [
+          "workbench_inbox_card"
+        ],
+        "missingIds": [],
+        "rootId": null,
+        "rootType": "merge",
+        "note": "static XML snapshot; runtime visibility/state must be verified by screenshot or instrumentation"
+      }
+    },
+    {
+      "id": "recent",
+      "role": "RecentRuns",
+      "present": true,
+      "visible": null,
+      "bounds": null,
+      "nodeCount": 3,
+      "texts": [
+        "平台检查"
+      ],
+      "fontSizes": [
+        16
+      ],
+      "colors": [
+        "#edf7f4"
+      ],
+      "touchTargets": [],
+      "declaredVisibility": "visible",
+      "runtimeStateUnknown": true,
+      "meta": {
+        "androidIds": [
+          "workbench_recent_container"
+        ],
+        "missingIds": [],
+        "rootId": null,
+        "rootType": "merge",
+        "note": "static XML snapshot; runtime visibility/state must be verified by screenshot or instrumentation"
+      }
+    },
+    {
+      "id": "checks",
+      "role": "PlatformChecks",
+      "present": true,
+      "visible": null,
+      "bounds": null,
+      "nodeCount": 1,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": "visible",
+      "runtimeStateUnknown": true,
+      "meta": {
+        "androidIds": [
+          "workbench_checks_container"
+        ],
+        "missingIds": [],
+        "rootId": null,
+        "rootType": "merge",
+        "note": "static XML snapshot; runtime visibility/state must be verified by screenshot or instrumentation"
+      }
+    }
+  ]
+}

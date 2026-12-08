@@ -1,0 +1,613 @@
+{
+  "schema": "autotask.ui-ir/v1",
+  "platform": "html",
+  "route": "home",
+  "screenState": "normal",
+  "dataFixture": "0-tasks",
+  "theme": "dark",
+  "viewport": {
+    "w": 390,
+    "h": 844,
+    "unit": "px"
+  },
+  "fontScale": 1,
+  "source": "file:///C:/Users/Administrator/Desktop/automation/repos/autotask/design/final/autotask-ui-final-v2.html?screen=home&state=normal&theme=dark&w=390&dev=0",
+  "generatedAt": "2026-12-04T04:09:51.127Z",
+  "sections": [
+    {
+      "id": "brand",
+      "role": "BrandHeader",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 0,
+        "y": 70,
+        "w": 390,
+        "h": 57
+      },
+      "nodeCount": 17,
+      "texts": [
+        "AUTOTASK",
+        "PLATFORM · 2.1.0",
+        "2"
+      ],
+      "fontSizes": [
+        6,
+        7,
+        13
+      ],
+      "colors": [
+        "#e8f4f1",
+        "color(srgb 0.027451 0.0470588 0.0627451 / 0.86)",
+        "#04201c",
+        "#708783",
+        "#9db2ae",
+        "#111d22",
+        "#5eead4"
+      ],
+      "touchTargets": [
+        {
+          "id": null,
+          "class": "iconbtn",
+          "tag": "button",
+          "text": null,
+          "w": 32,
+          "h": 32,
+          "under48": true
+        },
+        {
+          "id": null,
+          "class": "iconbtn",
+          "tag": "button",
+          "text": null,
+          "w": 32,
+          "h": 32,
+          "under48": true
+        }
+      ],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": ".brandrow",
+        "rootCount": 1,
+        "rootTags": [
+          "header.brandrow"
+        ]
+      }
+    },
+    {
+      "id": "hero",
+      "role": "Hero",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 141,
+        "w": 358,
+        "h": 114
+      },
+      "nodeCount": 5,
+      "texts": [
+        "WORKBENCH · 2026.11.28",
+        "手机在跑，",
+        "你在掌控。",
+        "12 个任务 · 5 个常驻 · 今日 18 次运行。平台负责执行，你只处理例外。"
+      ],
+      "fontSizes": [
+        6.5,
+        9.5,
+        31
+      ],
+      "colors": [
+        "#e8f4f1",
+        "#708783",
+        "#5eead4",
+        "#9db2ae"
+      ],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": ".hero",
+        "rootCount": 1,
+        "rootTags": [
+          "div.hero"
+        ]
+      }
+    },
+    {
+      "id": "metrics",
+      "role": "MetricRow",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 267,
+        "w": 358,
+        "h": 67
+      },
+      "nodeCount": 21,
+      "texts": [
+        "TODAY RUNS",
+        "18",
+        "次",
+        "+6 较昨日",
+        "SUCCESS",
+        "94",
+        "%",
+        "17 成功 / 1 失败",
+        "INBOX",
+        "2",
+        "条",
+        "需人工确认",
+        "RESIDENT",
+        "5",
+        "个",
+        "3 个分组"
+      ],
+      "fontSizes": [
+        7,
+        21
+      ],
+      "colors": [
+        "#e8f4f1",
+        "#708783",
+        "#7ee2b8",
+        "#ffb86b",
+        "#5eead4"
+      ],
+      "touchTargets": [
+        {
+          "id": null,
+          "class": "metric",
+          "tag": "div",
+          "text": null,
+          "w": 85,
+          "h": 67,
+          "under48": false
+        },
+        {
+          "id": null,
+          "class": "metric.green",
+          "tag": "div",
+          "text": null,
+          "w": 85,
+          "h": 67,
+          "under48": false
+        },
+        {
+          "id": null,
+          "class": "metric.amber",
+          "tag": "div",
+          "text": null,
+          "w": 85,
+          "h": 67,
+          "under48": false
+        },
+        {
+          "id": null,
+          "class": "metric.accent",
+          "tag": "div",
+          "text": null,
+          "w": 85,
+          "h": 67,
+          "under48": false
+        }
+      ],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": ".metrics",
+        "rootCount": 1,
+        "rootTags": [
+          "div.metrics"
+        ]
+      }
+    },
+    {
+      "id": "notification",
+      "role": "PermissionBanner",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 342,
+        "w": 358,
+        "h": 67
+      },
+      "nodeCount": 7,
+      "texts": [
+        "通知权限未开启",
+        "后台任务完成或失败时不会提醒你，可能错过需要处理的异常。",
+        "去开启 →"
+      ],
+      "fontSizes": [
+        6.5,
+        8
+      ],
+      "colors": [
+        "#e8f4f1",
+        "#ffb86b",
+        "#9db2ae"
+      ],
+      "touchTargets": [
+        {
+          "id": null,
+          "class": null,
+          "tag": "button",
+          "text": "去开启 →",
+          "w": 28,
+          "h": 10,
+          "under48": true
+        }
+      ],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": ".inline-banner",
+        "rootCount": 10,
+        "rootTags": [
+          "div.inline-banner",
+          "div.inline-banner.accent",
+          "div.inline-banner.accent",
+          "div.inline-banner.danger",
+          "div.inline-banner.accent",
+          "div.inline-banner",
+          "div.inline-banner.accent",
+          "div.inline-banner.accent",
+          "div.inline-banner.danger",
+          "div.inline-banner"
+        ]
+      }
+    },
+    {
+      "id": "empty",
+      "role": "EmptyState",
+      "present": false,
+      "visible": false,
+      "bounds": null,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": ".state-layer.home-empty",
+        "rootCount": 0,
+        "rootTags": []
+      }
+    },
+    {
+      "id": "running",
+      "role": "RunningCard",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 450,
+        "w": 358,
+        "h": 106
+      },
+      "nodeCount": 22,
+      "texts": [
+        "企业微信消息转发",
+        "RUNNING",
+        "DAILY · 通知关键词「客户」· 常驻任务",
+        "00:12.5",
+        "STEP 03 / 06 · TAP CUSTOMER CHAT",
+        "VERIFYING",
+        "离开页面也会继续运行，结果写入运行记录",
+        "暂停",
+        "查看"
+      ],
+      "fontSizes": [
+        5.5,
+        6,
+        7.2,
+        7.8,
+        8,
+        12
+      ],
+      "colors": [
+        "#e8f4f1",
+        "#5eead4",
+        "#9db2ae",
+        "#1e2f35",
+        "#708783",
+        "#111d22"
+      ],
+      "touchTargets": [
+        {
+          "id": "runPauseBtn",
+          "class": null,
+          "tag": "button",
+          "text": "暂停",
+          "w": 23,
+          "h": 16,
+          "under48": true
+        },
+        {
+          "id": null,
+          "class": null,
+          "tag": "button",
+          "text": "查看",
+          "w": 23,
+          "h": 16,
+          "under48": true
+        }
+      ],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": ".active-card",
+        "rootCount": 1,
+        "rootTags": [
+          "div.active-card"
+        ]
+      }
+    },
+    {
+      "id": "quick",
+      "role": "QuickStartGrid",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 596,
+        "w": 358,
+        "h": 98
+      },
+      "nodeCount": 29,
+      "texts": [
+        "新建任务",
+        "常驻 / 一次性",
+        "录制手势",
+        "点击 / 滑动 / 长按",
+        "点击自动化",
+        "选控件，生成流程",
+        "导入任务",
+        ".xtsk / .xtsks"
+      ],
+      "fontSizes": [
+        7,
+        9.5
+      ],
+      "colors": [
+        "#e8f4f1",
+        "#111d22",
+        "#9db2ae",
+        "#0d151a",
+        "#708783"
+      ],
+      "touchTargets": [
+        {
+          "id": null,
+          "class": "quick",
+          "tag": "button",
+          "text": null,
+          "w": 176,
+          "h": 46,
+          "under48": true
+        },
+        {
+          "id": null,
+          "class": "quick",
+          "tag": "button",
+          "text": null,
+          "w": 176,
+          "h": 46,
+          "under48": true
+        },
+        {
+          "id": null,
+          "class": "quick",
+          "tag": "button",
+          "text": null,
+          "w": 176,
+          "h": 46,
+          "under48": true
+        },
+        {
+          "id": null,
+          "class": "quick",
+          "tag": "button",
+          "text": null,
+          "w": 176,
+          "h": 46,
+          "under48": true
+        }
+      ],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": ".quick-grid",
+        "rootCount": 1,
+        "rootTags": [
+          "div.quick-grid"
+        ]
+      }
+    },
+    {
+      "id": "inbox",
+      "role": "InboxCard",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 704,
+        "w": 358,
+        "h": 46
+      },
+      "nodeCount": 7,
+      "texts": [
+        "2",
+        "待确认 · 收件箱",
+        "事件合约 1 条 · 自定义任务 1 条",
+        "REVIEW →"
+      ],
+      "fontSizes": [
+        6,
+        7,
+        9.5,
+        18
+      ],
+      "colors": [
+        "#e8f4f1",
+        "#ffb86b",
+        "#708783"
+      ],
+      "touchTargets": [
+        {
+          "id": null,
+          "class": "inbox-strip",
+          "tag": "div",
+          "text": null,
+          "w": 358,
+          "h": 46,
+          "under48": true
+        }
+      ],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": ".inbox-strip",
+        "rootCount": 1,
+        "rootTags": [
+          "div.inbox-strip"
+        ]
+      }
+    },
+    {
+      "id": "recent",
+      "role": "RecentRuns",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 790,
+        "w": 358,
+        "h": 78
+      },
+      "nodeCount": 12,
+      "texts": [
+        "08:02",
+        "京东每日签到 · 日常",
+        "SUCCESS",
+        "07:58",
+        "企业微信消息转发 · 日常",
+        "SUCCESS · 1.8s",
+        "07:41",
+        "微信朋友圈点赞 · 内容",
+        "FAILED · TIMEOUT"
+      ],
+      "fontSizes": [
+        6,
+        7.5
+      ],
+      "colors": [
+        "#e8f4f1",
+        "#708783",
+        "#7ee2b8",
+        "#ff8a80"
+      ],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": ".runrow",
+        "rootCount": 6,
+        "rootTags": [
+          "div.runrow",
+          "div.runrow",
+          "div.runrow",
+          "div.runrow",
+          "div.runrow",
+          "div.runrow"
+        ]
+      }
+    },
+    {
+      "id": "checks",
+      "role": "PlatformChecks",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 908,
+        "w": 358,
+        "h": 112
+      },
+      "nodeCount": 24,
+      "texts": [
+        "无障碍服务",
+        "已连接",
+        "通知权限",
+        "未授权",
+        "电池优化",
+        "已忽略",
+        "SignalHub",
+        "8765"
+      ],
+      "fontSizes": [
+        7
+      ],
+      "colors": [
+        "#e8f4f1",
+        "#7ee2b8",
+        "#ffb86b"
+      ],
+      "touchTargets": [
+        {
+          "id": null,
+          "class": "health-row",
+          "tag": "div",
+          "text": null,
+          "w": 358,
+          "h": 28,
+          "under48": true
+        },
+        {
+          "id": null,
+          "class": "health-row",
+          "tag": "div",
+          "text": null,
+          "w": 358,
+          "h": 28,
+          "under48": true
+        },
+        {
+          "id": null,
+          "class": "health-row",
+          "tag": "div",
+          "text": null,
+          "w": 358,
+          "h": 28,
+          "under48": true
+        },
+        {
+          "id": null,
+          "class": "health-row",
+          "tag": "div",
+          "text": null,
+          "w": 358,
+          "h": 28,
+          "under48": true
+        }
+      ],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": ".health-row",
+        "rootCount": 4,
+        "rootTags": [
+          "div.health-row",
+          "div.health-row",
+          "div.health-row",
+          "div.health-row"
+        ]
+      }
+    }
+  ]
+}

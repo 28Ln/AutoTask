@@ -1,0 +1,181 @@
+{
+  "schema": "autotask.ui-evidence/v1",
+  "generatedAt": "2026-12-04T03:10:00+08:00",
+  "commit": "8c11463",
+  "method": {
+    "html": "tools/audit/capture-html-viewport.js using CDP Emulation.setDeviceMetricsOverride; asserts innerWidth/innerHeight",
+    "android": "P4 capture.py via uiautomator dump + input tap; metadata in sibling JSON",
+    "contract": "tools/audit/check-ui-contract.js"
+  },
+  "contractReport": {
+    "file": "docs/audit/evidence/1to1/2026-12-04/home-contract.json",
+    "result": "FAIL",
+    "summary": { "pass": 18, "warn": 2, "fail": 1 },
+    "failures": [
+      "workbench_empty_templates height=40dp",
+      "workbench_empty_new_task height=40dp",
+      "workbench_error_retry height=40dp"
+    ],
+    "warnings": [
+      "autotask_workbench_metric_today uses RUNS instead of TODAY RUNS",
+      "state behavior requires runtime or screenshot verification"
+    ]
+  },
+  "uiIr": {
+    "schema": "autotask.ui-ir/v1",
+    "html": "docs/audit/evidence/1to1/2026-12-04/ir/html-home-empty-390.json",
+    "htmlNormal": "docs/audit/evidence/1to1/2026-12-04/ir/html-home-normal-390.json",
+    "android": "docs/audit/evidence/1to1/2026-12-04/ir/android-home-runtime-empty-0tasks-390.json",
+    "androidStatic": "docs/audit/evidence/1to1/2026-12-04/ir/android-home-0tasks-390.json",
+    "diff": "docs/audit/evidence/1to1/2026-12-04/ir/diff-home-empty-vs-runtime-empty-390.json",
+    "diffStatic": "docs/audit/evidence/1to1/2026-12-04/ir/diff-home-empty-vs-0tasks-390.json",
+    "diffNormal": "docs/audit/evidence/1to1/2026-12-04/ir/diff-home-normal-vs-0tasks-390.json",
+    "comparable": true,
+    "reasons": [],
+    "summary": {
+      "missingSections": ["running"],
+      "geometryMismatchSections": ["brand", "hero", "metrics", "empty"],
+      "touchFailures": { "html": 4, "android": 4 },
+      "textMismatchSections": 5
+    },
+    "note": "UI IR diff is structural/geometry comparison, not a pixel score. Android runtime evidence was captured under debug fixture files/ui_fixture.mode=empty and is SIMULATED."
+  },
+  "captures": [
+    {
+      "id": "html-home-normal-390",
+      "source": "design/final/autotask-ui-final-v2.html",
+      "file": "docs/audit/evidence/1to1/2026-12-04/html-home-normal-390x844-dark.png",
+      "route": "home",
+      "screenState": "normal",
+      "dataFixture": "12-tasks / 18-runs (prototype fixture)",
+      "theme": "dark",
+      "viewport": { "w": 390, "h": 844 },
+      "fontScale": 1.0,
+      "method": "cdp",
+      "viewportProof": { "innerWidth": 390, "innerHeight": 844, "devicePixelRatio": 1 }
+    },
+    {
+      "id": "html-home-empty-390",
+      "source": "design/final/autotask-ui-final-v2.html",
+      "file": "docs/audit/evidence/1to1/2026-12-04/html-home-empty-390x844-dark.png",
+      "route": "home",
+      "screenState": "empty",
+      "dataFixture": "0-tasks",
+      "theme": "dark",
+      "viewport": { "w": 390, "h": 844 },
+      "fontScale": 1.0,
+      "method": "cdp",
+      "viewportProof": { "innerWidth": 390, "innerHeight": 844, "devicePixelRatio": 1 }
+    },
+    {
+      "id": "html-home-normal-360",
+      "source": "design/final/autotask-ui-final-v2.html",
+      "file": "docs/audit/evidence/1to1/2026-12-04/html-home-normal-360x800-dark.png",
+      "route": "home",
+      "screenState": "normal",
+      "dataFixture": "12-tasks / 18-runs (prototype fixture)",
+      "theme": "dark",
+      "viewport": { "w": 360, "h": 800 },
+      "fontScale": 1.0,
+      "method": "cdp",
+      "viewportProof": { "innerWidth": 360, "innerHeight": 800, "devicePixelRatio": 1 }
+    },
+    {
+      "id": "html-home-empty-360",
+      "source": "design/final/autotask-ui-final-v2.html",
+      "file": "docs/audit/evidence/1to1/2026-12-04/html-home-empty-360x800-dark.png",
+      "route": "home",
+      "screenState": "empty",
+      "dataFixture": "0-tasks",
+      "theme": "dark",
+      "viewport": { "w": 360, "h": 800 },
+      "fontScale": 1.0,
+      "method": "cdp",
+      "viewportProof": { "innerWidth": 360, "innerHeight": 800, "devicePixelRatio": 1 }
+    },
+    {
+      "id": "html-home-normal-420",
+      "source": "design/final/autotask-ui-final-v2.html",
+      "file": "docs/audit/evidence/1to1/2026-12-04/html-home-normal-420x900-dark.png",
+      "route": "home",
+      "screenState": "normal",
+      "dataFixture": "12-tasks / 18-runs (prototype fixture)",
+      "theme": "dark",
+      "viewport": { "w": 420, "h": 900 },
+      "fontScale": 1.0,
+      "method": "cdp",
+      "viewportProof": { "innerWidth": 420, "innerHeight": 900, "devicePixelRatio": 1 }
+    },
+    {
+      "id": "html-home-empty-420",
+      "source": "design/final/autotask-ui-final-v2.html",
+      "file": "docs/audit/evidence/1to1/2026-12-04/html-home-empty-420x900-dark.png",
+      "route": "home",
+      "screenState": "empty",
+      "dataFixture": "0-tasks",
+      "theme": "dark",
+      "viewport": { "w": 420, "h": 900 },
+      "fontScale": 1.0,
+      "method": "cdp",
+      "viewportProof": { "innerWidth": 420, "innerHeight": 900, "devicePixelRatio": 1 }
+    },
+    {
+      "id": "android-home-normal-390",
+      "source": "app/src/main/res/layout/fragment_workbench.xml",
+      "file": "EVIDENCE/2026-12-04/task-0002/P4-screens/screens/home-normal-390x844-dark.png",
+      "metadata": "EVIDENCE/2026-12-04/task-0002/P4-screens/screens/home-normal-390x844-dark.json",
+      "route": "home",
+      "screenState": "normal",
+      "dataFixture": "0-tasks (observed in screenshot; metadata does not record fixture)",
+      "theme": "dark",
+      "viewport": { "w": 390, "h": 844 },
+      "fontScale": 1.0,
+      "method": "p4-capture",
+      "appVersion": "2.1.0-fusion-debug"
+    },
+    {
+      "id": "android-home-empty-runtime-390",
+      "source": "top.xjunz.tasker debug build + debug fixture files/ui_fixture.mode=empty",
+      "file": "docs/audit/evidence/1to1/2026-12-04/android-home-empty-runtime-390.png",
+      "uiDump": "docs/audit/evidence/1to1/2026-12-04/android-home-empty-0tasks.xml",
+      "route": "home",
+      "screenState": "empty",
+      "dataFixture": "0-tasks",
+      "theme": "dark",
+      "viewport": { "w": 390, "h": 844 },
+      "fontScale": "unknown (UIAutomator does not expose it)",
+      "method": "uiautomator-dump + runtime-ir",
+      "evidenceType": "SIMULATED",
+      "note": "Debug fixture only; removed after capture. This is not production user data."
+    }
+  ],
+  "pairs": [
+    {
+      "id": "home-empty-runtime-390",
+      "html": "html-home-empty-390",
+      "android": "android-home-empty-runtime-390",
+      "comparability": "same screenState=empty and dataFixture=0-tasks; IR diff comparable=true. Android side is SIMULATED debug fixture.",
+      "result": "comparable=true",
+      "observedGaps": [
+        "running: HTML hidden, Android VISIBLE (contract empty violation).",
+        "geometry mismatch: brand/hero/metrics/empty bounds delta > 4dp.",
+        "touch failures: HTML 4 (brand icons 32x32, empty buttons 34 high), Android 4 (empty buttons 40dp, running buttons 40dp).",
+        "text mismatch sections: 5; this is not yet a pass."
+      ]
+    },
+    {
+      "id": "home-empty-390",
+      "html": "html-home-empty-390",
+      "android": "android-home-normal-390",
+      "comparability": "data fixture matches (0 tasks); screenState does not (html empty vs android normal). Structural only, not a state-machine 1:1.",
+      "observedGaps": [
+        "HTML empty hides running/quick/inbox/recent/checks; Android keeps running card (and likely quick/recent below fold).",
+        "HTML empty card is a flat section; Android empty card is a card-like LinearLayout with bg_autotask_task_row.",
+        "HTML button order is 新建任务 / 去模板包; Android order is 浏览模板 / 新建任务.",
+        "HTML metric label is TODAY RUNS; Android resource is RUNS.",
+        "HTML livebar fixture says ENGINE running / QUEUE 2; Android says ENGINE stopped / QUEUE 0; this is fixture difference, not visual styling.",
+        "HTML includes a simulated status bar; Android uses the real system status bar."
+      ]
+    }
+  ]
+}

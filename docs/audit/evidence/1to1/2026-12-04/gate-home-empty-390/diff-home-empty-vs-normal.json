@@ -1,0 +1,594 @@
+{
+  "schema": "autotask.ui-ir-diff/v1",
+  "generatedAt": "2026-12-04T04:06:04.013Z",
+  "html": "docs/audit/evidence/1to1/2026-12-04/gate-home-empty-390/html-home-empty-390.json",
+  "android": "docs/audit/evidence/1to1/2026-12-04/gate-home-empty-390/android-home-normal-0-tasks-390.json",
+  "comparable": false,
+  "comparability": {
+    "comparable": false,
+    "reasons": [
+      "screenState: html=empty android=normal"
+    ],
+    "note": "screenState/dataFixture differ; do not report this as a 1:1 score"
+  },
+  "summary": {
+    "sections": 10,
+    "missingSections": [],
+    "textMismatchSections": 9,
+    "fontMismatchSections": 9,
+    "touchFailures": {
+      "html": 4,
+      "android": 2
+    },
+    "androidRuntimeStateUnknown": 10
+  },
+  "sections": [
+    {
+      "id": "brand",
+      "present": {
+        "html": true,
+        "android": true
+      },
+      "visible": {
+        "html": true,
+        "android": null
+      },
+      "nodeCount": {
+        "html": 17,
+        "android": 4
+      },
+      "text": {
+        "shared": 2,
+        "onlyHtml": [
+          "0"
+        ],
+        "onlyAndroid": [],
+        "onlyHtmlCount": 1,
+        "onlyAndroidCount": 0
+      },
+      "fontSizes": {
+        "html": [
+          6,
+          7,
+          13
+        ],
+        "android": [
+          10,
+          16
+        ],
+        "onlyHtml": [
+          6,
+          7,
+          13
+        ],
+        "onlyAndroid": [
+          10,
+          16
+        ],
+        "note": "html uses css px; android uses sp/dp. At 160dpi 1px≈1dp, but this is not a pixel proof."
+      },
+      "touch": {
+        "htmlUnder48": [
+          {
+            "id": null,
+            "class": "iconbtn",
+            "tag": "button",
+            "text": null,
+            "w": 32,
+            "h": 32,
+            "under48": true
+          },
+          {
+            "id": null,
+            "class": "iconbtn",
+            "tag": "button",
+            "text": null,
+            "w": 32,
+            "h": 32,
+            "under48": true
+          }
+        ],
+        "androidUnder48": [],
+        "htmlCount": 2,
+        "androidCount": 0
+      },
+      "runtimeStateUnknown": true
+    },
+    {
+      "id": "hero",
+      "present": {
+        "html": true,
+        "android": true
+      },
+      "visible": {
+        "html": true,
+        "android": null
+      },
+      "nodeCount": {
+        "html": 5,
+        "android": 3
+      },
+      "text": {
+        "shared": 1,
+        "onlyHtml": [
+          "手机在跑，",
+          "你在掌控。",
+          "0 个任务 · 0 个常驻 · 今日 0 次运行。从模板包开始，或新建一个任务。"
+        ],
+        "onlyAndroid": [
+          "手机在跑，\\n你在掌控。",
+          "9 个任务 · 5 个常驻 · 今日 0 次运行。平台负责执行，你只处理例外。"
+        ],
+        "onlyHtmlCount": 3,
+        "onlyAndroidCount": 2
+      },
+      "fontSizes": {
+        "html": [
+          6.5,
+          9.5,
+          31
+        ],
+        "android": [
+          10,
+          14,
+          30
+        ],
+        "onlyHtml": [
+          6.5,
+          9.5,
+          31
+        ],
+        "onlyAndroid": [
+          10,
+          14,
+          30
+        ],
+        "note": "html uses css px; android uses sp/dp. At 160dpi 1px≈1dp, but this is not a pixel proof."
+      },
+      "touch": {
+        "htmlUnder48": [],
+        "androidUnder48": [],
+        "htmlCount": 0,
+        "androidCount": 0
+      },
+      "runtimeStateUnknown": true
+    },
+    {
+      "id": "metrics",
+      "present": {
+        "html": true,
+        "android": true
+      },
+      "visible": {
+        "html": true,
+        "android": null
+      },
+      "nodeCount": {
+        "html": 21,
+        "android": 21
+      },
+      "text": {
+        "shared": 6,
+        "onlyHtml": [
+          "today runs",
+          "次",
+          "0 次运行",
+          "%",
+          "条",
+          "0 待确认",
+          "个"
+        ],
+        "onlyAndroid": [
+          "runs",
+          "—",
+          "0 条已完成",
+          "0 条待人工确认"
+        ],
+        "onlyHtmlCount": 7,
+        "onlyAndroidCount": 4
+      },
+      "fontSizes": {
+        "html": [
+          7,
+          21
+        ],
+        "android": [
+          10,
+          12,
+          22
+        ],
+        "onlyHtml": [
+          7,
+          21
+        ],
+        "onlyAndroid": [
+          10,
+          12,
+          22
+        ],
+        "note": "html uses css px; android uses sp/dp. At 160dpi 1px≈1dp, but this is not a pixel proof."
+      },
+      "touch": {
+        "htmlUnder48": [],
+        "androidUnder48": [],
+        "htmlCount": 0,
+        "androidCount": 0
+      },
+      "runtimeStateUnknown": true
+    },
+    {
+      "id": "notification",
+      "present": {
+        "html": true,
+        "android": true
+      },
+      "visible": {
+        "html": false,
+        "android": null
+      },
+      "nodeCount": {
+        "html": 0,
+        "android": 7
+      },
+      "text": {
+        "shared": 0,
+        "onlyHtml": [],
+        "onlyAndroid": [
+          "通知权限未开启",
+          "×",
+          "后台任务完成、失败或等待确认时，系统不会提醒你。",
+          "去开启 →"
+        ],
+        "onlyHtmlCount": 0,
+        "onlyAndroidCount": 4
+      },
+      "fontSizes": {
+        "html": [],
+        "android": [
+          12,
+          16,
+          20
+        ],
+        "onlyHtml": [],
+        "onlyAndroid": [
+          12,
+          16,
+          20
+        ],
+        "note": "html uses css px; android uses sp/dp. At 160dpi 1px≈1dp, but this is not a pixel proof."
+      },
+      "touch": {
+        "htmlUnder48": [],
+        "androidUnder48": [],
+        "htmlCount": 0,
+        "androidCount": 0
+      },
+      "runtimeStateUnknown": true
+    },
+    {
+      "id": "empty",
+      "present": {
+        "html": true,
+        "android": true
+      },
+      "visible": {
+        "html": true,
+        "android": null
+      },
+      "nodeCount": {
+        "html": 9,
+        "android": 9
+      },
+      "text": {
+        "shared": 2,
+        "onlyHtml": [
+          "从模板包安装，或新建一个任务开始。运行记录会出现在这里。",
+          "去模板包"
+        ],
+        "onlyAndroid": [
+          "从模板开始，或新建一个。任务不会凭空出现。",
+          "浏览模板",
+          "正在执行",
+          "任务详情 →"
+        ],
+        "onlyHtmlCount": 2,
+        "onlyAndroidCount": 4
+      },
+      "fontSizes": {
+        "html": [
+          11,
+          18
+        ],
+        "android": [
+          10,
+          12,
+          16
+        ],
+        "onlyHtml": [
+          11,
+          18
+        ],
+        "onlyAndroid": [
+          10,
+          12,
+          16
+        ],
+        "note": "html uses css px; android uses sp/dp. At 160dpi 1px≈1dp, but this is not a pixel proof."
+      },
+      "touch": {
+        "htmlUnder48": [
+          {
+            "id": null,
+            "class": "primary",
+            "tag": "button",
+            "text": "新建任务",
+            "w": 74,
+            "h": 34,
+            "under48": true
+          },
+          {
+            "id": null,
+            "class": null,
+            "tag": "button",
+            "text": "去模板包",
+            "w": 74,
+            "h": 34,
+            "under48": true
+          }
+        ],
+        "androidUnder48": [
+          {
+            "id": "workbench_empty_templates",
+            "class": "com.google.android.material.button.MaterialButton",
+            "text": "浏览模板",
+            "w": null,
+            "h": 40,
+            "under48": true
+          },
+          {
+            "id": "workbench_empty_new_task",
+            "class": "com.google.android.material.button.MaterialButton",
+            "text": "新建任务",
+            "w": null,
+            "h": 40,
+            "under48": true
+          }
+        ],
+        "htmlCount": 2,
+        "androidCount": 2
+      },
+      "runtimeStateUnknown": true
+    },
+    {
+      "id": "running",
+      "present": {
+        "html": true,
+        "android": true
+      },
+      "visible": {
+        "html": false,
+        "android": null
+      },
+      "nodeCount": {
+        "html": 0,
+        "android": 16
+      },
+      "text": {
+        "shared": 0,
+        "onlyHtml": [],
+        "onlyAndroid": [
+          "正在读取平台状态…",
+          "运行中",
+          "daily · 常驻任务",
+          "step -- / --",
+          "当前步骤读取中",
+          "离开页面会继续运行；结果写入运行日志。",
+          "快速开始"
+        ],
+        "onlyHtmlCount": 0,
+        "onlyAndroidCount": 7
+      },
+      "fontSizes": {
+        "html": [],
+        "android": [
+          10,
+          12,
+          16
+        ],
+        "onlyHtml": [],
+        "onlyAndroid": [
+          10,
+          12,
+          16
+        ],
+        "note": "html uses css px; android uses sp/dp. At 160dpi 1px≈1dp, but this is not a pixel proof."
+      },
+      "touch": {
+        "htmlUnder48": [],
+        "androidUnder48": [],
+        "htmlCount": 0,
+        "androidCount": 0
+      },
+      "runtimeStateUnknown": true
+    },
+    {
+      "id": "quick",
+      "present": {
+        "html": true,
+        "android": true
+      },
+      "visible": {
+        "html": false,
+        "android": null
+      },
+      "nodeCount": {
+        "html": 0,
+        "android": 25
+      },
+      "text": {
+        "shared": 0,
+        "onlyHtml": [],
+        "onlyAndroid": [
+          "新建任务",
+          "常驻 / 一次性",
+          "录制手势",
+          "点击 / 滑动 / 长按",
+          "点击自动化",
+          "控件拾取 / 连点",
+          "导入任务",
+          ".xtsk / .xtsks"
+        ],
+        "onlyHtmlCount": 0,
+        "onlyAndroidCount": 8
+      },
+      "fontSizes": {
+        "html": [],
+        "android": [
+          10,
+          14
+        ],
+        "onlyHtml": [],
+        "onlyAndroid": [
+          10,
+          14
+        ],
+        "note": "html uses css px; android uses sp/dp. At 160dpi 1px≈1dp, but this is not a pixel proof."
+      },
+      "touch": {
+        "htmlUnder48": [],
+        "androidUnder48": [],
+        "htmlCount": 0,
+        "androidCount": 0
+      },
+      "runtimeStateUnknown": true
+    },
+    {
+      "id": "inbox",
+      "present": {
+        "html": true,
+        "android": true
+      },
+      "visible": {
+        "html": false,
+        "android": null
+      },
+      "nodeCount": {
+        "html": 0,
+        "android": 10
+      },
+      "text": {
+        "shared": 0,
+        "onlyHtml": [],
+        "onlyAndroid": [
+          "0",
+          "待确认 · 收件箱",
+          "review",
+          "最近运行",
+          "last 24h"
+        ],
+        "onlyHtmlCount": 0,
+        "onlyAndroidCount": 5
+      },
+      "fontSizes": {
+        "html": [],
+        "android": [
+          10,
+          16,
+          24
+        ],
+        "onlyHtml": [],
+        "onlyAndroid": [
+          10,
+          16,
+          24
+        ],
+        "note": "html uses css px; android uses sp/dp. At 160dpi 1px≈1dp, but this is not a pixel proof."
+      },
+      "touch": {
+        "htmlUnder48": [],
+        "androidUnder48": [],
+        "htmlCount": 0,
+        "androidCount": 0
+      },
+      "runtimeStateUnknown": true
+    },
+    {
+      "id": "recent",
+      "present": {
+        "html": true,
+        "android": true
+      },
+      "visible": {
+        "html": false,
+        "android": null
+      },
+      "nodeCount": {
+        "html": 0,
+        "android": 3
+      },
+      "text": {
+        "shared": 0,
+        "onlyHtml": [],
+        "onlyAndroid": [
+          "平台检查"
+        ],
+        "onlyHtmlCount": 0,
+        "onlyAndroidCount": 1
+      },
+      "fontSizes": {
+        "html": [],
+        "android": [
+          16
+        ],
+        "onlyHtml": [],
+        "onlyAndroid": [
+          16
+        ],
+        "note": "html uses css px; android uses sp/dp. At 160dpi 1px≈1dp, but this is not a pixel proof."
+      },
+      "touch": {
+        "htmlUnder48": [],
+        "androidUnder48": [],
+        "htmlCount": 0,
+        "androidCount": 0
+      },
+      "runtimeStateUnknown": true
+    },
+    {
+      "id": "checks",
+      "present": {
+        "html": true,
+        "android": true
+      },
+      "visible": {
+        "html": false,
+        "android": null
+      },
+      "nodeCount": {
+        "html": 0,
+        "android": 1
+      },
+      "text": {
+        "shared": 0,
+        "onlyHtml": [],
+        "onlyAndroid": [],
+        "onlyHtmlCount": 0,
+        "onlyAndroidCount": 0
+      },
+      "fontSizes": {
+        "html": [],
+        "android": [],
+        "onlyHtml": [],
+        "onlyAndroid": [],
+        "note": "html uses css px; android uses sp/dp. At 160dpi 1px≈1dp, but this is not a pixel proof."
+      },
+      "touch": {
+        "htmlUnder48": [],
+        "androidUnder48": [],
+        "htmlCount": 0,
+        "androidCount": 0
+      },
+      "runtimeStateUnknown": true
+    }
+  ]
+}

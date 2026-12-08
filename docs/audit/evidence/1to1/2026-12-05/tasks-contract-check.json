@@ -1,0 +1,140 @@
+{
+  "schema": "autotask.ui-contract-report/v1",
+  "generatedAt": "2026-12-05T04:16:15.136Z",
+  "contract": "design/final/contract/tasks.contract.json",
+  "layout": "app/src/main/res/layout/fragment_workbench.xml",
+  "ok": false,
+  "summary": {
+    "pass": 20,
+    "warn": 2,
+    "fail": 1
+  },
+  "checks": [
+    {
+      "level": "PASS",
+      "code": "contract_schema",
+      "message": "schema is autotask.ui-contract/v1"
+    },
+    {
+      "level": "PASS",
+      "code": "contract_route",
+      "message": "route is tasks"
+    },
+    {
+      "level": "PASS",
+      "code": "contract_state_model",
+      "message": "state and data fixture are modeled separately"
+    },
+    {
+      "level": "PASS",
+      "code": "android_source_present",
+      "message": "androidSource found: app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt"
+    },
+    {
+      "level": "FAIL",
+      "code": "section_id_unassigned",
+      "message": "1 id(s) declared but not assigned in Kotlin",
+      "samples": [
+        "list:autotask_tasks_list"
+      ]
+    },
+    {
+      "level": "PASS",
+      "code": "layout_present",
+      "message": "layout found: app/src/main/res/layout/fragment_workbench.xml"
+    },
+    {
+      "level": "WARN",
+      "code": "section_order_manual",
+      "message": "code-assembled page: section order verified by runtime UI IR, not static source order"
+    },
+    {
+      "level": "PASS",
+      "code": "hardcoded_hex",
+      "message": "no hardcoded hex colors in layout"
+    },
+    {
+      "level": "PASS",
+      "code": "literal_text_size",
+      "message": "no literal sp textSize in layout"
+    },
+    {
+      "level": "PASS",
+      "code": "touch_target",
+      "message": "all literal clickable targets are >= 48dp"
+    },
+    {
+      "level": "PASS",
+      "code": "imagebutton_content_description",
+      "message": "all ImageButtons have contentDescription"
+    },
+    {
+      "level": "PASS",
+      "code": "drawable_refs",
+      "message": "8 referenced drawable(s) exist"
+    },
+    {
+      "level": "PASS",
+      "code": "semantic_colors",
+      "message": "13 contract colors exist in both themes"
+    },
+    {
+      "level": "PASS",
+      "code": "copy_ok",
+      "message": "autotask_tasks_title = 任务库",
+      "name": "autotask_tasks_title"
+    },
+    {
+      "level": "PASS",
+      "code": "copy_ok",
+      "message": "autotask_tasks_head_count = %1$d TASKS · %2$d GROUPS",
+      "name": "autotask_tasks_head_count"
+    },
+    {
+      "level": "PASS",
+      "code": "copy_ok",
+      "message": "autotask_tasks_search_hint = 搜索任务名 / 分组 / 描述",
+      "name": "autotask_tasks_search_hint"
+    },
+    {
+      "level": "PASS",
+      "code": "copy_ok",
+      "message": "autotask_tasks_manage = 管理",
+      "name": "autotask_tasks_manage"
+    },
+    {
+      "level": "PASS",
+      "code": "copy_ok",
+      "message": "autotask_tasks_empty_title = 还没有任务",
+      "name": "autotask_tasks_empty_title"
+    },
+    {
+      "level": "PASS",
+      "code": "copy_ok",
+      "message": "autotask_tasks_empty_body = 从模板开始，或新建一个。任务不会凭空出现。",
+      "name": "autotask_tasks_empty_body"
+    },
+    {
+      "level": "PASS",
+      "code": "copy_ok",
+      "message": "autotask_tasks_empty_filter = 没有匹配的任务。换个关键词，或清除筛选。任务不会因为搜索而消失。",
+      "name": "autotask_tasks_empty_filter"
+    },
+    {
+      "level": "PASS",
+      "code": "copy_ok",
+      "message": "autotask_action_new_task = 新建任务",
+      "name": "autotask_action_new_task"
+    },
+    {
+      "level": "PASS",
+      "code": "icon_map_drawables",
+      "message": "39 icon-map drawables exist"
+    },
+    {
+      "level": "WARN",
+      "code": "state_behavior_manual",
+      "message": "state behavior (empty keep/zero, loading skeleton, error/denied actions) requires runtime or screenshot verification; this checker does not claim it"
+    }
+  ]
+}

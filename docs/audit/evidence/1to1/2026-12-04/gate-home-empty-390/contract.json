@@ -1,0 +1,149 @@
+{
+  "schema": "autotask.ui-contract-report/v1",
+  "generatedAt": "2026-12-04T04:05:59.701Z",
+  "contract": "design/final/contract/home.contract.json",
+  "layout": "app/src/main/res/layout/fragment_workbench.xml",
+  "ok": false,
+  "summary": {
+    "pass": 18,
+    "warn": 2,
+    "fail": 1
+  },
+  "checks": [
+    {
+      "level": "PASS",
+      "code": "contract_schema",
+      "message": "schema is autotask.ui-contract/v1"
+    },
+    {
+      "level": "PASS",
+      "code": "contract_route",
+      "message": "route is home"
+    },
+    {
+      "level": "PASS",
+      "code": "contract_state_model",
+      "message": "state and data fixture are modeled separately"
+    },
+    {
+      "level": "PASS",
+      "code": "layout_present",
+      "message": "layout found: app/src/main/res/layout/fragment_workbench.xml"
+    },
+    {
+      "level": "PASS",
+      "code": "section_order",
+      "message": "all contract sections exist in declared order"
+    },
+    {
+      "level": "PASS",
+      "code": "hardcoded_hex",
+      "message": "no hardcoded hex colors in layout"
+    },
+    {
+      "level": "PASS",
+      "code": "literal_text_size",
+      "message": "no literal sp textSize in layout"
+    },
+    {
+      "level": "FAIL",
+      "code": "touch_target",
+      "message": "3 clickable target(s) below 48dp",
+      "samples": [
+        {
+          "id": "workbench_empty_templates",
+          "dimension": "height",
+          "value": 40,
+          "line": 395
+        },
+        {
+          "id": "workbench_empty_new_task",
+          "dimension": "height",
+          "value": 40,
+          "line": 402
+        },
+        {
+          "id": "workbench_error_retry",
+          "dimension": "height",
+          "value": 40,
+          "line": 927
+        }
+      ]
+    },
+    {
+      "level": "PASS",
+      "code": "imagebutton_content_description",
+      "message": "all ImageButtons have contentDescription"
+    },
+    {
+      "level": "PASS",
+      "code": "drawable_refs",
+      "message": "7 referenced drawable(s) exist"
+    },
+    {
+      "level": "PASS",
+      "code": "semantic_colors",
+      "message": "12 contract colors exist in both themes"
+    },
+    {
+      "level": "WARN",
+      "code": "copy_fallback",
+      "message": "autotask_workbench_metric_today uses fallback \"RUNS\" instead of preferred \"TODAY RUNS\"",
+      "name": "autotask_workbench_metric_today",
+      "actual": "RUNS",
+      "preferred": "TODAY RUNS"
+    },
+    {
+      "level": "PASS",
+      "code": "copy_ok",
+      "message": "autotask_workbench_metric_success = SUCCESS",
+      "name": "autotask_workbench_metric_success"
+    },
+    {
+      "level": "PASS",
+      "code": "copy_ok",
+      "message": "autotask_workbench_metric_inbox = INBOX",
+      "name": "autotask_workbench_metric_inbox"
+    },
+    {
+      "level": "PASS",
+      "code": "copy_ok",
+      "message": "autotask_workbench_metric_resident = RESIDENT",
+      "name": "autotask_workbench_metric_resident"
+    },
+    {
+      "level": "PASS",
+      "code": "copy_ok",
+      "message": "autotask_workbench_empty_title = 还没有任务",
+      "name": "autotask_workbench_empty_title"
+    },
+    {
+      "level": "PASS",
+      "code": "copy_ok",
+      "message": "autotask_workbench_quick_title = 快速开始",
+      "name": "autotask_workbench_quick_title"
+    },
+    {
+      "level": "PASS",
+      "code": "copy_ok",
+      "message": "autotask_workbench_section_running = 正在执行",
+      "name": "autotask_workbench_section_running"
+    },
+    {
+      "level": "PASS",
+      "code": "copy_ok",
+      "message": "autotask_workbench_permission_title = 通知权限未开启",
+      "name": "autotask_workbench_permission_title"
+    },
+    {
+      "level": "PASS",
+      "code": "icon_map_drawables",
+      "message": "39 icon-map drawables exist"
+    },
+    {
+      "level": "WARN",
+      "code": "state_behavior_manual",
+      "message": "state behavior (empty keep/zero, loading skeleton, error/denied actions) requires runtime or screenshot verification; this checker does not claim it"
+    }
+  ]
+}
