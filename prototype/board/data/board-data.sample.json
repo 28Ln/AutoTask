@@ -1,0 +1,2662 @@
+{
+  "build_artifact": true,
+  "build_tool": "prototype/board/tools/generate_baseline.py",
+  "generated_at": "2026-12-09T01:20:15+08:00",
+  "project_name": "AutoTask",
+  "profile": {
+    "schema": "autotask-board-data/profile/v1",
+    "generated_at": "2026-12-09T01:20:15+08:00",
+    "project": {
+      "name": "AutoTask",
+      "summary": "",
+      "what_it_is": "Android 重复点按的任务包定义、触发、可审计执行；本看板是只读快照。",
+      "what_it_is_not": "本看板不是发布入口，也不产生 accepted；accepted 只能由 G5 产生。"
+    },
+    "repo_path": "C:\\Users\\Administrator\\Desktop\\automation\\repos\\autotask",
+    "baseline": {
+      "frozen_at": null,
+      "note": "无独立冻结基线；canonical 只读快照，各文件 as_of 见 docs/board-data 与本 JSON 顶层。"
+    },
+    "scores": {
+      "total": null,
+      "target": 100,
+      "shippable": false,
+      "gate": {
+        "id": "NOT-READY",
+        "name": "accepted=0",
+        "passed": false,
+        "p0_failed": 6
+      },
+      "dimensions": [
+        {
+          "key": "surface_coverage",
+          "name": "面覆盖（已测量）",
+          "score": 20,
+          "display": "20/63",
+          "unit": " 面 · 已测量",
+          "note": "surfaces.denominator：measured 20 / total 63；no_prototype 41、deprecated 2"
+        },
+        {
+          "key": "contract_coverage",
+          "name": "契约覆盖（G1–G5 有面）",
+          "score": 14,
+          "display": "14/63",
+          "unit": " 面 · 入契约账",
+          "note": "contract.totals.surfaces=14；G1=2 G2=2 G3=3 G4=0 G5=0；accepted=0"
+        },
+        {
+          "key": "governance",
+          "name": "治理复合分",
+          "score": 56.4,
+          "display": "56.4",
+          "unit": " 分 · 审计复合",
+          "note": "治理复合分=0.25*traceability+0.25*consistency+0.25*gate_effectiveness+0.25*ci_coverage=(66.3+67.1+61.9+30.25)/4=56.39≈56.4；四本子项等权，权重为本轮盘点口径（任务硬性要求四子项各 0.25）"
+        },
+        {
+          "key": "chain",
+          "name": "全链路加权分",
+          "score": 43.7,
+          "display": "43.7",
+          "unit": " 分 · 7 段加权",
+          "note": "链路总分=Σ(weight_i*score_i)=0.12*45+0.15*50+0.20*42+0.15*55+0.13*45+0.10*45+0.15*25=43.65≈43.7；权重为本轮盘点按价值流重要性自定义（执行/触发/记录权重更高），分数为审计打分而非项目自报"
+        },
+        {
+          "key": "weighted_proto",
+          "name": "加权 / 原型分",
+          "score": null,
+          "display": "NOT MEASURED",
+          "unit": "",
+          "note": "accepted=0、G5=0；无加权总分，原型对照分未测量（原型页 14 个，1:1 未达标）"
+        }
+      ],
+      "evidence_structure": "accepted=0、G5=0；加权总分与原型分 NOT MEASURED；治理/链路分为审计打分，不等于可交付。",
+      "source": "docs/board-data/{surfaces,contract,governance,chain,pulse}.json"
+    },
+    "source_files": [
+      "docs/board-data/surfaces.json",
+      "docs/board-data/contract.json",
+      "docs/board-data/governance.json",
+      "docs/board-data/chain.json",
+      "docs/board-data/pulse.json"
+    ]
+  },
+  "manifest": {
+    "schema": "autotask-board-data/manifest/v1",
+    "generated_at": "2026-12-09T01:20:15+08:00",
+    "canonical": {
+      "path": "design/final/autotask-ui-final-v2.html",
+      "note": "PROTOTYPE_INDEX.md 第 5 节、design/final/README.md 第 1 节、docs/audit/2026-12-02-full-inventory.md 第 2.1 节均声明它是唯一原型；Glob design/final/**/*.html 仅命中该文件；manifests/prototype-manifest.json 的 prototype_source 指向它；2026-12-02 v2.2.0 唯一化，2026-12-03 完成 starter 对账。"
+    },
+    "spec_counts": {
+      "gui": 14,
+      "pages": 23,
+      "dialogs": 21,
+      "sheets": 16,
+      "system": 3,
+      "login": 0,
+      "source": "surfaces.denominator.by_kind"
+    },
+    "apps": [
+      {
+        "key": "home",
+        "title": "工作台",
+        "kind": "page",
+        "proto_path": "design/final/autotask-ui-final-v2.html#home",
+        "proto_exists": true,
+        "status": "已测量",
+        "status_class": "ok",
+        "note": "两面均存在且经 2026-12-02 审计对照；G0 全局 PASS（full-inventory.md 第3.2节），本页 G2 任务 AT-1TO1-008 仍 todo，故 stage 只记 G0；1:1 0/14 达标，accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/home/PlatformWorkbenchSection.kt（PlatformPageFragment.kt:143-145 挂载）",
+        "thumb": "assets/prototypes/01-home-dark.png",
+        "screenshot": "docs/audit/evidence/ui-states/home-normal-390.png",
+        "capture_status": null,
+        "evidence": [
+          "design/final/autotask-ui-final-v2.html#home",
+          "manifests/prototype-manifest.json#UI-AUTOTASK-HOME-001",
+          "app/src/main/java/top/xjunz/tasker/ui/platform/navigation/PlatformRoute.kt:22",
+          "app/src/main/java/top/xjunz/tasker/ui/home/PlatformWorkbenchSection.kt",
+          "design/final/UI_STATE_MATRIX.md 第3节",
+          "docs/audit/evidence/ui-states/home-normal-390.png"
+        ],
+        "accepted": false,
+        "stage": "G0"
+      },
+      {
+        "key": "tasks",
+        "title": "任务库",
+        "kind": "page",
+        "proto_path": "design/final/autotask-ui-final-v2.html#tasks",
+        "proto_exists": true,
+        "status": "已测量",
+        "status_class": "ok",
+        "note": "两面均存在；生产侧状态最完整（骨架/筛选空/220 条分页证据见 UI_STATE_MATRIX.md 第3节），但 G2 任务 AT-1TO1-009 todo，stage 记 G0；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt（PlatformPageFragment.kt:126-128 挂载）",
+        "thumb": "assets/prototypes/02-tasks-dark.png",
+        "screenshot": "docs/audit/evidence/ui-states/tasks-empty-360.png",
+        "capture_status": null,
+        "evidence": [
+          "design/final/autotask-ui-final-v2.html#tasks",
+          "manifests/prototype-manifest.json#UI-AUTOTASK-TASKS-002",
+          "app/src/main/java/top/xjunz/tasker/ui/platform/navigation/PlatformRoute.kt:23",
+          "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt",
+          "design/final/UI_STATE_MATRIX.md 第3节",
+          "docs/audit/evidence/ui-states/tasks-empty-360.png"
+        ],
+        "accepted": false,
+        "stage": "G0"
+      },
+      {
+        "key": "templates",
+        "title": "模板包",
+        "kind": "page",
+        "proto_path": "design/final/autotask-ui-final-v2.html#templates",
+        "proto_exists": true,
+        "status": "已测量",
+        "status_class": "ok",
+        "note": "两面均存在；包详情已走 PlatformSheet（TemplatesPage.kt:278），但筛选/空载态仍弱（component-registry CMP-AUTOTASK-TEMPLATELIST-001 PARTIAL）；G2 AT-1TO1-010 todo；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt（PlatformPageFragment.kt:135-136 挂载）",
+        "thumb": "assets/prototypes/05-templates-dark.png",
+        "screenshot": "docs/audit/evidence/ui-states/templates-filter-daily-390.png",
+        "capture_status": null,
+        "evidence": [
+          "design/final/autotask-ui-final-v2.html#templates",
+          "manifests/prototype-manifest.json#UI-AUTOTASK-TEMPLATES-003",
+          "app/src/main/java/top/xjunz/tasker/ui/platform/navigation/PlatformRoute.kt:26",
+          "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt",
+          "docs/audit/evidence/ui-states/templates-filter-daily-390.png"
+        ],
+        "accepted": false,
+        "stage": "G0"
+      },
+      {
+        "key": "tools",
+        "title": "工具与服务",
+        "kind": "page",
+        "proto_path": "design/final/autotask-ui-final-v2.html#tools",
+        "proto_exists": true,
+        "status": "已测量",
+        "status_class": "ok",
+        "note": "两面均存在；原型无 tools 专属状态截图（screenshot=null），仅有 2026-12-02 生产截图；G2 AT-1TO1-010 todo；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/ToolsPage.kt（PlatformPageFragment.kt:139-140 挂载）",
+        "thumb": "assets/prototypes/06-tools-dark.png",
+        "screenshot": null,
+        "capture_status": null,
+        "evidence": [
+          "design/final/autotask-ui-final-v2.html#tools",
+          "manifests/prototype-manifest.json#UI-AUTOTASK-TOOLS-004",
+          "app/src/main/java/top/xjunz/tasker/ui/platform/navigation/PlatformRoute.kt:27",
+          "app/src/main/java/top/xjunz/tasker/ui/platform/pages/ToolsPage.kt",
+          "docs/audit/evidence/ui-states/2026-12-02-actual-tools.png"
+        ],
+        "accepted": false,
+        "stage": "G0"
+      },
+      {
+        "key": "detail",
+        "title": "任务详情",
+        "kind": "page",
+        "proto_path": "design/final/autotask-ui-final-v2.html#detail",
+        "proto_exists": true,
+        "status": "已测量",
+        "status_class": "ok",
+        "note": "两面均存在；生产有真实任务对象/启停/最近运行展开，缺 hero/操作行/快照缩略图（1to1-audit 第3节）；G2 AT-1TO1-011 todo；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformSubpageActivity.kt:202（renderDetail）",
+        "thumb": "assets/prototypes/03-detail-dark.png",
+        "screenshot": "docs/audit/evidence/ui-states/detail-expanded-390.png",
+        "capture_status": null,
+        "evidence": [
+          "design/final/autotask-ui-final-v2.html#detail",
+          "manifests/prototype-manifest.json#UI-AUTOTASK-DETAIL-005",
+          "app/src/main/java/top/xjunz/tasker/ui/platform/navigation/PlatformRoute.kt:24",
+          "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformSubpageActivity.kt:202",
+          "docs/audit/evidence/ui-states/detail-expanded-390.png"
+        ],
+        "accepted": false,
+        "stage": "G0"
+      },
+      {
+        "key": "editor",
+        "title": "流程编辑器",
+        "kind": "page",
+        "proto_path": "design/final/autotask-ui-final-v2.html#editor",
+        "proto_exists": true,
+        "status": "已测量",
+        "status_class": "ok",
+        "note": "两面均存在但形态落差大：原型 editor 页内是树/palette/拖拽，生产平台 editor 页是摘要+按钮，真实树在旧 FlowEditorDialog（1to1-audit 第6.2节）；G2 AT-1TO1-012 todo；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformSubpageActivity.kt:203（renderEditor）；真实树在 app/src/main/java/top/xjunz/tasker/ui/task/editor/FlowEditorDialog.kt:56（PlatformSubpageActivity.kt:570/805/866 打开）",
+        "thumb": "assets/prototypes/04-editor-dark.png",
+        "screenshot": "docs/audit/evidence/ui-states/editor-empty-390.png",
+        "capture_status": null,
+        "evidence": [
+          "design/final/autotask-ui-final-v2.html#editor",
+          "manifests/prototype-manifest.json#UI-AUTOTASK-EDITOR-006",
+          "app/src/main/java/top/xjunz/tasker/ui/platform/navigation/PlatformRoute.kt:25",
+          "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformSubpageActivity.kt:203",
+          "app/src/main/java/top/xjunz/tasker/ui/task/editor/FlowEditorDialog.kt:56",
+          "docs/audit/evidence/ui-states/editor-empty-390.png"
+        ],
+        "accepted": false,
+        "stage": "G0"
+      },
+      {
+        "key": "inbox",
+        "title": "收件箱",
+        "kind": "page",
+        "proto_path": "design/final/autotask-ui-final-v2.html#inbox",
+        "proto_exists": true,
+        "status": "已测量",
+        "status_class": "ok",
+        "note": "两面均存在；生产空态曾只有三行文字、无骨架（1to1-audit 第3节）；G2 AT-1TO1-013 todo；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformSubpageActivity.kt:204（InboxPage）",
+        "thumb": "assets/prototypes/07-inbox-dark.png",
+        "screenshot": "docs/audit/evidence/ui-states/inbox-empty-390.png",
+        "capture_status": null,
+        "evidence": [
+          "design/final/autotask-ui-final-v2.html#inbox",
+          "manifests/prototype-manifest.json#UI-AUTOTASK-INBOX-007",
+          "app/src/main/java/top/xjunz/tasker/ui/platform/navigation/PlatformRoute.kt:28",
+          "app/src/main/java/top/xjunz/tasker/ui/platform/pages/InboxPage.kt",
+          "docs/audit/evidence/ui-states/inbox-empty-390.png"
+        ],
+        "accepted": false,
+        "stage": "G0"
+      },
+      {
+        "key": "logs",
+        "title": "运行日志",
+        "kind": "page",
+        "proto_path": "design/final/autotask-ui-final-v2.html#logs",
+        "proto_exists": true,
+        "status": "已测量",
+        "status_class": "ok",
+        "note": "两面均存在；生产页面内无步骤展开、无骨架（UI_STATE_MATRIX.md 第4.8节）；G2 AT-1TO1-013 todo；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformSubpageActivity.kt:205（LogsPage）",
+        "thumb": "assets/prototypes/08-logs-dark.png",
+        "screenshot": "docs/audit/evidence/ui-states/logs-expanded-390.png",
+        "capture_status": null,
+        "evidence": [
+          "design/final/autotask-ui-final-v2.html#logs",
+          "manifests/prototype-manifest.json#UI-AUTOTASK-LOGS-008",
+          "app/src/main/java/top/xjunz/tasker/ui/platform/navigation/PlatformRoute.kt:29",
+          "app/src/main/java/top/xjunz/tasker/ui/platform/pages/LogsPage.kt",
+          "docs/audit/evidence/ui-states/logs-expanded-390.png"
+        ],
+        "accepted": false,
+        "stage": "G0"
+      },
+      {
+        "key": "run",
+        "title": "运行详情",
+        "kind": "page",
+        "proto_path": "design/final/autotask-ui-final-v2.html#run",
+        "proto_exists": true,
+        "status": "已测量",
+        "status_class": "ok",
+        "note": "两面均存在；生产无真实运行样本、无骨架（1to1-audit 第3节）；G2 AT-1TO1-013 todo；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformSubpageActivity.kt:206（RunPage）",
+        "thumb": "assets/prototypes/09-run-dark.png",
+        "screenshot": "docs/audit/evidence/ui-states/run-failed-390.png",
+        "capture_status": null,
+        "evidence": [
+          "design/final/autotask-ui-final-v2.html#run",
+          "manifests/prototype-manifest.json#UI-AUTOTASK-RUN-009",
+          "app/src/main/java/top/xjunz/tasker/ui/platform/navigation/PlatformRoute.kt:30",
+          "app/src/main/java/top/xjunz/tasker/ui/platform/pages/RunPage.kt",
+          "docs/audit/evidence/ui-states/run-failed-390.png"
+        ],
+        "accepted": false,
+        "stage": "G0"
+      },
+      {
+        "key": "settings",
+        "title": "平台设置",
+        "kind": "page",
+        "proto_path": "design/final/autotask-ui-final-v2.html#settings",
+        "proto_exists": true,
+        "status": "已测量",
+        "status_class": "ok",
+        "note": "两面均存在；前台服务开关曾为 Toast 占位（1to1-audit 第3节），保留策略已接 PlatformChoiceSheet（SettingsPage.kt:225）；G2 AT-1TO1-014 todo；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformSubpageActivity.kt:207（SettingsPage）",
+        "thumb": "assets/prototypes/10-settings-dark.png",
+        "screenshot": "docs/audit/evidence/ui-states/settings-denied-light.png",
+        "capture_status": null,
+        "evidence": [
+          "design/final/autotask-ui-final-v2.html#settings",
+          "manifests/prototype-manifest.json#UI-AUTOTASK-SETTINGS-010",
+          "app/src/main/java/top/xjunz/tasker/ui/platform/navigation/PlatformRoute.kt:31",
+          "app/src/main/java/top/xjunz/tasker/ui/platform/pages/SettingsPage.kt",
+          "docs/audit/evidence/ui-states/settings-denied-light.png"
+        ],
+        "accepted": false,
+        "stage": "G0"
+      },
+      {
+        "key": "permissions",
+        "title": "权限与自启动",
+        "kind": "page",
+        "proto_path": "design/final/autotask-ui-final-v2.html#permissions",
+        "proto_exists": true,
+        "status": "已测量",
+        "status_class": "ok",
+        "note": "两面均存在；生产四项检查/跳转/重检有，无骨架、完整 denied 视觉层不足（UI_STATE_MATRIX.md 第4.11节）；G2 AT-1TO1-014 todo；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformSubpageActivity.kt:208（PermissionsPage）",
+        "thumb": "assets/prototypes/11-permissions-dark.png",
+        "screenshot": "docs/audit/evidence/ui-states/permissions-empty.png",
+        "capture_status": null,
+        "evidence": [
+          "design/final/autotask-ui-final-v2.html#permissions",
+          "manifests/prototype-manifest.json#UI-AUTOTASK-PERMISSIONS-011",
+          "app/src/main/java/top/xjunz/tasker/ui/platform/navigation/PlatformRoute.kt:32",
+          "app/src/main/java/top/xjunz/tasker/ui/platform/pages/PermissionsPage.kt",
+          "docs/audit/evidence/ui-states/permissions-empty.png"
+        ],
+        "accepted": false,
+        "stage": "G0"
+      },
+      {
+        "key": "signal",
+        "title": "SignalHub",
+        "kind": "page",
+        "proto_path": "design/final/autotask-ui-final-v2.html#signal",
+        "proto_exists": true,
+        "status": "已测量",
+        "status_class": "ok",
+        "note": "两面均存在；无外部信号 E2E（1to1-audit 第3节）；G2 AT-1TO1-014 todo；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformSubpageActivity.kt:209（SignalPage）",
+        "thumb": "assets/prototypes/12-signal-dark.png",
+        "screenshot": "docs/audit/evidence/ui-states/signal-light-390.png",
+        "capture_status": null,
+        "evidence": [
+          "design/final/autotask-ui-final-v2.html#signal",
+          "manifests/prototype-manifest.json#UI-AUTOTASK-SIGNAL-012",
+          "app/src/main/java/top/xjunz/tasker/ui/platform/navigation/PlatformRoute.kt:33",
+          "app/src/main/java/top/xjunz/tasker/ui/platform/pages/SignalPage.kt",
+          "docs/audit/evidence/ui-states/signal-light-390.png"
+        ],
+        "accepted": false,
+        "stage": "G0"
+      },
+      {
+        "key": "llm",
+        "title": "LLM 动作",
+        "kind": "page",
+        "proto_path": "design/final/autotask-ui-final-v2.html#llm",
+        "proto_exists": true,
+        "status": "已测量",
+        "status_class": "ok",
+        "note": "两面均存在；原型无 llm 专属截图（screenshot=null）；无任务内真实 LLM 调用 E2E；G2 AT-1TO1-014 todo；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformSubpageActivity.kt:210（LlmPage）",
+        "thumb": "assets/prototypes/13-llm-dark.png",
+        "screenshot": null,
+        "capture_status": null,
+        "evidence": [
+          "design/final/autotask-ui-final-v2.html#llm",
+          "manifests/prototype-manifest.json#UI-AUTOTASK-LLM-013",
+          "app/src/main/java/top/xjunz/tasker/ui/platform/navigation/PlatformRoute.kt:34",
+          "app/src/main/java/top/xjunz/tasker/ui/platform/pages/LlmPage.kt",
+          "docs/audit/evidence/ui-states/2026-12-02-actual-llm.png"
+        ],
+        "accepted": false,
+        "stage": "G0"
+      },
+      {
+        "key": "system",
+        "title": "设计规范",
+        "kind": "page",
+        "proto_path": "design/final/autotask-ui-final-v2.html#system",
+        "proto_exists": true,
+        "status": "已测量",
+        "status_class": "ok",
+        "note": "两面均存在；静态规范页，生产色板/字阶/组件有，图标/动效/对比度逐项不全（1to1-audit 第3节）；G2 AT-1TO1-014 todo；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformSubpageActivity.kt:211（renderSystem）→ app/src/main/java/top/xjunz/tasker/ui/design/DesignSystemView.kt",
+        "thumb": "assets/prototypes/14-system-dark.png",
+        "screenshot": null,
+        "capture_status": null,
+        "evidence": [
+          "design/final/autotask-ui-final-v2.html#system",
+          "manifests/prototype-manifest.json#UI-AUTOTASK-SYSTEM-014",
+          "app/src/main/java/top/xjunz/tasker/ui/platform/navigation/PlatformRoute.kt:35",
+          "app/src/main/java/top/xjunz/tasker/ui/design/DesignSystemView.kt",
+          "docs/audit/evidence/ui-states/2026-12-02-actual-system.png"
+        ],
+        "accepted": false,
+        "stage": "G0"
+      },
+      {
+        "key": "sheet-create",
+        "title": "新建任务选择弹层",
+        "kind": "sheet",
+        "proto_path": "design/final/autotask-ui-final-v2.html#sheet（openCreate，HTML:1385-1393）",
+        "proto_exists": true,
+        "status": "已测量",
+        "status_class": "ok",
+        "note": "原型 6 个选项（常驻/一次性/手势录制/点击自动化/模板/导入）；新壳复用旧版 TaskCreatorDialog（BaseBottomSheetDialog）而非 PlatformSheet，选项级映射为推断（依据 PlatformPageFragment 注释与 QUICK_TASK_CREATOR 常量，未逐项点验）；AT-1TO1-004 doing；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformPageFragment.kt:367-394（复用 TaskCreatorDialog + FlowEditorDialog）；app/src/main/java/top/xjunz/tasker/ui/task/showcase/TaskCreatorDialog.kt:40",
+        "thumb": null,
+        "screenshot": "docs/audit/evidence/ui-states/sheet-create-390.png",
+        "capture_status": null,
+        "evidence": [
+          "design/final/autotask-ui-final-v2.html:1385",
+          "docs/audit/evidence/ui-states/sheet-create-390.png",
+          "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformPageFragment.kt:367",
+          "app/src/main/java/top/xjunz/tasker/ui/task/showcase/TaskCreatorDialog.kt:40",
+          "registry/component-registry.json#CMP-AUTOTASK-SHEET-001"
+        ],
+        "accepted": false,
+        "stage": "G1"
+      },
+      {
+        "key": "sheet-pack-detail",
+        "title": "模板包详情弹层",
+        "kind": "sheet",
+        "proto_path": "design/final/autotask-ui-final-v2.html#sheet（openPack，HTML:1399-1405）",
+        "proto_exists": true,
+        "status": "已测量",
+        "status_class": "ok",
+        "note": "原型包详情为底部 sheet（含任务清单+导入按钮）；生产已接 PlatformSheet；2026-12-02 审计时曾是居中 MaterialAlertDialog（1to1-audit 第6.1节），工作区已改；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt:278（PlatformSheet.show）",
+        "thumb": "assets/prototypes/sheet-pack-detail.png",
+        "screenshot": "prototype/board/assets/prototypes/sheet-pack-detail.png",
+        "capture_status": "captured",
+        "evidence": [
+          "design/final/autotask-ui-final-v2.html:1399",
+          "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt:278",
+          "registry/component-registry.json#CMP-AUTOTASK-SHEET-001"
+        ],
+        "accepted": false,
+        "stage": "G1"
+      },
+      {
+        "key": "sheet-task-more",
+        "title": "任务更多操作弹层",
+        "kind": "sheet",
+        "proto_path": "design/final/autotask-ui-final-v2.html#sheet（openTaskMore，HTML:1406-1411）",
+        "proto_exists": true,
+        "status": "已测量",
+        "status_class": "ok",
+        "note": "原型 4 项（编辑/复制分享/导出快照/删除）；生产 showActions 已接；具体 action 集合未逐项比对；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt:717（PlatformSheet.showActions）",
+        "thumb": "assets/prototypes/sheet-task-more.png",
+        "screenshot": "prototype/board/assets/prototypes/sheet-task-more.png",
+        "capture_status": "captured",
+        "evidence": [
+          "design/final/autotask-ui-final-v2.html:1406",
+          "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt:717",
+          "registry/component-registry.json#CMP-AUTOTASK-SHEET-001"
+        ],
+        "accepted": false,
+        "stage": "G1"
+      },
+      {
+        "key": "sheet-delete-confirm",
+        "title": "删除确认弹层（单删/批删复用）",
+        "kind": "sheet",
+        "proto_path": "design/final/autotask-ui-final-v2.html#sheet（openConfirm，HTML:1412-1415；调用点 :1410、:1571）",
+        "proto_exists": true,
+        "status": "已测量",
+        "status_class": "ok",
+        "note": "原型 openConfirm 渲染在同一 #sheet 容器内（非独立居中 dialog）；生产单删/批删均走 PlatformSheet；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt:726（单删 confirmDeleteOne）、:885（批删 batchDelete）",
+        "thumb": "assets/prototypes/sheet-delete-confirm.png",
+        "screenshot": "prototype/board/assets/prototypes/sheet-delete-confirm.png",
+        "capture_status": "captured",
+        "evidence": [
+          "design/final/autotask-ui-final-v2.html:1412",
+          "design/final/autotask-ui-final-v2.html:1571",
+          "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt:726",
+          "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt:885"
+        ],
+        "accepted": false,
+        "stage": "G1"
+      },
+      {
+        "key": "sheet-retention",
+        "title": "日志/快照保留策略弹层",
+        "kind": "sheet",
+        "proto_path": "design/final/autotask-ui-final-v2.html#sheet（保留策略，HTML:1603）",
+        "proto_exists": true,
+        "status": "已测量",
+        "status_class": "ok",
+        "note": "原型按 kind 分日志/失败快照两类保留；生产 grep 仅见 SettingsPage 日志保留 choice，失败快照保留入口未在本次 grep 命中（推断缺口，需后续核实）；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/SettingsPage.kt:225（PlatformChoiceSheet，3/7/14/30 天）",
+        "thumb": null,
+        "screenshot": "docs/audit/evidence/ui-states/sheet-retention-390.png",
+        "capture_status": null,
+        "evidence": [
+          "design/final/autotask-ui-final-v2.html:1603",
+          "docs/audit/evidence/ui-states/sheet-retention-390.png",
+          "app/src/main/java/top/xjunz/tasker/ui/platform/pages/SettingsPage.kt:225",
+          "registry/component-registry.json#CMP-AUTOTASK-CHOICE-001"
+        ],
+        "accepted": false,
+        "stage": "G1"
+      },
+      {
+        "key": "sheet-signal-test",
+        "title": "发送测试信号弹层",
+        "kind": "sheet",
+        "proto_path": "design/final/autotask-ui-final-v2.html#sheet（openSignalTest，HTML:1664）",
+        "proto_exists": true,
+        "status": "已测量",
+        "status_class": "ok",
+        "note": "原型为 GROUP/EVENT/IDEMPOTENCY 表单 sheet；生产 showActions 测试入口已接，表单字段级同构未核对；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/SignalPage.kt:230（PlatformSheet.showActions）",
+        "thumb": "assets/prototypes/sheet-signal-test.png",
+        "screenshot": "prototype/board/assets/prototypes/sheet-signal-test.png",
+        "capture_status": "captured",
+        "evidence": [
+          "design/final/autotask-ui-final-v2.html:1664",
+          "app/src/main/java/top/xjunz/tasker/ui/platform/pages/SignalPage.kt:230",
+          "registry/component-registry.json#CMP-AUTOTASK-SHEET-001"
+        ],
+        "accepted": false,
+        "stage": "G1"
+      },
+      {
+        "key": "old-shell-enabled-tasks",
+        "title": "旧壳 Tab1 已启用任务",
+        "kind": "page",
+        "proto_path": "",
+        "proto_exists": false,
+        "status": "无原型",
+        "status_class": "missing",
+        "note": "旧 5 tab 壳之一；UI_PLATFORM_V2_DEFAULT=false 时为默认门面（AppConfig.kt:33）；原型 v2 只有新 4 tab，无此面；README 第4节称旧 5 tab 保留回滚，故标 no_prototype 而非 deprecated。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/task/showcase/EnabledTaskFragment.kt（MainActivity.kt:94）",
+        "thumb": null,
+        "screenshot": "NO PROTOTYPE",
+        "capture_status": null,
+        "evidence": [
+          "app/src/main/java/top/xjunz/tasker/ui/main/MainActivity.kt:94",
+          "app/src/main/java/top/xjunz/tasker/ui/EntryRouterActivity.kt:48-52",
+          "app/src/main/java/top/xjunz/tasker/core/AppConfig.kt:33",
+          "design/final/README.md 第4节"
+        ],
+        "accepted": false,
+        "stage": "NOT_MEASURED"
+      },
+      {
+        "key": "old-shell-resident-tasks",
+        "title": "旧壳 Tab2 常驻任务",
+        "kind": "page",
+        "proto_path": "",
+        "proto_exists": false,
+        "status": "无原型",
+        "status_class": "missing",
+        "note": "旧壳 tab，原型无对应面；保留回滚，非废弃；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/task/showcase/ResidentTaskFragment.kt（MainActivity.kt:95）",
+        "thumb": null,
+        "screenshot": "NO PROTOTYPE",
+        "capture_status": null,
+        "evidence": [
+          "app/src/main/java/top/xjunz/tasker/ui/main/MainActivity.kt:95",
+          "app/src/main/java/top/xjunz/tasker/ui/task/showcase/ResidentTaskFragment.kt"
+        ],
+        "accepted": false,
+        "stage": "NOT_MEASURED"
+      },
+      {
+        "key": "old-shell-oneshot-tasks",
+        "title": "旧壳 Tab3 一次性任务",
+        "kind": "page",
+        "proto_path": "",
+        "proto_exists": false,
+        "status": "无原型",
+        "status_class": "missing",
+        "note": "旧壳 tab，原型无对应面；保留回滚，非废弃；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/task/showcase/OneshotTaskFragment.kt（MainActivity.kt:96）",
+        "thumb": null,
+        "screenshot": "NO PROTOTYPE",
+        "capture_status": null,
+        "evidence": [
+          "app/src/main/java/top/xjunz/tasker/ui/main/MainActivity.kt:96",
+          "app/src/main/java/top/xjunz/tasker/ui/task/showcase/OneshotTaskFragment.kt"
+        ],
+        "accepted": false,
+        "stage": "NOT_MEASURED"
+      },
+      {
+        "key": "old-shell-hub",
+        "title": "旧壳 Tab4 Hub 面板",
+        "kind": "page",
+        "proto_path": "",
+        "proto_exists": false,
+        "status": "无原型",
+        "status_class": "missing",
+        "note": "旧壳 tab；内部按 position 切换 LlmPanelFragment/TradingPanelFragment（HubPanelFragment.kt:36）；原型无对应面；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/panels/HubPanelFragment.kt（MainActivity.kt:97）",
+        "thumb": null,
+        "screenshot": "NO PROTOTYPE",
+        "capture_status": null,
+        "evidence": [
+          "app/src/main/java/top/xjunz/tasker/ui/main/MainActivity.kt:97",
+          "app/src/main/java/top/xjunz/tasker/ui/panels/HubPanelFragment.kt:36"
+        ],
+        "accepted": false,
+        "stage": "NOT_MEASURED"
+      },
+      {
+        "key": "old-shell-about",
+        "title": "旧壳 Tab5 关于/设置",
+        "kind": "page",
+        "proto_path": "",
+        "proto_exists": false,
+        "status": "无原型",
+        "status_class": "missing",
+        "note": "旧壳关于页含新壳开关（AboutFragment.kt:151 切换 uiPlatformV2）；原型 settings 页是新壳设计，不覆盖旧 About 布局；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/main/AboutFragment.kt（MainActivity.kt:98）",
+        "thumb": null,
+        "screenshot": "NO PROTOTYPE",
+        "capture_status": null,
+        "evidence": [
+          "app/src/main/java/top/xjunz/tasker/ui/main/MainActivity.kt:98",
+          "app/src/main/java/top/xjunz/tasker/ui/main/AboutFragment.kt:151"
+        ],
+        "accepted": false,
+        "stage": "NOT_MEASURED"
+      },
+      {
+        "key": "old-shell-llm-panel",
+        "title": "旧壳 Hub 内 LLM 子面板",
+        "kind": "page",
+        "proto_path": "",
+        "proto_exists": false,
+        "status": "无原型",
+        "status_class": "missing",
+        "note": "旧壳 Hub 内切换子面板，非独立 Activity；原型 llm 页是新壳路由，形态不同；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/panels/LlmPanelFragment.kt（HubPanelFragment.kt:36 position=0）",
+        "thumb": null,
+        "screenshot": "NO PROTOTYPE",
+        "capture_status": null,
+        "evidence": [
+          "app/src/main/java/top/xjunz/tasker/ui/panels/HubPanelFragment.kt:36",
+          "app/src/main/java/top/xjunz/tasker/ui/panels/LlmPanelFragment.kt:35"
+        ],
+        "accepted": false,
+        "stage": "NOT_MEASURED"
+      },
+      {
+        "key": "old-shell-trading-panel",
+        "title": "旧壳 Hub 内交易子面板",
+        "kind": "page",
+        "proto_path": "",
+        "proto_exists": false,
+        "status": "无原型",
+        "status_class": "missing",
+        "note": "旧壳 Hub 内交易面板；README 第4节明确事件合约只是模板第 3 包、不在首页做交易主叙事，故该旧面板无原型对应；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/panels/TradingPanelFragment.kt（HubPanelFragment.kt:36 position=1）",
+        "thumb": null,
+        "screenshot": "NO PROTOTYPE",
+        "capture_status": null,
+        "evidence": [
+          "app/src/main/java/top/xjunz/tasker/ui/panels/HubPanelFragment.kt:36",
+          "app/src/main/java/top/xjunz/tasker/ui/panels/TradingPanelFragment.kt:35"
+        ],
+        "accepted": false,
+        "stage": "NOT_MEASURED"
+      },
+      {
+        "key": "sheet-prod-run-confirm",
+        "title": "运行前确认弹层（生产独有）",
+        "kind": "sheet",
+        "proto_path": "",
+        "proto_exists": false,
+        "status": "无原型",
+        "status_class": "missing",
+        "note": "推断：原型 6 个 showSheet 面中无运行前确认面（依据 HTML showSheet 调用点 grep 仅 6 处）；生产用 PlatformSheet 实现；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformSubpageActivity.kt:547（confirmRun，PlatformSheet.show）",
+        "thumb": null,
+        "screenshot": "NO PROTOTYPE",
+        "capture_status": null,
+        "evidence": [
+          "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformSubpageActivity.kt:547",
+          "design/final/autotask-ui-final-v2.html:1385-1664"
+        ],
+        "accepted": false,
+        "stage": "G1"
+      },
+      {
+        "key": "sheet-prod-group-toggle-confirm",
+        "title": "任务分组启停确认弹层（生产独有）",
+        "kind": "sheet",
+        "proto_path": "",
+        "proto_exists": false,
+        "status": "无原型",
+        "status_class": "missing",
+        "note": "分组启用/停用确认；原型 tasks 页无对应 sheet 面（推断，依据 showSheet 调用点清单）；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt:577（PlatformSheet.show）",
+        "thumb": null,
+        "screenshot": "NO PROTOTYPE",
+        "capture_status": null,
+        "evidence": [
+          "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt:577"
+        ],
+        "accepted": false,
+        "stage": "G1"
+      },
+      {
+        "key": "sheet-prod-run-retry-confirm",
+        "title": "失败运行重试确认弹层（生产独有）",
+        "kind": "sheet",
+        "proto_path": "",
+        "proto_exists": false,
+        "status": "无原型",
+        "status_class": "missing",
+        "note": "推断：原型 run 页重试为内联动作、无独立 showSheet 面（依据 HTML grep）；生产加重试确认 sheet；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/RunPage.kt:202（PlatformSheet.show）",
+        "thumb": null,
+        "screenshot": "NO PROTOTYPE",
+        "capture_status": null,
+        "evidence": [
+          "app/src/main/java/top/xjunz/tasker/ui/platform/pages/RunPage.kt:202",
+          "docs/audit/evidence/ui-states/run-failed-390.png"
+        ],
+        "accepted": false,
+        "stage": "G1"
+      },
+      {
+        "key": "sheet-prod-token-copy-confirm",
+        "title": "Signal token 复制二次确认弹层（生产独有）",
+        "kind": "sheet",
+        "proto_path": "",
+        "proto_exists": false,
+        "status": "无原型",
+        "status_class": "missing",
+        "note": "cross-matrix MAN-065 要求 token 掩码+二次确认复制，结果 ENV-BLOCKED；原型 signal 页无此 sheet 面；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/SignalPage.kt:113（PlatformSheet.show）",
+        "thumb": null,
+        "screenshot": "NO PROTOTYPE",
+        "capture_status": null,
+        "evidence": [
+          "app/src/main/java/top/xjunz/tasker/ui/platform/pages/SignalPage.kt:113",
+          "docs/audit/cross-matrix.csv:MAN-065"
+        ],
+        "accepted": false,
+        "stage": "G1"
+      },
+      {
+        "key": "sheet-prod-service-restart",
+        "title": "服务重启确认弹层（生产独有）",
+        "kind": "sheet",
+        "proto_path": "",
+        "proto_exists": false,
+        "status": "无原型",
+        "status_class": "missing",
+        "note": "推断：原型 tools 页服务卡无重启确认 sheet（6 个 showSheet 面不含此项）；component-registry note 称 service restart 已用 PlatformSheet；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/ToolsPage.kt:295（confirmRestart，PlatformSheet.show）",
+        "thumb": null,
+        "screenshot": "NO PROTOTYPE",
+        "capture_status": null,
+        "evidence": [
+          "app/src/main/java/top/xjunz/tasker/ui/platform/pages/ToolsPage.kt:295",
+          "registry/component-registry.json#CMP-AUTOTASK-SHEET-001"
+        ],
+        "accepted": false,
+        "stage": "G1"
+      },
+      {
+        "key": "sheet-legacy-service-starter",
+        "title": "旧版服务启动底部弹层",
+        "kind": "sheet",
+        "proto_path": "",
+        "proto_exists": false,
+        "status": "无原型",
+        "status_class": "missing",
+        "note": "旧壳服务启动 sheet；新壳 ToolsPage 已另有 PlatformSheet 重启确认（sheet-prod-service-restart），两者关系未在本次盘点完全厘清；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/service/ServiceStarterDialog.kt:39（BaseBottomSheetDialog）；MainActivity.kt:225、:361 调用",
+        "thumb": null,
+        "screenshot": "NO PROTOTYPE",
+        "capture_status": null,
+        "evidence": [
+          "app/src/main/java/top/xjunz/tasker/ui/service/ServiceStarterDialog.kt:39",
+          "app/src/main/java/top/xjunz/tasker/ui/main/MainActivity.kt:225",
+          "app/src/main/java/top/xjunz/tasker/ui/base/BaseBottomSheetDialog.kt:27"
+        ],
+        "accepted": false,
+        "stage": "NOT_MEASURED"
+      },
+      {
+        "key": "sheet-legacy-floating-inspector",
+        "title": "悬浮检查器底部弹层",
+        "kind": "sheet",
+        "proto_path": "",
+        "proto_exists": false,
+        "status": "无原型",
+        "status_class": "missing",
+        "note": "旧编辑器/检查器体系，原型无对应面；调用点未逐一 grep；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/task/inspector/FloatingInspectorDialog.kt:45（BaseBottomSheetDialog）",
+        "thumb": null,
+        "screenshot": "NO PROTOTYPE",
+        "capture_status": null,
+        "evidence": [
+          "app/src/main/java/top/xjunz/tasker/ui/task/inspector/FloatingInspectorDialog.kt:45"
+        ],
+        "accepted": false,
+        "stage": "NOT_MEASURED"
+      },
+      {
+        "key": "sheet-legacy-task-list",
+        "title": "旧版任务列表底部弹层",
+        "kind": "sheet",
+        "proto_path": "",
+        "proto_exists": false,
+        "status": "无原型",
+        "status_class": "missing",
+        "note": "旧壳任务选择列表；原型 tasks 页为整页而非弹层；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/task/showcase/TaskListDialog.kt:41（BaseBottomSheetDialog）",
+        "thumb": null,
+        "screenshot": "NO PROTOTYPE",
+        "capture_status": null,
+        "evidence": [
+          "app/src/main/java/top/xjunz/tasker/ui/task/showcase/TaskListDialog.kt:41"
+        ],
+        "accepted": false,
+        "stage": "NOT_MEASURED"
+      },
+      {
+        "key": "sheet-legacy-task-collection-selector",
+        "title": "任务集合选择底部弹层",
+        "kind": "sheet",
+        "proto_path": "",
+        "proto_exists": false,
+        "status": "无原型",
+        "status_class": "missing",
+        "note": "旧壳/编辑器选择器，原型无对应面；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/task/showcase/TaskCollectionSelectorDialog.kt:17（BaseBottomSheetDialog）",
+        "thumb": null,
+        "screenshot": "NO PROTOTYPE",
+        "capture_status": null,
+        "evidence": [
+          "app/src/main/java/top/xjunz/tasker/ui/task/showcase/TaskCollectionSelectorDialog.kt:17"
+        ],
+        "accepted": false,
+        "stage": "NOT_MEASURED"
+      },
+      {
+        "key": "sheet-legacy-task-snapshot-selector",
+        "title": "任务快照选择底部弹层",
+        "kind": "sheet",
+        "proto_path": "",
+        "proto_exists": false,
+        "status": "无原型",
+        "status_class": "missing",
+        "note": "旧 FlowEditorDialog 内快照选择；原型 run/detail 快照为页面区块；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/task/editor/TaskSnapshotSelectorDialog.kt:26（BaseBottomSheetDialog）",
+        "thumb": null,
+        "screenshot": "NO PROTOTYPE",
+        "capture_status": null,
+        "evidence": [
+          "app/src/main/java/top/xjunz/tasker/ui/task/editor/TaskSnapshotSelectorDialog.kt:26"
+        ],
+        "accepted": false,
+        "stage": "NOT_MEASURED"
+      },
+      {
+        "key": "dialog-privacy-policy",
+        "title": "首次启动隐私政策弹窗",
+        "kind": "dialog",
+        "proto_path": "",
+        "proto_exists": false,
+        "status": "无原型",
+        "status_class": "missing",
+        "note": "旧壳首启弹窗；原型 HTML 无隐私政策面（grep 隐私仅命中 LLM 敏感界面文案 HTML:1209/1213）；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/main/PrivacyPolicyDialog.kt:24；MainActivity.kt:139 显示",
+        "thumb": null,
+        "screenshot": "docs/audit/evidence/ui-states/2026-12-02-v04-privacy-policy.png",
+        "capture_status": null,
+        "evidence": [
+          "app/src/main/java/top/xjunz/tasker/ui/main/PrivacyPolicyDialog.kt:24",
+          "app/src/main/java/top/xjunz/tasker/ui/main/MainActivity.kt:139",
+          "docs/audit/evidence/ui-states/2026-12-02-v04-privacy-policy.png"
+        ],
+        "accepted": false,
+        "stage": "NOT_MEASURED"
+      },
+      {
+        "key": "dialog-flow-editor",
+        "title": "旧版流程编辑器对话框",
+        "kind": "dialog",
+        "proto_path": "",
+        "proto_exists": false,
+        "status": "无原型",
+        "status_class": "missing",
+        "note": "原型 editor 是整页（#editor），生产真实树在该 dialog；它同时被新壳 editor 路由复用，故与 editor 页行并存不重复；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/task/editor/FlowEditorDialog.kt:56（BaseDialogFragment）；新壳 PlatformSubpageActivity.kt:570/805/866、PlatformPageFragment.kt:399 也打开",
+        "thumb": null,
+        "screenshot": "docs/audit/evidence/ui-states/2026-12-02-actual-editor.png",
+        "capture_status": null,
+        "evidence": [
+          "app/src/main/java/top/xjunz/tasker/ui/task/editor/FlowEditorDialog.kt:56",
+          "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformSubpageActivity.kt:570",
+          "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformPageFragment.kt:399",
+          "docs/audit/evidence/ui-states/2026-12-02-actual-editor.png"
+        ],
+        "accepted": false,
+        "stage": "NOT_MEASURED"
+      },
+      {
+        "key": "dialog-applet-selector",
+        "title": "Applet 选择器对话框",
+        "kind": "dialog",
+        "proto_path": "",
+        "proto_exists": false,
+        "status": "无原型",
+        "status_class": "missing",
+        "note": "旧 FlowEditorDialog 内节点选择；原型 editor 页 palette 为页内区块而非 dialog；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/task/selector/AppletSelectorDialog.kt:53",
+        "thumb": null,
+        "screenshot": "NO PROTOTYPE",
+        "capture_status": null,
+        "evidence": [
+          "app/src/main/java/top/xjunz/tasker/ui/task/selector/AppletSelectorDialog.kt:53"
+        ],
+        "accepted": false,
+        "stage": "NOT_MEASURED"
+      },
+      {
+        "key": "dialog-arguments-editor",
+        "title": "节点参数编辑对话框（总）",
+        "kind": "dialog",
+        "proto_path": "",
+        "proto_exists": false,
+        "status": "无原型",
+        "status_class": "missing",
+        "note": "旧编辑器参数编辑容器；原型 editor 节点参数为页内面板；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/task/selector/argument/ArgumentsEditorDialog.kt:67",
+        "thumb": null,
+        "screenshot": "NO PROTOTYPE",
+        "capture_status": null,
+        "evidence": [
+          "app/src/main/java/top/xjunz/tasker/ui/task/selector/argument/ArgumentsEditorDialog.kt:67"
+        ],
+        "accepted": false,
+        "stage": "NOT_MEASURED"
+      },
+      {
+        "key": "dialog-component-selector",
+        "title": "控件选择器对话框",
+        "kind": "dialog",
+        "proto_path": "",
+        "proto_exists": false,
+        "status": "无原型",
+        "status_class": "missing",
+        "note": "旧编辑器控件选取；原型无对应 dialog；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/task/selector/argument/ComponentSelectorDialog.kt:39",
+        "thumb": null,
+        "screenshot": "NO PROTOTYPE",
+        "capture_status": null,
+        "evidence": [
+          "app/src/main/java/top/xjunz/tasker/ui/task/selector/argument/ComponentSelectorDialog.kt:39"
+        ],
+        "accepted": false,
+        "stage": "NOT_MEASURED"
+      },
+      {
+        "key": "dialog-text-editor",
+        "title": "通用文本编辑对话框",
+        "kind": "dialog",
+        "proto_path": "",
+        "proto_exists": false,
+        "status": "无原型",
+        "status_class": "missing",
+        "note": "被 SignalPlatformDialog 三连流程（端口→token→开关）复用；原型 signal 页为页内表单；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/common/TextEditorDialog.kt:36",
+        "thumb": null,
+        "screenshot": "NO PROTOTYPE",
+        "capture_status": null,
+        "evidence": [
+          "app/src/main/java/top/xjunz/tasker/ui/common/TextEditorDialog.kt:36",
+          "app/src/main/java/top/xjunz/tasker/ui/common/SignalPlatformDialog.kt:26"
+        ],
+        "accepted": false,
+        "stage": "NOT_MEASURED"
+      },
+      {
+        "key": "dialog-preference-help",
+        "title": "偏好项帮助对话框",
+        "kind": "dialog",
+        "proto_path": "",
+        "proto_exists": false,
+        "status": "无原型",
+        "status_class": "missing",
+        "note": "旧壳设置帮助；原型 settings 无此 dialog；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/common/PreferenceHelpDialog.kt:26",
+        "thumb": null,
+        "screenshot": "NO PROTOTYPE",
+        "capture_status": null,
+        "evidence": [
+          "app/src/main/java/top/xjunz/tasker/ui/common/PreferenceHelpDialog.kt:26"
+        ],
+        "accepted": false,
+        "stage": "NOT_MEASURED"
+      },
+      {
+        "key": "dialog-version-info",
+        "title": "版本信息对话框",
+        "kind": "dialog",
+        "proto_path": "",
+        "proto_exists": false,
+        "status": "无原型",
+        "status_class": "missing",
+        "note": "旧壳 About 内版本弹窗；原型 system/settings 页未定义该弹窗；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/main/VersionInfoDialog.kt:22",
+        "thumb": null,
+        "screenshot": "NO PROTOTYPE",
+        "capture_status": null,
+        "evidence": [
+          "app/src/main/java/top/xjunz/tasker/ui/main/VersionInfoDialog.kt:22",
+          "app/src/main/java/top/xjunz/tasker/ui/main/MainOption.kt:80"
+        ],
+        "accepted": false,
+        "stage": "NOT_MEASURED"
+      },
+      {
+        "key": "dialog-group-panel",
+        "title": "任务分组面板对话框",
+        "kind": "dialog",
+        "proto_path": "",
+        "proto_exists": false,
+        "status": "无原型",
+        "status_class": "missing",
+        "note": "旧壳分组管理；原型 tasks 分组为页内分组头；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/task/showcase/GroupPanelDialog.kt:36",
+        "thumb": null,
+        "screenshot": "NO PROTOTYPE",
+        "capture_status": null,
+        "evidence": [
+          "app/src/main/java/top/xjunz/tasker/ui/task/showcase/GroupPanelDialog.kt:36"
+        ],
+        "accepted": false,
+        "stage": "NOT_MEASURED"
+      },
+      {
+        "key": "dialog-snapshot-log",
+        "title": "快照日志对话框",
+        "kind": "dialog",
+        "proto_path": "",
+        "proto_exists": false,
+        "status": "无原型",
+        "status_class": "missing",
+        "note": "旧编辑器运行日志/快照查看；原型 logs/run 为整页；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/task/editor/SnapshotLogDialog.kt:45",
+        "thumb": null,
+        "screenshot": "NO PROTOTYPE",
+        "capture_status": null,
+        "evidence": [
+          "app/src/main/java/top/xjunz/tasker/ui/task/editor/SnapshotLogDialog.kt:45"
+        ],
+        "accepted": false,
+        "stage": "NOT_MEASURED"
+      },
+      {
+        "key": "dialog-vararg-text-editor",
+        "title": "可变参数文本编辑对话框",
+        "kind": "dialog",
+        "proto_path": "",
+        "proto_exists": false,
+        "status": "无原型",
+        "status_class": "missing",
+        "note": "旧编辑器参数子对话框；原型无对应面；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/task/editor/VarargTextEditorDialog.kt:44",
+        "thumb": null,
+        "screenshot": "NO PROTOTYPE",
+        "capture_status": null,
+        "evidence": [
+          "app/src/main/java/top/xjunz/tasker/ui/task/editor/VarargTextEditorDialog.kt:44"
+        ],
+        "accepted": false,
+        "stage": "NOT_MEASURED"
+      },
+      {
+        "key": "dialog-vibration-pattern-editor",
+        "title": "震动模式编辑对话框",
+        "kind": "dialog",
+        "proto_path": "",
+        "proto_exists": false,
+        "status": "无原型",
+        "status_class": "missing",
+        "note": "旧编辑器参数子对话框；原型无对应面；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/task/editor/VibrationPatternEditorDialog.kt:34",
+        "thumb": null,
+        "screenshot": "NO PROTOTYPE",
+        "capture_status": null,
+        "evidence": [
+          "app/src/main/java/top/xjunz/tasker/ui/task/editor/VibrationPatternEditorDialog.kt:34"
+        ],
+        "accepted": false,
+        "stage": "NOT_MEASURED"
+      },
+      {
+        "key": "dialog-bits-value-editor",
+        "title": "位值编辑对话框",
+        "kind": "dialog",
+        "proto_path": "",
+        "proto_exists": false,
+        "status": "无原型",
+        "status_class": "missing",
+        "note": "旧编辑器参数子对话框；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/task/selector/argument/BitsValueEditorDialog.kt:38",
+        "thumb": null,
+        "screenshot": "NO PROTOTYPE",
+        "capture_status": null,
+        "evidence": [
+          "app/src/main/java/top/xjunz/tasker/ui/task/selector/argument/BitsValueEditorDialog.kt:38"
+        ],
+        "accepted": false,
+        "stage": "NOT_MEASURED"
+      },
+      {
+        "key": "dialog-datetime-range-editor",
+        "title": "日期时间范围编辑对话框",
+        "kind": "dialog",
+        "proto_path": "",
+        "proto_exists": false,
+        "status": "无原型",
+        "status_class": "missing",
+        "note": "旧编辑器参数子对话框；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/task/selector/argument/DateTimeRangeEditorDialog.kt:21（继承 RangeEditorDialog）",
+        "thumb": null,
+        "screenshot": "NO PROTOTYPE",
+        "capture_status": null,
+        "evidence": [
+          "app/src/main/java/top/xjunz/tasker/ui/task/selector/argument/DateTimeRangeEditorDialog.kt:21",
+          "app/src/main/java/top/xjunz/tasker/ui/task/selector/argument/RangeEditorDialog.kt:34"
+        ],
+        "accepted": false,
+        "stage": "NOT_MEASURED"
+      },
+      {
+        "key": "dialog-distance-editor",
+        "title": "距离编辑对话框",
+        "kind": "dialog",
+        "proto_path": "",
+        "proto_exists": false,
+        "status": "无原型",
+        "status_class": "missing",
+        "note": "旧编辑器参数子对话框；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/task/selector/argument/DistanceEditorDialog.kt:37",
+        "thumb": null,
+        "screenshot": "NO PROTOTYPE",
+        "capture_status": null,
+        "evidence": [
+          "app/src/main/java/top/xjunz/tasker/ui/task/selector/argument/DistanceEditorDialog.kt:37"
+        ],
+        "accepted": false,
+        "stage": "NOT_MEASURED"
+      },
+      {
+        "key": "dialog-enum-selector",
+        "title": "枚举选择对话框",
+        "kind": "dialog",
+        "proto_path": "",
+        "proto_exists": false,
+        "status": "无原型",
+        "status_class": "missing",
+        "note": "旧编辑器参数子对话框；原型下拉为页内 select；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/task/selector/argument/EnumSelectorDialog.kt:28",
+        "thumb": null,
+        "screenshot": "NO PROTOTYPE",
+        "capture_status": null,
+        "evidence": [
+          "app/src/main/java/top/xjunz/tasker/ui/task/selector/argument/EnumSelectorDialog.kt:28"
+        ],
+        "accepted": false,
+        "stage": "NOT_MEASURED"
+      },
+      {
+        "key": "dialog-range-editor",
+        "title": "数值范围编辑对话框（基类）",
+        "kind": "dialog",
+        "proto_path": "",
+        "proto_exists": false,
+        "status": "无原型",
+        "status_class": "missing",
+        "note": "可实例化基类，子类另计；原型无对应 dialog；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/task/selector/argument/RangeEditorDialog.kt:34（open class，DateTime/TimeRange 继承）",
+        "thumb": null,
+        "screenshot": "NO PROTOTYPE",
+        "capture_status": null,
+        "evidence": [
+          "app/src/main/java/top/xjunz/tasker/ui/task/selector/argument/RangeEditorDialog.kt:34"
+        ],
+        "accepted": false,
+        "stage": "NOT_MEASURED"
+      },
+      {
+        "key": "dialog-time-interval-editor",
+        "title": "时间间隔编辑对话框",
+        "kind": "dialog",
+        "proto_path": "",
+        "proto_exists": false,
+        "status": "无原型",
+        "status_class": "missing",
+        "note": "旧编辑器参数子对话框；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/task/selector/argument/TimeIntervalEditorDialog.kt:22",
+        "thumb": null,
+        "screenshot": "NO PROTOTYPE",
+        "capture_status": null,
+        "evidence": [
+          "app/src/main/java/top/xjunz/tasker/ui/task/selector/argument/TimeIntervalEditorDialog.kt:22"
+        ],
+        "accepted": false,
+        "stage": "NOT_MEASURED"
+      },
+      {
+        "key": "dialog-time-range-editor",
+        "title": "时间范围编辑对话框",
+        "kind": "dialog",
+        "proto_path": "",
+        "proto_exists": false,
+        "status": "无原型",
+        "status_class": "missing",
+        "note": "旧编辑器参数子对话框；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/task/selector/argument/TimeRangeEditorDialog.kt:20（继承 RangeEditorDialog）",
+        "thumb": null,
+        "screenshot": "NO PROTOTYPE",
+        "capture_status": null,
+        "evidence": [
+          "app/src/main/java/top/xjunz/tasker/ui/task/selector/argument/TimeRangeEditorDialog.kt:20"
+        ],
+        "accepted": false,
+        "stage": "NOT_MEASURED"
+      },
+      {
+        "key": "dialog-xy-editor",
+        "title": "坐标 XY 编辑对话框",
+        "kind": "dialog",
+        "proto_path": "",
+        "proto_exists": false,
+        "status": "无原型",
+        "status_class": "missing",
+        "note": "旧编辑器参数子对话框；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/task/selector/argument/XYEditorDialog.kt:40",
+        "thumb": null,
+        "screenshot": "NO PROTOTYPE",
+        "capture_status": null,
+        "evidence": [
+          "app/src/main/java/top/xjunz/tasker/ui/task/selector/argument/XYEditorDialog.kt:40"
+        ],
+        "accepted": false,
+        "stage": "NOT_MEASURED"
+      },
+      {
+        "key": "dialog-prod-import-result",
+        "title": "新壳导入结果居中确认弹窗（生产独有）",
+        "kind": "dialog",
+        "proto_path": "",
+        "proto_exists": false,
+        "status": "无原型",
+        "status_class": "missing",
+        "note": "原型导入结果在包详情 sheet 内按钮+toast（HTML:1404），无居中结果 dialog；这是当前工作区 grep 仅存的 1 处 MaterialAlertDialogBuilder 实际调用（另 MainActivity.kt:30 为 import）；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformPageFragment.kt:424（MaterialAlertDialogBuilder）",
+        "thumb": null,
+        "screenshot": "NO PROTOTYPE",
+        "capture_status": null,
+        "evidence": [
+          "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformPageFragment.kt:424",
+          "design/final/autotask-ui-final-v2.html:1404"
+        ],
+        "accepted": false,
+        "stage": "G1"
+      },
+      {
+        "key": "sys-crash-report",
+        "title": "崩溃报告系统级页面",
+        "kind": "system",
+        "proto_path": "",
+        "proto_exists": false,
+        "status": "无原型",
+        "status_class": "missing",
+        "note": "崩溃后系统级报告页（Dialog 主题 Activity）；原型无崩溃面；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/outer/CrashReportActivity.kt（AndroidManifest.xml:129-133，theme=Base.Dialog.Min.CrashReport）",
+        "thumb": null,
+        "screenshot": "NO PROTOTYPE",
+        "capture_status": null,
+        "evidence": [
+          "app/src/main/AndroidManifest.xml:129",
+          "app/src/main/java/top/xjunz/tasker/ui/outer/CrashReportActivity.kt",
+          "app/src/main/java/top/xjunz/tasker/ui/outer/GlobalCrashHandler.kt"
+        ],
+        "accepted": false,
+        "stage": "NOT_MEASURED"
+      },
+      {
+        "key": "sys-android-permission-prompts",
+        "title": "Android 系统权限弹窗/设置页（通知/无障碍/电池/自启动）",
+        "kind": "system",
+        "proto_path": "",
+        "proto_exists": false,
+        "status": "无原型",
+        "status_class": "missing",
+        "note": "系统拥有的权限对话框与系统设置页，app 仅发起跳转；本次未逐一枚举各厂商/各权限的系统弹窗实例（NOT_MEASURED）；原型 permissions 页是 app 内检查清单，不覆盖系统弹窗本身；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/PermissionsPage.kt（发起系统权限请求/跳转）",
+        "thumb": null,
+        "screenshot": "NO PROTOTYPE",
+        "capture_status": null,
+        "evidence": [
+          "app/src/main/java/top/xjunz/tasker/ui/platform/pages/PermissionsPage.kt",
+          "design/final/UI_STATE_MATRIX.md 第4.11节",
+          "design/final/ANDROID_1TO1_COMPOSITION.md 第5节"
+        ],
+        "accepted": false,
+        "stage": "NOT_MEASURED"
+      },
+      {
+        "key": "sys-saf-file-picker",
+        "title": "系统 SAF 文件选择/导入导出器",
+        "kind": "system",
+        "proto_path": "",
+        "proto_exists": false,
+        "status": "无原型",
+        "status_class": "missing",
+        "note": "Android SAF/文件选择器与系统分享类面由系统提供，app 调用；未枚举全部 SAF/分享变体（NOT_MEASURED）；原型导入为 sheet 内模拟，无系统选择器；accepted=false。",
+        "entry": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/PlatformPageHost.kt:33-36（importFromFile/exportAll/exportDiagnostics）；AndroidManifest.xml:60-106（xtsk/xtsks/content/file VIEW intent-filter）",
+        "thumb": null,
+        "screenshot": "NO PROTOTYPE",
+        "capture_status": null,
+        "evidence": [
+          "app/src/main/java/top/xjunz/tasker/ui/platform/pages/PlatformPageHost.kt:33",
+          "app/src/main/AndroidManifest.xml:60",
+          "app/src/main/AndroidManifest.xml:82"
+        ],
+        "accepted": false,
+        "stage": "NOT_MEASURED"
+      },
+      {
+        "key": "deprecated-proto-v1",
+        "title": "原型 v1（已从工作树移除）",
+        "kind": "page",
+        "proto_path": "git history: design/final/autotask-ui-final-v1.html（工作树已删除，仅存 git）",
+        "proto_exists": true,
+        "status": "已废弃",
+        "status_class": "blocked",
+        "note": "整份旧原型变体（非单页），为满足 deprecated 单独成行而以 kind=page 登记；已废弃，不恢复；accepted=false。",
+        "entry": "",
+        "thumb": null,
+        "screenshot": "NO PROTOTYPE",
+        "capture_status": null,
+        "evidence": [
+          "design/final/PROTOTYPE_INDEX.md:63",
+          "design/final/README.md:5",
+          "docs/audit/2026-12-02-full-inventory.md:13"
+        ],
+        "accepted": false,
+        "stage": "NOT_MEASURED"
+      },
+      {
+        "key": "deprecated-proto-abc",
+        "title": "原型旧 A/B/C 变体（已从工作树移除）",
+        "kind": "page",
+        "proto_path": "git history: design/final/ 下旧 A/B/C 变体（文件名未在必读文件中给出，推断曾位于 design/final/）",
+        "proto_exists": true,
+        "status": "已废弃",
+        "status_class": "blocked",
+        "note": "推断：A/B/C 三个变体曾在 design/final/（依据 PROTOTYPE_INDEX.md:63 与 README.md:5 文字）；具体文件名本次未在工作树找到，git 历史可查；已废弃；accepted=false。",
+        "entry": "",
+        "thumb": null,
+        "screenshot": "NO PROTOTYPE",
+        "capture_status": null,
+        "evidence": [
+          "design/final/PROTOTYPE_INDEX.md:63",
+          "design/final/README.md:5",
+          "docs/audit/2026-12-02-full-inventory.md:13"
+        ],
+        "accepted": false,
+        "stage": "NOT_MEASURED"
+      }
+    ],
+    "contract_baseline": {
+      "path": "design/final/contract/*.contract.json",
+      "entries": 0,
+      "hash_match": 0,
+      "hash_mismatch": 0,
+      "missing": 0,
+      "missing_files": [],
+      "note": "本板不做旧壳式文件哈希基线；契约账见 alignment（contract.json）。"
+    },
+    "count_conflict": {
+      "claim": "分母=原型侧定义的屏幕面与生产侧实际入口的并集，按‘用户可感知的独立屏幕/覆盖层’计：(1) 原型侧 14 个 page section（grep design/final/autotask-ui-final-v2.html 得 14 个 <section class=\"screen\" id=...>）+ 6 个 JS showSheet 弹层面（openCreate/openPack/openTaskMore/openConfirm/保留策略/openSignalTest；HTML 内只有 1 个复用 #sheet 容器，无独立居中 modal，无 login 面）。(2) 生产侧：新壳 14 路由（app/src/main/java/top/xjunz/tasker/ui/platform/navigation/PlatformRoute.kt 枚举 14 项；PlatformMain",
+      "reality": "design/final/autotask-ui-final-v2.html",
+      "verdict": "唯一原型源=design/final/autotask-ui-final-v2.html；assets/prototypes/*.png 仅为本地缩略图，不能当原型源。"
+    },
+    "not_measured": 43,
+    "no_prototype": 41,
+    "deprecated": 2,
+    "gap_summary": "41 面无原型（status_class=no_prototype），2 面废弃；无原型面示例：old-shell-enabled-tasks、old-shell-resident-tasks、old-shell-oneshot-tasks、old-shell-hub、old-shell-about、old-shell-llm-panel、old-shell-trading-panel、sheet-prod-run-confirm；完整清单以 surfaces.json#gaps.no_prototype 为准。",
+    "dead_links": [],
+    "history_note": "数据盘点发生在 8c11463 的脏工作树上；清账后该工作树等价提交为 f7012c3"
+  },
+  "alignment": {
+    "schema": "autotask-board-data/alignment/v1",
+    "generated_at": "2026-12-09T01:20:15+08:00",
+    "stages": [
+      {
+        "id": "G1",
+        "name": "测量",
+        "rule": "测量：真实视口下提取参数快照，路径/尺寸/样式可复现"
+      },
+      {
+        "id": "G2",
+        "name": "契约",
+        "rule": "契约：roles/components/states/tolerances 写清，有人裁决"
+      },
+      {
+        "id": "G3",
+        "name": "绑定",
+        "rule": "绑定：每个锚点有合法归属 direct/component/layout/series/dynamic/exempt"
+      },
+      {
+        "id": "G4",
+        "name": "几何",
+        "rule": "几何：几何覆盖率 >=95%，关键偏差 <=2dp（像素可以先不过）"
+      },
+      {
+        "id": "G5",
+        "name": "验收",
+        "rule": "验收：状态/行为/可访问性 + 同数据态像素 <= 门槛，才可 accepted=true"
+      }
+    ],
+    "summary": {
+      "surfaces": 14,
+      "groups": 0,
+      "blocked": 14,
+      "accepted": 0,
+      "surfaces_at_g1": 2,
+      "surfaces_at_g2": 2,
+      "surfaces_at_g3": 3,
+      "surfaces_at_g4": 0,
+      "surfaces_at_g5": 0,
+      "anchors_total": 30,
+      "anchors_bound": 28,
+      "anchors_exempt": 2,
+      "anchors_measured": 28,
+      "anchor_coverage": 0.9333,
+      "state_cells": "19/450",
+      "state_cells_ratio": 0.0422,
+      "max_delta": 2.0
+    },
+    "groups": [],
+    "matrix_surfaces": [],
+    "matrix_states": [],
+    "matrix_viewports": [],
+    "matrix_state_labels": {},
+    "matrix_title": "状态点阵（canonical 未提供 surface×state×viewport 分组）",
+    "anchor_summary": {
+      "file": "design/final/contract/*.bindings.json",
+      "measure": "EVIDENCE/2026-12-08/g4-states/g4-state.json",
+      "total": 30,
+      "measured": 28,
+      "unbound": 0,
+      "max_delta": 2.0,
+      "surfaces": {}
+    },
+    "geometry": {
+      "final_geometry_1366": "NOT MEASURED（无同画布 1366 几何快照）",
+      "measure_master_test": "EVIDENCE/2026-12-08/g4-states/g4-state.json",
+      "measure_note": "两套分母必须分开读：账本覆盖 = 有测量锚点×状态格 / 锚点×声明状态 = 19/450（home 5/250、tasks 14/200）；templates 尚未做运行时测量，其 G4 标 NOT_MEASURED 且不计入分母扩大（分母规则只覆盖已声明 5×5 的 home/tasks）；未跑状态计入分母、标 NOT MEASURED，不缩分母。",
+      "anchor_measure": "EVIDENCE/2026-12-08/g4-states/g4-state.json"
+    },
+    "pixel_history": {
+      "best": "NOT MEASURED",
+      "1366": "NOT MEASURED",
+      "diskwrite_fail": "NOT MEASURED",
+      "label": "provisional_uncalibrated；校准前不写分数、不产生 accepted"
+    },
+    "contract": {
+      "file": "docs/board-data/contract.json",
+      "status": "G4=0 / accepted=0",
+      "roles": 0,
+      "components": 0,
+      "states": 5
+    },
+    "next_batch": [
+      {
+        "id": "tasks",
+        "why": "已有契约 + 2 对 comparable IR gate（2026-12-06 recheck 复跑 PASS），补 loading/error/denied/long 与 360/420/light 即可向 G3/G4 推进；注意 normal 对 row y=-4dp 超 G4 的 2dp 口径（工具 4dp 阈值未拦）。"
+      },
+      {
+        "id": "home",
+        "why": "已有契约 + home empty 1 对 IR gate；补 normal/running/loading/error/denied 与 360/420/light/fontScale 证据，复制 tasks 的双态路径。"
+      },
+      {
+        "id": "templates",
+        "why": "2026-12-03 已有 390 dark 设备截图 + 共享 PlatformSheet/FilterRow 已接；缺 contract，先写契约再跑 IR，是 12 个无契约面中成本最低的之一。"
+      },
+      {
+        "id": "logs",
+        "why": "2026-12-03 截图 + ui-states/logs-filter-fail 证据 + 共享筛选 chips；缺 contract，筛选/空态结构清晰，适合第三个切片。"
+      },
+      {
+        "id": "inbox",
+        "why": "2026-12-03 截图（空队列/最近 CLOSED）；缺 contract，与 logs 同属 AT-1TO1-013，可共用 service-flow 归属。"
+      }
+    ],
+    "blockers": [
+      {
+        "id": "G3-TAXONOMY-MISSING",
+        "detail": "G3 要求每个锚点有 direct/component/layout/series/dynamic/exempt 合法归属；现有 contract/IR/checker 均无该字段或枚举。EVIDENCE/2026-12-04/ui-ir-research/REPORT.md §7.3 仅提案 bound/manual/missing+reason，未被 tools/ui-ir 实现。",
+        "needs": "必须由人裁决：先定六分类枚举、落库位置（contract 扩展或独立绑定账）与 exempt 条件；AI 可起草 schema/脚本，但口径需 design/qa 确认。"
+      },
+      {
+        "id": "PIXEL-GATE-ABSENT",
+        "detail": "无像素 diff 工具与输出；workflow/ui-1to1-closeout.yaml G3/G5 引用 node tools/audit/compare-1to1.js --fail-under 10，但该文件不存在（tools/audit 仅 4 个脚本）。全仓检索无 12% 阈值；唯一像素阈值提案是 ui-ir-research REPORT 附录B 的 SSIM0.97/全局2% 起始值，明确未校准、非 gate。",
+        "needs": "必须由人裁决像素门槛（是否采用 2%/SSIM0.97 或另定）与同数据态配对/裁剪规则；QA 实现 compare 工具。"
+      },
+      {
+        "id": "G4-DENOMINATOR-AND-2DP",
+        "detail": "G4 覆盖率分母（全部契约节 vs 该态可见节）与 <=2dp 是否排除滚动裁剪轴（clippedBottom）未定义。tasks normal 的 row y=-4dp 在工具 4dp 阈值下 mismatch=false，但按账本 <=2dp 口径不过；home 实测轴 max=2dp。",
+        "needs": "必须由人裁决口径；之后 AI 可在 aggregate.py/diff-ir.js 落地统一计算。"
+      },
+      {
+        "id": "DEVICE-BLOCKED",
+        "detail": "emulator-5554 间歇可用且 cn.ln28.* 测试台抢前台/禁用包；真机 RPT0220428003767 adb offline（workflow/ui-1to1-closeout-state.json blockers，2026-12-05）；12 面无运行时 IR，360/420/light/RTL/横屏/TalkBack 缺证据。",
+        "needs": "必须由人：解锁真机 USB 调试或提供干净 AVD；AI 无法自行解决设备占用/授权。"
+      },
+      {
+        "id": "G5-ACCEPTANCE-EMPTY",
+        "detail": "无任何 G5 证据（状态/行为/可访问性 + 同数据态像素）；1:1 仍 0/14（workflow/metrics.json as_of 2026-12-06）；AT-1TO1-021/022 仍 todo。",
+        "needs": "必须由人：design/qa/release 独立复核并裁决 accepted；AI 不能自签 accepted=true。"
+      },
+      {
+        "id": "UNCOMMITTED-WORKTREE",
+        "detail": "EVIDENCE/2026-12-06/fresh-audit/REPORT.md §2 记录 45 个未提交文件，HEAD 8c11463 不能完整复现当前 UI 证据与脚本；本任务只读仓库、不提交。",
+        "needs": "必须由人决定 checkpoint 提交范围与时机。"
+      }
+    ],
+    "g4": {
+      "state_cells": "19/450",
+      "ratio": 0.0422,
+      "source": "EVIDENCE/2026-12-08/g4-states/g4-state.json",
+      "bindings": [
+        "design/final/contract/home.bindings.json",
+        "design/final/contract/tasks.bindings.json",
+        "design/final/contract/templates.bindings.json"
+      ],
+      "routes": [
+        {
+          "route": "home",
+          "numerator": 5,
+          "denominator": 250,
+          "anchors_total": 10
+        },
+        {
+          "route": "tasks",
+          "numerator": 14,
+          "denominator": 200,
+          "anchors_total": 8
+        }
+      ]
+    }
+  },
+  "governance": {
+    "schema": "autotask-board-data/governance/v1",
+    "generated_at": "2026-12-09T01:20:15+08:00",
+    "items": [
+      {
+        "key": "traceability",
+        "name": "可回溯/远端备份",
+        "state": "部分",
+        "weight": 0.25,
+        "score": 66.3,
+        "evidence": "git rev-parse/ls-remote/tag; EVIDENCE/ 目录树; scripts/governance/check_evidence.py; tools/governance/check_governance.js; docs/governance/GAP-ANALYSIS.md §H6; docs/governance/EVIDENCE-CONTRACT.md",
+        "time": "2026-12-07 本轮 E0；H6 备份/恢复 FAIL 为 2026-12-03 历史判断未复评"
+      },
+      {
+        "key": "consistency",
+        "name": "文档与现场一致",
+        "state": "部分",
+        "weight": 0.25,
+        "score": 67.1,
+        "evidence": "tools/governance/check_governance.js; scripts/governance/check_core.py; tools/check_freshness.js; tools/validate_dashboard.js; workflow/metrics.json; STATE.json; HANDOFF.md; docs/governance/GAP-ANALYSIS.md; docs/00-canon/TRUTH.md",
+        "time": "2026-12-07 本轮 E0；metrics.json as_of=2026-12-06，GAP 标准判定 as_of=2026-12-03"
+      },
+      {
+        "key": "gate_effectiveness",
+        "name": "门禁有效",
+        "state": "部分",
+        "weight": 0.25,
+        "score": 61.9,
+        "evidence": "本轮实跑输出; .github/workflows/android.yml; scripts/governance/check_core.py; scripts/governance/check_evidence.py; tools/governance/check_governance.js; GitHub Actions run #35/#34; docs/governance/GAP-ANALYSIS.md §G/H",
+        "time": "2026-12-07 本轮 E0（CI 状态经 GitHub API/网页 E0）；历史注入验证为 2026-12-03 E1"
+      },
+      {
+        "key": "ci_coverage",
+        "name": "CI 覆盖",
+        "state": "弱",
+        "weight": 0.25,
+        "score": 30.25,
+        "evidence": ".github/workflows/android.yml; GitHub API runs/47614833587(jobs); docs/RELEASE.md §2/§6; docs/governance/GAP-ANALYSIS.md §G/I; docs/audit/2026-12-03-root-integrity-audit.md §2.5",
+        "time": "2026-12-07 本轮 E0（GitHub API/网页）；分支保护为 2026-12-03 历史未验证"
+      }
+    ],
+    "flags": [
+      {
+        "name": "formal_release_ready",
+        "state": "未过",
+        "note": "干净 tag 构建的已签名 release 产物；版本/构建号明确；干净设备可安装；P0 验收关闭；有 release notes 与回滚路径。"
+      },
+      {
+        "name": "controlled_handoff_ready",
+        "state": "未过",
+        "note": "干净 clone + 文档可复现构建/测试/看板；无本地专属依赖；证据链接可解析；第二操作者可独立跑完验收。"
+      },
+      {
+        "name": "installer_signed",
+        "state": "通过",
+        "note": "release APK/AAB 用非 debug keystore 签名；apksigner verify 通过；证书 SHA-256 入账；debug.keystore 不算。"
+      }
+    ],
+    "external_evidence": [
+      {
+        "name": "干净单次真实 E2E 运行样本（符合 EVIDENCE-CONTRACT 四元组 runId/traceId/signalId/evidence）",
+        "state": "缺口",
+        "note": "2026-12-07 e2e-01 有 runs-646.jsonl 646 条（43 success/603 fail）但为模拟器常驻触发循环、非独立干净样本，且缺 traceId/signalId；metrics.real_e2e 仍为 0（as_of 2026-12-06，STATE 2026-12-07 维持，待 TASK-0005 验收 4/6-8）。"
+      },
+      {
+        "name": "arm64 真机样本（RPT0220428003767 等）",
+        "state": "缺口",
+        "note": "STATE.json blockers：真机 adb offline/USB 不稳；2026-12-07 仅 emulator-5554 x86_64，模拟器不能替代 arm64 真机（GAP I1 BLOCKED，2026-12-03 历史未解除）。"
+      },
+      {
+        "name": "币安测试账号 / 真实下单与余额证据",
+        "state": "缺口",
+        "note": "GAP-ANALYSIS §I：币安测试账号缺失，D01/D02/D03 与事件合约真机 E2E 被 BLOCKED；仓库无订单号/余额/成交回执。"
+      },
+      {
+        "name": "人工验收签字 / 发布审批",
+        "state": "缺口",
+        "note": "AI-HANDOFF.md §1 写明用户为最终签字方；仓库内无签字/审批/验收单 artifact；TASK-0005 仍 in_progress，无 done 任务卡签收。"
+      },
+      {
+        "name": "正式发布证书 / release keystore",
+        "state": "缺口",
+        "note": "无入库签名证书（设计上不入库），clean clone 回退 debug 签名；无证书指纹/有效期/别名的外部登记，D22 部分关闭。"
+      },
+      {
+        "name": "远端 CI 运行记录（GitHub Actions，外部平台证据）",
+        "state": "已具备",
+        "note": "E0 2026-12-07 经 GitHub API/网页取得：Android CI #35@8c11463 failed（2026-12-06，Repository gates 失败、后续 skipped）；#34@f09348e success、#33@2c035da success（2026-12-03）；无 artifact。记录存在但最新主分支为红，不能作为发布绿灯证据。"
+      }
+    ],
+    "drift": [
+      {
+        "id": "1",
+        "title": "installer_signed 标志",
+        "state": "证据齐；正式上架密钥与正式发布证据仍缺，故 formal_release_ready 仍 false",
+        "note": "false（只有 debug 签名 APK） → true（本地测试 keystore 签 release 测试包，apksigner verify 通过 v2，证书 SHA-256 入账）；来源 EVIDENCE/2026-12-08/release-signing/{certificate.json,apksigner-verify.txt,REPORT.md}"
+      },
+      {
+        "id": "2",
+        "title": "像素门槛校准",
+        "state": "校准已做但未通过 → 阈值保持 provisional_uncalibrated，不产生 accepted；差异主因已定位（chrome、纵向偏移、字体族、fixture 数据）",
+        "note": "SSIM 0.97 从未校准，纯 provisional → 3 对同态同视口实测 0.629 / 0.581 / 0.732，全部低于 0.97；来源 EVIDENCE/2026-12-08/pixel-calibration/{calibration.json,REPORT.md}"
+      },
+      {
+        "id": "3",
+        "title": "G4 状态格覆盖（AVD 补测）",
+        "state": "已更新；新增 2 格同态证据（home error/0、tasks error/0），另 45 格因两侧 fixture 能力不对称标 NOT MEASURED（不可渲染 35 / 无运行时 10）",
+        "note": "16/450 = 3.6%（3/50 状态，2026-12-08 早先 g4-eval） → 19/450 = 4.2%（5/50 状态，2026-12-08 AVD 补测 g4-states；home 5/250、tasks 14/200）；来源 EVIDENCE/2026-12-08/g4-states/{g4-state.json,REPORT.md,state-manifest.json}"
+      },
+      {
+        "id": "4",
+        "title": "远端 CI 红绿（Repository gates）",
+        "state": "已修复并复验：根因是 registry/asset-manifest 重生成未入库；本轮入库后远端绿",
+        "note": "#35@8c11463 failed（Repository gates 失败，其后 check_core/证据/数据链全部 skipped） → #36@3b55449 completed successfully（4m13s，2026-12-08；24 个提交一并验证）；来源 https://github.com/28Ln/AutoTask/actions/runs/47983791674"
+      },
+      {
+        "id": "5",
+        "title": "远端 CI 是否实际触发",
+        "state": "文档过期（反向漂移：文档说没有、实际有），且最新主分支 CI 为红",
+        "note": "TRUTH.md §6、docs/governance/AI-HANDOFF.md §9、GAP-ANALYSIS §G（2026-12-03）：远端尚未实际触发/未取到 CI 运行记录 → 2026-12-07 本轮 GitHub API/网页实测：Android CI 至少 #15-#35 次运行；#35@8c11463 failed、#33/#34 success；来源 https://github.com/28Ln/AutoTask/actions/runs/47614833587 ; https://api.github.com/repos/28Ln/AutoTask/actions/runs/47614833587/jobs"
+      },
+      {
+        "id": "6",
+        "title": "GAP 标准判定 29/22/2/1",
+        "state": "历史判断，未复评 + 2026-12-03；不得写成当前值",
+        "note": "docs/governance/GAP-ANALYSIS.md 2026-12-03 快照（29 PASS/22 PARTIAL/2 FAIL/1 BLOCKED） → 2026-12-06 仅复跑 check_governance 23/23；2026-12-07 本轮复跑机器门禁仍 23/23，但 54 项标准判定未重算；来源 docs/governance/GAP-ANALYSIS.md; HANDOFF.md 2026-12-06 节"
+      },
+      {
+        "id": "7",
+        "title": "metrics.json 与 8h 冲刺时间差",
+        "state": "指标对象滞后一个冲刺；646 条未并入 metrics，real_e2e=0 为纪律性维持（非漏记）",
+        "note": "workflow/metrics.json as_of=2026-12-06（real_e2e=0、governance_checks=23/23、head=8c11463） → workflow/8h-sprint-2026-12-07.md 与 EVIDENCE/2026-12-07/8h-sprint/SCORECARD.md：sprint 90/100、整体 56.7/100、runs-646.jsonl 646 条；来源 workflow/metrics.json; workflow/8h-sprint-2026-12-07.md; STATE.json"
+      },
+      {
+        "id": "8",
+        "title": "工作区与 HEAD/远端一致性",
+        "state": "未提交改动与远端红 CI 并存；本地绿依赖未提交修复（HANDOFF 2026-12-06：重生成 asset-manifest/task-registry）",
+        "note": "文档与 metrics 锚定 HEAD 8c11463（2026-12-04），远端 main 同为 8c11463 → 2026-12-07 git status：31 M + 21 ?? 未提交，含 TRUTH/PROGRESS/STATE/HANDOFF/metrics 与 EVIDENCE/2026-12-05|06|07、TASK-0003/4/5；远端 #35 在干净 8c11463 上 Repository gates 失败，本地脏树门禁全绿；来源 git status; git ls-remote; GitHub run #35; HANDOFF.md 2026-12-06/07 节"
+      },
+      {
+        "id": "9",
+        "title": "TRUTH/STATE 验证时间口径",
+        "state": "同一 canon 内三个时间口径，需以 STATE.json/最新 HANDOFF 为准并回写 TRUTH 头部",
+        "note": "TRUTH.md 头部‘最后验证 2026-12-05’ → TRUTH.md §0 快照 2026-12-06；STATE.json last_verified=2026-12-07T05:52+08:00；HANDOFF 2026-12-07；来源 docs/00-canon/TRUTH.md; STATE.json; HANDOFF.md"
+      },
+      {
+        "id": "10",
+        "title": "TASK-0005 证据清单文件名 vs 实际归档",
+        "state": "任务卡证据名与归档名不一致，且缺失项对应未达验收（独立日志页、7 步详情、任务列表 4 条）",
+        "note": "TASKS/TASK-0005-e2e-vertical-slice.md 证据清单列 service-fixed.png、tasks-4.png、detail-7-steps.png、service-connected.png、run-confirm.png、run-after.png、runs.jsonl、run-page.png、logs-page.png、failed-run.png、run.mp4 → EVIDENCE/2026-12-07/e2e-01/ 实际为 01-05/11-16 编号截图、runs-646.jsonl、success-run.json、run.mp4、REPORT.md、CHECKS.txt；logs-page.png/detail-7-steps.png/tasks-4.png 等缺失；来源 TASKS/TASK-0005-e2e-vertical-slice.md; EVIDENCE/2026-12-07/e2e-01/"
+      },
+      {
+        "id": "11",
+        "title": "发布 bundle 口径",
+        "state": "历史 GAP 措辞与现行 RELEASE 口径需对齐；正式 release manifest 仍缺",
+        "note": "GAP-ANALYSIS H5（2026-12-03 历史）：docs/exports/autotask-delivery-2026-12-01.bundle 缺失、RELEASE.md 有记录 → docs/RELEASE.md §1 现行口径‘回滚 bundle 不预置、现场生成’；该 bundle 文件仍不存在；docs/exports/release/ 空目录；来源 docs/governance/GAP-ANALYSIS.md §H5; docs/RELEASE.md §1; Test-Path docs/exports/autotask-delivery-2026-12-01.bundle=False"
+      }
+    ],
+    "history": [
+      {
+        "label": "治理复合分",
+        "value": "56.4",
+        "note": "治理复合分=0.25*traceability+0.25*consistency+0.25*gate_effectiveness+0.25*ci_coverage=(66.3+67.1+61.9+30.25)/4=56.39≈56.4；四本子项等权，权重为本轮盘点口径（任务硬性要求四子项各 0.25）"
+      },
+      {
+        "label": "标准判定",
+        "value": "PARTIAL pass=29 partial=22 fail=2 blocked=1",
+        "note": "docs/governance/GAP-ANALYSIS.md（标准判定 2026-12-03 快照；2026-12-06 仅复跑 check_governance 23/23，54 项未重算）"
+      }
+    ],
+    "composite": {
+      "score": 56.4,
+      "formula": "治理复合分=0.25*traceability+0.25*consistency+0.25*gate_effectiveness+0.25*ci_coverage=(66.3+67.1+61.9+30.25)/4=56.39≈56.4；四本子项等权，权重为本轮盘点口径（任务硬性要求四子项各 0.25）",
+      "note": "本轮实测+显式公式的审计复合分（2026-12-07）。注意不可与 EVIDENCE/2026-12-07/8h-sprint/SCORECARD.md 的治理 87.0 直接比较：87.0 是冲刺卡口径（check_core25+check_gov25+evidence10+GAP25+taskgraph15），只算本地门禁/证据/GAP/任务图，不含远端备份、CI 实跑红绿、release 签名与备份恢复；GAP 标准 29/22/2/1 是 2026-12-03 历史判断，未按 12-06/12-07 复评。"
+    },
+    "blockers": [
+      "I1（GAP-ANALYSIS §I，BLOCKED）：arm64 真机 RPT0220428003767 adb offline/USB 不稳 + 币安测试账号缺失，阻塞 D01/D02/D03、事件合约真机 E2E 与外部证据闭环（2026-12-07 STATE.json 仍列）。",
+      "TASK-0005 未完成：目标 7 步手势任务未真正 run（模拟器仅跑通‘进入退出应用提示’3 步示例，43/646 成功且为常驻触发循环）；导入弹窗报已导入但列表仍仅 2 个示例；独立日志正文页缺失（G8 5/10）；验收 4/6-8 未满足，real_e2e 维持 0。",
+      "远端主分支 CI #35@8c11463 failed（Repository gates，2026-12-06），其后 check_core/check_evidence/数据链 skipped；本地脏树全绿依赖未提交修复，需按主题提交并让远端干净提交转绿。",
+      "52 项工作区改动未提交（31 M + 21 ??），EVIDENCE/2026-12-05|06|07 与 TASK-0003/0004/0005 未入库，最新冲刺证据仅 E2 本地，远端备份不完整。",
+      "正式发布未闭环：release 无正式签名（clean clone 回退 debug）、无 release manifest 绑定设计/素材版本、无 release APK、docs/exports/release 为空、CI 无 assemble/签名校验。",
+      "治理缺口（2026-12-03 历史，未复评）：视觉回归 G3 FAIL、备份/恢复 H6 FAIL、1:1 0/14、远端分支保护/必需检查未验证。"
+    ],
+    "flags_raw": {
+      "formal_release_ready": false,
+      "controlled_handoff_ready": false,
+      "installer_signed": true,
+      "apk_sha256": "debug: F9C6B40C190441025C85166C8B79304D45D521BD3209EDD02B52DD8DCA48F60D（app-debug.apk，2026-12-04 E0）；release-test: 3C6BACDFF172C78F4D52D5BF0379BE034E5380714A58CCEE742971BC161A2406（app-release.apk 39,625,702 B，2026-12-08 本地测试 keystore 签名）",
+      "signing_cert_sha256": "E7B8BA0CF635718703CC0D1F59540BB7DBA516A8CC2515AA94E45EBBB6F72AC6",
+      "signing_evidence": "EVIDENCE/2026-12-08/release-signing/",
+      "installer_signed_scope": "local_test_keystore_not_store_key"
+    }
+  },
+  "chain": {
+    "schema": "autotask-board-data/chain/v1",
+    "generated_at": "2026-12-09T01:20:15+08:00",
+    "segments": [
+      {
+        "no": 1,
+        "key": "define",
+        "name": "定义任务包",
+        "input": "用户/原型任务定义、.xtsk/.xtsks 任务包、presets.xtsks、v2 manifest 契约",
+        "output": "可校验/可导入的任务对象（XTask、presets、任务包契约）",
+        "score": 45,
+        "weight": 0.12,
+        "boundary": "tools/xtsk.js; tools/governance/check_governance.js; app/src/main/assets/presets.xtsks; manifests/task-package-contract.json; docs/00-canon/TRUTH.md §3; docs/governance/GAP-ANALYSIS.md #3",
+        "evidence": [
+          {
+            "text": "E0 2026-12-07 check_governance.js ‘task package contract’ PASS：内置 validate_xtsk 自测 11 tasks/0 warnings；tools/xtsk.js 真实存在（Node CLI）",
+            "date": ""
+          },
+          {
+            "text": "E0 app/src/main/assets/presets.xtsks 与 manifests/task-package-contract.json 存在；registry/task-registry.json 被门禁校验",
+            "date": ""
+          },
+          {
+            "text": "E1 docs/00-canon/TRUTH.md §3（2026-12-05）：App 读取 v2 manifest 尚未接入，COMPATIBILITY 记录；GAP-ANALYSIS #3（2026-12-03 历史判断未复评）：编辑器 012 仍是摘要+旧 FlowEditorDialog，非真实流程树",
+            "date": ""
+          }
+        ],
+        "note": "v1 包契约、CLI 与自测可用；v2 schema 到 App 读取、真实流程树编辑器未闭环，任务定义端到端不完整。"
+      },
+      {
+        "no": 2,
+        "key": "trigger",
+        "name": "事件触发",
+        "input": "HTTP /signal、/poll、/healthz，界面动作，定时/常驻调度",
+        "output": "SignalHub 接收信号 → RiskGate → 任务派发",
+        "score": 50,
+        "weight": 0.15,
+        "boundary": "app/src/main/java/top/xjunz/tasker/bridge/SignalHub.kt; SignalContract.kt; tools/governance/check_governance.js; EVIDENCE/2026-12-07/e2e-01/; EVIDENCE/2026-12-07/8h-sprint/SCORECARD.md",
+        "evidence": [
+          {
+            "text": "E0 2026-12-07 check_governance ‘signal contract’ PASS（SignalHub.kt 17 个 builder、SignalContractTest 17 例）；app/src/main/java/top/xjunz/tasker/bridge/SignalHub.kt、SignalContract.kt 真实存在",
+            "date": ""
+          },
+          {
+            "text": "E2 EVIDENCE/2026-12-07/e2e-01/15-real-action-toast.png 与 16-run.mp4：模拟器界面动作触发并出现 toast（本地未入库，非外部信号）",
+            "date": ""
+          },
+          {
+            "text": "E1 EVIDENCE/2026-12-07/8h-sprint/SCORECARD.md（2026-12-07，E2 未入库）：真实外部信号 E2E 为 0，无 signal_id 实录；docs/audit/evidence/e2e/signal-llm.md 不存在（check_evidence 25 WARN 之一）",
+            "date": ""
+          }
+        ],
+        "note": "HTTP 契约+JVM 单测+模拟器界面触发成立；外部真实信号、定时触发与 signal_id 全链路样本缺失。"
+      },
+      {
+        "no": 3,
+        "key": "execute",
+        "name": "引擎执行",
+        "input": "任务包 + 触发信号",
+        "output": "A11y/Shizuku/UiAutomator 动作执行与步骤级结果",
+        "score": 42,
+        "weight": 0.2,
+        "boundary": "tasker-engine/src; workflow/metrics.json; EVIDENCE/2026-12-07/e2e-01/runs-646.jsonl; success-run.json; STATE.json; docs/governance/GAP-ANALYSIS.md §I",
+        "evidence": [
+          {
+            "text": "E2 EVIDENCE/2026-12-07/e2e-01/runs-646.jsonl：646 条记录（43 success/603 fail）；success-run.json 为示例任务 5855d6c‘进入退出应用提示’3/3 步、46ms；16-run.mp4 录屏（均本地未入库）",
+            "date": ""
+          },
+          {
+            "text": "E0 tasker-engine/ 54 个 .kt 文件；metrics.json engine_jvm_tests=12（E0 2026-12-04/06）；tasker-engine 内 LocalTaskManager.kt、XTask.kt 等真实存在",
+            "date": ""
+          },
+          {
+            "text": "E1 STATE.json blockers（2026-12-07）：TASK-0005 目标 7 步手势任务未真正 run；arm64 真机 RPT0220428003767 offline、币安账号缺失（GAP I1 BLOCKED，2026-12-03 历史未解除）",
+            "date": ""
+          }
+        ],
+        "note": "模拟器上非交易示例任务有真实执行样本（2026-12-07，晚于 2026-12-03 旧审计‘真实 E2E 0’，二者日期不同不可混用）；但 646 条是常驻触发循环、约 6% 成功率不代表质量，目标手势任务/arm64 真机/交易执行均缺。"
+      },
+      {
+        "no": 4,
+        "key": "record",
+        "name": "运行记录",
+        "input": "执行开始/结束与步骤事件",
+        "output": "runs.jsonl 结构化记录、RunStore/RunRepository 持久化与查询",
+        "score": 55,
+        "weight": 0.15,
+        "boundary": "app/src/main/java/top/xjunz/tasker/task/run/RunStore.kt; RunRepository.kt; RunLiveness.kt; EVIDENCE/2026-12-07/e2e-01/runs-646.jsonl; docs/governance/EVIDENCE-CONTRACT.md §3; workflow/metrics.json; STATE.json",
+        "evidence": [
+          {
+            "text": "E2 runs-646.jsonl 字段含 id/taskId/startedAt/endedAt/successful/durationMs/completedSteps/totalSteps；success-run.json 可解析",
+            "date": ""
+          },
+          {
+            "text": "E0 app/src/main/java/top/xjunz/tasker/task/run/RunStore.kt、RunRepository.kt、RunLiveness.kt 真实存在",
+            "date": ""
+          },
+          {
+            "text": "E1 docs/governance/EVIDENCE-CONTRACT.md §3：引擎尚未生成 runId/traceId，真实链 0 样本；workflow/metrics.json real_e2e=0（as_of 2026-12-06），STATE.json 2026-12-07 维持 real_e2e=0 待 TASK-0005 验收 4/6-8",
+            "date": ""
+          }
+        ],
+        "note": "记录写入/捕获/页面读取在模拟器打通；但不符合证据契约四元组（缺 runId/traceId/signalId），且无干净单次成功样本，不能作为验收级运行证据。"
+      },
+      {
+        "no": 5,
+        "key": "review",
+        "name": "复核查看",
+        "input": "runs、日志、收件箱、任务详情与截图",
+        "output": "Run 列表/失败详情/日志页/收件箱确认等复核 UI",
+        "score": 45,
+        "weight": 0.13,
+        "boundary": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/; InboxConfirmController.kt; EVIDENCE/2026-12-07/e2e-01/13-run-page-646.png; 14-run-detail-failed.png; REPORT.md; EVIDENCE/2026-12-07/8h-sprint/SCORECARD.md; GAP-ANALYSIS",
+        "evidence": [
+          {
+            "text": "E2 EVIDENCE/2026-12-07/e2e-01/13-run-page-646.png（Run 页显示 646 条）、14-run-detail-failed.png（FAILED AT STEP 01 + trace id）",
+            "date": ""
+          },
+          {
+            "text": "E0 app/src/main/java/top/xjunz/tasker/ui/platform/pages/ 下 Run/Logs/Inbox 页面与 InboxConfirmController.kt 真实存在",
+            "date": ""
+          },
+          {
+            "text": "E1 EVIDENCE/2026-12-07/e2e-01/REPORT.md §4：独立日志正文页缺失（G8 5/10）；8h-sprint SCORECARD 收件箱 50/100；GAP-ANALYSIS 1:1 0/14（2026-12-03 历史判断未复评）",
+            "date": ""
+          }
+        ],
+        "note": "Run 列表与失败详情可见；独立日志正文、收件箱逐条确认的真实样本、1:1 视觉验收均未闭环。"
+      },
+      {
+        "no": 6,
+        "key": "import_export",
+        "name": "导入导出",
+        "input": ".xtsk/.xtsks 文件、SAF 目录、系统分享",
+        "output": "批量导入去重、导出 .xtsks/分享文件",
+        "score": 45,
+        "weight": 0.1,
+        "boundary": "app/src/main/java/top/xjunz/tasker/task/import/TaskImporter.kt; ui/.../TaskCommandController.kt; tools/xtsk.js; EVIDENCE/2026-12-07/e2e-01/REPORT.md; STATE.json; docs/00-canon/TRUTH.md §3",
+        "evidence": [
+          {
+            "text": "E0 app/src/main/java/top/xjunz/tasker/task/import/TaskImporter.kt 与 ui/.../TaskCommandController.kt 真实存在；tools/xtsk.js 契约自测 PASS",
+            "date": ""
+          },
+          {
+            "text": "E2 EVIDENCE/2026-12-07/e2e-01/REPORT.md §2：2026-12-07 G4 导入 4 个任务在模拟器界面 PASS",
+            "date": ""
+          },
+          {
+            "text": "E1 STATE.json blockers（2026-12-07）：导入弹窗提示‘已导入’但任务列表仍只显示 2 个示例；SCORECARD 导出/复用 50/100；TRUTH.md §3 v2 manifest App 未读取",
+            "date": ""
+          }
+        ],
+        "note": "v1 导入导出代码、单测与界面入口存在；本轮导入后列表未增加、无导出→回灌往返验证、v2 包未接，复用闭环未证明。"
+      },
+      {
+        "no": 7,
+        "key": "release",
+        "name": "打包发布",
+        "input": "已验证代码、证据、release 签名、设计/素材版本绑定",
+        "output": "可分发 release APK、正式 tag、release manifest 与发布记录",
+        "score": 25,
+        "weight": 0.15,
+        "boundary": "app/build.gradle; app/build/outputs/apk/debug/app-debug.apk; docs/RELEASE.md; docs/exports/release/; .github/workflows/android.yml; GitHub Actions run #35; docs/governance/GAP-ANALYSIS.md §H5",
+        "evidence": [
+          {
+            "text": "E0 app/build/outputs/apk/debug/app-debug.apk 存在（118,661,491 字节，SHA256 F9C6B40C…48F60D，metrics.json 2026-12-04 E0 本地构建，debug 签名）；git tag 8 个（历史标签）",
+            "date": ""
+          },
+          {
+            "text": "E0 app/build.gradle:63-65 release 无 local.properties 签名键时回退 signingConfigs.debug；git ls-files 无 *.keystore/*.jks；docs/exports/release/ 为空目录",
+            "date": ""
+          },
+          {
+            "text": "E1 docs/RELEASE.md §12 自述‘条件可交付’、§6 正式签名缺失 D22；GAP-ANALYSIS H5 PARTIAL（2026-12-03 历史）：无绑定设计/素材版本的 release manifest；GitHub CI #35@8c11463 failed 且 android.yml 无 assembleDebug 步骤",
+            "date": ""
+          }
+        ],
+        "note": "正式发布段不成立：无 release APK、无正式签名、无 release manifest、远端最新 CI 红；debug 演示包可安装但不等于可交付。"
+      }
+    ],
+    "note": "总分不等于可交付：43.7/100 只证明模拟器上的局部链路与 debug 包，发布与外部证据未闭环。正式可发至少还缺：①TASK-0005 目标 7 步任务一次干净单次成功 run（real_e2e 转 1 的验收 4/6-8，含 runId/traceId/signalId 四元组）；②独立日志正文页与收件箱真实确认样本；③arm64 真机 + 币安测试账号外部证据（I1 BLOCKED）；④release 正式签名与绑定设计/素材版本的 release manifest；⑤v2 manifest App 读取与导入→导出→回灌往返；⑥远端主分支 CI 干净提交转绿（#35 现红于 Repository gates）与分支保护/必需检查。",
+    "total": {
+      "score": 43.7,
+      "formula": "链路总分=Σ(weight_i*score_i)=0.12*45+0.15*50+0.20*42+0.15*55+0.13*45+0.10*45+0.15*25=43.65≈43.7；权重为本轮盘点按价值流重要性自定义（执行/触发/记录权重更高），分数为审计打分而非项目自报",
+      "as_of": "2026-12-07",
+      "historical": false,
+      "tier": "E0+E1+E2",
+      "cross_check": "与 EVIDENCE/2026-12-07/8h-sprint/SCORECARD.md 九段口径 40.6/100 接近（分段与权重不同，且本轮纳入 2026-12-07 模拟器 runs 证据）；冲刺卡整体 56.7/100=0.30*治理87.0+0.25*流程49.8+0.45*链路40.3（2026-12-07 E2 未入库），口径不同不可直接等同。"
+    }
+  },
+  "pulse": {
+    "schema": "autotask-board-data/pulse/v1",
+    "generated_at": "2026-12-09T01:20:15+08:00",
+    "window_days": 7,
+    "summary": {
+      "commits": 82,
+      "untracked": 55,
+      "ahead": 0,
+      "behind": 0,
+      "upstream": "origin/main"
+    },
+    "branches": [
+      {
+        "name": "main",
+        "sha": "7ecd1f6",
+        "date": "2026-12-08",
+        "upstream": "origin/main",
+        "ahead": 0,
+        "behind": 0,
+        "current": true,
+        "note": "fix(tools): keep refresh --check out of live snapshots so the drift gate does not chase HEAD"
+      }
+    ],
+    "commits": [
+      {
+        "sha": "7ecd1f6",
+        "date": "2026-12-08",
+        "author": "Ln28",
+        "message": "fix(tools): keep refresh --check out of live snapshots so the drift gate does not chase HEAD",
+        "direction": "修复",
+        "files": 2
+      },
+      {
+        "sha": "6e856cf",
+        "date": "2026-12-08",
+        "author": "Ln28",
+        "message": "chore(state): checkpoint V1.1 closeout, handoff and session report",
+        "direction": "维护",
+        "files": 6
+      },
+      {
+        "sha": "8dbc08e",
+        "date": "2026-12-08",
+        "author": "Ln28",
+        "message": "ci(build): sign release with local test keystore, add board drift gate, ignore secrets dir",
+        "direction": "其他",
+        "files": 3
+      },
+      {
+        "sha": "a118d89",
+        "date": "2026-12-08",
+        "author": "Ln28",
+        "message": "docs(governance): settle commit-plan decisions, mark parallel ledgers historical",
+        "direction": "文档",
+        "files": 5
+      },
+      {
+        "sha": "9c4894c",
+        "date": "2026-12-08",
+        "author": "Ln28",
+        "message": "docs(board): add source of truth, refresh and publish guides, refresh six-view snapshot",
+        "direction": "文档",
+        "files": 10
+      },
+      {
+        "sha": "7c536f0",
+        "date": "2026-12-08",
+        "author": "Ln28",
+        "message": "feat(tools): add board refresh and data provenance validator, judge freshness by inputs",
+        "direction": "功能",
+        "files": 3
+      },
+      {
+        "sha": "0ed5822",
+        "date": "2026-12-08",
+        "author": "Ln28",
+        "message": "feat(design): lock templates contract and G3 bindings, record pixel calibration attempt",
+        "direction": "功能",
+        "files": 4
+      },
+      {
+        "sha": "bdbe7a6",
+        "date": "2026-12-08",
+        "author": "Ln28",
+        "message": "docs(evidence): record G4 AVD state measurements, pixel calibration and release signing",
+        "direction": "文档",
+        "files": 70
+      },
+      {
+        "sha": "a35d282",
+        "date": "2026-12-08",
+        "author": "Ln28",
+        "message": "docs(governance): record CI run 36 success and close the red-gate drift",
+        "direction": "文档",
+        "files": 8
+      },
+      {
+        "sha": "3b55449",
+        "date": "2026-12-08",
+        "author": "Ln28",
+        "message": "chore(progress): refresh generated progress state to HEAD",
+        "direction": "维护",
+        "files": 2
+      },
+      {
+        "sha": "c487773",
+        "date": "2026-12-08",
+        "author": "Ln28",
+        "message": "chore(state): record 2026-12-08 session report and refreshed progress",
+        "direction": "维护",
+        "files": 5
+      },
+      {
+        "sha": "7749a52",
+        "date": "2026-12-08",
+        "author": "Ln28",
+        "message": "chore(state): checkpoint P0 rulers, 19-batch clearing and next steps",
+        "direction": "维护",
+        "files": 4
+      },
+      {
+        "sha": "b9bfe68",
+        "date": "2026-12-08",
+        "author": "Ln28",
+        "message": "docs(board): pin baseline head to the clearing commit",
+        "direction": "文档",
+        "files": 5
+      },
+      {
+        "sha": "0863e47",
+        "date": "2026-12-08",
+        "author": "Ln28",
+        "message": "docs(design): add DRAFT section inventories for the next five surfaces",
+        "direction": "文档",
+        "files": 7
+      },
+      {
+        "sha": "f7012c3",
+        "date": "2026-12-08",
+        "author": "Ln28",
+        "message": "fix(board): make --check side-effect free and refresh snapshot html",
+        "direction": "修复",
+        "files": 2
+      },
+      {
+        "sha": "5814316",
+        "date": "2026-12-08",
+        "author": "Ln28",
+        "message": "docs(evidence): record P0 rulers, G3 binding and G4 state evaluation",
+        "direction": "文档",
+        "files": 6
+      },
+      {
+        "sha": "b6ce96e",
+        "date": "2026-12-08",
+        "author": "Ln28",
+        "message": "docs(board): add six-view baseline control room and generator",
+        "direction": "文档",
+        "files": 35
+      },
+      {
+        "sha": "e018068",
+        "date": "2026-12-08",
+        "author": "Ln28",
+        "message": "docs(progress): sync G2.5 metrics, canon, dashboard and workflow state",
+        "direction": "文档",
+        "files": 9
+      },
+      {
+        "sha": "1ad3a4d",
+        "date": "2026-12-08",
+        "author": "Ln28",
+        "message": "docs(workflow): add 8h e2e sprint runbook",
+        "direction": "文档",
+        "files": 1
+      },
+      {
+        "sha": "b3a3cf9",
+        "date": "2026-12-08",
+        "author": "Ln28",
+        "message": "docs(audit): record UI IR alignment audits, evidence and archived briefs",
+        "direction": "文档",
+        "files": 40
+      },
+      {
+        "sha": "78e7f99",
+        "date": "2026-12-08",
+        "author": "Ln28",
+        "message": "docs(tasks): add TASK-0003/0004/0005 closeout cards",
+        "direction": "文档",
+        "files": 3
+      },
+      {
+        "sha": "10e7fe5",
+        "date": "2026-12-08",
+        "author": "Ln28",
+        "message": "feat(app): align home/tasks surfaces and livebar to G2.5 contract",
+        "direction": "功能",
+        "files": 9
+      },
+      {
+        "sha": "3045697",
+        "date": "2026-12-08",
+        "author": "Ln28",
+        "message": "fix(app): harden theme reference and async dialog dismiss",
+        "direction": "修复",
+        "files": 3
+      },
+      {
+        "sha": "fc75b0e",
+        "date": "2026-12-08",
+        "author": "Ln28",
+        "message": "docs(governance): add G1-G5 measurement rules and commit plan",
+        "direction": "文档",
+        "files": 2
+      },
+      {
+        "sha": "6933328",
+        "date": "2026-12-08",
+        "author": "Ln28",
+        "message": "feat(ui-ir): add anchor binding checker and G4 state evaluator",
+        "direction": "功能",
+        "files": 12
+      },
+      {
+        "sha": "36f53a6",
+        "date": "2026-12-08",
+        "author": "Ln28",
+        "message": "feat(design): add home/tasks contracts, G3 binding ledgers and measurement thresholds",
+        "direction": "功能",
+        "files": 9
+      },
+      {
+        "sha": "79288f5",
+        "date": "2026-12-08",
+        "author": "Ln28",
+        "message": "fix(gate): refresh stale G1 PASS pattern in freshness check",
+        "direction": "修复",
+        "files": 1
+      },
+      {
+        "sha": "4635fb9",
+        "date": "2026-12-08",
+        "author": "Ln28",
+        "message": "chore(registry): regenerate task registry and asset manifest for G2.5",
+        "direction": "维护",
+        "files": 2
+      },
+      {
+        "sha": "a8f1841",
+        "date": "2026-12-08",
+        "author": "Ln28",
+        "message": "feat(design): align prototype home/tasks to G2.5 production scale",
+        "direction": "功能",
+        "files": 1
+      },
+      {
+        "sha": "0497e02",
+        "date": "2026-12-08",
+        "author": "Ln28",
+        "message": "docs(evidence): record 8h e2e sprint and TASK-0005 evidence",
+        "direction": "文档",
+        "files": 23
+      },
+      {
+        "sha": "541d90c",
+        "date": "2026-12-08",
+        "author": "Ln28",
+        "message": "docs(evidence): record fresh audit and 1:1 recheck evidence",
+        "direction": "文档",
+        "files": 20
+      },
+      {
+        "sha": "af5d489",
+        "date": "2026-12-08",
+        "author": "Ln28",
+        "message": "docs(evidence): record TASK-0004 tasks IR gate evidence",
+        "direction": "文档",
+        "files": 22
+      },
+      {
+        "sha": "eb3e028",
+        "date": "2026-12-08",
+        "author": "Ln28",
+        "message": "docs(evidence): record UI IR research and TASK-0003 gate evidence",
+        "direction": "文档",
+        "files": 30
+      },
+      {
+        "sha": "8c11463",
+        "date": "2026-12-04",
+        "author": "AutoTask AI",
+        "message": "docs(evidence): record 129 unique JVM tests",
+        "direction": "文档",
+        "files": 2
+      },
+      {
+        "sha": "353cdcc",
+        "date": "2026-12-04",
+        "author": "AutoTask AI",
+        "message": "docs(governance): record P4/P5 verification and residual P4 gap",
+        "direction": "文档",
+        "files": 9
+      },
+      {
+        "sha": "427ac78",
+        "date": "2026-12-04",
+        "author": "AutoTask AI",
+        "message": "test(cleanup): archive Example templates and capture P4 evidence",
+        "direction": "测试",
+        "files": 68
+      },
+      {
+        "sha": "866ba8a",
+        "date": "2026-12-04",
+        "author": "AutoTask AI",
+        "message": "docs(governance): close M-V2.1 audit trail",
+        "direction": "文档",
+        "files": 10
+      },
+      {
+        "sha": "960eaea",
+        "date": "2026-12-04",
+        "author": "AutoTask AI",
+        "message": "feat(observability): persist runs and logs, gate evidence",
+        "direction": "功能",
+        "files": 68
+      },
+      {
+        "sha": "dcde891",
+        "date": "2026-12-04",
+        "author": "Ln28",
+        "message": "chore(night): freeze M-V2.1 baseline",
+        "direction": "维护",
+        "files": 18
+      },
+      {
+        "sha": "f0189e7",
+        "date": "2026-12-04",
+        "author": "Ln28",
+        "message": "docs(plan): add M-V2.1 delivery hardening audit and night prompt",
+        "direction": "文档",
+        "files": 7
+      },
+      {
+        "sha": "f09348e",
+        "date": "2026-12-03",
+        "author": "Ln28",
+        "message": "docs(governance): record CI verification in closure report",
+        "direction": "文档",
+        "files": 4
+      },
+      {
+        "sha": "2c035da",
+        "date": "2026-12-03",
+        "author": "Ln28",
+        "message": "ci: fetch full history for freshness gate",
+        "direction": "其他",
+        "files": 1
+      },
+      {
+        "sha": "bf4a886",
+        "date": "2026-12-03",
+        "author": "Ln28",
+        "message": "ci: keep legacy lint non-blocking while V2 gate runs",
+        "direction": "其他",
+        "files": 1
+      },
+      {
+        "sha": "dc33569",
+        "date": "2026-12-03",
+        "author": "Ln28",
+        "message": "ci: make Gradle wrapper executable on runner",
+        "direction": "其他",
+        "files": 1
+      },
+      {
+        "sha": "3759502",
+        "date": "2026-12-03",
+        "author": "Ln28",
+        "message": "chore(governance): record V2.0-Core closure",
+        "direction": "维护",
+        "files": 6
+      },
+      {
+        "sha": "8c4e74f",
+        "date": "2026-12-03",
+        "author": "Ln28",
+        "message": "chore(governance): finalize V2.0-Core acceptance",
+        "direction": "维护",
+        "files": 28
+      },
+      {
+        "sha": "bf4d0c3",
+        "date": "2026-12-03",
+        "author": "Ln28",
+        "message": "chore: catch stale R4 freeze wording",
+        "direction": "维护",
+        "files": 3
+      },
+      {
+        "sha": "1d1bc3c",
+        "date": "2026-12-03",
+        "author": "Ln28",
+        "message": "docs: record R4 cold-start audit passed",
+        "direction": "文档",
+        "files": 6
+      },
+      {
+        "sha": "19770f6",
+        "date": "2026-12-03",
+        "author": "Ln28",
+        "message": "docs: mark R3 complete in truth",
+        "direction": "文档",
+        "files": 1
+      },
+      {
+        "sha": "a7cde76",
+        "date": "2026-12-03",
+        "author": "Ln28",
+        "message": "fix: keep machine-local evidence out of progress state",
+        "direction": "修复",
+        "files": 3
+      },
+      {
+        "sha": "594add7",
+        "date": "2026-12-03",
+        "author": "Ln28",
+        "message": "fix: align root data chain (R3)",
+        "direction": "修复",
+        "files": 20
+      },
+      {
+        "sha": "d54d615",
+        "date": "2026-12-03",
+        "author": "Ln28",
+        "message": "docs: add R2 adversarial audit",
+        "direction": "文档",
+        "files": 3
+      },
+      {
+        "sha": "7f948a6",
+        "date": "2026-12-03",
+        "author": "Ln28",
+        "message": "docs: add R1 freeze inventory",
+        "direction": "文档",
+        "files": 3
+      },
+      {
+        "sha": "0540203",
+        "date": "2026-12-03",
+        "author": "Ln28",
+        "message": "docs: add AI handoff and sync design starter resources",
+        "direction": "文档",
+        "files": 17
+      },
+      {
+        "sha": "ec7450c",
+        "date": "2026-12-03",
+        "author": "Ln28",
+        "message": "docs(audit): record root integrity findings and stop line",
+        "direction": "文档",
+        "files": 1
+      },
+      {
+        "sha": "9387fc5",
+        "date": "2026-12-03",
+        "author": "Ln28",
+        "message": "docs: refresh progress generation anchor",
+        "direction": "文档",
+        "files": 2
+      },
+      {
+        "sha": "d561df8",
+        "date": "2026-12-03",
+        "author": "Ln28",
+        "message": "docs: sync tracked count after governance calibration",
+        "direction": "文档",
+        "files": 4
+      },
+      {
+        "sha": "1e7a5ce",
+        "date": "2026-12-03",
+        "author": "Ln28",
+        "message": "docs(governance): calibrate current metrics and design changelog",
+        "direction": "文档",
+        "files": 14
+      },
+      {
+        "sha": "b35c606",
+        "date": "2026-12-03",
+        "author": "Ln28",
+        "message": "test(ui): capture 390 dark evidence and record G2 device limits",
+        "direction": "测试",
+        "files": 15
+      },
+      {
+        "sha": "59d176f",
+        "date": "2026-12-03",
+        "author": "Ln28",
+        "message": "feat(ui): close G1 shared components and advance G2 production slice",
+        "direction": "功能",
+        "files": 112
+      },
+      {
+        "sha": "80c6bbe",
+        "date": "2026-12-02",
+        "author": "Ln28",
+        "message": "docs(progress): mark historical test counts and old G1",
+        "direction": "文档",
+        "files": 1
+      },
+      {
+        "sha": "292f075",
+        "date": "2026-12-02",
+        "author": "Ln28",
+        "message": "fix(governance): treat registry head as volatile",
+        "direction": "修复",
+        "files": 6
+      },
+      {
+        "sha": "e548e16",
+        "date": "2026-12-02",
+        "author": "Ln28",
+        "message": "chore(governance): close C5 final convergence",
+        "direction": "维护",
+        "files": 13
+      },
+      {
+        "sha": "a16792d",
+        "date": "2026-12-02",
+        "author": "Ln28",
+        "message": "chore(governance): final convergence to one source of truth",
+        "direction": "维护",
+        "files": 58
+      },
+      {
+        "sha": "879fef9",
+        "date": "2026-12-02",
+        "author": "Ln28",
+        "message": "chore: 同步 1165 受控文件并修正进度 tag 锚点",
+        "direction": "维护",
+        "files": 11
+      },
+      {
+        "sha": "62d6207",
+        "date": "2026-12-02",
+        "author": "Ln28",
+        "message": "test: 重启 AVD 后补平台壳视觉证据",
+        "direction": "测试",
+        "files": 4
+      },
+      {
+        "sha": "c496219",
+        "date": "2026-12-02",
+        "author": "Ln28",
+        "message": "docs: 去掉易漂移的 HEAD 绝对口径",
+        "direction": "文档",
+        "files": 1
+      },
+      {
+        "sha": "d84c070",
+        "date": "2026-12-02",
+        "author": "Ln28",
+        "message": "docs: 记录 319d5de 进度源与 ABI 提交",
+        "direction": "文档",
+        "files": 6
+      },
+      {
+        "sha": "319d5de",
+        "date": "2026-12-02",
+        "author": "Ln28",
+        "message": "chore: 建立唯一进度机器源并解阻 x86_64 debug",
+        "direction": "维护",
+        "files": 18
+      },
+      {
+        "sha": "593220e",
+        "date": "2026-12-02",
+        "author": "Ln28",
+        "message": "fix(docs): correct weighted delivery formula",
+        "direction": "修复",
+        "files": 3
+      },
+      {
+        "sha": "24858c5",
+        "date": "2026-12-02",
+        "author": "Ln28",
+        "message": "chore(release): record C4 closeout and dashboard publish",
+        "direction": "维护",
+        "files": 12
+      },
+      {
+        "sha": "48af897",
+        "date": "2026-12-02",
+        "author": "Ln28",
+        "message": "docs(canon): sync single-version status and progress dashboard",
+        "direction": "文档",
+        "files": 13
+      },
+      {
+        "sha": "484d075",
+        "date": "2026-12-02",
+        "author": "Ln28",
+        "message": "feat(ui): use platform bottom sheet for template details",
+        "direction": "功能",
+        "files": 2
+      },
+      {
+        "sha": "fc15a6c",
+        "date": "2026-12-02",
+        "author": "Ln28",
+        "message": "chore(repo): collapse design and workflow to single active versions",
+        "direction": "维护",
+        "files": 122
+      },
+      {
+        "sha": "1a259bb",
+        "date": "2026-12-02",
+        "author": "Ln28",
+        "message": "workflow: record successful push to 28Ln remote",
+        "direction": "其他",
+        "files": 1
+      },
+      {
+        "sha": "63a054d",
+        "date": "2026-12-02",
+        "author": "Ln28",
+        "message": "workflow: record G0 closeout state and ready queue",
+        "direction": "其他",
+        "files": 1
+      },
+      {
+        "sha": "3503008",
+        "date": "2026-12-02",
+        "author": "Ln28",
+        "message": "ui: close G0 shell composition and typography gaps",
+        "direction": "其他",
+        "files": 13
+      },
+      {
+        "sha": "985060f",
+        "date": "2026-12-02",
+        "author": "Ln28",
+        "message": "workflow: add 1to1 closeout task graph and composition contract",
+        "direction": "其他",
+        "files": 3
+      },
+      {
+        "sha": "863fc60",
+        "date": "2026-12-02",
+        "author": "Ln28",
+        "message": "docs: add prototype 1:1 audit and correct stale UI claims",
+        "direction": "文档",
+        "files": 20
+      },
+      {
+        "sha": "2a0ac44",
+        "date": "2026-12-02",
+        "author": "Ln28",
+        "message": "docs: record final lint and push blocker",
+        "direction": "文档",
+        "files": 2
+      },
+      {
+        "sha": "d5feb02",
+        "date": "2026-12-02",
+        "author": "Ln28",
+        "message": "docs: sync canon and close V03/V04 verification",
+        "direction": "文档",
+        "files": 11
+      },
+      {
+        "sha": "b5d3cd6",
+        "date": "2026-12-02",
+        "author": "Ln28",
+        "message": "fix(ui): close platform new-task flow and privacy dialog",
+        "direction": "修复",
+        "files": 6
+      }
+    ],
+    "uncommitted": {
+      "modified": 12,
+      "deleted": 0,
+      "untracked": 4,
+      "names": ".github/workflows/android.yml；README.md；docs/00-canon/PROGRESS.md；docs/00-canon/TRUTH.md；docs/DEMO.md；docs/archive/board-20261208/AUTOTASK-BASELINE.html；docs/archive/board-20261208/PROJECT_STATUS.html；docs/archive/board-20261208/PUBLISH.md；docs/archive/board-20261208/README.md；docs/archive/board-20261208/REFRESH.md"
+    },
+    "commit_note": "明细来自 docs/board-data/pulse.json（docs/board/collect_git_pulse.py 离线采集）。"
+  }
+}

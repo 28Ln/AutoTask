@@ -1,0 +1,1193 @@
+{
+  "schema": "autotask.source-registry/v1",
+  "as_of": "2026-12-09",
+  "canonical_root": "docs/board-data",
+  "board_data_keys": [
+    "profile",
+    "manifest",
+    "alignment",
+    "governance",
+    "chain",
+    "pulse"
+  ],
+  "rules": {
+    "pointer": "键为新板 BOARD_DATA 的 JSON Pointer；数组元素用 [] 通配（与 board-data.sample.json 一致）或 [i] 显式下标。",
+    "canonical": "docs/board-data 下真实文件名 + JSON Pointer；或 \"派生：<计算式/来源>\"；或 \"shell\"（模板壳固定文案/结构默认/空数组）。",
+    "status": "CURRENT=当前显示值；HISTORICAL=历史快照；DIAGNOSTIC=诊断列不替代分母；NOT_MEASURED=未测量（非 0）；STATIC=模板壳固定值。",
+    "as_of": "直接映射取源文件 as_of；派生/shell 取注册表构建日 2026-12-09。",
+    "sample_alignment": "已与 prototype/board/data/board-data.sample.json（2026-12-09T00:33:32+08:00）逐叶子对齐；TARGETS 为 sample 全部标量叶子（[] 通配）。"
+  },
+  "coverage_summary": {
+    "sample_scalar_leaves": 203,
+    "registry_entries": 215,
+    "sample_targets_covered": 203,
+    "by_status": {
+      "STATIC": 28,
+      "CURRENT": 161,
+      "NOT_MEASURED": 13,
+      "DIAGNOSTIC": 10,
+      "HISTORICAL": 3
+    },
+    "by_canonical_kind": {
+      "direct": 141,
+      "derived": 38,
+      "shell": 36
+    },
+    "extra_schema_entries": [
+      "/alignment/groups",
+      "/alignment/groups/[]/note",
+      "/alignment/groups/[]/pixel",
+      "/alignment/groups/[]/ssim",
+      "/alignment/groups/[]/stage",
+      "/alignment/groups/[]/state",
+      "/alignment/groups/[]/surface",
+      "/alignment/groups/[]/verdict",
+      "/alignment/groups/[]/viewport",
+      "/alignment/matrix_states",
+      "/alignment/matrix_surfaces",
+      "/alignment/matrix_viewports"
+    ],
+    "note": "extra 条目为 sample 当前为空数组/未出现但模板会读取的字段 schema（如 alignment.groups[]），用于补齐预留；不代表 sample 已有值。"
+  },
+  "fields": {
+    "/build_artifact": {
+      "canonical": "shell",
+      "as_of": "2026-12-09",
+      "status": "STATIC",
+      "note": "生成器写入的构建产物存在标记（sample=true），非 canonical 显示数值。"
+    },
+    "/build_tool": {
+      "canonical": "prototype/board/tools/generate_baseline.py",
+      "as_of": "2026-12-09",
+      "status": "STATIC",
+      "note": "生成器自身路径（B 领域工具，本注册表不维护其内容）。"
+    },
+    "/generated_at": {
+      "canonical": "派生：生成器构建时间（sample=2026-12-09T00:33:32+08:00）；canonical 数据时间见 pulse.json#/generated_at",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/project_name": {
+      "canonical": "PROJECT.md",
+      "as_of": "2026-12-09",
+      "status": "CURRENT",
+      "note": "项目名 AutoTask。"
+    },
+    "/profile/schema": {
+      "canonical": "shell",
+      "as_of": "2026-12-09",
+      "status": "STATIC",
+      "note": "schema 常量 autotask-board-data/profile/v1。"
+    },
+    "/profile/generated_at": {
+      "canonical": "pulse.json#/generated_at",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/profile/project/name": {
+      "canonical": "PROJECT.md",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/profile/project/summary": {
+      "canonical": "shell",
+      "as_of": "2026-12-09",
+      "status": "STATIC",
+      "note": "sample 为空串；生成器预留字段，当前未从 canonical 组装。"
+    },
+    "/profile/project/what_it_is": {
+      "canonical": "派生：PROJECT.md 项目意图 + governance.json#/method（Android 任务包定义/触发/可审计执行；只读快照）",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/profile/project/what_it_is_not": {
+      "canonical": "shell",
+      "as_of": "2026-12-09",
+      "status": "STATIC",
+      "note": "固定免责文案：本看板不是发布入口、不产生 accepted（语义同 contract.json#/totals/accepted=0、G5 口径）。"
+    },
+    "/profile/repo_path": {
+      "canonical": "pulse.json#/repo",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/profile/baseline/frozen_at": {
+      "canonical": "shell",
+      "as_of": "2026-12-09",
+      "status": "STATIC",
+      "note": "sample=null：无独立冻结基线；各文件 as_of 以 docs/board-data 为准。"
+    },
+    "/profile/baseline/note": {
+      "canonical": "shell",
+      "as_of": "2026-12-09",
+      "status": "STATIC",
+      "note": "固定说明：无独立冻结基线，canonical 只读快照。"
+    },
+    "/profile/scores/total": {
+      "canonical": "派生：无合成总分；RULER 总分闸门未过（design/final/contract/RULER.md），五份 canonical 无 overall 标量",
+      "as_of": "2026-12-09",
+      "status": "NOT_MEASURED",
+      "note": "模板显示 NOT MEASURED；不得用 56.4/43.7 合成。"
+    },
+    "/profile/scores/target": {
+      "canonical": "design/final/contract/RULER.md",
+      "as_of": "2026-12-09",
+      "status": "CURRENT",
+      "note": "四因子满分 target=100。"
+    },
+    "/profile/scores/shippable": {
+      "canonical": "派生：contract.json#/totals/accepted==0 且 governance.json#/flags/formal_release_ready==false → false",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/profile/scores/gate/id": {
+      "canonical": "派生：shippable=false 时生成器给的就绪态 id=\"NOT-READY\"（非 contract G5）",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/profile/scores/gate/name": {
+      "canonical": "派生：contract.json#/totals/accepted（sample 文案 accepted=0）",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/profile/scores/gate/passed": {
+      "canonical": "派生：contract.json#/totals/accepted>0（当前 0 → false）",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/profile/scores/gate/p0_failed": {
+      "canonical": "派生：governance.json#/blockers/[] 长度（sample=6；结构化阻塞计数）",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/profile/scores/dimensions/[]/key": {
+      "canonical": "shell",
+      "as_of": "2026-12-09",
+      "status": "STATIC",
+      "note": "生成器固定稳定 key：surface_coverage/contract_coverage/governance/chain/prototype_weighted。"
+    },
+    "/profile/scores/dimensions/[]/name": {
+      "canonical": "派生：surfaces/contract/governance/chain 四本账 + RULER 原型保真（未测）",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/profile/scores/dimensions/[]/score": {
+      "canonical": "派生：面 20、契约 14、治理 56.4、链路 43.7；原型加权 NOT_MEASURED（未测维度 score=null）",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/profile/scores/dimensions/[]/display": {
+      "canonical": "派生：展示串如 20/63、14/63、56.4、43.7、NOT MEASURED",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/profile/scores/dimensions/[]/unit": {
+      "canonical": "shell",
+      "as_of": "2026-12-09",
+      "status": "STATIC",
+      "note": "模板单位（如 \" 面 · 已测量\"），由维度覆盖。"
+    },
+    "/profile/scores/dimensions/[]/note": {
+      "canonical": "派生：surfaces.json#/denominator_source、contract.json#/totals/coverage_basis、governance.json#/composite/note、chain.json#/total/formula",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/profile/scores/evidence_structure": {
+      "canonical": "派生：contract.json#/totals/coverage_basis + surfaces.json#/denominator_source（accepted=0/G5=0、加权与原型分未测）",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/profile/scores/source": {
+      "canonical": "docs/board/SOURCE-OF-TRUTH.md",
+      "as_of": "2026-12-09",
+      "status": "CURRENT",
+      "note": "数字户口本；canonical 根 docs/board-data/。"
+    },
+    "/profile/source_files/[]": {
+      "canonical": "shell",
+      "as_of": "2026-12-09",
+      "status": "STATIC",
+      "note": "生成器固定列出的 5 个 canonical 文件 docs/board-data/{surfaces,contract,governance,chain,pulse}.json。"
+    },
+    "/manifest/schema": {
+      "canonical": "shell",
+      "as_of": "2026-12-09",
+      "status": "STATIC",
+      "note": "schema 常量 autotask-board-data/manifest/v1。"
+    },
+    "/manifest/generated_at": {
+      "canonical": "pulse.json#/generated_at",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/manifest/canonical/path": {
+      "canonical": "surfaces.json#/canonical_variant/file",
+      "as_of": "2026-12-07",
+      "status": "CURRENT"
+    },
+    "/manifest/canonical/note": {
+      "canonical": "surfaces.json#/canonical_variant/why",
+      "as_of": "2026-12-07",
+      "status": "CURRENT"
+    },
+    "/manifest/spec_counts/gui": {
+      "canonical": "派生：原型侧 14 个 page section（surfaces.json#/canonical_variant/why；design/final/autotask-ui-final-v2.html）",
+      "as_of": "2026-12-09",
+      "status": "CURRENT",
+      "note": "sample gui=14（原型 section 数，区别于 by_kind/page=23 的并集分母）。"
+    },
+    "/manifest/spec_counts/pages": {
+      "canonical": "surfaces.json#/denominator/by_kind/page",
+      "as_of": "2026-12-07",
+      "status": "CURRENT"
+    },
+    "/manifest/spec_counts/dialogs": {
+      "canonical": "surfaces.json#/denominator/by_kind/dialog",
+      "as_of": "2026-12-07",
+      "status": "CURRENT"
+    },
+    "/manifest/spec_counts/sheets": {
+      "canonical": "surfaces.json#/denominator/by_kind/sheet",
+      "as_of": "2026-12-07",
+      "status": "CURRENT"
+    },
+    "/manifest/spec_counts/system": {
+      "canonical": "surfaces.json#/denominator/by_kind/system",
+      "as_of": "2026-12-07",
+      "status": "CURRENT"
+    },
+    "/manifest/spec_counts/login": {
+      "canonical": "surfaces.json#/denominator/by_kind/login",
+      "as_of": "2026-12-07",
+      "status": "CURRENT"
+    },
+    "/manifest/spec_counts/source": {
+      "canonical": "shell",
+      "as_of": "2026-12-09",
+      "status": "STATIC",
+      "note": "生成器标注来源串 \"surfaces.denominator.by_kind\"。"
+    },
+    "/manifest/apps/[]/key": {
+      "canonical": "surfaces.json#/surfaces/[]/id",
+      "as_of": "2026-12-07",
+      "status": "CURRENT",
+      "note": "模板主标识；任务卡称 id。"
+    },
+    "/manifest/apps/[]/title": {
+      "canonical": "surfaces.json#/surfaces/[]/name",
+      "as_of": "2026-12-07",
+      "status": "CURRENT",
+      "note": "模板显示名；任务卡称 name。"
+    },
+    "/manifest/apps/[]/kind": {
+      "canonical": "surfaces.json#/surfaces/[]/kind",
+      "as_of": "2026-12-07",
+      "status": "CURRENT"
+    },
+    "/manifest/apps/[]/proto_path": {
+      "canonical": "surfaces.json#/surfaces/[]/prototype_ref",
+      "as_of": "2026-12-07",
+      "status": "CURRENT"
+    },
+    "/manifest/apps/[]/proto_exists": {
+      "canonical": "surfaces.json#/surfaces/[]/prototype_exists",
+      "as_of": "2026-12-07",
+      "status": "CURRENT"
+    },
+    "/manifest/apps/[]/status": {
+      "canonical": "派生：surfaces.json#/surfaces/[]/status_class 中文映射（measured→已测量；no_prototype/deprecated 等）",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/manifest/apps/[]/status_class": {
+      "canonical": "派生：surfaces.json#/surfaces/[]/status_class 经生成器映射（measured→ok；其余按状态）",
+      "as_of": "2026-12-09",
+      "status": "CURRENT",
+      "note": "sample 为 ok 等模板样式类，非 canonical 原值。"
+    },
+    "/manifest/apps/[]/note": {
+      "canonical": "surfaces.json#/surfaces/[]/note",
+      "as_of": "2026-12-07",
+      "status": "CURRENT"
+    },
+    "/manifest/apps/[]/entry": {
+      "canonical": "surfaces.json#/surfaces/[]/production_entry",
+      "as_of": "2026-12-07",
+      "status": "CURRENT"
+    },
+    "/manifest/apps/[]/thumb": {
+      "canonical": "派生：assets/prototypes/<key>-*.png（生成器按 key 映射本地缩略图；canonical 无此字段）",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/manifest/apps/[]/screenshot": {
+      "canonical": "surfaces.json#/surfaces/[]/screenshot",
+      "as_of": "2026-12-07",
+      "status": "CURRENT"
+    },
+    "/manifest/apps/[]/evidence/[]": {
+      "canonical": "surfaces.json#/surfaces/[]/evidence/[]",
+      "as_of": "2026-12-07",
+      "status": "CURRENT"
+    },
+    "/manifest/apps/[]/accepted": {
+      "canonical": "surfaces.json#/surfaces/[]/accepted",
+      "as_of": "2026-12-07",
+      "status": "CURRENT"
+    },
+    "/manifest/apps/[]/stage": {
+      "canonical": "surfaces.json#/surfaces/[]/stage",
+      "as_of": "2026-12-07",
+      "status": "CURRENT"
+    },
+    "/manifest/contract_baseline/path": {
+      "canonical": "design/final/contract/*.contract.json",
+      "as_of": "2026-12-09",
+      "status": "CURRENT",
+      "note": "契约文件 glob（非旧壳哈希基线）。"
+    },
+    "/manifest/contract_baseline/entries": {
+      "canonical": "shell",
+      "as_of": "2026-12-09",
+      "status": "STATIC",
+      "note": "sample=0：本板不做旧壳式文件哈希基线。"
+    },
+    "/manifest/contract_baseline/hash_match": {
+      "canonical": "shell",
+      "as_of": "2026-12-09",
+      "status": "STATIC",
+      "note": "sample=0。"
+    },
+    "/manifest/contract_baseline/hash_mismatch": {
+      "canonical": "shell",
+      "as_of": "2026-12-09",
+      "status": "STATIC",
+      "note": "sample=0。"
+    },
+    "/manifest/contract_baseline/missing": {
+      "canonical": "shell",
+      "as_of": "2026-12-09",
+      "status": "STATIC",
+      "note": "sample=0。"
+    },
+    "/manifest/contract_baseline/note": {
+      "canonical": "shell",
+      "as_of": "2026-12-09",
+      "status": "STATIC",
+      "note": "固定说明：不做旧壳哈希基线，契约账见 alignment/contract.json。"
+    },
+    "/manifest/count_conflict/claim": {
+      "canonical": "surfaces.json#/denominator_source",
+      "as_of": "2026-12-07",
+      "status": "CURRENT"
+    },
+    "/manifest/count_conflict/reality": {
+      "canonical": "surfaces.json#/canonical_variant/file",
+      "as_of": "2026-12-07",
+      "status": "CURRENT"
+    },
+    "/manifest/count_conflict/verdict": {
+      "canonical": "派生：surfaces.json#/canonical_variant/why（唯一原型源 + 缩略图仅本地）",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/manifest/not_measured": {
+      "canonical": "派生：surfaces.json#/denominator/total - by_state/measured = 63-20 = 43",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/manifest/no_prototype": {
+      "canonical": "surfaces.json#/denominator/by_state/no_prototype",
+      "as_of": "2026-12-07",
+      "status": "CURRENT"
+    },
+    "/manifest/deprecated": {
+      "canonical": "surfaces.json#/denominator/by_state/deprecated",
+      "as_of": "2026-12-07",
+      "status": "CURRENT"
+    },
+    "/manifest/gap_summary": {
+      "canonical": "派生：surfaces.json#/gaps/no_prototype/[] 与 /gaps/deprecated/[] + denominator_source",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/manifest/history_note": {
+      "canonical": "surfaces.json#/head_note",
+      "as_of": "2026-12-07",
+      "status": "CURRENT"
+    },
+    "/alignment/schema": {
+      "canonical": "shell",
+      "as_of": "2026-12-09",
+      "status": "STATIC",
+      "note": "schema 常量 autotask-board-data/alignment/v1。"
+    },
+    "/alignment/generated_at": {
+      "canonical": "pulse.json#/generated_at",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/alignment/stages/[]/id": {
+      "canonical": "contract.json#/gate_definition/G1",
+      "as_of": "2026-12-08",
+      "status": "CURRENT",
+      "note": "G1..G5 同构，键即阶段 id。"
+    },
+    "/alignment/stages/[]/name": {
+      "canonical": "contract.json#/gate_definition/G1",
+      "as_of": "2026-12-08",
+      "status": "CURRENT",
+      "note": "阶段短名由生成器取 GATES 标签（测量/契约/绑定/几何/验收）。"
+    },
+    "/alignment/stages/[]/rule": {
+      "canonical": "contract.json#/gate_definition/G1",
+      "as_of": "2026-12-08",
+      "status": "CURRENT",
+      "note": "各阶段通过条件文案（G1..G5 对应键）。"
+    },
+    "/alignment/summary/surfaces": {
+      "canonical": "contract.json#/totals/surfaces",
+      "as_of": "2026-12-08",
+      "status": "CURRENT"
+    },
+    "/alignment/summary/groups": {
+      "canonical": "派生：alignment.groups 长度（sample=0；canonical 未提供 surface×state×viewport 分组）",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/alignment/summary/blocked": {
+      "canonical": "派生：contract.json#/totals/surfaces=14（G4=0/accepted=0，14 面均未到 G5 → blocked=14）",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/alignment/summary/accepted": {
+      "canonical": "contract.json#/totals/accepted",
+      "as_of": "2026-12-08",
+      "status": "CURRENT"
+    },
+    "/alignment/summary/surfaces_at_g1": {
+      "canonical": "contract.json#/totals/G1",
+      "as_of": "2026-12-08",
+      "status": "CURRENT"
+    },
+    "/alignment/summary/surfaces_at_g2": {
+      "canonical": "contract.json#/totals/G2",
+      "as_of": "2026-12-08",
+      "status": "CURRENT"
+    },
+    "/alignment/summary/surfaces_at_g3": {
+      "canonical": "contract.json#/totals/G3",
+      "as_of": "2026-12-08",
+      "status": "CURRENT"
+    },
+    "/alignment/summary/surfaces_at_g4": {
+      "canonical": "contract.json#/totals/G4",
+      "as_of": "2026-12-08",
+      "status": "CURRENT"
+    },
+    "/alignment/summary/surfaces_at_g5": {
+      "canonical": "contract.json#/totals/G5",
+      "as_of": "2026-12-08",
+      "status": "CURRENT"
+    },
+    "/alignment/summary/anchors_total": {
+      "canonical": "contract.json#/totals/anchors",
+      "as_of": "2026-12-08",
+      "status": "CURRENT"
+    },
+    "/alignment/summary/anchors_bound": {
+      "canonical": "contract.json#/totals/bound",
+      "as_of": "2026-12-08",
+      "status": "CURRENT"
+    },
+    "/alignment/summary/anchors_exempt": {
+      "canonical": "contract.json#/totals/exempt",
+      "as_of": "2026-12-08",
+      "status": "CURRENT"
+    },
+    "/alignment/summary/anchors_measured": {
+      "canonical": "contract.json#/totals/bound",
+      "as_of": "2026-12-08",
+      "status": "CURRENT",
+      "note": "sample 用 bound=28 作为已测量锚点；11 并集诊断见 anchor_summary/measure。"
+    },
+    "/alignment/summary/anchor_coverage": {
+      "canonical": "派生：contract.json#/totals/bound / totals/anchors = 28/30 = 0.9333",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/alignment/summary/state_cells": {
+      "canonical": "contract.json#/totals/coverage_state_cells",
+      "as_of": "2026-12-08",
+      "status": "CURRENT",
+      "note": "19/450。"
+    },
+    "/alignment/summary/state_cells_ratio": {
+      "canonical": "contract.json#/totals/coverage_state_cells_ratio",
+      "as_of": "2026-12-08",
+      "status": "CURRENT",
+      "note": "0.0422。"
+    },
+    "/alignment/summary/max_delta": {
+      "canonical": "派生：contract.json#/rows/[]/geometry/max_delta_dp 最大值（2.0dp）",
+      "as_of": "2026-12-09",
+      "status": "DIAGNOSTIC"
+    },
+    "/alignment/matrix_title": {
+      "canonical": "shell",
+      "as_of": "2026-12-09",
+      "status": "STATIC",
+      "note": "固定标题：状态点阵（canonical 未提供分组）。"
+    },
+    "/alignment/anchor_summary/file": {
+      "canonical": "contract.json#/bindings_source",
+      "as_of": "2026-12-08",
+      "status": "CURRENT"
+    },
+    "/alignment/anchor_summary/measure": {
+      "canonical": "EVIDENCE/2026-12-08/g4-states/g4-state.json",
+      "as_of": "2026-12-09",
+      "status": "DIAGNOSTIC",
+      "note": "锚点测量证据文件路径（sample 以字符串记录）。"
+    },
+    "/alignment/anchor_summary/total": {
+      "canonical": "contract.json#/totals/anchors",
+      "as_of": "2026-12-08",
+      "status": "CURRENT"
+    },
+    "/alignment/anchor_summary/measured": {
+      "canonical": "contract.json#/totals/bound",
+      "as_of": "2026-12-08",
+      "status": "CURRENT"
+    },
+    "/alignment/anchor_summary/unbound": {
+      "canonical": "contract.json#/totals/unknown",
+      "as_of": "2026-12-08",
+      "status": "CURRENT",
+      "note": "30-28-2=0；unknown=0。"
+    },
+    "/alignment/anchor_summary/max_delta": {
+      "canonical": "派生：contract.json#/rows/[]/geometry/max_delta_dp 最大值",
+      "as_of": "2026-12-09",
+      "status": "DIAGNOSTIC"
+    },
+    "/alignment/geometry/final_geometry_1366": {
+      "canonical": "shell",
+      "as_of": "2026-12-09",
+      "status": "NOT_MEASURED",
+      "note": "sample 文案 NOT MEASURED（无同画布 1366 几何快照）。"
+    },
+    "/alignment/geometry/measure_master_test": {
+      "canonical": "EVIDENCE/2026-12-08/g4-states/g4-state.json",
+      "as_of": "2026-12-09",
+      "status": "DIAGNOSTIC"
+    },
+    "/alignment/geometry/measure_note": {
+      "canonical": "contract.json#/totals/coverage_basis",
+      "as_of": "2026-12-08",
+      "status": "DIAGNOSTIC"
+    },
+    "/alignment/geometry/anchor_measure": {
+      "canonical": "EVIDENCE/2026-12-08/g4-states/g4-state.json",
+      "as_of": "2026-12-09",
+      "status": "DIAGNOSTIC"
+    },
+    "/alignment/pixel_history/best": {
+      "canonical": "shell",
+      "as_of": "2026-12-09",
+      "status": "NOT_MEASURED",
+      "note": "无像素历史最佳值。"
+    },
+    "/alignment/pixel_history/1366": {
+      "canonical": "shell",
+      "as_of": "2026-12-09",
+      "status": "NOT_MEASURED"
+    },
+    "/alignment/pixel_history/diskwrite_fail": {
+      "canonical": "shell",
+      "as_of": "2026-12-09",
+      "status": "NOT_MEASURED"
+    },
+    "/alignment/pixel_history/label": {
+      "canonical": "contract.json#/rules/pixel/status",
+      "as_of": "2026-12-08",
+      "status": "CURRENT",
+      "note": "provisional_uncalibrated；校准前不写分、不产生 accepted。"
+    },
+    "/alignment/contract/file": {
+      "canonical": "docs/board-data/contract.json",
+      "as_of": "2026-12-08",
+      "status": "CURRENT"
+    },
+    "/alignment/contract/status": {
+      "canonical": "派生：contract.json#/totals/G4=0 与 /accepted=0（sample 文案 G4=0 / accepted=0）",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/alignment/contract/roles": {
+      "canonical": "shell",
+      "as_of": "2026-12-09",
+      "status": "NOT_MEASURED",
+      "note": "canonical 无 roles 计数（machine_contracts=3 非 roles）。"
+    },
+    "/alignment/contract/components": {
+      "canonical": "shell",
+      "as_of": "2026-12-09",
+      "status": "NOT_MEASURED",
+      "note": "canonical 无 components 计数。"
+    },
+    "/alignment/contract/states": {
+      "canonical": "派生：contract.json#/rules/g4/denominator_rule（stateModel.screenState(5) 个声明状态）",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/alignment/next_batch/[]/id": {
+      "canonical": "contract.json#/next_batch/[]/id",
+      "as_of": "2026-12-08",
+      "status": "CURRENT"
+    },
+    "/alignment/next_batch/[]/why": {
+      "canonical": "contract.json#/next_batch/[]/why",
+      "as_of": "2026-12-08",
+      "status": "CURRENT"
+    },
+    "/alignment/blockers/[]/id": {
+      "canonical": "contract.json#/blockers/[]/id",
+      "as_of": "2026-12-08",
+      "status": "CURRENT"
+    },
+    "/alignment/blockers/[]/detail": {
+      "canonical": "contract.json#/blockers/[]/detail",
+      "as_of": "2026-12-08",
+      "status": "CURRENT"
+    },
+    "/alignment/blockers/[]/needs": {
+      "canonical": "contract.json#/blockers/[]/needs",
+      "as_of": "2026-12-08",
+      "status": "CURRENT"
+    },
+    "/alignment/g4/state_cells": {
+      "canonical": "contract.json#/totals/coverage_state_cells",
+      "as_of": "2026-12-08",
+      "status": "CURRENT"
+    },
+    "/alignment/g4/ratio": {
+      "canonical": "contract.json#/totals/coverage_state_cells_ratio",
+      "as_of": "2026-12-08",
+      "status": "CURRENT"
+    },
+    "/alignment/g4/source": {
+      "canonical": "contract.json#/g4_source",
+      "as_of": "2026-12-08",
+      "status": "CURRENT"
+    },
+    "/alignment/g4/bindings/[]": {
+      "canonical": "contract.json#/rows/[]/g3/source",
+      "as_of": "2026-12-08",
+      "status": "CURRENT",
+      "note": "逐面 bindings 文件 glob。"
+    },
+    "/alignment/g4/routes/[]/route": {
+      "canonical": "EVIDENCE/2026-12-08/g4-states/g4-state.json#/routes/[]/route",
+      "as_of": "2026-12-09",
+      "status": "DIAGNOSTIC"
+    },
+    "/alignment/g4/routes/[]/numerator": {
+      "canonical": "contract.json#/rows/[]/g4/numerator",
+      "as_of": "2026-12-08",
+      "status": "DIAGNOSTIC",
+      "note": "sample 按 route 对齐 contract rows 的 g4 分子（home=5/tasks=14）；g4-state routes 仅含 states_measured。"
+    },
+    "/alignment/g4/routes/[]/denominator": {
+      "canonical": "contract.json#/rows/[]/g4/denominator",
+      "as_of": "2026-12-08",
+      "status": "DIAGNOSTIC",
+      "note": "sample 按 route 对齐 contract rows 的 g4 分母（home=250/tasks=200）。"
+    },
+    "/alignment/g4/routes/[]/anchors_total": {
+      "canonical": "EVIDENCE/2026-12-08/g4-states/g4-state.json#/routes/[]/anchors_total",
+      "as_of": "2026-12-09",
+      "status": "DIAGNOSTIC"
+    },
+    "/alignment/groups": {
+      "canonical": "shell",
+      "as_of": "2026-12-09",
+      "status": "STATIC",
+      "note": "sample=[]：canonical 未提供 surface×state×viewport 分组；模板 groups[] 字段 schema 见 /alignment/groups/[]/*（待 sample 填充）。"
+    },
+    "/alignment/matrix_surfaces": {
+      "canonical": "shell",
+      "as_of": "2026-12-09",
+      "status": "STATIC",
+      "note": "空数组（sample=[]），矩阵面列表待 canonical 补。"
+    },
+    "/alignment/matrix_states": {
+      "canonical": "shell",
+      "as_of": "2026-12-09",
+      "status": "STATIC",
+      "note": "空数组（sample=[]）。"
+    },
+    "/alignment/matrix_viewports": {
+      "canonical": "shell",
+      "as_of": "2026-12-09",
+      "status": "STATIC",
+      "note": "空数组（sample=[]）。"
+    },
+    "/alignment/groups/[]/surface": {
+      "canonical": "派生：contract.json#/rows/[]/id + g4-state routes；QT 矩阵按 main/tcp/log 组织",
+      "as_of": "2026-12-09",
+      "status": "NOT_MEASURED",
+      "note": "当前 groups 为空，字段为未来填充预留。"
+    },
+    "/alignment/groups/[]/state": {
+      "canonical": "shell",
+      "as_of": "2026-12-09",
+      "status": "NOT_MEASURED",
+      "note": "QT 六运行态；AutoTask canonical 无该状态机。"
+    },
+    "/alignment/groups/[]/viewport": {
+      "canonical": "shell",
+      "as_of": "2026-12-09",
+      "status": "NOT_MEASURED",
+      "note": "QT 1366/1920 视口；AutoTask 仅 390 dark 诊断。"
+    },
+    "/alignment/groups/[]/verdict": {
+      "canonical": "派生：未测格 NOT_MEASURED；已测面见 contract.json#/rows/[]/g4/g4_pass",
+      "as_of": "2026-12-09",
+      "status": "NOT_MEASURED"
+    },
+    "/alignment/groups/[]/stage": {
+      "canonical": "contract.json#/rows/[]/stage",
+      "as_of": "2026-12-08",
+      "status": "CURRENT"
+    },
+    "/alignment/groups/[]/pixel": {
+      "canonical": "contract.json#/rows/[]/pixel/status",
+      "as_of": "2026-12-08",
+      "status": "NOT_MEASURED"
+    },
+    "/alignment/groups/[]/ssim": {
+      "canonical": "contract.json#/rows/[]/pixel/score",
+      "as_of": "2026-12-08",
+      "status": "NOT_MEASURED"
+    },
+    "/alignment/groups/[]/note": {
+      "canonical": "contract.json#/rows/[]/note",
+      "as_of": "2026-12-08",
+      "status": "CURRENT"
+    },
+    "/governance/schema": {
+      "canonical": "shell",
+      "as_of": "2026-12-09",
+      "status": "STATIC",
+      "note": "schema 常量 autotask-board-data/governance/v1。"
+    },
+    "/governance/generated_at": {
+      "canonical": "pulse.json#/generated_at",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/governance/items/[]/key": {
+      "canonical": "governance.json#/subitems/[]/key",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/governance/items/[]/name": {
+      "canonical": "governance.json#/subitems/[]/name",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/governance/items/[]/state": {
+      "canonical": "派生：按 score 阈值映射（≥60 强 / 40–59 部分 / <40 弱；sample 部分）",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/governance/items/[]/weight": {
+      "canonical": "governance.json#/subitems/[]/weight",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/governance/items/[]/score": {
+      "canonical": "governance.json#/subitems/[]/score",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/governance/items/[]/evidence": {
+      "canonical": "governance.json#/subitems/[]/evidence/[]",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/governance/items/[]/time": {
+      "canonical": "governance.json#/subitems/[]/as_of",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/governance/flags/[]/name": {
+      "canonical": "governance.json#/flags/formal_release_ready",
+      "as_of": "2026-12-09",
+      "status": "CURRENT",
+      "note": "sample name 为原始键名；三标志同构 formal_release_ready/controlled_handoff_ready/installer_signed。"
+    },
+    "/governance/flags/[]/state": {
+      "canonical": "派生：governance.json#/flags/<key> 布尔转中文（true→已过；false→未过）",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/governance/flags/[]/note": {
+      "canonical": "governance.json#/flag_definitions/formal_release_ready",
+      "as_of": "2026-12-09",
+      "status": "CURRENT",
+      "note": "三标志定义文案（按 key 取对应 flag_definitions）。"
+    },
+    "/governance/external_evidence/[]/name": {
+      "canonical": "governance.json#/external_evidence/[]/item",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/governance/external_evidence/[]/state": {
+      "canonical": "派生：governance.json#/external_evidence/[]/have（true→已具备；false→缺口）",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/governance/external_evidence/[]/note": {
+      "canonical": "governance.json#/external_evidence/[]/note",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/governance/drift/[]/id": {
+      "canonical": "shell",
+      "as_of": "2026-12-09",
+      "status": "STATIC",
+      "note": "生成器按 drift[] 序号写字符串 id（sample \"1\"）。"
+    },
+    "/governance/drift/[]/title": {
+      "canonical": "governance.json#/drift/[]/item",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/governance/drift/[]/state": {
+      "canonical": "governance.json#/drift/[]/status",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/governance/drift/[]/note": {
+      "canonical": "派生：governance.json#/drift/[]/from → /to；来源 #/drift/[]/source",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/governance/history/[]/label": {
+      "canonical": "派生：governance.json#/composite（治理复合分）与 chain.json#/total（全链路）历史卡标签",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/governance/history/[]/value": {
+      "canonical": "governance.json#/composite/score",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL",
+      "note": "sample 首条 56.4；第二条可接 chain 43.7。"
+    },
+    "/governance/history/[]/note": {
+      "canonical": "governance.json#/composite/formula",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/governance/composite/score": {
+      "canonical": "governance.json#/composite/score",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/governance/composite/formula": {
+      "canonical": "governance.json#/composite/formula",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/governance/composite/note": {
+      "canonical": "governance.json#/composite/note",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/governance/blockers/[]": {
+      "canonical": "governance.json#/blockers/[]",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/governance/flags_raw/formal_release_ready": {
+      "canonical": "governance.json#/flags/formal_release_ready",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/governance/flags_raw/controlled_handoff_ready": {
+      "canonical": "governance.json#/flags/controlled_handoff_ready",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/governance/flags_raw/installer_signed": {
+      "canonical": "governance.json#/flags/installer_signed",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/governance/flags_raw/apk_sha256": {
+      "canonical": "governance.json#/flags/apk_sha256",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/governance/flags_raw/signing_cert_sha256": {
+      "canonical": "governance.json#/flags/signing_cert_sha256",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/governance/flags_raw/signing_evidence": {
+      "canonical": "governance.json#/flags/signing_evidence",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/governance/flags_raw/installer_signed_scope": {
+      "canonical": "governance.json#/flags/installer_signed_scope",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/chain/schema": {
+      "canonical": "shell",
+      "as_of": "2026-12-09",
+      "status": "STATIC",
+      "note": "schema 常量 autotask-board-data/chain/v1。"
+    },
+    "/chain/generated_at": {
+      "canonical": "pulse.json#/generated_at",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/chain/segments/[]/no": {
+      "canonical": "派生：chain.json#/segments/[] 序号 1..7",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/chain/segments/[]/key": {
+      "canonical": "chain.json#/segments/[]/id",
+      "as_of": "2026-12-07",
+      "status": "CURRENT"
+    },
+    "/chain/segments/[]/name": {
+      "canonical": "chain.json#/segments/[]/name",
+      "as_of": "2026-12-07",
+      "status": "CURRENT"
+    },
+    "/chain/segments/[]/input": {
+      "canonical": "chain.json#/segments/[]/input",
+      "as_of": "2026-12-07",
+      "status": "CURRENT"
+    },
+    "/chain/segments/[]/output": {
+      "canonical": "chain.json#/segments/[]/output",
+      "as_of": "2026-12-07",
+      "status": "CURRENT"
+    },
+    "/chain/segments/[]/score": {
+      "canonical": "chain.json#/segments/[]/score",
+      "as_of": "2026-12-07",
+      "status": "CURRENT"
+    },
+    "/chain/segments/[]/weight": {
+      "canonical": "chain.json#/segments/[]/weight",
+      "as_of": "2026-12-07",
+      "status": "CURRENT"
+    },
+    "/chain/segments/[]/boundary": {
+      "canonical": "chain.json#/segments/[]/source",
+      "as_of": "2026-12-07",
+      "status": "CURRENT",
+      "note": "sample boundary 取 canonical source（代码/证据来源）。"
+    },
+    "/chain/segments/[]/evidence/[]/text": {
+      "canonical": "chain.json#/segments/[]/evidence/[]",
+      "as_of": "2026-12-07",
+      "status": "CURRENT",
+      "note": "canonical evidence 为字符串数组，生成器包成 {text,date}。"
+    },
+    "/chain/segments/[]/evidence/[]/date": {
+      "canonical": "shell",
+      "as_of": "2026-12-09",
+      "status": "STATIC",
+      "note": "canonical 证据字符串无独立日期，sample date 为空串。"
+    },
+    "/chain/segments/[]/note": {
+      "canonical": "chain.json#/segments/[]/note",
+      "as_of": "2026-12-07",
+      "status": "CURRENT"
+    },
+    "/chain/note": {
+      "canonical": "chain.json#/deliverable",
+      "as_of": "2026-12-07",
+      "status": "CURRENT"
+    },
+    "/chain/total/score": {
+      "canonical": "chain.json#/total/score",
+      "as_of": "2026-12-07",
+      "status": "CURRENT"
+    },
+    "/chain/total/formula": {
+      "canonical": "chain.json#/total/formula",
+      "as_of": "2026-12-07",
+      "status": "CURRENT"
+    },
+    "/chain/total/as_of": {
+      "canonical": "chain.json#/total/as_of",
+      "as_of": "2026-12-07",
+      "status": "CURRENT"
+    },
+    "/chain/total/historical": {
+      "canonical": "chain.json#/total/historical",
+      "as_of": "2026-12-07",
+      "status": "CURRENT"
+    },
+    "/chain/total/tier": {
+      "canonical": "chain.json#/total/tier",
+      "as_of": "2026-12-07",
+      "status": "CURRENT"
+    },
+    "/chain/total/cross_check": {
+      "canonical": "chain.json#/total/cross_check",
+      "as_of": "2026-12-07",
+      "status": "CURRENT"
+    },
+    "/pulse/schema": {
+      "canonical": "shell",
+      "as_of": "2026-12-09",
+      "status": "STATIC",
+      "note": "schema 常量 autotask-board-data/pulse/v1。"
+    },
+    "/pulse/generated_at": {
+      "canonical": "pulse.json#/generated_at",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/pulse/window_days": {
+      "canonical": "pulse.json#/window_days",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/pulse/summary/commits": {
+      "canonical": "pulse.json#/summary/commits",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/pulse/summary/untracked": {
+      "canonical": "派生：pulse.json#/summary/uncommitted（sample=15，生成器把未提交总数标为 untracked；真正 ?? 未跟踪=pulse.json#/summary/uncommitted_status/??=1）",
+      "as_of": "2026-12-09",
+      "status": "CURRENT",
+      "note": "命名语义待与 B 确认；值以 sample 为准。"
+    },
+    "/pulse/summary/ahead": {
+      "canonical": "pulse.json#/summary/current_branch_vs_main/ahead",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/pulse/summary/behind": {
+      "canonical": "pulse.json#/summary/current_branch_vs_main/behind",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/pulse/summary/upstream": {
+      "canonical": "pulse.json#/branches/[]/upstream",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/pulse/branches/[]/name": {
+      "canonical": "pulse.json#/branches/[]/name",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/pulse/branches/[]/sha": {
+      "canonical": "pulse.json#/branches/[]/sha",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/pulse/branches/[]/date": {
+      "canonical": "pulse.json#/branches/[]/date",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/pulse/branches/[]/upstream": {
+      "canonical": "pulse.json#/branches/[]/upstream",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/pulse/branches/[]/ahead": {
+      "canonical": "pulse.json#/branches/[]/ahead",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/pulse/branches/[]/behind": {
+      "canonical": "pulse.json#/branches/[]/behind",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/pulse/branches/[]/current": {
+      "canonical": "pulse.json#/branches/[]/current",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/pulse/branches/[]/note": {
+      "canonical": "pulse.json#/branches/[]/subject",
+      "as_of": "2026-12-09",
+      "status": "CURRENT",
+      "note": "sample note 取分支最新提交 subject。"
+    },
+    "/pulse/commits/[]/sha": {
+      "canonical": "pulse.json#/commits/[]/sha",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/pulse/commits/[]/date": {
+      "canonical": "pulse.json#/commits/[]/date",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/pulse/commits/[]/author": {
+      "canonical": "pulse.json#/commits/[]/author",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/pulse/commits/[]/message": {
+      "canonical": "pulse.json#/commits/[]/subject",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/pulse/commits/[]/direction": {
+      "canonical": "pulse.json#/commits/[]/direction",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/pulse/commits/[]/files": {
+      "canonical": "pulse.json#/commits/[]/files",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/pulse/uncommitted/modified": {
+      "canonical": "pulse.json#/summary/uncommitted_status/M",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/pulse/uncommitted/deleted": {
+      "canonical": "派生：pulse.json#/uncommitted/[] 中 status=='D' 的计数（当前无 D 键 → 0；summary/uncommitted_status 仅在有该状态时出现）",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/pulse/uncommitted/untracked": {
+      "canonical": "pulse.json#/summary/uncommitted_status/??",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/pulse/uncommitted/names": {
+      "canonical": "派生：pulse.json#/uncommitted/[]/path（生成器以 \"；\" 连接）",
+      "as_of": "2026-12-09",
+      "status": "CURRENT"
+    },
+    "/pulse/commit_note": {
+      "canonical": "shell",
+      "as_of": "2026-12-09",
+      "status": "CURRENT",
+      "note": "生成器固定说明：明细来自 docs/board-data/pulse.json（collect_git_pulse.py 离线采集）。"
+    }
+  }
+}
