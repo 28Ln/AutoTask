@@ -1,29 +1,84 @@
 {
-  "schema": "autotask.ui-thresholds/v1",
-  "as_of": "2026-12-08",
-  "g4": {
-    "coverage_min": 0.95,
-    "delta_dp": 2,
-    "tool_delta_dp": 4,
-    "denominator": "contract_anchors_x_declared_states",
-    "denominator_rule": "每页分母 = 契约全部锚点数 × stateModel.screenState(5) × dataFixture(5) = 锚点 × 25 个声明状态（交叉乘积）。没跑的状态标 NOT_MEASURED，不得剔除、不得换小分母；可见态覆盖只能作为诊断列，不能替代分母。",
-    "coverage_rule": "按状态：anchors_measured / anchors_total（有有效几何证据的锚点才算测量）；页面级诊断并集 = 有测量锚点并集 / 18（home 10 + tasks 8）。",
-    "clipped": "axis_only_excluded_with_reason_and_screenshot",
-    "clipped_rule": "滚动容器内节点：交叉轴按 2dp；滚动轴只有在‘节点完全可见且 offset 与原型快照一致’时才比较，否则标 CLIPPED，记录原因 + 截图证据路径，只排除该轴、不排除节点、不放宽到 4dp。",
-    "tool_tolerance_note": "tools/ui-ir/diff-ir.js 的 4dp 阈值是工具容差（tool_delta_dp），不得修改；AutoTask 账本判定一律 delta_dp=2。",
-    "pass_rule": "该页所有声明状态都有测量 + 总覆盖 ≥ coverage_min(0.95) + 非裁剪轴关键偏差 ≤ delta_dp(2dp)。"
+ "schema": "autotask.ui-thresholds/v1",
+ "as_of": "2026-12-08",
+ "g4": {
+  "coverage_min": 0.95,
+  "delta_dp": 2,
+  "tool_delta_dp": 4,
+  "denominator": "contract_anchors_x_declared_states",
+  "denominator_rule": "每页分母 = 契约全部锚点数 × stateModel.screenState(5) × dataFixture(5) = 锚点 × 25 个声明状态（交叉乘积）。没跑的状态标 NOT_MEASURED，不得剔除、不得换小分母；可见态覆盖只能作为诊断列，不能替代分母。",
+  "coverage_rule": "按状态：anchors_measured / anchors_total（有有效几何证据的锚点才算测量）；页面级诊断并集 = 有测量锚点并集 / 18（home 10 + tasks 8）。",
+  "clipped": "axis_only_excluded_with_reason_and_screenshot",
+  "clipped_rule": "滚动容器内节点：交叉轴按 2dp；滚动轴只有在‘节点完全可见且 offset 与原型快照一致’时才比较，否则标 CLIPPED，记录原因 + 截图证据路径，只排除该轴、不排除节点、不放宽到 4dp。",
+  "tool_tolerance_note": "tools/ui-ir/diff-ir.js 的 4dp 阈值是工具容差（tool_delta_dp），不得修改；AutoTask 账本判定一律 delta_dp=2。",
+  "pass_rule": "该页所有声明状态都有测量 + 总覆盖 ≥ coverage_min(0.95) + 非裁剪轴关键偏差 ≤ delta_dp(2dp)。"
+ },
+ "pixel": {
+  "metric": "ssim",
+  "threshold": 0.97,
+  "status": "provisional_uncalibrated",
+  "use": "candidate_ranking_only",
+  "can_produce_accepted": false,
+  "calibration_required": {
+   "surfaces_min": 3,
+   "same_state": true,
+   "same_viewport": true
   },
-  "pixel": {
-    "metric": "ssim",
-    "threshold": 0.97,
-    "status": "provisional_uncalibrated",
-    "use": "candidate_ranking_only",
-    "can_produce_accepted": false,
-    "calibration_required": {
-      "surfaces_min": 3,
-      "same_state": true,
-      "same_viewport": true
+  "note": "provisional SSIM 0.97 仅用于候选排序；校准前像素列只能写 NOT_MEASURED / PROVISIONAL，不写分数，永远不能产生 accepted=true。外部项目 Sleepware 的百分比阈值属于其他项目，不进入 AutoTask 账本或任何配置/页面。",
+  "calibration_attempt": {
+   "as_of": "2026-12-08",
+   "surfaces": 3,
+   "same_state": true,
+   "same_viewport": true,
+   "pairs": [
+    {
+     "route": "home",
+     "state": "empty",
+     "fixture": "0-tasks",
+     "viewport": {
+      "width": 390,
+      "height": 844,
+      "device_scale_factor": 1
+     },
+     "ssim": 0.629341,
+     "html_shot": "pair1-home-empty-0-tasks-html.png",
+     "android_shot": "pair1-home-empty-0-tasks-android.png"
     },
-    "note": "provisional SSIM 0.97 仅用于候选排序；校准前像素列只能写 NOT_MEASURED / PROVISIONAL，不写分数，永远不能产生 accepted=true。外部项目 Sleepware 的百分比阈值属于其他项目，不进入 AutoTask 账本或任何配置/页面。"
-  }
-}
+    {
+     "route": "tasks",
+     "state": "normal",
+     "fixture": "48-tasks",
+     "viewport": {
+      "width": 390,
+      "height": 844,
+      "device_scale_factor": 1
+     },
+     "ssim": 0.580776,
+     "html_shot": "pair2-tasks-normal-48-tasks-html.png",
+     "android_shot": "pair2-tasks-normal-48-tasks-android.png"
+    },
+    {
+     "route": "tasks",
+     "state": "empty",
+     "fixture": "0-tasks",
+     "viewport": {
+      "width": 390,
+      "height": 844,
+      "device_scale_factor": 1
+     },
+     "ssim": 0.731915,
+     "html_shot": "pair3-tasks-empty-0-tasks-html.png",
+     "android_shot": "pair3-tasks-empty-0-tasks-android.png"
+    }
+   ],
+   "measured_min": 0.580776,
+   "measured_max": 0.731915,
+   "threshold": 0.97,
+   "verdict": "not_promoted",
+   "verdict_reason": "三对同态同视口实测 SSIM 全部低于 0.97，差异来自 chrome（状态栏/导航栏）、全局纵向偏移、字体族与 fixture 数据不同；阈值不转正，仍为 provisional_uncalibrated，不产生 accepted。",
+   "evidence": "EVIDENCE/2026-12-08/pixel-calibration/",
+   "next_step": "先统一 chrome（状态栏/底部导航）、对齐 fixture 数据与字体族，再重测；转正需 3 面 ≥0.97 并存证。"
+  },
+  "calibration_verified_as_of": "2026-12-08"
+ }
+}

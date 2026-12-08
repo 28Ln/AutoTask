@@ -1,0 +1,152 @@
+{
+  "schema": "autotask.ui-anchor-binding/v1",
+  "route": "templates",
+  "as_of": "2026-12-08",
+  "contract": "templates.contract.json",
+  "anchors": [
+    {
+      "id": "head",
+      "class": "dynamic",
+      "target": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt#headerRow",
+      "evidence": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt:85",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt:93",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt:103",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt:147"
+      ],
+      "note": "页头行 headerRow 是 rebuild() 中代码 new 的水平 LinearLayout（:85-104），内含标题块（:89-101）与 importIconButton()（:147-165）；templates 无 fragment_templates.xml 静态节点、ids.xml 也无 templates 稳定 id，属运行时注入，归 dynamic。"
+    },
+    {
+      "id": "banner",
+      "class": "dynamic",
+      "target": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt#banner",
+      "evidence": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt:108",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt:167",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt:175"
+      ],
+      "note": "说明横幅由 banner() 代码构建 MaterialCardView（:167-182，kit.card 内放 BodySmall 文案），rebuild() 在 :108-114 注入；对应原型 #templates .inline-banner.accent。"
+    },
+    {
+      "id": "filters",
+      "class": "component",
+      "target": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/PlatformFilterRow.kt#PlatformFilterRow",
+      "evidence": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/PlatformFilterRow.kt:24",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/PlatformFilterRow.kt:43",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt:117",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt:121"
+      ],
+      "note": "筛选 chips 复用共享自定义 View PlatformFilterRow（HorizontalScrollView，tasks/templates/logs 共用）；TemplatesPage 在 :117 实例化、:121 调 render() 灌入 ALL/EFFICIENCY/WECHAT/SCENARIO 四个 Option，归 component。"
+    },
+    {
+      "id": "grid",
+      "class": "layout",
+      "target": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt#visible.forEach",
+      "evidence": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt:34",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt:134"
+      ],
+      "note": "原型 #packTemplates 是 flex 纵向网格容器（design/final/autotask-ui-final-v2.html:348 .templates-grid{display:flex;flex-direction:column}）；生产无独立网格 ViewGroup，packCard 由 visible.forEach 直接 addView 到 TemplatesPage 根 LinearLayout（:134，根类声明 :34）。锚点绑定到卡片注入点/根容器，归 layout。"
+    },
+    {
+      "id": "pack",
+      "class": "series",
+      "target": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt#packCard",
+      "evidence": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt:134",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt:184",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt:263"
+      ],
+      "note": "模板包卡片是重复条目：rebuild() 对 visible 中每个包调用 packCard(it)（:134），packCard() 代码构建 MaterialCardView（:184-265），一个锚点代表 N 张包卡（原型 3 张 .pack）。生产无 item 布局 XML、无 Adapter，target 指向 Kotlin 卡片工厂 packCard 而非 item xml，归 series。"
+    },
+    {
+      "id": "packEmpty",
+      "class": "exempt",
+      "target": null,
+      "evidence": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt:82",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt:134",
+        "design/final/autotask-ui-final-v2.html:886"
+      ],
+      "reason": "原型 #packEmpty 是筛选零结果的静态空态（HTML:886，setPackFilter 在 visible=0 时显示，HTML:1582-1588）；生产 rebuild() 仅在 all.isEmpty() 时走 kit.emptyState（TemplatesPage.kt:73-80），filter 后 visible 为空时 :82-134 直接 forEach 0 项、没有任何筛选空态分支，本轮无真实 target 可绑定。记为生产缺口，不硬凑 dynamic/layout，也不把全空态误绑到本筛选空态。",
+      "approver": "2026-12-08 templates G1/G2 推进任务书（OrganizerAgent 委派、用户原始指令授权本轮建立绑定账并允许 exempt）；exempt 仅本快照有效，到期须重新裁决或在补实现后改回实际分类。",
+      "expires": "2027-03-08"
+    },
+    {
+      "id": "import",
+      "class": "dynamic",
+      "target": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt#clickableRow",
+      "evidence": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt:137",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt:140",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/PlatformPageKit.kt:144"
+      ],
+      "note": "导入入口由 kit.clickableRow() 代码创建（TemplatesPage.kt:137-140，点击回调 host.importFromFile()），对应原型 .importbox（HTML:887）；无静态布局节点，归 dynamic。"
+    },
+    {
+      "id": "note",
+      "class": "dynamic",
+      "target": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt#autotask_tpl_note",
+      "evidence": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt:143",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt:345",
+        "app/src/main/res/values/strings_autotask.xml:406"
+      ],
+      "note": "原型 #templates 内有 2 个 .note（HTML:888 与 :892）；生产主说明 note 在 rebuild() :143 用 kit.note(autotask_tpl_note)，第二条说明由 conflictCard() 内 kit.note(autotask_tpl_conflict_note) 承载（:345）。锚点绑定到主说明注入点，归 dynamic；两条 note 与生产文案的 1:1 对齐留待 G2。"
+    },
+    {
+      "id": "recent",
+      "class": "dynamic",
+      "target": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt#sectionTitle",
+      "evidence": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt:349",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt:351"
+      ],
+      "note": "最近导入区块标题由 addRecent() 内 kit.sectionTitle(R.string.autotask_tpl_recent_title, \"RECENT\") 代码创建（:351），对应原型 .section「最近导入 RECENT」（HTML:889）；无静态布局，归 dynamic。"
+    },
+    {
+      "id": "logrow",
+      "class": "dynamic",
+      "target": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt#lastImport",
+      "evidence": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt:352",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt:357",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt:365"
+      ],
+      "note": "原型 .logrow 是 2 行重复导入记录（HTML:890-891，11.27/11.26）；生产 addRecent() 仅在 TaskImporter.lastImport 非空时渲染 1 张聚合 kit.card（:357-365，文案 autotask_tpl_recent_item），无 item 布局 XML、无 Adapter，不满足 series「一锚点代表 N 个重复行模板」的特征，故归 dynamic 而非 series；原型 2 行 vs 生产 1 张聚合卡的结构差异记为 G2 缺口。"
+    },
+    {
+      "id": "state",
+      "class": "dynamic",
+      "target": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt#renderError",
+      "evidence": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt:60",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt:63",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt:75",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/PlatformPageKit.kt:406",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/PlatformPageKit.kt:423"
+      ],
+      "note": "通用状态层对应生产已存在的错误/空态注入点：renderError()（:60-68，kit.errorState :63）与 rebuild() 全空分支 kit.emptyState（:75-79）。loading 态生产未调用 kit.skeleton()、denied 态无权限实现，状态覆盖不全；锚点绑定到真实存在的 renderError 注入点，归 dynamic，缺失状态在 REPORT 与契约 states 中如实标注。"
+    },
+    {
+      "id": "long",
+      "class": "exempt",
+      "target": null,
+      "evidence": [
+        "design/final/autotask-ui-final-v2.html:1977",
+        "design/final/autotask-ui-final-v2.html:1989"
+      ],
+      "reason": "原型 .long-block 是通用 render() 在 long 态注入的 40 条超长名称压测块（HTML:1977-1989），仅用于原型长内容压力演示，不是模板页真实业务组件；生产 TemplatesPage 无对应长内容结构或注入点，本轮无 target 可绑定，明确不参与 G3 结构绑定。",
+      "approver": "2026-12-08 templates G1/G2 推进任务书（OrganizerAgent 委派、用户原始指令授权本轮建立绑定账并允许 exempt）；exempt 仅本快照有效，到期须重新裁决。",
+      "expires": "2027-03-08"
+    }
+  ],
+  "summary": {
+    "anchors": 12,
+    "bound": 10,
+    "exempt": 2,
+    "unknown": 0,
+    "invalid": 0
+  }
+}

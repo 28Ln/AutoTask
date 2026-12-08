@@ -1,0 +1,316 @@
+{
+  "schema": "autotask.ui-contract/v1",
+  "route": "templates",
+  "as_of": "2026-12-08",
+  "canvas": { "w": 390, "h": 844, "unit": "dp" },
+  "compare": {
+    "yOriginSection": "head",
+    "note": "Compare section geometry in content coordinates: y is section y minus the templates page-head y. templates has no live brand row; the page title block (.pagehead) is the first stable anchor, so it owns the y origin. The OS status bar and the shell livebar are removed by this subtraction."
+  },
+  "stateModel": {
+    "screenState": ["normal", "empty", "loading", "error", "denied"],
+    "dataFixture": ["packData-3packs", "long-block-40rows"],
+    "note": "templates 是模板包目录页，数据模型是 3 个内置包（packData-3packs：PK-01 日常效率 6 tasks / PK-02 微信自动化 4 tasks / PK-03 事件合约 5 tasks，原型 HTML:1394-1398；静态卡片 HTML:869-885），不是 home/tasks 的任务行计数模型，因此不照抄 0/1/12/48/220 五档任务 fixture。第二档 long-block-40rows 仅由原型 long 态通用 render() 注入 40 条超长名称行（HTML:1977-1989），与 packData 无关，是压测 fixture。screenState 与 dataFixture 在本页并非完全独立：empty/loading/error/denied 走通用 .state-layer（HTML:1994-2025）并隐藏静态包网格，long 态额外注入 .long-block 且不隐藏正常内容。原型 DEV 面板另有第 6 个状态 long（PAGES.templates.long=true，HTML:1860/2045-2046），它是诊断压测态而非生产屏幕状态，故不进 screenState 五件套，只在 prototypeExtraStates 记录。"
+  },
+  "prototypeExtraStates": ["long"],
+  "source": {
+    "prototype": "design/final/autotask-ui-final-v2.html",
+    "prototypeAnchor": "#templates (line 864); static pack cards lines 869-892; packData/openPack lines 1394-1405; setPackFilter lines 1582-1588; generic render() state layer lines 1968-2028; long-block lines 1977-1989",
+    "spec": "design/final/UI_SPEC.md",
+    "tokens": "design/final/tokens.json",
+    "composition": "design/final/ANDROID_1TO1_COMPOSITION.md",
+    "androidLayout": null,
+    "androidSource": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt",
+    "androidSection": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt",
+    "androidHost": "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformPageFragment.kt",
+    "androidComponent": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/PlatformFilterRow.kt",
+    "androidKit": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/PlatformPageKit.kt",
+    "androidIdConvention": "templates 页为 Kotlin 组装（TemplatesPage 继承 LinearLayout，无 fragment_templates.xml），app/src/main/res/values/ids.xml 目前只声明 autotask_tasks_* 稳定 id，没有 templates 专属 R.id；因此本契约 androidIds 不编造裸 R.id，统一使用 repo 相对路径#token 的 Kotlin 注入点引用（与 templates.bindings.json 的 target 同语法，token 均在 TemplatesPage.kt / PlatformFilterRow.kt 字面命中）。后续若为 templates 补 ids.xml 稳定 id，再把对应 androidIds 换成裸 id。",
+    "note": "生产侧 TemplatesPage.kt 已实现 headerRow/importIconButton、banner、PlatformFilterRow、packCard 序列、import clickableRow、kit.note、addRecent 最近导入；未实现筛选零结果空态（#packEmpty）、loading 骨架、denied 权限态，且生产多出原型静态 DOM 没有的 conflictCard 导入冲突处理卡（TemplatesPage.kt:330-347）。"
+  },
+  "order": [
+    {
+      "id": "head",
+      "name": "页头标题与导入图标按钮",
+      "role": "PageHead",
+      "component": "PageHead",
+      "htmlSelector": "#templates .pagehead",
+      "androidIds": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt#headerRow",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt#importIconButton"
+      ]
+    },
+    {
+      "id": "banner",
+      "name": "模板定位说明横幅",
+      "role": "InfoBanner",
+      "component": "InfoBanner",
+      "htmlSelector": "#templates .inline-banner.accent",
+      "androidIds": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt#banner"
+      ]
+    },
+    {
+      "id": "filters",
+      "name": "包分类筛选 chips",
+      "role": "FilterChips",
+      "component": "FilterChips",
+      "htmlSelector": "#templates #packFilters",
+      "androidIds": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/PlatformFilterRow.kt#PlatformFilterRow",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt#filterRow"
+      ]
+    },
+    {
+      "id": "grid",
+      "name": "模板包网格容器",
+      "role": "PackGrid",
+      "component": "PackGrid",
+      "htmlSelector": "#templates #packTemplates",
+      "androidIds": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt#visible.forEach"
+      ]
+    },
+    {
+      "id": "pack",
+      "name": "模板包卡片（重复序列）",
+      "role": "PackCard",
+      "component": "PackCard",
+      "htmlSelector": "#templates .pack",
+      "androidIds": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt#packCard"
+      ]
+    },
+    {
+      "id": "packEmpty",
+      "name": "筛选无结果空态（静态 #packEmpty）",
+      "role": "FilterEmptyState",
+      "component": "FilterEmptyState",
+      "htmlSelector": "#templates #packEmpty",
+      "androidIds": [],
+      "androidIdNote": "生产 rebuild() 无 filter 零结果分支，本轮无真实注入点；G3 归 exempt，见 templates.bindings.json。"
+    },
+    {
+      "id": "import",
+      "name": "从文件导入任务包入口",
+      "role": "ImportBox",
+      "component": "ImportBox",
+      "htmlSelector": "#templates .importbox",
+      "androidIds": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt#clickableRow"
+      ]
+    },
+    {
+      "id": "note",
+      "name": "页脚说明文案（原型 2 处 .note）",
+      "role": "PageNote",
+      "component": "PageNote",
+      "htmlSelector": "#templates .note",
+      "androidIds": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt#autotask_tpl_note"
+      ],
+      "selectorNote": "原型 #templates 内 .note 命中 2 个节点（HTML:888 与 :892），选择器代表说明文案区整体；生产主说明在 TemplatesPage.kt:143，第二条说明由 conflictCard 内 kit.note(autotask_tpl_conflict_note) 承载（:345）。"
+    },
+    {
+      "id": "recent",
+      "name": "最近导入区块标题",
+      "role": "RecentSectionHead",
+      "component": "RecentSectionHead",
+      "htmlSelector": "#templates .section",
+      "androidIds": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt#sectionTitle"
+      ]
+    },
+    {
+      "id": "logrow",
+      "name": "最近导入记录行（原型 2 行）",
+      "role": "RecentImportRow",
+      "component": "RecentImportRow",
+      "htmlSelector": "#templates .logrow",
+      "androidIds": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt#lastImport"
+      ]
+    },
+    {
+      "id": "state",
+      "name": "通用状态层 empty/loading/error/denied",
+      "role": "StateLayer",
+      "component": "StateLayer",
+      "htmlSelector": "#templates .state-layer[data-kind]",
+      "androidIds": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt#renderError",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt#emptyState"
+      ],
+      "selectorNote": "运行时注入：静态 DOM 0 命中；通用 render() 见 HTML:1994-2025。生产仅实现 error(renderError:60/kit.errorState:63) 与全空(kit.emptyState:75)；loading 骨架与 denied 权限态未实现。"
+    },
+    {
+      "id": "long",
+      "name": "长内容压测块（long 态注入 40 行）",
+      "role": "LongContentBlock",
+      "component": "LongContentBlock",
+      "htmlSelector": "#templates .long-block",
+      "androidIds": [],
+      "androidIdNote": "原型专属压测注入块，生产无对应结构；G3 归 exempt，见 templates.bindings.json。"
+    }
+  ],
+  "states": {
+    "normal": {
+      "show": ["head", "banner", "filters", "grid", "pack", "import", "note", "recent", "logrow"],
+      "hide": ["packEmpty", "state", "long"],
+      "note": "正常态展示 3 个内置包卡片、导入区、两条说明与最近导入区；#packEmpty 默认 hidden（HTML:886）。"
+    },
+    "empty": {
+      "keep": ["head"],
+      "show": ["state"],
+      "hide": ["banner", "filters", "grid", "pack", "packEmpty", "import", "note", "recent", "logrow"],
+      "action": "new_task_or_open_templates",
+      "note": "templates 无专属 empty 渲染，走通用 .state-layer[data-kind=empty]（PAGES.templates.empty 文案，HTML:1860/2001-2003）；layer 插入 pagehead 之后并隐藏其后所有兄弟节点。生产对应 all.isEmpty() 的 kit.emptyState（TemplatesPage.kt:73-80），但生产空态动作是导入文件，原型动作是新建任务/去模板包，动作与文案待 G2 对齐。"
+    },
+    "loading": {
+      "keep": ["head"],
+      "show": ["state"],
+      "skeletons": ["state"],
+      "hide": ["banner", "filters", "grid", "pack", "import", "note", "recent", "logrow"],
+      "note": "原型通用 loading 层含 skeleton() 骨架（HTML:2015）；生产 TemplatesPage 未调用 kit.skeleton()，无 loading 占位，属已知缺口。"
+    },
+    "error": {
+      "keep": ["head"],
+      "show": ["state"],
+      "action": "retry",
+      "hide": ["banner", "filters", "grid", "pack", "import", "note", "recent", "logrow"],
+      "note": "原型 error 层带重试/回工作台（HTML:1997-1998）；生产 renderError() 用 kit.header + kit.errorState（TemplatesPage.kt:60-68），重试回调由 PlatformPageFragment.kt:293 注入。"
+    },
+    "denied": {
+      "keep": ["head"],
+      "show": ["state"],
+      "action": "open_permissions",
+      "hide": ["banner", "filters", "grid", "pack", "import", "note", "recent", "logrow"],
+      "note": "原型 denied 层带去授权/稍后（HTML:1999-2000）；生产 templates 无文件/通知权限态实现，属已知缺口。"
+    },
+    "long": {
+      "keep": ["head", "banner", "filters", "grid", "pack", "import", "note", "recent", "logrow"],
+      "show": ["long"],
+      "note": "DEV 诊断态（非五件套 screenState）：通用 render() 注入 .long-block 40 条超长行并滚动到块位置（HTML:1977-1989），不隐藏正常内容；生产无对应长内容压测结构。"
+    }
+  },
+  "tokens": {
+    "colors": [
+      "autotask_bg",
+      "autotask_surface",
+      "autotask_text",
+      "autotask_text_2",
+      "autotask_text_3",
+      "autotask_accent",
+      "autotask_accent_on",
+      "autotask_line",
+      "autotask_amber",
+      "autotask_amber_soft",
+      "autotask_amber_line",
+      "autotask_red",
+      "autotask_green"
+    ],
+    "typography": {
+      "display": "30sp",
+      "h1": "24sp",
+      "h2": "18sp",
+      "h3": "16sp",
+      "body": "14sp",
+      "bodySmall": "12sp",
+      "label": "12sp",
+      "micro": "10sp",
+      "mono": "12sp",
+      "metricValue": "22sp"
+    },
+    "spacing": ["2dp", "4dp", "6dp", "8dp", "10dp", "12dp", "16dp", "20dp", "24dp", "28dp", "32dp"],
+    "radius": {
+      "xs": "4dp",
+      "sm": "6dp",
+      "md": "8dp",
+      "lg": "12dp",
+      "xl": "14dp",
+      "card": "18dp",
+      "sheet": "24dp",
+      "pill": "999dp"
+    }
+  },
+  "copy": {
+    "autotask_tpl_title": { "preferred": "模板包", "severity": "fail" },
+    "autotask_tpl_count": { "preferred": "%1$d PACKS · %2$d TASKS", "severity": "fail" },
+    "autotask_tpl_banner_title": { "preferred": "模板是任务包，不是平台身份", "severity": "fail" },
+    "autotask_tpl_banner_body": { "preferred": "安装后进入任务库，可编辑、分享、导出。事件合约只是第 3 个场景包。", "severity": "fail" },
+    "autotask_tpl_filter_all": { "preferred": "全部 %1$d", "severity": "warn" },
+    "autotask_tpl_import_file": { "preferred": "＋ 从文件导入任务包", "severity": "warn" },
+    "autotask_tpl_import_file_desc": { "preferred": ".xtsk / .xtsks · 支持整个文件夹", "severity": "warn" },
+    "autotask_tpl_note": { "preferred": "平台自带 4 个示例任务与 5 个事件合约预置任务；模板页只负责发现与安装。", "severity": "warn" },
+    "autotask_tpl_recent_title": { "preferred": "最近导入", "severity": "warn" },
+    "autotask_tpl_recent_empty": { "preferred": "还没有导入记录。从上面的包或文件开始。", "severity": "warn" },
+    "autotask_tpl_empty": { "preferred": "没有模板文件。把 .xtsks 放到这里，或从文件导入。模板只安装任务，不会自动执行。", "severity": "warn" }
+  },
+  "copyGaps": [
+    {
+      "anchor": "state",
+      "prototype": "empty 通用层文案「没有可安装的模板包 / 从文件导入 .xtsks，或检查内置模板是否被移除。」（PAGES.templates.empty，HTML:1860）",
+      "production": "autotask_tpl_empty「没有模板文件。把 .xtsks 放到这里，或从文件导入。模板只安装任务，不会自动执行。」（strings_autotask.xml:420）",
+      "status": "G2 待裁决：两套空态文案与动作不一致，本轮不判定谁对。"
+    },
+    {
+      "anchor": "packEmpty",
+      "prototype": "筛选零结果「没有匹配的模板包 / 换个分类，或查看全部 3 个模板包。」（HTML:886）",
+      "production": "无对应字符串与分支。",
+      "status": "生产缺口，见 bindings exempt 与 REPORT。"
+    }
+  ],
+  "constraints": {
+    "minTouchDp": 48,
+    "minBodySp": 12,
+    "minMicroSp": 10,
+    "noHardcodedHex": true,
+    "noLiteralTextSize": true,
+    "requireContentDescriptionForImageButtons": true
+  },
+  "responsive": {
+    "w360": {
+      "packGrid": "1col",
+      "filters": "horizontal-scroll",
+      "importRow": "compact",
+      "note": "360dp 下筛选 chips 由共享 PlatformFilterRow 横向滚动（按钮高 48dp、不裁切）；包卡单列纵向堆叠，导入行压缩为单行。"
+    },
+    "w390": {
+      "packGrid": "1col",
+      "filters": "horizontal-scroll",
+      "importRow": "comfortable",
+      "note": "390dp 基准视口；原型 .templates-grid 为 display:flex;flex-direction:column（HTML:348），竖屏单列；筛选行横向滚动。"
+    }
+  },
+  "tolerances": {
+    "source": "design/final/contract/thresholds.json",
+    "g4": {
+      "coverage_min": 0.95,
+      "delta_dp": 2,
+      "tool_delta_dp": 4,
+      "denominator": "contract_anchors_x_declared_states"
+    },
+    "pixel": {
+      "metric": "ssim",
+      "threshold": 0.97,
+      "status": "provisional_uncalibrated",
+      "can_produce_accepted": false
+    },
+    "note": "本契约不另立任何阈值，数值与语义以 design/final/contract/thresholds.json 为唯一权威。templates 本轮只推进 G1/G2 与 G3 绑定账，不做 G4 几何判定；thresholds.json 的 g4.denominator_rule 文本仍写 home/tasks 各 5×5=25，而本页按实际能力声明 2 个 dataFixture（12 锚点 × 5 screenState × 2 fixture = 120 个声明状态格），且 tools/ui-ir/g4_eval.py 当前硬编码 home/tasks 与 18/50/450 数学锁；templates 进入 G4 前需 Organizer 裁决 fixture 口径并扩展 g4_eval.py，本轮不擅自改阈值或工具。"
+  },
+  "evidence": {
+    "required": ["normal", "empty", "loading", "error", "denied"],
+    "viewports": ["390x844", "360x800"],
+    "themes": ["dark", "light"],
+    "fontScales": [1.0, 1.3, 2.0],
+    "fixtures": ["packData-3packs", "long-block-40rows"],
+    "metadata": ["route", "state", "theme", "viewport", "fontScale", "fixture", "commit"],
+    "g1Snapshot20261208": {
+      "dir": "EVIDENCE/2026-12-08/templates-g1g2/ir/",
+      "captured": ["normal", "empty", "loading", "long"],
+      "viewport": "390x844",
+      "theme": "dark",
+      "note": "本轮 G1 仅抓 390x844 dark；360 与 light、fontScale 1.3/2.0、error/denied 状态未抓，标 NOT_MEASURED，不据此宣称 G4/G5。"
+    }
+  }
+}

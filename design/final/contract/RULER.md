@@ -71,15 +71,17 @@ assets = mean(icon_map, token, font, motion)     # 四子项各 25%
 3. pixel 已从 provisional 转正（≥3 面同态同视口校准并存证）；
 4. 数据 `as_of` 与 `head` 与本次快照一致。
 
-## 4. 当前取值（2026-12-08，head 8c11463）
+## 4. 当前取值（2026-12-08 V1.1，head a35d282；数据 head 以 data JSON 的 `head` 为准）
 
 | 因子 | 值 | status | 依据 / 缺什么 |
 |---|---|---|---|
-| structure | `NOT MEASURED` | 待 G3 账落地 | 18 个锚点的绑定账本轮建立；61 面无契约，面级覆盖 2/63 |
-| pixel | `NOT MEASURED` | provisional | 无 SSIM 计算产物；阈值未校准 |
-| coverage | `NOT MEASURED` | 分母已定 | 声明 50 个状态（2 页×25），实测 3 对；其余面未声明状态 |
+| structure | `100`（28/30 锚点 bound） | PARTIAL | 3 份机器契约 / 63 面（templates 本轮立契约），面级覆盖 3/63=4.8% → 远低于 90% 闸门 |
+| pixel | `NOT MEASURED` | provisional | 3 对同态同视口实测 SSIM 0.629/0.581/0.732 全部 <0.97，阈值不转正（`EVIDENCE/2026-12-08/pixel-calibration/`） |
+| coverage | `4.2%`（19/450 状态格） | 分母已定、覆盖不足 | 50 个声明状态实测 5 个；45 个因两侧 fixture 能力不对称 NOT MEASURED（`EVIDENCE/2026-12-08/g4-states/`） |
 | assets | `PARTIAL` | 2/4 子项有数 | icon_map 与 motion 有现成门禁输出；token/font 比例未算 |
-| **RULER** | **`NOT MEASURED`** | 闸门未过 | 不合成、不猜测 |
+| **RULER** | **`NOT MEASURED`** | 闸门未过（pixel 未转正 + 面级覆盖 4.8% < 90%） | 不合成、不猜测 |
+
+> 口径提醒：structure 的 100 只代表"已有契约的锚点 100% 绑定"，不是面级完成度；面级覆盖单独看 `machine_contracts / 63`。
 
 ## 5. 反模式
 
