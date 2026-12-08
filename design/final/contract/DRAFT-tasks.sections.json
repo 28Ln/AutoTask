@@ -1,0 +1,137 @@
+{
+  "schema": "autotask.ui-contract-draft/v1",
+  "route": "tasks",
+  "as_of": "2026-12-08",
+  "source": "design/final/autotask-ui-final-v2.html",
+  "status": "DRAFT_ONLY_NOT_A_CONTRACT",
+  "declared_states": {
+    "screenState": ["normal", "empty", "loading", "error", "denied", "long"],
+    "dataFixture": [
+      "taskData-48rows/6groups：JS 常量 HTML:1428-1477（id T-01..T-48，groupOrder 日常/内容/微信/交易场景/系统/未分组）；首屏 limit=14，loadMoreTasks +14（:1563）；筛选计数 all48/resident31/oneshot17/fail2/off6（:1503-1507）",
+      "long-block-40rows：仅 long 态由通用 render() 注入 40 条超长名称行（HTML:1979-1988），与 taskData 无关"
+    ],
+    "note": "screenState 6 态来自 DEV 面板（HTML:2045-2046）与 PAGES.tasks.long=true（HTML:1859）；empty 走专属 renderTasksEmpty（HTML:1942-1966，在 #taskList 内注入 .empty 并加 .empty-list），loading/error/denied 走通用 .state-layer（HTML:1994-2025）。原型无 tasks.contract.json 中 0/1/12/48/220 五档 fixture 切换器（正式契约 lockedPair=normal+48-tasks），本草案不照抄五档，fixture 口径需人裁决。tasks 已有正式契约 tasks.contract.json（G2 已过），本文件仅为 P2 复抽草案，不替代、不修改它。"
+  },
+  "sections": [
+    {
+      "order": 1,
+      "htmlSelector": "#tasks .pagehead",
+      "text_excerpt": "任务库 48 TASKS · 6 GROUPS",
+      "classes": ["pagehead"],
+      "child_count": 2,
+      "android_candidate": "PlatformTaskListSection.kt#autotask_tasks_head",
+      "evidence": "design/final/autotask-ui-final-v2.html#tasks .pagehead",
+      "note": "含 h1、span#taskCount、.actions 两个 iconbtn（toggleManage/openCreate）。生产 R.id.autotask_tasks_head 程序化创建于 PlatformTaskListSection.kt:232。"
+    },
+    {
+      "order": 2,
+      "htmlSelector": "#tasks .searchbox",
+      "text_excerpt": "搜索任务 / 分组 / 触发器（input#taskSearch）",
+      "classes": ["searchbox"],
+      "child_count": 4,
+      "android_candidate": "PlatformTaskListSection.kt#autotask_tasks_search",
+      "evidence": "design/final/autotask-ui-final-v2.html#tasks .searchbox",
+      "note": "含 input#taskSearch、button#searchClear、kbd；oninput=setQuery 防抖 180ms（HTML:1559）。生产 R.id.autotask_tasks_search 见 :272。"
+    },
+    {
+      "order": 3,
+      "htmlSelector": "#tasks #taskFilters",
+      "text_excerpt": "全部48 常驻31 一次性17 异常2 已停用6",
+      "classes": ["filters"],
+      "child_count": 5,
+      "android_candidate": "PlatformFilterRow.kt",
+      "evidence": "design/final/autotask-ui-final-v2.html#tasks #taskFilters",
+      "note": "5 个 button[data-filter]（all/resident/oneshot/fail/off）；setFilter 重渲染（HTML:1561）。生产用共享 PlatformFilterRow（PlatformTaskListSection.kt:115），归属 component 待 G3 裁决。"
+    },
+    {
+      "order": 4,
+      "htmlSelector": "#tasks .listmeta",
+      "text_excerpt": "48 个任务 · 按分组；管理模式可多选",
+      "classes": ["listmeta"],
+      "child_count": 2,
+      "android_candidate": "PlatformTaskListSection.kt#autotask_tasks_meta",
+      "evidence": "design/final/autotask-ui-final-v2.html#tasks .listmeta",
+      "note": "span#listSummary 由 renderTasks 改写（HTML:1540）；生产 R.id.autotask_tasks_meta 见 :137。"
+    },
+    {
+      "order": 5,
+      "htmlSelector": "#tasks #taskList",
+      "text_excerpt": "#taskList 静态为空，renderTasks() 注入",
+      "classes": [],
+      "child_count": 0,
+      "android_candidate": "PlatformTaskListSection.kt#autotask_tasks_list",
+      "evidence": "design/final/autotask-ui-final-v2.html#tasks #taskList",
+      "note": "静态 HTML 为空容器（HTML:855）；normal 态由 renderTasks()（HTML:1512-1548）注入 .grouphead/.taskrow；empty 态由 renderTasksEmpty 注入 .empty 并加 .empty-list（:1960-1962）。生产 R.id.autotask_tasks_list（:180）与 autotask_tasks_list_legacy（:145）双容器。"
+    },
+    {
+      "order": 6,
+      "htmlSelector": "#tasks .grouphead",
+      "text_excerpt": "分组头 [日常] N + GROUP ON 开关",
+      "classes": ["grouphead"],
+      "child_count": null,
+      "android_candidate": "item_task_group_header.xml#container",
+      "evidence": "design/final/autotask-ui-final-v2.html#tasks .grouphead",
+      "note": "运行时注入：静态 DOM 0 命中；模板见 HTML:1520（.g 计数 + .gtoggle）。生产布局 item_task_group_header.xml 存在（container/tv_group_name/ms_group_enabled/iv_expand 等 id），归属 G3 裁决。"
+    },
+    {
+      "order": 7,
+      "htmlSelector": "#tasks .taskrow",
+      "text_excerpt": "任务行 .taskrow[data-task]（JS 模板）",
+      "classes": ["taskrow"],
+      "child_count": null,
+      "android_candidate": "item_task_row.xml#task_row",
+      "evidence": "design/final/autotask-ui-final-v2.html#tasks .taskrow",
+      "note": "运行时注入：静态 DOM 0 命中；模板见 HTML:1524-1530（.check/.ticon/.ttl/.tmeta/.health/.toggle.rowswitch），data-task=T-xx，管理模式 selected/off 修饰。生产 item_task_row.xml 存在（task_card/task_row/task_title/task_meta/task_health/task_status/task_switch/task_more 等 id）；series 锚点，G3 归属待裁。"
+    },
+    {
+      "order": 8,
+      "htmlSelector": "#tasks #taskFooter",
+      "text_excerpt": "#taskFooter 静态为空，加载更多按钮注入",
+      "classes": [],
+      "child_count": 0,
+      "android_candidate": "PlatformTaskListSection.kt",
+      "evidence": "design/final/autotask-ui-final-v2.html#tasks #taskFooter",
+      "note": "静态空容器（HTML:856）；renderTasks 在 remaining>0 时注入 button.btn.loadmore（HTML:1539）。生产分页由 Paging3/RecyclerView 承载（PlatformTaskListSection.kt:158-176），未在本次 grep 到独立 footer id，候选仅类级存在性。"
+    },
+    {
+      "order": 9,
+      "htmlSelector": "#tasks .note",
+      "text_excerpt": "任务按分组+类型组织，点行查看触发与运行记录",
+      "classes": ["note"],
+      "child_count": 0,
+      "android_candidate": null,
+      "evidence": "design/final/autotask-ui-final-v2.html#tasks .note",
+      "note": "静态说明文案（HTML:857），无元素子节点；生产 PlatformTaskListSection.kt 本次未命中对应说明视图，候选 null，是否 exempt/省略需人裁决（G3 六分类未定）。"
+    },
+    {
+      "order": 10,
+      "htmlSelector": "#tasks #taskList .empty",
+      "text_excerpt": "筛选无结果 .empty（renderTasks 注入）",
+      "classes": ["empty"],
+      "child_count": null,
+      "android_candidate": "PlatformTaskListSection.kt",
+      "evidence": "design/final/autotask-ui-final-v2.html#tasks #taskList .empty",
+      "note": "运行时注入：静态 DOM 0 命中；筛选空模板见 HTML:1534（.orb/b/p/button 清除筛选）。注意与 renderTasksEmpty 的全空 .empty（HTML:1962）是两套注入路径，文案/动作不同；生产 addEmpty 区分筛选空与全空（UI_STATE_MATRIX §3 引 PlatformTaskListSection.kt:766），具体 id 归属 G3。"
+    },
+    {
+      "order": 11,
+      "htmlSelector": "#tasks .state-layer[data-kind]",
+      "text_excerpt": "通用状态层 data-kind=loading/error/denied",
+      "classes": ["state-layer"],
+      "child_count": null,
+      "android_candidate": "PlatformTaskListSection.kt",
+      "evidence": "design/final/autotask-ui-final-v2.html#tasks .state-layer[data-kind]",
+      "note": "运行时注入：静态 DOM 0 命中；通用 render() 见 HTML:1994-2025。loading 含 skeleton()；error 重试；denied 去授权。生产 renderLoading():211、renderError():220 存在；denied 复用 empty（UI_STATE_MATRIX §3 tasks 权限 ◐）。"
+    },
+    {
+      "order": 12,
+      "htmlSelector": "#tasks .long-block",
+      "text_excerpt": "long 态注入 40 条超长行（通用）",
+      "classes": ["long-block"],
+      "child_count": null,
+      "android_candidate": null,
+      "evidence": "design/final/autotask-ui-final-v2.html#tasks .long-block",
+      "note": "运行时注入：静态 DOM 0 命中；HTML:1977-1989。生产 tasks 有 Paging3 220 条证据但无 40 超长名称压力块（UI_STATE_MATRIX §3 tasks 长内容 ✅ 指数据量，非同一结构）；long 口径需人裁决。"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "schema": "autotask.ui-contract-draft/v1",
+  "route": "logs",
+  "as_of": "2026-12-08",
+  "source": "design/final/autotask-ui-final-v2.html",
+  "status": "DRAFT_ONLY_NOT_A_CONTRACT",
+  "declared_states": {
+    "screenState": ["normal", "empty", "loading", "error", "denied", "long"],
+    "dataFixture": [
+      "hardcoded-dom-normal：#logList 静态 10 条 .logrow（HTML:1056-1065；data-type=resident 6/oneshot 2，data-fail=1 共 2，data-slow=1 共 3）；页头文案称 24H · 48 RECORDS",
+      "long-block-40rows：仅 long 态由通用 render() 注入 40 条超长名称行（HTML:1979-1988），与日志数据无关"
+    ],
+    "note": "screenState 6 态来自 DEV 面板（HTML:2045-2046）与 PAGES.logs.long=true（HTML:1865）；logs 无专属整页 empty 渲染，整页 empty/loading/error/denied 走通用 .state-layer（HTML:1994-2025，empty 动作分支见 :2004-2005）。另有筛选空态 #logEmpty（HTML:1067，setLogFilter 切换 hidden，:1589-1598），与整页 empty 是两套口径，需人裁决。原型无 0/1/12/48/220 五档 fixture，本草案不照抄 home/tasks 契约枚举。"
+  },
+  "sections": [
+    {
+      "order": 1,
+      "htmlSelector": "#logs .subhead",
+      "text_excerpt": "运行日志 24H · 48 RECORDS（返回/导出）",
+      "classes": ["subhead"],
+      "child_count": 3,
+      "android_candidate": "PlatformSubpageActivity.kt",
+      "evidence": "design/final/autotask-ui-final-v2.html#logs .subhead",
+      "note": "左返回 backTo('tools')、中 .ttl+small、右导出 iconbtn（toast 占位）。生产为子页壳 PlatformSubpageActivity.renderStateful { LogsPage(pageHost) }（:205），subhead 由宿主提供，归属待 G3。"
+    },
+    {
+      "order": 2,
+      "htmlSelector": "#logs .inline-banner.accent",
+      "text_excerpt": "日志保留 7 天/最多 2,000 条；失败快照单独保留",
+      "classes": ["inline-banner", "accent"],
+      "child_count": 2,
+      "android_candidate": null,
+      "evidence": "design/final/autotask-ui-final-v2.html#logs .inline-banner.accent",
+      "note": "按钮 go('settings') 调整保留策略（HTML:1053）；生产 LogsPage.kt 本次 grep 未命中同构保留说明条（保留策略在 SettingsPage/PlatformChoiceSheet，见 surfaces.json sheet-retention），候选 null，需 G2/G3 核实归属（跨页共享设置入口）。"
+    },
+    {
+      "order": 3,
+      "htmlSelector": "#logs #logFilters",
+      "text_excerpt": "全部48 失败2 常驻31 一次性17 慢运行3",
+      "classes": ["log-filters"],
+      "child_count": 5,
+      "android_candidate": "PlatformFilterRow.kt",
+      "evidence": "design/final/autotask-ui-final-v2.html#logs #logFilters",
+      "note": "5 个 button[data-log-filter]（all/fail/resident/oneshot/slow）；setLogFilter（HTML:1589-1598）。生产共享 PlatformFilterRow（LogsPage.kt:116-132），Filter 枚举 ALL/FAILED/RESIDENT/ONESHOT/SLOW（:36-40）。"
+    },
+    {
+      "order": 4,
+      "htmlSelector": "#logs #logList",
+      "text_excerpt": "#logList 静态含 10 条 .logrow",
+      "classes": [],
+      "child_count": 10,
+      "android_candidate": "LogsPage.kt",
+      "evidence": "design/final/autotask-ui-final-v2.html#logs #logList",
+      "note": "静态容器（HTML:1055-1066），10 条行直接子节点；生产 filtered.take(visibleCount).forEach { logRow(it,s) }（LogsPage.kt:145/:157）。"
+    },
+    {
+      "order": 5,
+      "htmlSelector": "#logs .logrow",
+      "text_excerpt": "08:02 京东每日签到 SUCCESS",
+      "classes": ["logrow"],
+      "child_count": 3,
+      "android_candidate": "LogsPage.kt#logRow",
+      "evidence": "design/final/autotask-ui-final-v2.html#logs .logrow",
+      "note": "series：命中 10 处（HTML:1056-1065），首项 child_count=3（span.t / div 文本 / span.s）；data-type/data-fail/data-slow，onclick=openRun(...) 跳 run 页（HTML:1621-1663）。生产 logRow(run,s) MaterialCardView（LogsPage.kt:157）。.logrow 为跨页复用 class（templates/inbox 亦用），G3 按父级区分。"
+    },
+    {
+      "order": 6,
+      "htmlSelector": "#logs #logEmpty",
+      "text_excerpt": "当前筛选没有记录（#logEmpty，默认 hidden）",
+      "classes": ["empty"],
+      "child_count": 4,
+      "android_candidate": "LogsPage.kt",
+      "evidence": "design/final/autotask-ui-final-v2.html#logs #logEmpty",
+      "note": "静态筛选空态（HTML:1067，hidden）；setLogFilter 在 visible=0 时显示（:1597），按钮 setLogFilter('all')。生产 rebuild() 空态 kit.emptyState（LogsPage.kt:136-143）；与整页 empty 口径需人裁决。"
+    },
+    {
+      "order": 7,
+      "htmlSelector": "#logs .btn.loadmore",
+      "text_excerpt": "加载更多 · 还有 38 条",
+      "classes": ["btn", "loadmore"],
+      "child_count": 0,
+      "android_candidate": "LogsPage.kt",
+      "evidence": "design/final/autotask-ui-final-v2.html#logs .btn.loadmore",
+      "note": "静态按钮（HTML:1068），onclick toast 占位；生产 filtered.size>visibleCount 时追加剩余计数/加载（LogsPage.kt:146-155），具体控件 id 未在本次 grep 命中，候选仅类级。"
+    },
+    {
+      "order": 8,
+      "htmlSelector": "#logs .state-layer[data-kind]",
+      "text_excerpt": "通用状态层 empty/loading/error/denied",
+      "classes": ["state-layer"],
+      "child_count": null,
+      "android_candidate": "LogsPage.kt",
+      "evidence": "design/final/autotask-ui-final-v2.html#logs .state-layer[data-kind]",
+      "note": "运行时注入：静态 DOM 0 命中；通用 render() 见 HTML:1994-2025（logs empty 动作：返回任务库，:2004-2005）。生产 renderError():56 存在、emptyState():136 存在；loading 走宿主 PlatformSubpageActivity.addLoading()（:1035，纯文字非骨架，UI_STATE_MATRIX §3 logs 骨架 ✗）；denied 无独立视图（权限 ◐）。"
+    },
+    {
+      "order": 9,
+      "htmlSelector": "#logs .long-block",
+      "text_excerpt": "long 态注入 40 条超长行（通用）",
+      "classes": ["long-block"],
+      "child_count": null,
+      "android_candidate": null,
+      "evidence": "design/final/autotask-ui-final-v2.html#logs .long-block",
+      "note": "运行时注入：静态 DOM 0 命中；HTML:1977-1989。生产 logs 无对应超长名称压测结构（UI_STATE_MATRIX §3 logs 长内容 ◐），候选 null。"
+    }
+  ]
+}

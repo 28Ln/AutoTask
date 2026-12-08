@@ -1,0 +1,137 @@
+{
+  "schema": "autotask.ui-contract-draft/v1",
+  "route": "templates",
+  "as_of": "2026-12-08",
+  "source": "design/final/autotask-ui-final-v2.html",
+  "status": "DRAFT_ONLY_NOT_A_CONTRACT",
+  "declared_states": {
+    "screenState": ["normal", "empty", "loading", "error", "denied", "long"],
+    "dataFixture": [
+      "packData-3packs：JS 常量 HTML:1394-1398（PK-01 日常效率 6 tasks / PK-02 微信自动化 4 tasks / PK-03 事件合约 5 tasks）；静态卡片 HTML:869-885",
+      "long-block-40rows：仅 long 态由通用 render() 注入 40 条超长名称行（HTML:1979-1988），与 packData 无关"
+    ],
+    "note": "screenState 6 态来自 DEV 面板（HTML:2045-2046）与 PAGES.templates.long=true（HTML:1860）；templates 无专属 empty 渲染，整页 empty/loading/error/denied 均走通用 .state-layer（HTML:1994-2025）。另有静态筛选空态 #packEmpty（HTML:886，setPackFilter 切换 hidden，:1582-1588），与整页 empty 是两套口径，需人裁决。原型无 0/1/12/48/220 五档 fixture，本草案不照抄 home/tasks 契约的 fixture 枚举。"
+  },
+  "sections": [
+    {
+      "order": 1,
+      "htmlSelector": "#templates .pagehead",
+      "text_excerpt": "模板包 3 PACKS · 15 TASKS",
+      "classes": ["pagehead"],
+      "child_count": 2,
+      "android_candidate": "TemplatesPage.kt",
+      "evidence": "design/final/autotask-ui-final-v2.html#templates .pagehead",
+      "note": "含 h1、span.c、.actions 导入 iconbtn（toast 占位）。生产 TemplatesPage.kt headerRow/importIconButton（:103/:147）。"
+    },
+    {
+      "order": 2,
+      "htmlSelector": "#templates .inline-banner.accent",
+      "text_excerpt": "模板是任务包，不是平台身份；事件合约是第 3 包",
+      "classes": ["inline-banner", "accent"],
+      "child_count": 2,
+      "android_candidate": "TemplatesPage.kt#banner",
+      "evidence": "design/final/autotask-ui-final-v2.html#templates .inline-banner.accent",
+      "note": "生产 TemplatesPage.kt banner() 存在（:167）；文案/样式对齐待 G2。"
+    },
+    {
+      "order": 3,
+      "htmlSelector": "#templates #packFilters",
+      "text_excerpt": "全部3 效率 微信 场景包",
+      "classes": ["filters"],
+      "child_count": 4,
+      "android_candidate": "PlatformFilterRow.kt",
+      "evidence": "design/final/autotask-ui-final-v2.html#templates #packFilters",
+      "note": "4 个 button[data-pack-filter]（all/daily/wechat/trade）；setPackFilter（HTML:1582-1588）。生产共享 PlatformFilterRow（TemplatesPage.kt:117-132），Filter 枚举 ALL/EFFICIENCY/WECHAT/SCENARIO（:40-43）。"
+    },
+    {
+      "order": 4,
+      "htmlSelector": "#templates #packTemplates",
+      "text_excerpt": "#packTemplates 含 3 个 .pack 卡片",
+      "classes": ["templates-grid"],
+      "child_count": 3,
+      "android_candidate": "TemplatesPage.kt#packCard",
+      "evidence": "design/final/autotask-ui-final-v2.html#templates #packTemplates",
+      "note": "3 个 .pack[data-pack]（daily/wechat/trade）；trade 带 .risk 且 onclick=go('inbox')。生产 visible.forEach { packCard(it) }（TemplatesPage.kt:134/:184）。"
+    },
+    {
+      "order": 5,
+      "htmlSelector": "#templates .pack",
+      "text_excerpt": "PK-01 日常效率 6 TASKS（data-pack=daily）",
+      "classes": ["pack"],
+      "child_count": 3,
+      "android_candidate": "TemplatesPage.kt#packCard",
+      "evidence": "design/final/autotask-ui-final-v2.html#templates .pack",
+      "note": "series：命中 3 处（HTML:870/875/880），首项 child_count=3（.top/.tags/.foot）；含 .code/.tag/.pill 与 IMPORT 按钮。openPack(key) 打开共享 #sheet（HTML:1399-1405）。生产 packCard MaterialCardView（:184）+ openSheet PlatformSheet（:267-278）。"
+    },
+    {
+      "order": 6,
+      "htmlSelector": "#templates #packEmpty",
+      "text_excerpt": "没有匹配的模板包（#packEmpty，默认 hidden）",
+      "classes": ["empty"],
+      "child_count": 4,
+      "android_candidate": "TemplatesPage.kt",
+      "evidence": "design/final/autotask-ui-final-v2.html#templates #packEmpty",
+      "note": "静态筛选空态（HTML:886，hidden）；setPackFilter 在 visible=0 时显示（:1587），按钮 setPackFilter('all')。生产 rebuild() 空态走 kit.emptyState（TemplatesPage.kt:75-79），与筛选空/全空的对应关系待 G2/G3 裁决。"
+    },
+    {
+      "order": 7,
+      "htmlSelector": "#templates .importbox",
+      "text_excerpt": "＋ 从文件导入任务包 .xtsk / .xtsks",
+      "classes": ["importbox"],
+      "child_count": 2,
+      "android_candidate": "TemplatesPage.kt",
+      "evidence": "design/final/autotask-ui-final-v2.html#templates .importbox",
+      "note": "整块 onclick toast 占位；生产导入卡片在 TemplatesPage.kt:138-140（host.importFromFile()）。"
+    },
+    {
+      "order": 8,
+      "htmlSelector": "#templates .note",
+      "text_excerpt": "模板页只负责发现与安装（共 2 处）",
+      "classes": ["note"],
+      "child_count": 0,
+      "android_candidate": null,
+      "evidence": "design/final/autotask-ui-final-v2.html#templates .note",
+      "note": "非唯一：命中 2 处（HTML:888 与 :892）；更精确父级 selector：#templates .scroll。生产本次未命中对应说明视图，候选 null，是否 exempt 待 G3。"
+    },
+    {
+      "order": 9,
+      "htmlSelector": "#templates .section",
+      "text_excerpt": "最近导入 RECENT",
+      "classes": ["section"],
+      "child_count": 2,
+      "android_candidate": null,
+      "evidence": "design/final/autotask-ui-final-v2.html#templates .section",
+      "note": "templates 内唯一 .section（HTML:889）；生产 TemplatesPage.kt 本次 grep 未命中“最近导入”区，候选 null，需核实生产是否有对应区块或属原型差异。"
+    },
+    {
+      "order": 10,
+      "htmlSelector": "#templates .logrow",
+      "text_excerpt": "11.27 PK-01 日常效率 IMPORTED",
+      "classes": ["logrow"],
+      "child_count": 3,
+      "android_candidate": null,
+      "evidence": "design/final/autotask-ui-final-v2.html#templates .logrow",
+      "note": "series：命中 2 处（HTML:890-891，最近导入记录）；生产 TemplatesPage.kt 未命中对应最近导入列表，候选 null。"
+    },
+    {
+      "order": 11,
+      "htmlSelector": "#templates .state-layer[data-kind]",
+      "text_excerpt": "通用状态层 empty/loading/error/denied",
+      "classes": ["state-layer"],
+      "child_count": null,
+      "android_candidate": "TemplatesPage.kt",
+      "evidence": "design/final/autotask-ui-final-v2.html#templates .state-layer[data-kind]",
+      "note": "运行时注入：静态 DOM 0 命中；通用 render() 见 HTML:1994-2025。生产 renderError():60 存在、rebuild() emptyState:75 存在；UI_STATE_MATRIX §3 templates 加载 ✗（无 loading 占位）、权限 ✗，loading/denied 候选 null 或仅宿主文字占位，需 G2 裁决状态口径。"
+    },
+    {
+      "order": 12,
+      "htmlSelector": "#templates .long-block",
+      "text_excerpt": "long 态注入 40 条超长行（通用）",
+      "classes": ["long-block"],
+      "child_count": null,
+      "android_candidate": null,
+      "evidence": "design/final/autotask-ui-final-v2.html#templates .long-block",
+      "note": "运行时注入：静态 DOM 0 命中；HTML:1977-1989。PAGES.templates.long=true 仅表示原型可切，生产无对应长内容压测结构（UI_STATE_MATRIX §3 templates 长内容 —），候选 null。"
+    }
+  ]
+}

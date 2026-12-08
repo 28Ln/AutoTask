@@ -1,0 +1,226 @@
+{
+  "as_of": "2026-12-08",
+  "routes": [
+    {
+      "route": "home",
+      "sections": 13,
+      "declared_states": {
+        "screenState": [
+          "normal",
+          "empty",
+          "loading",
+          "error",
+          "denied",
+          "long"
+        ],
+        "dataFixture": [
+          "hardcoded-dom-normal：hero 文案 12 任务/5 常驻/18 运行；4 metric、3 runrow、4 health-row、4 quick、2 inbox（静态 HTML 768-835，无 JS 数据数组）",
+          "long-block-40rows：仅 long 态由通用 render() 注入 40 条超长名称行（HTML:1979-1988），非 home 专属数据集"
+        ],
+        "note": "screenState 6 态来自 DEV 面板固定按钮（HTML:2045-2046）与 PAGES.home.long=true（HTML:1858）；empty 走专属 renderHomeEmpty（HTML:1902-1940），loading/error/denied 走通用 .state-layer（HTML:1994-2025）。原型无 home.contract.json 中 0/1/12/48/220 五档 fixture 切换器，该五档是生产/契约口径，本草案不照抄，fixture 分类需人裁决（见 READINESS.md 卡点①）。home 已有正式契约 home.contract.json（G2 已过），本文件仅为 P2 复抽草案，不替代、不修改它。"
+      },
+      "android_candidate_ratio": 0.8462,
+      "android_candidate_nonnull": 11,
+      "android_candidate_total": 13,
+      "blockers": [
+        {
+          "type": "human",
+          "detail": "home 已有正式契约 home.contract.json（G2 已过）；本 DRAFT 仅复抽，需人确认它与既有 order(10 锚点) 的关系：交叉核对还是不重立，禁止把 DRAFT 当新契约。"
+        },
+        {
+          "type": "human",
+          "detail": "状态口径：原型 6 态(含 long) vs 正式契约 5 screenState×5 fixture；long 归类与 dataFixture 五档(0/1/12/48/220)是否适用需人裁决。"
+        },
+        {
+          "type": "human",
+          "detail": "锚点归属：.brandrow/.hero/.metrics 等与 fragment_workbench.xml 已在 home.bindings.json 绑定，但本草案不判定 G3；跨页共享 #sheet、PlatformFilterRow、.subhead 壳归属待 G3 六分类裁决。"
+        },
+        {
+          "type": "device",
+          "detail": "home 仅 390 dark 少量 IR（2026-12-05 recheck）；loading/error/denied/long 与 360/420/light/fontScale 缺运行时 IR 与真机截图（DEVICE-BLOCKED）。"
+        },
+        {
+          "type": "doable",
+          "detail": "本轮已完成：13 个锚点 selector 抽取与 bs4 唯一性核对、6 态/夹具清单、fragment_workbench.xml 候选 id 存在性标注。"
+        }
+      ]
+    },
+    {
+      "route": "tasks",
+      "sections": 12,
+      "declared_states": {
+        "screenState": [
+          "normal",
+          "empty",
+          "loading",
+          "error",
+          "denied",
+          "long"
+        ],
+        "dataFixture": [
+          "taskData-48rows/6groups：JS 常量 HTML:1428-1477（id T-01..T-48，groupOrder 日常/内容/微信/交易场景/系统/未分组）；首屏 limit=14，loadMoreTasks +14（:1563）；筛选计数 all48/resident31/oneshot17/fail2/off6（:1503-1507）",
+          "long-block-40rows：仅 long 态由通用 render() 注入 40 条超长名称行（HTML:1979-1988），与 taskData 无关"
+        ],
+        "note": "screenState 6 态来自 DEV 面板（HTML:2045-2046）与 PAGES.tasks.long=true（HTML:1859）；empty 走专属 renderTasksEmpty（HTML:1942-1966，在 #taskList 内注入 .empty 并加 .empty-list），loading/error/denied 走通用 .state-layer（HTML:1994-2025）。原型无 tasks.contract.json 中 0/1/12/48/220 五档 fixture 切换器（正式契约 lockedPair=normal+48-tasks），本草案不照抄五档，fixture 口径需人裁决。tasks 已有正式契约 tasks.contract.json（G2 已过），本文件仅为 P2 复抽草案，不替代、不修改它。"
+      },
+      "android_candidate_ratio": 0.8333,
+      "android_candidate_nonnull": 10,
+      "android_candidate_total": 12,
+      "blockers": [
+        {
+          "type": "human",
+          "detail": "tasks 已有正式契约 tasks.contract.json（G2 已过）；DRAFT 仅复抽，不替代。normal 对 row y=-4dp 滚动裁剪口径已裁定 CLIPPED 只排轴，G4 <=2dp 仍需人最终确认。"
+        },
+        {
+          "type": "human",
+          "detail": "双/三空态口径：#taskList 内筛选空(.empty,:1534) vs renderTasksEmpty 全空(:1962) vs 通用 .state-layer empty，需人裁决状态边界与动作。"
+        },
+        {
+          "type": "human",
+          "detail": "跨页共享：#batchBar 多选批量条(HTML:1274，在 #tasks section 之外)、PlatformFilterRow、item_task_row/group_header 系列行的 G3 归属待裁。"
+        },
+        {
+          "type": "device",
+          "detail": "tasks 仅 normal/empty 等少量 390 dark IR；loading/error/denied/long 与 360/420/light/fontScale/横屏缺运行时证据（DEVICE-BLOCKED）。"
+        },
+        {
+          "type": "doable",
+          "detail": "本轮已完成：12 个锚点 selector 抽取与核对、6 态/夹具(taskData 48 行)清单、PlatformTaskListSection.kt 与 item_task_*.xml 候选存在性标注。"
+        }
+      ]
+    },
+    {
+      "route": "templates",
+      "sections": 12,
+      "declared_states": {
+        "screenState": [
+          "normal",
+          "empty",
+          "loading",
+          "error",
+          "denied",
+          "long"
+        ],
+        "dataFixture": [
+          "packData-3packs：JS 常量 HTML:1394-1398（PK-01 日常效率 6 tasks / PK-02 微信自动化 4 tasks / PK-03 事件合约 5 tasks）；静态卡片 HTML:869-885",
+          "long-block-40rows：仅 long 态由通用 render() 注入 40 条超长名称行（HTML:1979-1988），与 packData 无关"
+        ],
+        "note": "screenState 6 态来自 DEV 面板（HTML:2045-2046）与 PAGES.templates.long=true（HTML:1860）；templates 无专属 empty 渲染，整页 empty/loading/error/denied 均走通用 .state-layer（HTML:1994-2025）。另有静态筛选空态 #packEmpty（HTML:886，setPackFilter 切换 hidden，:1582-1588），与整页 empty 是两套口径，需人裁决。原型无 0/1/12/48/220 五档 fixture，本草案不照抄 home/tasks 契约的 fixture 枚举。"
+      },
+      "android_candidate_ratio": 0.6667,
+      "android_candidate_nonnull": 8,
+      "android_candidate_total": 12,
+      "blockers": [
+        {
+          "type": "human",
+          "detail": "新立 G2 候选：原型整页 empty 走通用 .state-layer，而 #packEmpty 是筛选空态(HTML:886)，两套空态口径需人裁决；生产无 loading(UI_STATE_MATRIX §3)，原型 loading 态是否要求补齐或标 exempt 需裁。"
+        },
+        {
+          "type": "human",
+          "detail": "生产缺口：原型“最近导入”区(.section/.logrow, HTML:889-891)在 TemplatesPage.kt 本次未命中，需裁决补生产还是记为原型差异/exempt；openPack 复用共享 #sheet(sheet-pack-detail 已登记)归属待 G3。"
+        },
+        {
+          "type": "human",
+          "detail": "锚点归属：PlatformFilterRow(component)、packCard(series/dynamic)、importbox/banner(direct/layout) 的 G3 六分类未定（G3-TAXONOMY-MISSING）。"
+        },
+        {
+          "type": "device",
+          "detail": "templates 仅有 2026-12-03 390 dark 截图(templates-filter-daily)，无运行时 IR；需真机/干净 AVD 跑 IR 与 360/420/light 证据（DEVICE-BLOCKED）。"
+        },
+        {
+          "type": "doable",
+          "detail": "本轮已完成：12 个锚点 selector 抽取与核对、6 态/夹具(packData 3 包)清单、TemplatesPage.kt/PlatformFilterRow.kt 候选存在性标注。"
+        }
+      ]
+    },
+    {
+      "route": "logs",
+      "sections": 9,
+      "declared_states": {
+        "screenState": [
+          "normal",
+          "empty",
+          "loading",
+          "error",
+          "denied",
+          "long"
+        ],
+        "dataFixture": [
+          "hardcoded-dom-normal：#logList 静态 10 条 .logrow（HTML:1056-1065；data-type=resident 6/oneshot 2，data-fail=1 共 2，data-slow=1 共 3）；页头文案称 24H · 48 RECORDS",
+          "long-block-40rows：仅 long 态由通用 render() 注入 40 条超长名称行（HTML:1979-1988），与日志数据无关"
+        ],
+        "note": "screenState 6 态来自 DEV 面板（HTML:2045-2046）与 PAGES.logs.long=true（HTML:1865）；logs 无专属整页 empty 渲染，整页 empty/loading/error/denied 走通用 .state-layer（HTML:1994-2025，empty 动作分支见 :2004-2005）。另有筛选空态 #logEmpty（HTML:1067，setLogFilter 切换 hidden，:1589-1598），与整页 empty 是两套口径，需人裁决。原型无 0/1/12/48/220 五档 fixture，本草案不照抄 home/tasks 契约枚举。"
+      },
+      "android_candidate_ratio": 0.7778,
+      "android_candidate_nonnull": 7,
+      "android_candidate_total": 9,
+      "blockers": [
+        {
+          "type": "human",
+          "detail": "新立 G2 候选：#logEmpty 筛选空(HTML:1067) vs 通用 .state-layer 整页 empty 口径需裁；原型 logs 行点击 openRun 跳 run 页(HTML:1621)，是跨面导航而非页内展开，交互契约需人确认。"
+        },
+        {
+          "type": "human",
+          "detail": "跨页归属：保留策略 banner 按钮跳 settings(HTML:1053)，sheet-retention 属 SettingsPage/PlatformChoiceSheet；.logrow 为跨页复用 class(templates/inbox/logs)，G3 须按父级区分。"
+        },
+        {
+          "type": "human",
+          "detail": "生产缺口：LogsPage.kt 无步骤展开/骨架(UI_STATE_MATRIX §4.8)，loading 仅宿主文字占位 addLoading；是否在 G2 契约中要求骨架/展开需裁。"
+        },
+        {
+          "type": "device",
+          "detail": "logs 仅有 2026-12-03 截图(logs-expanded/logs-filter-fail)，无运行时 IR；360/420/light/长列表与筛选态需设备证据（DEVICE-BLOCKED）。"
+        },
+        {
+          "type": "doable",
+          "detail": "本轮已完成：9 个锚点 selector 抽取与核对、6 态/夹具(10 静态行, fail2/slow3)清单、LogsPage.kt/PlatformFilterRow.kt 候选存在性标注。"
+        }
+      ]
+    },
+    {
+      "route": "inbox",
+      "sections": 14,
+      "declared_states": {
+        "screenState": [
+          "normal",
+          "empty",
+          "loading",
+          "error",
+          "denied",
+          "long"
+        ],
+        "dataFixture": [
+          "hardcoded-dom-normal：2 张 ticket（HIGH RISK 1：ETHUSDT 1,200 USDT；SENSITIVE 1：企业微信转发 1 条）+ 3 条最近处理 CLOSED logrow（静态 HTML:1020-1045，无 JS 数据数组）",
+          "long-block-40rows：仅 long 态由通用 render() 注入 40 条超长名称行（HTML:1979-1988），与 inbox 数据无关"
+        ],
+        "note": "screenState 6 态来自 DEV 面板（HTML:2045-2046）与 PAGES.inbox.long=true（HTML:1864）；inbox 无专属 empty 渲染，整页 empty/loading/error/denied 走通用 .state-layer（HTML:1994-2025，empty 动作分支见 :2006-2007）。ticket 勾选由 toggleTicket（HTML:1615）、确认由 submitInbox（:1616）驱动。原型无 0/1/12/48/220 五档 fixture，本草案不照抄 home/tasks 契约枚举。"
+      },
+      "android_candidate_ratio": 0.5714,
+      "android_candidate_nonnull": 8,
+      "android_candidate_total": 14,
+      "blockers": [
+        {
+          "type": "human",
+          "detail": "新立 G2 候选但裁决点最多：原型 intro(.inbox-intro)、danger banner、最近处理 CLOSED 列表(.section/.logrow)在 InboxPage.kt 本次未命中(android_candidate=null)，需裁决补生产或记原型差异/exempt。"
+        },
+        {
+          "type": "human",
+          "detail": "语义口径：逐条确认/不提供全选、TTL 失效、5 秒撤销、金额“不是模拟金额”与 service-flow 归属(AT-1TO1-013 与 logs 共用)需人裁决；denied 仅文案无按钮级引导(UI_STATE_MATRIX §4.7)。"
+        },
+        {
+          "type": "human",
+          "detail": "锚点归属：ticket(series/dynamic)、impactContainer、confirmButton、PlatformFilterRow、.subhead 宿主壳的 G3 六分类未定。"
+        },
+        {
+          "type": "device",
+          "detail": "inbox 仅有 2026-12-03 空态截图(inbox-empty)，无运行时 IR；高危确认/撤销/TTL 态与 360/420/light 需真机证据（DEVICE-BLOCKED）。"
+        },
+        {
+          "type": "doable",
+          "detail": "本轮已完成：14 个锚点 selector 抽取与核对、6 态/夹具(2 ticket+3 closed)清单、InboxPage.kt 候选存在性标注。"
+        }
+      ]
+    }
+  ],
+  "note": "DRAFT_ONLY：本文件由 5 个 DRAFT-<route>.sections.json 计算生成；仅完成 ③ 现在就能做（selector/状态清单/候选存在性），① 人裁决与 ② 设备 IR 均未做，5 面仍是 G1 未测，不得写成已测。"
+}

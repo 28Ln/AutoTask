@@ -1,0 +1,146 @@
+{
+  "schema": "autotask.ui-contract-draft/v1",
+  "route": "home",
+  "as_of": "2026-12-08",
+  "source": "design/final/autotask-ui-final-v2.html",
+  "status": "DRAFT_ONLY_NOT_A_CONTRACT",
+  "declared_states": {
+    "screenState": ["normal", "empty", "loading", "error", "denied", "long"],
+    "dataFixture": [
+      "hardcoded-dom-normal：hero 文案 12 任务/5 常驻/18 运行；4 metric、3 runrow、4 health-row、4 quick、2 inbox（静态 HTML 768-835，无 JS 数据数组）",
+      "long-block-40rows：仅 long 态由通用 render() 注入 40 条超长名称行（HTML:1979-1988），非 home 专属数据集"
+    ],
+    "note": "screenState 6 态来自 DEV 面板固定按钮（HTML:2045-2046）与 PAGES.home.long=true（HTML:1858）；empty 走专属 renderHomeEmpty（HTML:1902-1940），loading/error/denied 走通用 .state-layer（HTML:1994-2025）。原型无 home.contract.json 中 0/1/12/48/220 五档 fixture 切换器，该五档是生产/契约口径，本草案不照抄，fixture 分类需人裁决（见 READINESS.md 卡点①）。home 已有正式契约 home.contract.json（G2 已过），本文件仅为 P2 复抽草案，不替代、不修改它。"
+  },
+  "sections": [
+    {
+      "order": 1,
+      "htmlSelector": "#home .brandrow",
+      "text_excerpt": "AUTOTASK PLATFORM · 2.1.0",
+      "classes": ["brandrow"],
+      "child_count": 2,
+      "android_candidate": "fragment_workbench.xml#workbench_brand_row",
+      "evidence": "design/final/autotask-ui-final-v2.html#home .brandrow",
+      "note": "静态唯一命中；含主题按钮 #themeGlyph 与收件箱按钮（.badge=2）。android_candidate 仅存在性标注，G3 归属以 home.bindings.json/bind_anchors.py 为准。"
+    },
+    {
+      "order": 2,
+      "htmlSelector": "#home .hero",
+      "text_excerpt": "手机在跑，你在掌控。12 任务 · 5 常驻",
+      "classes": ["hero"],
+      "child_count": 3,
+      "android_candidate": "fragment_workbench.xml#workbench_hero",
+      "evidence": "design/final/autotask-ui-final-v2.html#home .hero"
+    },
+    {
+      "order": 3,
+      "htmlSelector": "#home .metrics",
+      "text_excerpt": "4 个指标卡：今日18/成功94%/收件2/常驻5",
+      "classes": ["metrics"],
+      "child_count": 4,
+      "android_candidate": "fragment_workbench.xml#workbench_metric_row",
+      "evidence": "design/final/autotask-ui-final-v2.html#home .metrics",
+      "note": "4 个 .metric（green/amber/accent 修饰）；empty 态由 renderHomeEmpty 原地改写数值（HTML:1920-1924）。"
+    },
+    {
+      "order": 4,
+      "htmlSelector": "#home .inline-banner",
+      "text_excerpt": "通知权限未开启，后台完成或失败不会提醒",
+      "classes": ["inline-banner"],
+      "child_count": 2,
+      "android_candidate": "fragment_workbench.xml#workbench_notification_banner",
+      "evidence": "design/final/autotask-ui-final-v2.html#home .inline-banner",
+      "note": "home 内唯一 .inline-banner；按钮 go('permissions')。"
+    },
+    {
+      "order": 5,
+      "htmlSelector": "#home .section",
+      "text_excerpt": "正在执行 / 快速开始 / 最近运行 / 平台检查",
+      "classes": ["section"],
+      "child_count": 2,
+      "android_candidate": null,
+      "evidence": "design/final/autotask-ui-final-v2.html#home .section",
+      "note": "非唯一：命中 4 处（HTML:798/809/822/829，文案分别为 正在执行/快速开始/最近运行/平台检查）；更精确父级 selector：#home .scroll。生产 fragment_workbench.xml 有 workbench_running_header/quick_header/recent_header/checks_header 四个 header id 存在，但顺序/归属待 G3 裁决，本轮不判定。"
+    },
+    {
+      "order": 6,
+      "htmlSelector": "#home .active-card",
+      "text_excerpt": "企业微信消息转发 RUNNING · STEP 03/06",
+      "classes": ["active-card"],
+      "child_count": 4,
+      "android_candidate": "fragment_workbench.xml#workbench_running_card",
+      "evidence": "design/final/autotask-ui-final-v2.html#home .active-card",
+      "note": "含 #runElapsed、#runPauseBtn、.progress 6 段；暂停交互 toggleRunPause。"
+    },
+    {
+      "order": 7,
+      "htmlSelector": "#home .quick-grid",
+      "text_excerpt": "新建任务 / 录制手势 / 点击自动化 / 导入任务",
+      "classes": ["quick-grid"],
+      "child_count": 4,
+      "android_candidate": "fragment_workbench.xml#workbench_quick_grid",
+      "evidence": "design/final/autotask-ui-final-v2.html#home .quick-grid",
+      "note": "4 个 button.quick；首项 openCreate()，其余 toast 占位。"
+    },
+    {
+      "order": 8,
+      "htmlSelector": "#home .inbox-strip",
+      "text_excerpt": "待确认 · 收件箱：事件合约 1 · 自定义 1",
+      "classes": ["inbox-strip"],
+      "child_count": 2,
+      "android_candidate": "fragment_workbench.xml#workbench_inbox_card",
+      "evidence": "design/final/autotask-ui-final-v2.html#home .inbox-strip",
+      "note": "整块 onclick=go('inbox')。"
+    },
+    {
+      "order": 9,
+      "htmlSelector": "#home .runrow",
+      "text_excerpt": "08:02 京东每日签到 · 日常 SUCCESS",
+      "classes": ["runrow"],
+      "child_count": 3,
+      "android_candidate": "fragment_workbench.xml#workbench_recent_container",
+      "evidence": "design/final/autotask-ui-final-v2.html#home .runrow",
+      "note": "series：命中 3 处（HTML:824-826），首项 child_count=3；父级 #home .scroll 内无 class 包裹 div（HTML:823-827）。生产容器 workbench_recent_container 存在，行视图为代码构建，G3 归属待裁。"
+    },
+    {
+      "order": 10,
+      "htmlSelector": "#home .health-row",
+      "text_excerpt": "无障碍服务 已连接（共 4 行）",
+      "classes": ["health-row"],
+      "child_count": 2,
+      "android_candidate": "fragment_workbench.xml#workbench_checks_container",
+      "evidence": "design/final/autotask-ui-final-v2.html#home .health-row",
+      "note": "series：命中 4 处（HTML:830-833），首项 child_count=2；status-dot ok/warn。"
+    },
+    {
+      "order": 11,
+      "htmlSelector": "#home .state-layer.home-empty",
+      "text_excerpt": "还没有任务（empty 专属状态层）",
+      "classes": ["state-layer", "home-empty"],
+      "child_count": null,
+      "android_candidate": "fragment_workbench.xml#workbench_empty_card",
+      "evidence": "design/final/autotask-ui-final-v2.html#home .state-layer.home-empty",
+      "note": "运行时注入：静态 DOM 0 命中；renderHomeEmpty 创建于 HTML:1927-1934 并插入 .metrics 之后（:1935），CSS 见 :610-614/:1714-1717。empty 态保留 brand/hero、清零 metrics、隐藏其后兄弟节点。"
+    },
+    {
+      "order": 12,
+      "htmlSelector": "#home .state-layer[data-kind]",
+      "text_excerpt": "通用状态层 data-kind=loading/error/denied",
+      "classes": ["state-layer"],
+      "child_count": null,
+      "android_candidate": "PlatformWorkbenchSection.kt",
+      "evidence": "design/final/autotask-ui-final-v2.html#home .state-layer[data-kind]",
+      "note": "运行时注入：静态 DOM 0 命中；通用 render() 创建于 HTML:1994-2017，插入 .brandrow 之后并隐藏其余节点（:2018-2025）。loading 含 skeleton()（:1894-1900）；error 重试/回工作台，denied 去授权/稍后。生产候选：error 见 workbench_error_card、denied 见 workbench_notification_banner、loading 为 PlatformWorkbenchSection.kt 代码占位（UI_STATE_MATRIX §3 home 加载 ✅/骨架 ✗）；具体 id 归属 G3 裁决。"
+    },
+    {
+      "order": 13,
+      "htmlSelector": "#home .long-block",
+      "text_excerpt": "长内容压力 · 40 条超长名称",
+      "classes": ["long-block"],
+      "child_count": null,
+      "android_candidate": null,
+      "evidence": "design/final/autotask-ui-final-v2.html#home .long-block",
+      "note": "运行时注入：静态 DOM 0 命中；long 态由 HTML:1977-1989 注入通用 40 行块（插在 .listmeta/.pagehead 后）。生产 home 无对应超长压力块（UI_STATE_MATRIX §3 home 长内容 ◐），候选 null；long 是否算 screenState 还是数据夹具需人裁决。"
+    }
+  ]
+}

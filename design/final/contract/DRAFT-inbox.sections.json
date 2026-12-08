@@ -1,0 +1,157 @@
+{
+  "schema": "autotask.ui-contract-draft/v1",
+  "route": "inbox",
+  "as_of": "2026-12-08",
+  "source": "design/final/autotask-ui-final-v2.html",
+  "status": "DRAFT_ONLY_NOT_A_CONTRACT",
+  "declared_states": {
+    "screenState": ["normal", "empty", "loading", "error", "denied", "long"],
+    "dataFixture": [
+      "hardcoded-dom-normal：2 张 ticket（HIGH RISK 1：ETHUSDT 1,200 USDT；SENSITIVE 1：企业微信转发 1 条）+ 3 条最近处理 CLOSED logrow（静态 HTML:1020-1045，无 JS 数据数组）",
+      "long-block-40rows：仅 long 态由通用 render() 注入 40 条超长名称行（HTML:1979-1988），与 inbox 数据无关"
+    ],
+    "note": "screenState 6 态来自 DEV 面板（HTML:2045-2046）与 PAGES.inbox.long=true（HTML:1864）；inbox 无专属 empty 渲染，整页 empty/loading/error/denied 走通用 .state-layer（HTML:1994-2025，empty 动作分支见 :2006-2007）。ticket 勾选由 toggleTicket（HTML:1615）、确认由 submitInbox（:1616）驱动。原型无 0/1/12/48/220 五档 fixture，本草案不照抄 home/tasks 契约枚举。"
+  },
+  "sections": [
+    {
+      "order": 1,
+      "htmlSelector": "#inbox .subhead",
+      "text_excerpt": "收件箱 2 ITEMS · 09:42 TTL",
+      "classes": ["subhead"],
+      "child_count": 3,
+      "android_candidate": "PlatformSubpageActivity.kt",
+      "evidence": "design/final/autotask-ui-final-v2.html#inbox .subhead",
+      "note": "返回按钮 backTo('home')、.ttl 标题+small、span.pill.warn TTL。生产为子页壳 PlatformSubpageActivity.renderStateful { InboxPage(pageHost) }（:204），subhead 由宿主提供，归属待 G3。"
+    },
+    {
+      "order": 2,
+      "htmlSelector": "#inbox .inbox-intro",
+      "text_excerpt": "所有需要人工介入的动作汇总到这里",
+      "classes": ["inbox-intro"],
+      "child_count": 0,
+      "android_candidate": null,
+      "evidence": "design/final/autotask-ui-final-v2.html#inbox .inbox-intro",
+      "note": "静态说明段（HTML:1023）；生产 InboxPage.kt 本次 grep 未命中对应 intro 视图，候选 null，需核实或由人裁决 exempt/差异。"
+    },
+    {
+      "order": 3,
+      "htmlSelector": "#inbox .inline-banner.danger",
+      "text_excerpt": "逐条确认，不提供全选；高风险无批量放行",
+      "classes": ["inline-banner", "danger"],
+      "child_count": 2,
+      "android_candidate": null,
+      "evidence": "design/final/autotask-ui-final-v2.html#inbox .inline-banner.danger",
+      "note": "静态风险说明条（HTML:1024）；生产 InboxPage.kt 本次未命中同构 banner（仅有 ticket/impact/empty/error），候选 null，需 G2/G3 核实。"
+    },
+    {
+      "order": 4,
+      "htmlSelector": "#inbox .inbox-group",
+      "text_excerpt": "HIGH RISK / 1；SENSITIVE / 1（共 2 组）",
+      "classes": ["inbox-group"],
+      "child_count": 2,
+      "android_candidate": "InboxPage.kt#groupHeader",
+      "evidence": "design/final/autotask-ui-final-v2.html#inbox .inbox-group",
+      "note": "series：命中 2 处（HTML:1025/1030），首项 child_count=2（span.risk + span.count）。生产 groupHeader(title,right) 存在（InboxPage.kt:159），high/sensitive 分组在 rebuildTickets（:118-141）。"
+    },
+    {
+      "order": 5,
+      "htmlSelector": "#inbox .ticket",
+      "text_excerpt": "事件合约 · ETHUSDT 开空 1,200 USDT",
+      "classes": ["ticket", "risk", "sel"],
+      "child_count": 3,
+      "android_candidate": "InboxPage.kt#ticket",
+      "evidence": "design/final/autotask-ui-final-v2.html#inbox .ticket",
+      "note": "series：命中 2 处（HTML:1026/1031），首项 child_count=3（.cbox / div 文本 / .amt）；data-ticket=1/2，onclick=toggleTicket，.sel 选中态、.risk 高危修饰。生产 ticket(item) 存在（InboxPage.kt:177），勾选/撤销由 controller 承载。"
+    },
+    {
+      "order": 6,
+      "htmlSelector": "#inbox .impact",
+      "text_excerpt": "执行 1 条 · 占用交易组额度 2/10；5 秒可撤销",
+      "classes": ["impact"],
+      "child_count": 3,
+      "android_candidate": "InboxPage.kt#impactContainer",
+      "evidence": "design/final/autotask-ui-final-v2.html#inbox .impact",
+      "note": "3 个 .r（执行额度/撤销/失效）；生产 impactContainer（InboxPage.kt:45/:111）+ rebuildImpact（:243-261）。"
+    },
+    {
+      "order": 7,
+      "htmlSelector": "#inbox .inbox-actions",
+      "text_excerpt": "已选 2/2；CONFIRM 2 ITEMS",
+      "classes": ["inbox-actions"],
+      "child_count": 2,
+      "android_candidate": "InboxPage.kt#confirmButton",
+      "evidence": "design/final/autotask-ui-final-v2.html#inbox .inbox-actions",
+      "note": "含 .sum（span>b#selCount + span）与 button#confirmBtn；生产 actionRow/confirmButton（InboxPage.kt:270-298）。"
+    },
+    {
+      "order": 8,
+      "htmlSelector": "#inbox #confirmBtn",
+      "text_excerpt": "CONFIRM 2 ITEMS（submitInbox）",
+      "classes": ["btn", "primary"],
+      "child_count": 0,
+      "android_candidate": "InboxPage.kt#confirmButton",
+      "evidence": "design/final/autotask-ui-final-v2.html#inbox #confirmBtn",
+      "note": "id 唯一；toggleTicket 改写文案/disabled（HTML:1615），submitInbox 确认后 toast+5s 撤销并 go('home')（:1616）。生产 confirmButton 见 :46/:276，beginConfirm/undo 见 :309-351。"
+    },
+    {
+      "order": 9,
+      "htmlSelector": "#inbox #selCount",
+      "text_excerpt": "已选 <b id=selCount>2</b>",
+      "classes": [],
+      "child_count": 0,
+      "android_candidate": "InboxPage.kt#selectedLabel",
+      "evidence": "design/final/autotask-ui-final-v2.html#inbox #selCount",
+      "note": "id 唯一；生产 selectedLabel（InboxPage.kt:47/:270）。"
+    },
+    {
+      "order": 10,
+      "htmlSelector": "#inbox .note",
+      "text_excerpt": "确认后只执行勾选项；9 分 42 秒后失效",
+      "classes": ["note"],
+      "child_count": 0,
+      "android_candidate": null,
+      "evidence": "design/final/autotask-ui-final-v2.html#inbox .note",
+      "note": "静态居中说明（HTML:1037）；生产本次未命中同构 note，候选 null。"
+    },
+    {
+      "order": 11,
+      "htmlSelector": "#inbox .section",
+      "text_excerpt": "最近处理 CLOSED",
+      "classes": ["section"],
+      "child_count": 2,
+      "android_candidate": null,
+      "evidence": "design/final/autotask-ui-final-v2.html#inbox .section",
+      "note": "inbox 内唯一 .section（HTML:1038）；生产 InboxPage.kt 本次未命中“最近处理/CLOSED”列表，候选 null，需核实或裁决为原型差异。"
+    },
+    {
+      "order": 12,
+      "htmlSelector": "#inbox .logrow",
+      "text_excerpt": "09:31 事件合约 · BTCUSDT 已确认 CONFIRMED",
+      "classes": ["logrow"],
+      "child_count": 3,
+      "android_candidate": null,
+      "evidence": "design/final/autotask-ui-final-v2.html#inbox .logrow",
+      "note": "series：命中 3 处（HTML:1040-1042，最近处理 CLOSED）；生产 InboxPage.kt 未命中对应历史行，候选 null。注意 .logrow 是跨页复用 class（logs/templates/inbox 均用），G3 归属需按父级区分。"
+    },
+    {
+      "order": 13,
+      "htmlSelector": "#inbox .state-layer[data-kind]",
+      "text_excerpt": "通用状态层 empty/loading/error/denied",
+      "classes": ["state-layer"],
+      "child_count": null,
+      "android_candidate": "InboxPage.kt",
+      "evidence": "design/final/autotask-ui-final-v2.html#inbox .state-layer[data-kind]",
+      "note": "运行时注入：静态 DOM 0 命中；通用 render() 见 HTML:1994-2025（inbox empty 动作：刷新/检查通知权限，:2006-2007）。生产 renderError():58、emptyState():77 存在；loading 走宿主 PlatformSubpageActivity.addLoading()（:1035，文字占位）；denied 无独立视图（UI_STATE_MATRIX §3 inbox 权限 ◐）。"
+    },
+    {
+      "order": 14,
+      "htmlSelector": "#inbox .long-block",
+      "text_excerpt": "long 态注入 40 条超长行（通用）",
+      "classes": ["long-block"],
+      "child_count": null,
+      "android_candidate": null,
+      "evidence": "design/final/autotask-ui-final-v2.html#inbox .long-block",
+      "note": "运行时注入：静态 DOM 0 命中；HTML:1977-1989。生产 inbox 无对应长内容压测结构（UI_STATE_MATRIX §3 inbox 长内容 ◐），候选 null。"
+    }
+  ]
+}
