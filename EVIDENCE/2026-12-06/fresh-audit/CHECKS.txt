@@ -1,0 +1,163 @@
+AutoTask fresh audit checks — 2026-12-06
+HEAD=8c11463
+--- check_core ---
+{
+  "ok": true,
+  "gate_version": "2.0.1",
+  "root": "C:\\Users\\Administrator\\Desktop\\automation\\repos\\autotask",
+  "summary": {
+    "pass": 20,
+    "warn": 0,
+    "fail": 0
+  },
+  "checks": [
+    {
+      "level": "PASS",
+      "code": "required",
+      "message": "AGENTS.md exists"
+    },
+    {
+      "level": "PASS",
+      "code": "required",
+      "message": "PROJECT.md exists"
+    },
+    {
+      "level": "PASS",
+      "code": "required",
+      "message": "STATE.json exists"
+    },
+    {
+      "level": "PASS",
+      "code": "required",
+      "message": "HANDOFF.md exists"
+    },
+    {
+      "level": "PASS",
+      "code": "required",
+      "message": "STATUS.md exists"
+    },
+    {
+      "level": "PASS",
+      "code": "required",
+      "message": "TASKS/README.md exists"
+    },
+    {
+      "level": "PASS",
+      "code": "required",
+      "message": "EVIDENCE/README.md exists"
+    },
+    {
+      "level": "PASS",
+      "code": "agents_size",
+      "message": "AGENTS.md 87 lines"
+    },
+    {
+      "level": "PASS",
+      "code": "agents_entry",
+      "message": "AGENTS.md declares single entry"
+    },
+    {
+      "level": "PASS",
+      "code": "agents_dual",
+      "message": "no dual-entry claim in AGENTS.md"
+    },
+    {
+      "level": "PASS",
+      "code": "state_schema",
+      "message": "STATE.json has required keys"
+    },
+    {
+      "level": "PASS",
+      "code": "project_sections",
+      "message": "PROJECT.md has 5 sections"
+    },
+    {
+      "level": "PASS",
+      "code": "tasks",
+      "message": "4 task file(s)"
+    },
+    {
+      "level": "PASS",
+      "code": "task_sections",
+      "message": "all tasks have 目标/验收/不做/证据"
+    },
+    {
+      "level": "PASS",
+      "code": "evidence",
+      "message": "4 dated evidence dir(s)"
+    },
+    {
+      "level": "PASS",
+      "code": "handoff",
+      "message": "HANDOFF.md has next actions"
+    },
+    {
+      "level": "PASS",
+      "code": "status_name",
+      "message": "STATUS.md matches project name"
+    },
+    {
+      "level": "PASS",
+      "code": "status_verified",
+      "message": "STATUS.md has Last verified"
+    },
+    {
+      "level": "PASS",
+      "code": "root_clutter",
+      "message": "root clean"
+    },
+    {
+      "level": "PASS",
+      "code": "duplicates",
+      "message": "no duplicate STATE/STATUS"
+    }
+  ]
+}
+CORE_EXIT=0
+--- check_governance ---
+=== AutoTask governance check ===
+[PASS] project identity — project_id=PRJ-AUTOTASK-001, version=2.1.0-fusion, head=
+[PASS] canonical uniqueness — BLUEPRINT.md=1, TRUTH.md=1, LEDGER.md=1, PROGRESS.md=1
+[PASS] prototype uniqueness — design/final/autotask-ui-final-v2.html
+[PASS] active task-graph uniqueness — repo-consolidation-tasks.json, ui-1to1-closeout-tasks.json
+[PASS] agent registry — 5 agents: orchestrator, foundation, design, qa, release
+[PASS] module registry — app, tasker-engine, ui-automator, coroutine-ui-automator, hidden-apis, assists, assists-log, assists-mp, assists-opcv, shared-library
+[PASS] component registry — 15 components
+[PASS] api registry — 3 APIs: POST /signal, GET /poll, GET /healthz
+[PASS] prototype manifest — 14 pages, 14 routes, source=design/final/autotask-ui-final-v2.html
+[PASS] asset manifest — 18 assets, 96 verified files
+[PASS] design-to-code map — 14 pages mapped; 42 code files
+[PASS] design tokens pointer — 29/29 colors, 9 type levels, 12 motion tokens
+[PASS] task registry — 36 tasks (done 17, doing 10, todo 9, blocked 0)
+[PASS] task package contract — 4 schema/doc files; tasks 11 / warnings 0 / result PASS
+[PASS] signal contract — 3 endpoints; contract + test present; SignalHub uses 17 builders
+[PASS] agent invocation log — 3 records; 3 unique request_id
+[PASS] compatibility matrix — v1/v2 × App 2.1.0-fusion; v2 manifest read gap recorded
+[PASS] evidence contract — 4-tuple sample valid; task_id AT-1TO1-005 resolvable
+[PASS] governance docs present — docs/governance/README.md, docs/governance/AUDIT-REPORT.md, docs/governance/GAP-ANALYSIS.md, docs/governance/IMPLEMENTATION-PLAN.md
+[PASS] entry pointers — AGENTS.md + canon INDEX point to governance index
+[PASS] CI governance gate — governance check is in Android CI
+[PASS] tracked secrets — no tracked local.properties / keystore / .env / .jks
+[PASS] document drift scan — no known drift
+---
+SUMMARY: PASS 23 / WARNING 0 / FAIL 0 / BLOCKED 0
+RESULT: PASS
+GOV_EXIT=0
+--- data chain ---
+PROGRESS CHECK: PASS
+HEAD: 8c11463
+repo-consolidation: 14/14 done, 0 doing, 0 todo, 0 blocked
+ui-1to1-closeout: 3/22 done, 10 doing, 9 todo, 0 blocked
+gates: G0=PASS G1=DOING G2=DOING G2.5=PASS G3=TODO G4=TODO G5=TODO
+evidence: tracked 24/24 present; local E0 3 declared
+PROGRESS_EXIT=0
+FRESHNESS: PASS
+as_of: 2026-12-06; head: 8c11463; metrics: 31; docs: 4
+FRESHNESS_EXIT=0
+DASHBOARD: PASS
+metrics: 12; csv rows: 32; page rows: 14
+weighted_delivery: 75.7%; 1:1: 51.3%
+DASHBOARD_EXIT=0
+--- artifact ---
+APK_BYTES=118661491
+APK_SHA256=F9C6B40C190441025C85166C8B79304D45D521BD3209EDD02B52DD8DCA48F60D

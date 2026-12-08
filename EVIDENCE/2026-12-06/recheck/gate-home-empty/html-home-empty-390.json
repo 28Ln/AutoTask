@@ -1,0 +1,420 @@
+{
+  "schema": "autotask.ui-ir/v1",
+  "platform": "html",
+  "route": "home",
+  "screenState": "empty",
+  "dataFixture": "0-tasks",
+  "theme": "dark",
+  "viewport": {
+    "w": 390,
+    "h": 844,
+    "unit": "px"
+  },
+  "fontScale": 1,
+  "source": "file:///C:/Users/Administrator/Desktop/automation/repos/autotask/design/final/autotask-ui-final-v2.html?screen=home&state=empty&theme=dark&w=390&dev=0",
+  "generatedAt": "2026-12-05T16:28:19.689Z",
+  "sections": [
+    {
+      "id": "brand",
+      "role": "BrandHeader",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 70,
+        "w": 358,
+        "h": 57
+      },
+      "clippedBottom": false,
+      "nodeCount": 16,
+      "texts": [
+        "AUTOTASK",
+        "PLATFORM · 2.1.0"
+      ],
+      "fontSizes": [
+        10,
+        16
+      ],
+      "colors": [
+        "#e8f4f1",
+        "color(srgb 0.027451 0.0470588 0.0627451 / 0.86)",
+        "#04201c",
+        "#708783",
+        "#9db2ae",
+        "#111d22"
+      ],
+      "touchTargets": [
+        {
+          "id": null,
+          "class": "iconbtn",
+          "tag": "button",
+          "text": null,
+          "w": 48,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": null,
+          "class": "iconbtn",
+          "tag": "button",
+          "text": null,
+          "w": 48,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        }
+      ],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": ".brandrow",
+        "rootCount": 1,
+        "rootTags": [
+          "header.brandrow"
+        ]
+      }
+    },
+    {
+      "id": "hero",
+      "role": "Hero",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 141,
+        "w": 358,
+        "h": 171
+      },
+      "clippedBottom": false,
+      "nodeCount": 5,
+      "texts": [
+        "WORKBENCH · 2026.11.28",
+        "手机在跑，",
+        "你在掌控。",
+        "0 个任务 · 0 个常驻 · 今日 0 次运行。平台负责执行，你只处理例外。"
+      ],
+      "fontSizes": [
+        10,
+        14,
+        31
+      ],
+      "colors": [
+        "#e8f4f1",
+        "#708783",
+        "#5eead4",
+        "#9db2ae"
+      ],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": ".hero",
+        "rootCount": 1,
+        "rootTags": [
+          "div.hero"
+        ]
+      }
+    },
+    {
+      "id": "metrics",
+      "role": "MetricRow",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 328,
+        "w": 358,
+        "h": 86
+      },
+      "clippedBottom": false,
+      "nodeCount": 17,
+      "texts": [
+        "TODAY RUNS",
+        "0",
+        "0 完成",
+        "SUCCESS",
+        "0/0",
+        "INBOX",
+        "0 待确认",
+        "RESIDENT",
+        "0 分组"
+      ],
+      "fontSizes": [
+        10,
+        12,
+        22
+      ],
+      "colors": [
+        "#e8f4f1",
+        "#708783",
+        "#7ee2b8",
+        "#ffb86b",
+        "#5eead4"
+      ],
+      "touchTargets": [
+        {
+          "id": null,
+          "class": "metric",
+          "tag": "div",
+          "text": null,
+          "w": 85,
+          "h": 86,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": null,
+          "class": "metric.green",
+          "tag": "div",
+          "text": null,
+          "w": 85,
+          "h": 86,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": null,
+          "class": "metric.amber",
+          "tag": "div",
+          "text": null,
+          "w": 85,
+          "h": 86,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": null,
+          "class": "metric.accent",
+          "tag": "div",
+          "text": null,
+          "w": 85,
+          "h": 86,
+          "clipped": false,
+          "under48": false
+        }
+      ],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": ".metrics",
+        "rootCount": 1,
+        "rootTags": [
+          "div.metrics"
+        ]
+      }
+    },
+    {
+      "id": "notification",
+      "role": "PermissionBanner",
+      "present": true,
+      "visible": false,
+      "bounds": null,
+      "clippedBottom": false,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": ".inline-banner",
+        "rootCount": 10,
+        "rootTags": [
+          "div.inline-banner.st-hidden",
+          "div.inline-banner.accent",
+          "div.inline-banner.accent",
+          "div.inline-banner.danger",
+          "div.inline-banner.accent",
+          "div.inline-banner",
+          "div.inline-banner.accent",
+          "div.inline-banner.accent",
+          "div.inline-banner.danger",
+          "div.inline-banner"
+        ]
+      }
+    },
+    {
+      "id": "empty",
+      "role": "EmptyState",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 426,
+        "w": 358,
+        "h": 223
+      },
+      "clippedBottom": false,
+      "nodeCount": 9,
+      "texts": [
+        "还没有任务",
+        "从模板开始，或新建一个。任务不会凭空出现。",
+        "新建任务",
+        "去模板包"
+      ],
+      "fontSizes": [
+        12,
+        14,
+        18
+      ],
+      "colors": [
+        "#e8f4f1",
+        "#0d151a",
+        "#5eead4",
+        "#9db2ae",
+        "#04201c"
+      ],
+      "touchTargets": [
+        {
+          "id": null,
+          "class": "primary",
+          "tag": "button",
+          "text": "新建任务",
+          "w": 78,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": null,
+          "class": null,
+          "tag": "button",
+          "text": "去模板包",
+          "w": 78,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        }
+      ],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": ".state-layer.home-empty",
+        "rootCount": 1,
+        "rootTags": [
+          "div.state-layer.home-empty"
+        ]
+      }
+    },
+    {
+      "id": "running",
+      "role": "RunningCard",
+      "present": true,
+      "visible": false,
+      "bounds": null,
+      "clippedBottom": false,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": ".active-card",
+        "rootCount": 1,
+        "rootTags": [
+          "div.active-card.st-hidden"
+        ]
+      }
+    },
+    {
+      "id": "quick",
+      "role": "QuickStartGrid",
+      "present": true,
+      "visible": false,
+      "bounds": null,
+      "clippedBottom": false,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": ".quick-grid",
+        "rootCount": 1,
+        "rootTags": [
+          "div.quick-grid.st-hidden"
+        ]
+      }
+    },
+    {
+      "id": "inbox",
+      "role": "InboxCard",
+      "present": true,
+      "visible": false,
+      "bounds": null,
+      "clippedBottom": false,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": ".inbox-strip",
+        "rootCount": 1,
+        "rootTags": [
+          "div.inbox-strip.st-hidden"
+        ]
+      }
+    },
+    {
+      "id": "recent",
+      "role": "RecentRuns",
+      "present": true,
+      "visible": false,
+      "bounds": null,
+      "clippedBottom": false,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": ".runrow",
+        "rootCount": 6,
+        "rootTags": [
+          "div.runrow",
+          "div.runrow",
+          "div.runrow",
+          "div.runrow",
+          "div.runrow",
+          "div.runrow"
+        ]
+      }
+    },
+    {
+      "id": "checks",
+      "role": "PlatformChecks",
+      "present": true,
+      "visible": false,
+      "bounds": null,
+      "clippedBottom": false,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": ".health-row",
+        "rootCount": 4,
+        "rootTags": [
+          "div.health-row.st-hidden",
+          "div.health-row.st-hidden",
+          "div.health-row.st-hidden",
+          "div.health-row.st-hidden"
+        ]
+      }
+    }
+  ]
+}

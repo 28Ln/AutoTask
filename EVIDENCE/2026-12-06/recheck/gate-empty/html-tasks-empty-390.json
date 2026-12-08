@@ -1,0 +1,400 @@
+{
+  "schema": "autotask.ui-ir/v1",
+  "platform": "html",
+  "route": "tasks",
+  "screenState": "empty",
+  "dataFixture": "0-tasks",
+  "theme": "dark",
+  "viewport": {
+    "w": 390,
+    "h": 844,
+    "unit": "px"
+  },
+  "fontScale": 1,
+  "source": "file:///C:/Users/Administrator/Desktop/automation/repos/autotask/design/final/autotask-ui-final-v2.html?screen=tasks&state=empty&theme=dark&w=390&dev=0",
+  "generatedAt": "2026-12-05T16:24:30.311Z",
+  "sections": [
+    {
+      "id": "head",
+      "role": "PageHead",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 84,
+        "w": 358,
+        "h": 54
+      },
+      "clippedBottom": false,
+      "nodeCount": 11,
+      "texts": [
+        "任务库",
+        "0 TASKS · 0 GROUPS"
+      ],
+      "fontSizes": [
+        10,
+        24
+      ],
+      "colors": [
+        "#e8f4f1",
+        "#708783",
+        "#9db2ae",
+        "#111d22"
+      ],
+      "touchTargets": [
+        {
+          "id": null,
+          "class": "iconbtn",
+          "tag": "button",
+          "text": null,
+          "w": 48,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": null,
+          "class": "iconbtn",
+          "tag": "button",
+          "text": null,
+          "w": 48,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        }
+      ],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#tasks .pagehead",
+        "rootCount": 1,
+        "rootTags": [
+          "div.pagehead"
+        ]
+      }
+    },
+    {
+      "id": "search",
+      "role": "SearchBox",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 146,
+        "w": 358,
+        "h": 48
+      },
+      "clippedBottom": false,
+      "nodeCount": 4,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [
+        "#e8f4f1",
+        "#0d151a",
+        "#708783"
+      ],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#tasks .searchbox",
+        "rootCount": 1,
+        "rootTags": [
+          "div#searchBox.searchbox"
+        ]
+      }
+    },
+    {
+      "id": "filters",
+      "role": "FilterChips",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 204,
+        "w": 358,
+        "h": 48
+      },
+      "clippedBottom": false,
+      "nodeCount": 6,
+      "texts": [
+        "全部 0",
+        "常驻 0",
+        "一次性 0",
+        "异常 0",
+        "已停用 0"
+      ],
+      "fontSizes": [
+        12
+      ],
+      "colors": [
+        "#e8f4f1",
+        "#5eead4",
+        "#708783"
+      ],
+      "touchTargets": [
+        {
+          "id": null,
+          "class": "on",
+          "tag": "button",
+          "text": "全部 0",
+          "w": 65,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": null,
+          "class": null,
+          "tag": "button",
+          "text": "常驻 0",
+          "w": 65,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": null,
+          "class": null,
+          "tag": "button",
+          "text": "一次性 0",
+          "w": 77,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": null,
+          "class": null,
+          "tag": "button",
+          "text": "异常 0",
+          "w": 65,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": null,
+          "class": null,
+          "tag": "button",
+          "text": "已停用 0",
+          "w": 56,
+          "h": 48,
+          "clipped": true,
+          "under48": false
+        }
+      ],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#tasks .filters",
+        "rootCount": 1,
+        "rootTags": [
+          "div#taskFilters.filters"
+        ]
+      }
+    },
+    {
+      "id": "meta",
+      "role": "ListMeta",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 252,
+        "w": 358,
+        "h": 31
+      },
+      "clippedBottom": false,
+      "nodeCount": 3,
+      "texts": [
+        "0 个任务 · 已显示 0",
+        "管理模式可多选"
+      ],
+      "fontSizes": [
+        12
+      ],
+      "colors": [
+        "#708783"
+      ],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#tasks .listmeta",
+        "rootCount": 1,
+        "rootTags": [
+          "div.listmeta"
+        ]
+      }
+    },
+    {
+      "id": "list",
+      "role": "TaskList",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 283,
+        "w": 358,
+        "h": 448
+      },
+      "clippedBottom": false,
+      "nodeCount": 7,
+      "texts": [
+        "还没有任务",
+        "从模板开始，或新建一个。任务不会凭空出现。",
+        "新建任务",
+        "模板"
+      ],
+      "fontSizes": [
+        12,
+        14,
+        18
+      ],
+      "colors": [
+        "#e8f4f1",
+        "#9db2ae",
+        "#04201c",
+        "#5eead4",
+        "#111d22"
+      ],
+      "touchTargets": [
+        {
+          "id": null,
+          "class": "btn.primary",
+          "tag": "button",
+          "text": "新建任务",
+          "w": 78,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": null,
+          "class": "btn",
+          "tag": "button",
+          "text": "模板",
+          "w": 54,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        }
+      ],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#tasks #taskList",
+        "rootCount": 1,
+        "rootTags": [
+          "div#taskList.empty-list"
+        ]
+      }
+    },
+    {
+      "id": "row",
+      "role": "TaskRow",
+      "present": false,
+      "visible": false,
+      "bounds": null,
+      "clippedBottom": false,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#tasks .taskrow",
+        "rootCount": 0,
+        "rootTags": []
+      }
+    },
+    {
+      "id": "footer",
+      "role": "LoadMore",
+      "present": true,
+      "visible": false,
+      "bounds": null,
+      "clippedBottom": false,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#tasks #taskFooter",
+        "rootCount": 1,
+        "rootTags": [
+          "div#taskFooter"
+        ]
+      }
+    },
+    {
+      "id": "empty",
+      "role": "EmptyState",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 283,
+        "w": 358,
+        "h": 212
+      },
+      "clippedBottom": false,
+      "nodeCount": 6,
+      "texts": [
+        "还没有任务",
+        "从模板开始，或新建一个。任务不会凭空出现。",
+        "新建任务",
+        "模板"
+      ],
+      "fontSizes": [
+        12,
+        14,
+        18
+      ],
+      "colors": [
+        "#e8f4f1",
+        "#9db2ae",
+        "#04201c",
+        "#5eead4",
+        "#111d22"
+      ],
+      "touchTargets": [
+        {
+          "id": null,
+          "class": "btn.primary",
+          "tag": "button",
+          "text": "新建任务",
+          "w": 78,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": null,
+          "class": "btn",
+          "tag": "button",
+          "text": "模板",
+          "w": 54,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        }
+      ],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#tasks .empty",
+        "rootCount": 1,
+        "rootTags": [
+          "div.empty"
+        ]
+      }
+    }
+  ]
+}

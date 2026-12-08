@@ -1,0 +1,899 @@
+{
+  "schema": "autotask.ui-ir/v1",
+  "platform": "android-runtime",
+  "route": "tasks",
+  "screenState": "normal",
+  "dataFixture": "tasks48",
+  "theme": "dark",
+  "viewport": {
+    "w": 390,
+    "h": 844,
+    "unit": "dp"
+  },
+  "fontScale": null,
+  "source": "EVIDENCE/2026-12-05/task-0004/android-tasks-normal-tasks48.xml",
+  "generatedAt": "2026-12-05T16:20:28.404Z",
+  "runtime": {
+    "uiDump": true,
+    "fontMetrics": false,
+    "colorMetrics": false,
+    "note": "UIAutomator exposes text, bounds and clickability; it does not expose computed text size or color."
+  },
+  "sections": [
+    {
+      "id": "head",
+      "role": "PageHead",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 100,
+        "w": 358,
+        "h": 53
+      },
+      "clippedBottom": false,
+      "nodeCount": 10,
+      "texts": [
+        "任务库",
+        "48 TASKS · 6 GROUPS",
+        "管理"
+      ],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [
+        {
+          "id": "autotask_tasks_manage",
+          "class": "android.widget.Button",
+          "text": "管理",
+          "contentDesc": null,
+          "w": 88,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": "autotask_tasks_new",
+          "class": "android.widget.ImageButton",
+          "text": null,
+          "contentDesc": "新建任务",
+          "w": 48,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": "autotask_tasks_manage",
+          "class": "android.widget.Button",
+          "text": "管理",
+          "contentDesc": null,
+          "w": 88,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": "autotask_tasks_new",
+          "class": "android.widget.ImageButton",
+          "text": null,
+          "contentDesc": "新建任务",
+          "w": 48,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        }
+      ],
+      "fontSizesUnknown": true,
+      "colorsUnknown": true,
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "androidIds": [
+          "autotask_tasks_head",
+          "autotask_tasks_title",
+          "autotask_tasks_count",
+          "autotask_tasks_manage",
+          "autotask_tasks_new"
+        ],
+        "matchedIds": [
+          "autotask_tasks_head",
+          "autotask_tasks_title",
+          "autotask_tasks_count",
+          "autotask_tasks_manage",
+          "autotask_tasks_new"
+        ],
+        "rootIds": [
+          "autotask_tasks_head",
+          "autotask_tasks_title",
+          "autotask_tasks_count",
+          "autotask_tasks_manage",
+          "autotask_tasks_new"
+        ],
+        "contentDescs": [
+          "新建任务"
+        ],
+        "clippedNodes": 0
+      }
+    },
+    {
+      "id": "search",
+      "role": "SearchBox",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 161,
+        "w": 358,
+        "h": 48
+      },
+      "clippedBottom": false,
+      "nodeCount": 5,
+      "texts": [
+        "搜索任务名 / 分组 / 描述"
+      ],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [
+        {
+          "id": "autotask_tasks_search_input",
+          "class": "android.widget.EditText",
+          "text": "搜索任务名 / 分组 / 描述",
+          "contentDesc": null,
+          "w": 314,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": "autotask_tasks_search_input",
+          "class": "android.widget.EditText",
+          "text": "搜索任务名 / 分组 / 描述",
+          "contentDesc": null,
+          "w": 314,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        }
+      ],
+      "fontSizesUnknown": true,
+      "colorsUnknown": true,
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "androidIds": [
+          "autotask_tasks_search",
+          "autotask_tasks_search_input",
+          "autotask_tasks_search_clear"
+        ],
+        "matchedIds": [
+          "autotask_tasks_search",
+          "autotask_tasks_search_input"
+        ],
+        "rootIds": [
+          "autotask_tasks_search",
+          "autotask_tasks_search_input"
+        ],
+        "contentDescs": [
+          "搜索任务名 / 分组 / 描述"
+        ],
+        "clippedNodes": 0
+      }
+    },
+    {
+      "id": "filters",
+      "role": "FilterChips",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 219,
+        "w": 358,
+        "h": 48
+      },
+      "clippedBottom": false,
+      "nodeCount": 6,
+      "texts": [
+        "全部 48",
+        "常驻 32",
+        "一次性 16",
+        "异常 0"
+      ],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [
+        {
+          "id": null,
+          "class": "android.widget.Button",
+          "text": "全部 48",
+          "contentDesc": "全部 48",
+          "w": 88,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": null,
+          "class": "android.widget.Button",
+          "text": "常驻 32",
+          "contentDesc": "常驻 32",
+          "w": 88,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": null,
+          "class": "android.widget.Button",
+          "text": "一次性 16",
+          "contentDesc": "一次性 16",
+          "w": 88,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": null,
+          "class": "android.widget.Button",
+          "text": "异常 0",
+          "contentDesc": "异常 0",
+          "w": 70,
+          "h": 48,
+          "clipped": true,
+          "under48": false
+        }
+      ],
+      "fontSizesUnknown": true,
+      "colorsUnknown": true,
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "androidIds": [
+          "autotask_tasks_filters"
+        ],
+        "matchedIds": [
+          "autotask_tasks_filters"
+        ],
+        "rootIds": [
+          "autotask_tasks_filters"
+        ],
+        "contentDescs": [
+          "全部 48",
+          "常驻 32",
+          "一次性 16",
+          "异常 0"
+        ],
+        "clippedNodes": 1
+      }
+    },
+    {
+      "id": "meta",
+      "role": "ListMeta",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 267,
+        "w": 358,
+        "h": 31
+      },
+      "clippedBottom": false,
+      "nodeCount": 1,
+      "texts": [
+        "48 个任务 · 已显示 14"
+      ],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "fontSizesUnknown": true,
+      "colorsUnknown": true,
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "androidIds": [
+          "autotask_tasks_meta"
+        ],
+        "matchedIds": [
+          "autotask_tasks_meta"
+        ],
+        "rootIds": [
+          "autotask_tasks_meta"
+        ],
+        "contentDescs": [],
+        "clippedNodes": 0
+      }
+    },
+    {
+      "id": "list",
+      "role": "TaskList",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 298,
+        "w": 358,
+        "h": 448
+      },
+      "clippedBottom": false,
+      "nodeCount": 111,
+      "texts": [
+        "日常 8",
+        "GROUP",
+        "示",
+        "示例任务 0 · 日常",
+        "单次 · 日常",
+        "未运行",
+        "READY",
+        "示例任务 12 · 日常",
+        "示例任务 18 · 日常",
+        "示例任务 24 · 日常",
+        "示例任务 30 · 日常"
+      ],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [
+        {
+          "id": null,
+          "class": "android.widget.LinearLayout",
+          "text": null,
+          "contentDesc": null,
+          "w": 358,
+          "h": 66,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": "task_card",
+          "class": "androidx.cardview.widget.CardView",
+          "text": null,
+          "contentDesc": "示例任务 0 · 日常",
+          "w": 358,
+          "h": 77,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": "task_more",
+          "class": "android.widget.ImageButton",
+          "text": null,
+          "contentDesc": "更多操作",
+          "w": 48,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": "task_card",
+          "class": "androidx.cardview.widget.CardView",
+          "text": null,
+          "contentDesc": "示例任务 12 · 日常",
+          "w": 358,
+          "h": 77,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": "task_more",
+          "class": "android.widget.ImageButton",
+          "text": null,
+          "contentDesc": "更多操作",
+          "w": 48,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": "task_card",
+          "class": "androidx.cardview.widget.CardView",
+          "text": null,
+          "contentDesc": "示例任务 18 · 日常",
+          "w": 358,
+          "h": 77,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": "task_more",
+          "class": "android.widget.ImageButton",
+          "text": null,
+          "contentDesc": "更多操作",
+          "w": 48,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": "task_card",
+          "class": "androidx.cardview.widget.CardView",
+          "text": null,
+          "contentDesc": "示例任务 24 · 日常",
+          "w": 358,
+          "h": 77,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": "task_more",
+          "class": "android.widget.ImageButton",
+          "text": null,
+          "contentDesc": "更多操作",
+          "w": 48,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": "task_card",
+          "class": "androidx.cardview.widget.CardView",
+          "text": null,
+          "contentDesc": "示例任务 30 · 日常",
+          "w": 358,
+          "h": 44,
+          "clipped": true,
+          "under48": false
+        },
+        {
+          "id": "task_more",
+          "class": "android.widget.ImageButton",
+          "text": null,
+          "contentDesc": "更多操作",
+          "w": 48,
+          "h": 30,
+          "clipped": true,
+          "under48": false
+        },
+        {
+          "id": null,
+          "class": "android.widget.LinearLayout",
+          "text": null,
+          "contentDesc": null,
+          "w": 358,
+          "h": 66,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": "task_card",
+          "class": "androidx.cardview.widget.CardView",
+          "text": null,
+          "contentDesc": "示例任务 0 · 日常",
+          "w": 358,
+          "h": 77,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": "task_more",
+          "class": "android.widget.ImageButton",
+          "text": null,
+          "contentDesc": "更多操作",
+          "w": 48,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": "task_card",
+          "class": "androidx.cardview.widget.CardView",
+          "text": null,
+          "contentDesc": "示例任务 12 · 日常",
+          "w": 358,
+          "h": 77,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": "task_more",
+          "class": "android.widget.ImageButton",
+          "text": null,
+          "contentDesc": "更多操作",
+          "w": 48,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": "task_card",
+          "class": "androidx.cardview.widget.CardView",
+          "text": null,
+          "contentDesc": "示例任务 18 · 日常",
+          "w": 358,
+          "h": 77,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": "task_more",
+          "class": "android.widget.ImageButton",
+          "text": null,
+          "contentDesc": "更多操作",
+          "w": 48,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": "task_card",
+          "class": "androidx.cardview.widget.CardView",
+          "text": null,
+          "contentDesc": "示例任务 24 · 日常",
+          "w": 358,
+          "h": 77,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": "task_more",
+          "class": "android.widget.ImageButton",
+          "text": null,
+          "contentDesc": "更多操作",
+          "w": 48,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": "task_card",
+          "class": "androidx.cardview.widget.CardView",
+          "text": null,
+          "contentDesc": "示例任务 30 · 日常",
+          "w": 358,
+          "h": 44,
+          "clipped": true,
+          "under48": false
+        },
+        {
+          "id": "task_more",
+          "class": "android.widget.ImageButton",
+          "text": null,
+          "contentDesc": "更多操作",
+          "w": 48,
+          "h": 30,
+          "clipped": true,
+          "under48": false
+        }
+      ],
+      "fontSizesUnknown": true,
+      "colorsUnknown": true,
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "androidIds": [
+          "autotask_tasks_list",
+          "autotask_tasks_list_legacy"
+        ],
+        "matchedIds": [
+          "autotask_tasks_list",
+          "autotask_tasks_list_legacy"
+        ],
+        "rootIds": [
+          "autotask_tasks_list",
+          "autotask_tasks_list_legacy"
+        ],
+        "contentDescs": [
+          "示例任务 0 · 日常",
+          "更多操作",
+          "示例任务 12 · 日常",
+          "示例任务 18 · 日常",
+          "示例任务 24 · 日常",
+          "示例任务 30 · 日常"
+        ],
+        "clippedNodes": 4
+      }
+    },
+    {
+      "id": "row",
+      "role": "TaskRow",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 370,
+        "w": 358,
+        "h": 376
+      },
+      "clippedBottom": true,
+      "nodeCount": 117,
+      "texts": [
+        "示",
+        "示例任务 0 · 日常",
+        "单次 · 日常",
+        "未运行",
+        "READY",
+        "示例任务 12 · 日常",
+        "示例任务 18 · 日常",
+        "示例任务 24 · 日常",
+        "示例任务 30 · 日常"
+      ],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [
+        {
+          "id": "task_card",
+          "class": "androidx.cardview.widget.CardView",
+          "text": null,
+          "contentDesc": "示例任务 0 · 日常",
+          "w": 358,
+          "h": 77,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": "task_more",
+          "class": "android.widget.ImageButton",
+          "text": null,
+          "contentDesc": "更多操作",
+          "w": 48,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": "task_more",
+          "class": "android.widget.ImageButton",
+          "text": null,
+          "contentDesc": "更多操作",
+          "w": 48,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": "task_more",
+          "class": "android.widget.ImageButton",
+          "text": null,
+          "contentDesc": "更多操作",
+          "w": 48,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": "task_card",
+          "class": "androidx.cardview.widget.CardView",
+          "text": null,
+          "contentDesc": "示例任务 12 · 日常",
+          "w": 358,
+          "h": 77,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": "task_more",
+          "class": "android.widget.ImageButton",
+          "text": null,
+          "contentDesc": "更多操作",
+          "w": 48,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": "task_more",
+          "class": "android.widget.ImageButton",
+          "text": null,
+          "contentDesc": "更多操作",
+          "w": 48,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": "task_more",
+          "class": "android.widget.ImageButton",
+          "text": null,
+          "contentDesc": "更多操作",
+          "w": 48,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": "task_card",
+          "class": "androidx.cardview.widget.CardView",
+          "text": null,
+          "contentDesc": "示例任务 18 · 日常",
+          "w": 358,
+          "h": 77,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": "task_more",
+          "class": "android.widget.ImageButton",
+          "text": null,
+          "contentDesc": "更多操作",
+          "w": 48,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": "task_more",
+          "class": "android.widget.ImageButton",
+          "text": null,
+          "contentDesc": "更多操作",
+          "w": 48,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": "task_more",
+          "class": "android.widget.ImageButton",
+          "text": null,
+          "contentDesc": "更多操作",
+          "w": 48,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": "task_card",
+          "class": "androidx.cardview.widget.CardView",
+          "text": null,
+          "contentDesc": "示例任务 24 · 日常",
+          "w": 358,
+          "h": 77,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": "task_more",
+          "class": "android.widget.ImageButton",
+          "text": null,
+          "contentDesc": "更多操作",
+          "w": 48,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": "task_more",
+          "class": "android.widget.ImageButton",
+          "text": null,
+          "contentDesc": "更多操作",
+          "w": 48,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": "task_more",
+          "class": "android.widget.ImageButton",
+          "text": null,
+          "contentDesc": "更多操作",
+          "w": 48,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": "task_card",
+          "class": "androidx.cardview.widget.CardView",
+          "text": null,
+          "contentDesc": "示例任务 30 · 日常",
+          "w": 358,
+          "h": 44,
+          "clipped": true,
+          "under48": false
+        },
+        {
+          "id": "task_more",
+          "class": "android.widget.ImageButton",
+          "text": null,
+          "contentDesc": "更多操作",
+          "w": 48,
+          "h": 30,
+          "clipped": true,
+          "under48": false
+        },
+        {
+          "id": "task_more",
+          "class": "android.widget.ImageButton",
+          "text": null,
+          "contentDesc": "更多操作",
+          "w": 48,
+          "h": 30,
+          "clipped": true,
+          "under48": false
+        },
+        {
+          "id": "task_more",
+          "class": "android.widget.ImageButton",
+          "text": null,
+          "contentDesc": "更多操作",
+          "w": 48,
+          "h": 30,
+          "clipped": true,
+          "under48": false
+        }
+      ],
+      "fontSizesUnknown": true,
+      "colorsUnknown": true,
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "androidIds": [
+          "task_card",
+          "task_row",
+          "task_title",
+          "task_meta",
+          "task_health",
+          "task_status",
+          "task_switch",
+          "task_more"
+        ],
+        "matchedIds": [
+          "task_card",
+          "task_row",
+          "task_title",
+          "task_meta",
+          "task_health",
+          "task_status",
+          "task_more"
+        ],
+        "rootIds": [
+          "task_card",
+          "task_row",
+          "task_title",
+          "task_meta",
+          "task_health",
+          "task_status",
+          "task_more"
+        ],
+        "contentDescs": [
+          "示例任务 0 · 日常",
+          "更多操作",
+          "示例任务 12 · 日常",
+          "示例任务 18 · 日常",
+          "示例任务 24 · 日常",
+          "示例任务 30 · 日常"
+        ],
+        "clippedNodes": 4
+      }
+    },
+    {
+      "id": "footer",
+      "role": "LoadMore",
+      "present": false,
+      "visible": false,
+      "bounds": null,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "fontSizesUnknown": true,
+      "colorsUnknown": true,
+      "declaredVisibility": "absent",
+      "runtimeStateUnknown": false,
+      "meta": {
+        "androidIds": [
+          "autotask_tasks_footer"
+        ],
+        "matchedIds": []
+      }
+    },
+    {
+      "id": "empty",
+      "role": "EmptyState",
+      "present": false,
+      "visible": false,
+      "bounds": null,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "fontSizesUnknown": true,
+      "colorsUnknown": true,
+      "declaredVisibility": "absent",
+      "runtimeStateUnknown": false,
+      "meta": {
+        "androidIds": [
+          "autotask_tasks_empty"
+        ],
+        "matchedIds": []
+      }
+    }
+  ]
+}
