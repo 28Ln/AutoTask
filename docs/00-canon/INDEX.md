@@ -30,6 +30,7 @@
 - `docs/archive/`：旧审计材料的索引；旧正文已从工作树移除，历史在 git；只读，不更新。
 - `docs/exports/`：由 canon 生成的表格/导出；只读快照。
 - `design/`：UI 设计基准与预览；不是产品架构或当前进度。
+- `board/`：项目控制室（六视图静态快照 + 生成器 + data/*.json 副本）；**派生只读**，数字只能来自上游 STATE/metrics/workflow/evidence，重跑 `generate_baseline.py` 即可重建，不得在此手改数字或另立口径。
 - `.claude/`、`.agents/`、`skills-lock.json`：本地 AI 工具配置；不进入版本库，不是项目规则。
 - 根目录 `AutoTask-*.xlsx`：已清理；新导出只进 `docs/exports/`。
 

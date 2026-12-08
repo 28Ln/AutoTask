@@ -1,7 +1,7 @@
 {
-  "wave": "CLOSEOUT-G2",
-  "updatedAt": "2026-12-04T00:40:00+08:00",
-  "head": "960eaea",
+  "wave": "CLOSEOUT-G2.5",
+  "updatedAt": "2026-12-05T16:15:00+08:00",
+  "head": "8c11463",
   "note": "head 是最近一次状态写入的生成锚点；当前 HEAD 以 git log -1 为准；机器汇总见 workflow/progress-state.json",
   "remote": "ssh://git@ssh.github.com:443/28Ln/AutoTask.git",
   "workflow": "workflow/ui-1to1-closeout.yaml",
@@ -12,6 +12,7 @@
     "G0": "PASS",
     "G1": "DOING",
     "G2": "DOING",
+    "G2.5": "PASS",
     "G3": "TODO",
     "G4": "TODO",
     "G5": "TODO"
@@ -85,10 +86,16 @@
       "docs/audit/evidence/1to1/g2-2026-12-03/390/06-logs-390.png"
     ],
     "g2Audit": "docs/audit/2026-12-03-g2-device-verification.md",
+    "g25": [
+      "EVIDENCE/2026-12-04/task-0003/gate-home-empty-runtime-p4b/diff-home-empty-vs-empty.json",
+      "EVIDENCE/2026-12-04/task-0003/p4b/html-vs-android-empty-390.png",
+      "EVIDENCE/2026-12-04/task-0003/p4b/android-home-empty-0tasks.xml",
+      "EVIDENCE/2026-12-04/task-0003/REPORT.md"
+    ],
     "build": {
       "apk": "app/build/outputs/apk/debug/app-debug.apk",
-      "bytes": 118658835,
-      "sha256": "34459F7EB445E772205B57B99665B9A70F7CFFC9CF3EEEA5F219D5B4EF4DA8BD",
+      "bytes": 118660811,
+      "sha256": "4FE3436B2BFA01561C01873A77C41D3AD1A6DF8D8EBD0E6A185D55EDAE3B6493",
       "abis": [
         "arm64-v8a",
         "x86_64"
@@ -96,12 +103,12 @@
       "variant": "debug"
     },
     "tests": {
-      "appJvm": 108,
-      "engineJvm": 14,
-      "total": 122,
+      "appJvm": 117,
+      "engineJvm": 12,
+      "total": 129,
       "failures": 0,
       "skipped": 0,
-      "note": "2026-12-03 01:28 final JVM run; later source change is InboxPage line-ending normalization only"
+      "note": "2026-12-04 20:37 JVM run after P4b: app 117 + engine 12 = 129 unique; engine debug/release both 12"
     },
     "lint": {
       "errors": 0,
@@ -128,6 +135,16 @@
       "docs/audit/evidence/ui-states/logs-filter-fail-390.png",
       "docs/audit/evidence/motion/motion-evidence.txt",
       "design/final/ICON_MAP.md"
+    ],
+    "task0004": [
+      "EVIDENCE/2026-12-05/task-0004/gate-tasks-normal-tasks48/diff-tasks-normal-vs-normal.json",
+      "EVIDENCE/2026-12-05/task-0004/html-vs-android-tasks-normal-390.png",
+      "EVIDENCE/2026-12-05/task-0004/android-tasks-normal-tasks48.xml",
+      "EVIDENCE/2026-12-05/task-0004/gate-tasks-empty-0tasks/diff-tasks-empty-vs-empty.json",
+      "EVIDENCE/2026-12-05/task-0004/html-vs-android-tasks-empty-390.png",
+      "EVIDENCE/2026-12-05/task-0004/android-tasks-empty-0tasks.xml",
+      "EVIDENCE/2026-12-05/task-0004/REPORT.md",
+      "design/final/contract/tasks.contract.json"
     ]
   },
   "blockers": [
@@ -145,14 +162,17 @@
     },
     {
       "id": "DEVICE-UNAVAILABLE",
-      "detail": "emulator-5554 boots only with -gpu off -feature -Vulkan and is intermittent; 390 dark captured 5 pages, but detail/editor/run/settings/permissions/signal/llm/system and 360/420/light states remain",
-      "action": "keep G2 DOING; 1:1 remains 0/14; use clean device or import preset tasks and finish state matrix",
+      "detail": "emulator-5554 boots only with -gpu off -feature -Vulkan and is intermittent; 390 dark captured 5 pages, but detail/editor/run/settings/permissions/signal/llm/system and 360/420/light states remain. Real phone RPT0220428003767 appeared then went adb offline during install; no real-device screenshot/dump yet.",
+      "action": "keep G2 DOING; 1:1 remains 0/14; unlock the phone and enable Huawei USB debugging + USB install/ADB-only charging, then capture tasks normal and home",
       "resolved": false
     }
   ],
   "next": [
-    "AT-1TO1-008–014 code audit complete; 390 dark evidence covers templates/tasks/tools/inbox/logs empty or stopped states only",
-    "AT-1TO1-012 editor in-page real flow tree (currently summary + legacy dialog)",
-    "AT-1TO1-015–022 G3/G4/G5 remain"
+    "TASK-0004 DONE (scope: tasks normal+tasks48 and tasks empty+0-tasks @390x844 dark): both comparable=true, missing=0, geometry=0, touch 0/0, check-ui-contract 21/2/0, GATE PASS exit 0; textMismatch 6/4 non-blocking",
+    "AT-1TO1-009 remains doing: loading/error/denied/long, 360/420/light, fontScale/RTL/landscape, 220 paging, first-screen 8-14 rows still open",
+    "Home remaining states/viewports: normal/running/loading/error/denied, 360/420, light, fontScale, RTL, landscape, TalkBack; 1:1 remains 0/14",
+    "Real phone RPT0220428003767 is adb offline; unlock/re-authorize USB debugging, then capture tasks normal and home",
+    "AT-1TO1-012 editor in-page real flow tree",
+    "AT-1TO1-015-022 G3/G4/G5 remain"
   ]
 }

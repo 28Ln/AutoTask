@@ -1,23 +1,25 @@
 # AutoTask Truth
 
 > 只写**已验证**的事实。推断、计划、评分、愿景一律不写在这里。
-> 最后验证：2026-12-03（R1/R2 根审计完成；R3 数据链修复）。
+> 最后验证：2026-12-05（TASK-0004：tasks normal + tasks48、tasks empty + 0-tasks @390×844 dark 两对 UI IR gate PASS；comparable=true / geometry=0 / missing=0 / touch=0；text WARN 不阻断；AT-1TO1-009 仍 doing；1:1 仍 0/14）。
 > 当前 HEAD 以 `git log -1` 为准；tag `consolidation-2026-12-02` 指向 `593220e`。
 
-## 0. 当前快照（2026-12-03）
+## 0. 当前快照（2026-12-06）
 
 | 项 | 值 | 证据 | 等级 |
 |---|---|---|---|
 | 根审计 | R1 完成（`7f948a6`）；R2 完成，结果 FAIL（`d54d615`）；R3 完成；R4 完成（冷启动 PASS） | `docs/audit/2026-12-03-r1-freeze-inventory.md`、`docs/audit/2026-12-03-r2-adversarial-audit.md` | E1 |
-| 当前阶段 | 仓库收口 C0–C5 PASS；UI G0 PASS / G1 PASS / G2 DOING；R4 完成，011/012 可恢复 | `workflow/ui-1to1-closeout-state.json` | E0 |
-| 任务图 | repo 14/14；UI 7 done / 6 doing / 9 todo / 0 blocked | 两张 `workflow/*-tasks.json` | E0 |
-| 14 页 1:1 | **0/14 达标**；均值 51.3%；页面功能 79.3%；加权 75.7%；生产状态证据 5/84；真实 E2E 0 | `workflow/metrics.json`、1:1 审计、设备证据 | E1 |
-| 构建 | `assembleDebug` PASS；APK 118,658,835 B；SHA256 `34459F7EB445E772205B57B99665B9A70F7CFFC9CF3EEEA5F219D5B4EF4DA8BD`；arm64-v8a + x86_64 | 命令输出、APK zip | E0 |
-| JVM | 122 唯一（app 108 + engine 14），0 失败、0 跳过 | `app/build/test-results/`、`tasker-engine/build/test-results/` | E0 |
+| 当前阶段 | 仓库收口 C0–C5 PASS；UI G0 PASS / G1 DOING / G2 DOING / G2.5 PASS；R4 完成，011/012 可恢复 | `workflow/ui-1to1-closeout-state.json` | E0 |
+| 任务图 | repo 14/14；UI 3 done / 10 doing / 9 todo / 0 blocked | 两张 `workflow/*-tasks.json` | E0 |
+| 14 页 1:1 | **0/14 达标**；均值 51.3%；页面功能 79.3%；加权 75.7%；生产状态证据 13/84；真实 E2E 0 | `workflow/metrics.json`、1:1 审计、设备证据 | E1 |
+| UI IR G2.5 | home empty P4b：`comparable=true`；missing=0 / geometry=0 / touch=0；check-ui-contract 19 PASS / 2 WARN / 0 FAIL；textMismatch=2 非阻断；gate **PASS**，仅覆盖 empty 390 dark | `EVIDENCE/2026-12-04/task-0003/REPORT.md` §9 | E1 |
+| UI IR G2.5 tasks | tasks normal + tasks48：`comparable=true`；missing=0 / geometry=0 / touch=0；check-ui-contract 21 PASS / 2 WARN / 0 FAIL；textMismatch=6（fixture 内容）非阻断；tasks empty + 0-tasks：missing=0 / geometry=0 / touch=0；textMismatch=4（提取口径/chip 横向滚动）非阻断；两对 gate **PASS**，仅覆盖 390 dark | `EVIDENCE/2026-12-05/task-0004/REPORT.md` | E1 |
+| 构建 | `assembleDebug` PASS；APK 118,661,491 B；SHA256 `F9C6B40C190441025C85166C8B79304D45D521BD3209EDD02B52DD8DCA48F60D`；arm64-v8a + x86_64 | 命令输出、APK zip | E0 |
+| JVM | 129 唯一（app 117 + engine 12），0 失败、0 跳过 | `app/build/test-results/`、`tasker-engine/build/test-results/` | E0 |
 | Lint | 0 error / 626 warnings，BUILD SUCCESSFUL | `app/build/reports/lint-results-debug.txt` | E0 |
 | 治理 | `check_governance` 23/23 PASS；标准判定 **PARTIAL**（29 PASS / 22 PARTIAL / 2 FAIL / 1 BLOCKED） | 命令输出、`docs/governance/GAP-ANALYSIS.md` | E0/E1 |
 | 数据链 | `workflow/metrics.json` 是唯一当前指标；`progress-state`、`PROGRESS` 自动块、看板、CSV 都是派生视图 | `tools/progress.js`、`tools/check_freshness.js` | E0 |
-| 证据分级 | E0 命令/构建输出（APK、lint、test-results，不入库）；E1 入库证据 19/19；E2 本地未入库截图约 400；E3 合成数据（debug fixture 等） | `workflow/ui-1to1-closeout-state.json`、R1 盘点 | E1 |
+| 证据分级 | E0 命令/构建输出（APK、lint、test-results，不入库）；E1 入库证据 24/24；E2 本地未入库截图约 400；E3 合成数据（debug fixture 等） | `workflow/ui-1to1-closeout-state.json`、R1 盘点 | E1 |
 | 根目录 | 11 个受控入口 + 8 个本地忽略项；R3 起 `check_root_whitelist.js` 拒绝根级杂物 | `git ls-files`、命令输出 | E0 |
 | 仓库规模 | 以 `git ls-files` 实时为准；R2 提交时 1284 | `git ls-files` | E0 |
 | 债务 | D01/D02/D03 为 arm64 真机业务阻塞；D20/D22/D23/D26/D29 开放；D17/D18 已关闭 | `docs/00-canon/LEDGER.md` | E1 |
@@ -30,7 +32,7 @@
 |---|---|
 | 仓库 | `<repo>`（本机路径不入库） |
 | 当前分支 | `main` |
-| 最近提交 | `d54d615`（R2 审计）；精确 HEAD 以 `git log -1` 为准 |
+| 最近提交 | `8c11463`；精确 HEAD 以 `git log -1` 为准 |
 | tag | `consolidation-2026-12-02` → `593220e`；历史 tag 见 `git tag` |
 | 版本 | `2.1.0-fusion` / `versionCode 19` |
 | minSdk / targetSdk / compileSdk | 24 / 36 / 36 |
@@ -89,24 +91,24 @@
 - 数据链门禁：`node tools/progress.js --check`、`node tools/validate-dashboard.js`、`node tools/check_freshness.js`。
 - `tasker-engine` 当前是 **Android library**（`com.android.library`），依赖 `appcompat` 与 `:ui-automator`；它是“可在 JVM 跑测试的引擎核心”，不是纯 JVM 模块。
 - `XTask.RATE_LIMIT=100ms` 只做“同参数重复派发”的引擎防抖，不承担交易风控；业务冷却/预算/确认统一由 `GroupRiskConfig` + `SignalHub.checkRisk` 负责，两者职责不重叠（D18 关闭口径）。
-- 当前 JVM 为 **122 唯一（app 108 + engine 14），0 失败、0 跳过**；历史 42/47/48/49/50/51/63/64/65/105 等口径已移入 `docs/archive/TRUTH-history-2026-12.md`，不得复用。
+- 当前 JVM 为 **129 唯一（app 117 + engine 12），0 失败、0 跳过**；历史 42/47/48/49/50/51/63/64/65/105/122 等口径已移入 `docs/archive/TRUTH-history-2026-12.md`，不得复用。
 - 当前 lint 为 **0 errors / 626 warnings**，BUILD SUCCESSFUL；历史 lint 口径已移入历史，不得复用。
 - androidTest 仅 3 个旧用例，未跑。
 - `app/src/main/assets/presets.xtsks` 是生成产物；不要手改，改 `tools/build_presets.js` 后重生成。
 - 当前任务包仍是 v1；v2 manifest 已通过结构/哈希自测，但 App 尚未读取。
 
-## 4. 当前验证（2026-12-03）
+## 4. 当前验证（2026-12-04）
 
 | 命令/检查 | 结果 | 证据 |
 |---|---|---|
-| `:app:assembleDebug` | PASS | APK 118,658,835 B；SHA256 `34459F7EB445E772205B57B99665B9A70F7CFFC9CF3EEEA5F219D5B4EF4DA8BD` |
-| JVM 122 | PASS | app 108 + engine 14，0 失败、0 跳过 |
+| `:app:assembleDebug` | PASS | APK 118,661,491 B；SHA256 `F9C6B40C190441025C85166C8B79304D45D521BD3209EDD02B52DD8DCA48F60D` |
+| JVM 129 | PASS | 141 行执行；app 117 + engine 12 唯一，0 失败、0 跳过 |
 | `:app:lintDebug` | 0 error / 626 warnings | `app/build/reports/lint-results-debug.txt` |
 | `check_presets` / `check_repo` / `check_repo_hygiene` / `check_root_whitelist` | PASS | 命令输出 |
 | `check_governance` | 23/23 PASS | 命令输出 |
 | `progress --check` / `validate-dashboard` / `check_freshness` | PASS | R3 新增数据链门禁 |
 | 两张 workflow validator | PASS | repo 14 / ui 22 |
-| 1:1 审计 | 0/14 达标 | 均值 51.3%；生产状态证据 5/84 |
+| 1:1 审计 | 0/14 达标 | 均值 51.3%；生产状态证据 13/84 |
 
 ## 5. 当前 Git 状态
 
@@ -117,7 +119,7 @@
 
 ## 6. 已知限制
 
-- **当前交付态（2026-12-03 R3）**：UI 1:1 图 22 条为 7 done / 6 doing / 9 todo，G0 PASS、G1 PASS、G2 DOING；14 页 1:1 0/14 达标（均值 51.3%），真实 E2E 0 样本。JVM 122 唯一 0 失败；`assembleDebug` PASS；lint 0 error / 626 warnings；APK 118,658,835 B。D01/D02/D03 因无 arm64 真机仍开放，D20/D22/D23/D26/D29 仍开放；D17/D18 已关闭。
+- **当前交付态（2026-12-05 TASK-0004）**：UI 1:1 图 22 条为 3 done / 10 doing / 9 todo，G0 PASS、G1 DOING、G2 DOING、G2.5 PASS；home empty、tasks normal+tasks48、tasks empty+0-tasks 三对 390×844 dark gate 均已过（missing=0 / geometry=0 / touch=0；home textMismatch=2、tasks normal textMismatch=6、tasks empty textMismatch=4 非阻断）；但 home 的 normal/running/loading/error/denied、tasks 的 loading/error/denied/long、360/420、light、fontScale、RTL、横屏、TalkBack 未覆盖，14 页 1:1 仍 0/14 达标（均值 51.3%），真实 E2E 0 样本。JVM 129 唯一 0 失败（141 行执行）；`assembleDebug` PASS；lint 0 error / 626 warnings；APK 118,661,491 B。D01/D02/D03 因真机 `RPT0220428003767` adb offline 仍开放，D20/D22/D23/D26/D29 仍开放；D17/D18 已关闭。
 - G1 `AT-UI-026` 已落地 14 路由与 10 子页；工作台、任务、模板、工具、详情、编辑器、日志、运行、设置、权限、SignalHub、LLM、系统均有真实数据或明确空态；`AT-UI-017` 设计规范页已独立实现，六块 token 全量资源化，旧 `SYSTEM` token 摘要已被替换。
 - `AT-UI-017` 的 token 值以 `design/final/tokens.json` 为准修正：display 30sp / h1 24 / h2 18 / h3 16 / body 14 / bodySmall 12 / label 12 / mono 12 / micro 10；radius xs4 / sm6 / md8 / lg12 / xl14 / card18 / sheet24 / pill999。旧页面写的 28/22/16/14/12sp 与 8/12/16dp 是错误值。
 - `AT-UI-017` 的 29 个颜色、11 个间距、8 个圆角、8 个动效 token 直接读 `@color` / `@dimen` / `@integer`；带 alpha 的颜色显示 `#AARRGGBB`，不再把 `#1F5EEAD4` 误写成 `#5EEAD4`。
@@ -132,10 +134,10 @@
 - `TaskCommandController` 已抽出并被旧壳导入/导出/分享/启停/删除入口调用，新壳工具页调用导入/导出，任务页调用运行/启停/分享/删除；单次任务的“运行”进入 `ServiceStarterDialog` 或任务助手。
 - `AT-UI-003` / `AT-UI-026` 验收文案已按“新壳 `PlatformMainActivity` 4 tab、旧 `MainActivity` 保留 5 tab 回滚”修正；任务 JSON 与 `UI_SPEC §10.4` 一致。
 - `AT-UI-026` 的“筛选状态保留”依赖 `AT-UI-005`，当前任务页无筛选 UI，只验证了滚动位置保留；不得把该条写成已实测。
-- 当前 JVM 用例实际 **122 个唯一（app 108 + engine 14），0 失败，0 跳过**；engine `:tasker-engine:test` 同时跑 debug/release，执行次数高于唯一数。历史 105（app 91 + engine 14）、65（app 37 + engine 28）、37、42/49/50/51/63/64 口径均不复用。
+- 当前 JVM 用例实际 **129 个唯一（app 117 + engine 12），0 失败，0 跳过**；engine `:tasker-engine:test` 同时跑 debug/release，执行次数高于唯一数。历史 105（app 91 + engine 14）、65（app 37 + engine 28）、37、42/49/50/51/63/64 口径均不复用。
 - 设计包的 starter 资源已复制进 `app/src/main/res` 并通过编译；`design/final/android/` 仍保留为设计源。
 - `docs/archive/2026-11-audit/AUDIT_REPORT.md` 中的 52/100 是过期评分，不得作为当前结论。
-- 当前仓库已有 GitHub Actions（`.github/workflows/android.yml`），跑 JVM/lint/node 门禁；远端尚未实际触发，本地等价命令已全过。
+- 当前仓库已有 GitHub Actions（`.github/workflows/android.yml`），跑 JVM/lint/node 门禁。**2026-12-08 证伪**：远端实际有 #15–#35 多次运行；`#34@f09348e` 全步骤成功，`#35@8c11463`（2026-12-06）在 Repository gates 失败、后续 check_core/证据/数据链门禁全部 skipped（https://github.com/28Ln/AutoTask/actions/runs/47614833587 ）。此前"远端尚未实际触发"的表述作废；本地全绿长期依赖未提交的 registry/manifest 修复，本轮已入库（见 HANDOFF 2026-12-08）。
 - UI 最终稿 `design/final/autotask-ui-final-v2.html` 是唯一设计基准；v1 已从工作树移除，历史在 git。14 路由、六态、亮暗、360/390/420、横屏、弹层/侧栏均已验证；1:1 生产对齐仍 0/14 达标。
 
 
@@ -149,4 +151,5 @@
 4. 用户明确确认的决策。
 
 “计划”“预计”“应该”“审计说”不能写进 TRUTH。
+
 

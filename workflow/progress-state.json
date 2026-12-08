@@ -1,12 +1,12 @@
 {
   "schema": "autotask.progress/v1",
   "source": {
-    "head": "427ac787f22085643649b3d653f149c0eba6455f",
-    "shortHead": "427ac78",
+    "head": "8c11463096f28e70f230d7141879bf0217649532",
+    "shortHead": "8c11463",
     "branch": "main",
     "tag": "consolidation-2026-12-02",
     "tagCommit": "593220e310ca38872847c1efcc391f402dd45c2b",
-    "tracked": 1424
+    "tracked": 1425
   },
   "taskGraphs": [
     {
@@ -34,6 +34,7 @@
     "G0": "PASS",
     "G1": "DOING",
     "G2": "DOING",
+    "G2.5": "PASS",
     "G3": "TODO",
     "G4": "TODO",
     "G5": "TODO"
@@ -48,6 +49,7 @@
       "app/src/main/java/top/xjunz/tasker/ui/platform/sheet/PlatformChoiceSheet.kt",
       "app/src/main/java/top/xjunz/tasker/ui/platform/sheet/PlatformSheet.kt",
       "design/final/ICON_MAP.md",
+      "design/final/contract/tasks.contract.json",
       "design/final/icon-map.json",
       "docs/audit/2026-12-03-g2-device-verification.md",
       "docs/audit/evidence/1to1/g0/home-empty-dark-360x800.png",
@@ -96,14 +98,15 @@
     ],
     "local": [
       "app/build/outputs/apk/debug/app-debug.apk",
-      "app/build/reports/lint-results-debug.txt"
+      "app/build/reports/lint-results-debug.txt",
+      "design/final/contract/tasks.contract.json"
     ],
     "missingTracked": []
   },
   "dashboard": {
     "source": "workflow/metrics.json",
-    "asOf": "2026-12-04",
-    "metricsHead": "427ac787",
+    "asOf": "2026-12-06",
+    "metricsHead": "8c11463",
     "metrics": {
       "weighted_delivery": "75.7",
       "page_function_avg": "79.3",
@@ -127,7 +130,7 @@
       "design_single_source": "1",
       "active_task_graphs": "2",
       "repo_hygiene": "100",
-      "governance_checks": "29/29",
+      "governance_checks": "23/23",
       "standard_status": "PARTIAL",
       "evidence_required_present": "24/24",
       "evidence_local_e0": "2",

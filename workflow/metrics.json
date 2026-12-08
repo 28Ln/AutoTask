@@ -1,7 +1,7 @@
 {
   "schema": "autotask.metrics/v1",
-  "as_of": "2026-12-04",
-  "head": "427ac787",
+  "as_of": "2026-12-06",
+  "head": "8c11463",
   "note": "唯一当前指标对象。每项带 value / unit / source / evidence_tier；看板、CSV、progress-state 只做派生视图，不得各写一套当前值。E0=本地命令/构建输出，E1=入库证据，E2=本地未入库证据，E3=合成数据。",
   "metrics": {
     "weighted_delivery": {
@@ -37,14 +37,14 @@
       "unit": "percent",
       "source": "design/final/autotask-ui-final-v2.html",
       "evidence_tier": "E1",
-      "note": "84/84 原型状态可切；生产状态证据只有 5/84"
+      "note": "84/84 原型状态可切；生产状态证据只有 13/84；home empty P4b、tasks normal+tasks48、tasks empty+0-tasks 各另有一对 GATE PASS 的 UI IR 证据，未计入此分母"
     },
     "production_state_evidence": {
       "value": "13/84",
       "unit": "ratio",
       "source": "docs/audit/evidence/1to1/g2-2026-12-03/390/ + EVIDENCE/2026-12-04/task-0002/P4-screens/screens",
       "evidence_tier": "E1",
-      "note": "5 张 G2 基线 + 8 张新增 normal（home/detail/editor/settings/permissions/signal/llm/system）；run 为 SIMULATED，不计入"
+      "note": "5 张 G2 基线 + 8 张新增 normal；run 为 SIMULATED，不计入；home empty、tasks normal+tasks48、tasks empty+0-tasks 的 UI IR gate 另计，不混入"
     },
     "route_coverage": {
       "value": 100,
@@ -107,14 +107,14 @@
       "unit": "percent",
       "source": "gradlew :app:assembleDebug",
       "evidence_tier": "E0",
-      "note": "PASS；APK 118,658,835 B；E0 本地构建输出，不入库"
+      "note": "PASS；TASK-0004 APK 118,661,491 B；SHA256 F9C6B40C...48F60D；E0 本地构建输出，不入库"
     },
     "jvm_tests": {
       "value": 129,
       "unit": "cases",
       "source": "gradlew :app:testDebugUnitTest :tasker-engine:test",
       "evidence_tier": "E0",
-      "note": "app 117 + engine 12；7 个 Example 模板已归档，唯一用例数从 131 降到 129"
+      "note": "TASK-0004 执行 141 行、0 失败/跳过；唯一用例 129（app 117 + engine 12），7 个 Example 模板已归档"
     },
     "jvm_failures": {
       "value": 0,
@@ -157,10 +157,11 @@
       "note": "根目录 11 个受控入口 + 8 个本地忽略项；R3 起有根白名单"
     },
     "governance_checks": {
-      "value": "29/29",
+      "value": "23/23",
       "unit": "ratio",
       "source": "tools/governance/check_governance.js",
-      "evidence_tier": "E0"
+      "evidence_tier": "E0",
+      "note": "2026-12-06 live check；此前 29/29 为旧口径，已废弃"
     },
     "standard_status": {
       "value": "PARTIAL",
@@ -218,6 +219,7 @@
     "G0": "PASS",
     "G1": "DOING",
     "G2": "DOING",
+    "G2.5": "PASS",
     "G3": "TODO",
     "G4": "TODO",
     "G5": "TODO"
@@ -252,3 +254,4 @@
     "R4": "complete"
   }
 }
+

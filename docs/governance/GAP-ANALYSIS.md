@@ -5,7 +5,7 @@
 > 基线：`main` @ `0540203`，2026-12-03；当前快照：`2026-12-03`（R2 `d54d615`）
 > 方法：当前对象 → 标准对象 → 当前状态 → 差距 → 改造动作 → 优先级。
 > 状态只使用 `PASS / PARTIAL / FAIL / BLOCKED / NOT_APPLICABLE`，不用百分比代替结论。
-> **当前快照**：`check_governance` 23/23 PASS；标准判定 **PARTIAL**（29 PASS / 22 PARTIAL / 2 FAIL / 1 BLOCKED）。交付指标见 `workflow/metrics.json`，不在本文件重复。
+> **当前快照**：`check_governance` 23/23 PASS（2026-12-06 live）；标准判定 **PARTIAL**（29 PASS / 22 PARTIAL / 2 FAIL / 1 BLOCKED）。交付指标见 `workflow/metrics.json`，不在本文件重复。
 
 ## 0. 总览
 
