@@ -78,7 +78,57 @@ python tools/ui-ir/g4_eval.py --check                  → 21/21 passed
 - 说明：`lint` 步骤仍为 `continue-on-error`（非阻断），日志里会看到 exit code 1 的 annotation，不代表门禁失败
 - 账本记录：`docs/board/data/governance.json#ci` 与 `#drift[0]` 已登记 #35→#36
 
-## 6. 未闭环（不得当成已完成）
+## 7. V1.1 收口（同日第二轮）：唯一信源 / 一键刷新 / 测量补课
+
+### 7.1 四条验收与结果
+
+| 验收 | 结果 | 关键证据 |
+|---|---|---|
+| A 唯一信源 | 完成 | `docs/board/SOURCE-OF-TRUTH.md`；`tools/board/validate_data.py`（674/674 = 100%）；5 个 data JSON 的 `_provenance`（692 → 674 叶，pulse 活快照收缩）；`COMMIT-PLAN.md §4` 六条已裁决 |
+| B 一键更新 | 完成 | `tools/board/refresh.py`（幂等，业务 diff 0）；`tools/check_freshness.js` 重写（head=测量时 commit，按 `_inputs` sha256 判定）；`docs/board/REFRESH.md`；CI 防漂移 step |
+| C 测量补课 | 部分完成（不造假） | G4 19/450=4.2%（5/50 态）；像素 3 对 0.629/0.581/0.732 未过阈值；templates G1/G2/G3；installer_signed 证据齐 |
+| D 交付 | 完成 | 看板 https://tcnn6hxs2924.doubao.link/app/app_17kk1xmnbmb（`app_17kk1xmnbmb`，登记 `docs/board/PUBLISH.md`） |
+
+### 7.2 数字变化（相对同日本轮初版）
+
+| 项 | 初版 | V1.1 | 依据 |
+|---|---|---|---|
+| G4 状态格 | 16/450 = 3.6%（3/50 态） | **19/450 = 4.2%（5/50 态）** | `EVIDENCE/2026-12-08/g4-states/g4-state.json`（home 5/250、tasks 14/200） |
+| 锚点 / bound | 18 / 18 | **30 / 28**（+2 exempt） | `design/final/contract/templates.{contract,bindings}.json`；`bind_anchors.py --check` |
+| 阶段 G3 | 2 | **3**（templates 入账） | `contract.json#/totals/G3` |
+| 像素 SSIM | 未测（provisional） | 3 对 0.629 / 0.581 / 0.732 → **仍 provisional** | `EVIDENCE/2026-12-08/pixel-calibration/calibration.json` |
+| installer_signed | false | **true**（本地测试 keystore，非上架密钥） | `EVIDENCE/2026-12-08/release-signing/certificate.json`（证书 SHA-256 `E7B8BA0C…6F72AC6`，apksigner v2=true） |
+| formal_release_ready | false | **false**（不变） | 无上架密钥/notes/回滚/干净设备验证 |
+| controlled_handoff_ready | false | **false**（不变） | 无第二操作者独立验收 |
+
+### 7.3 为什么剩余 45 个 G4 状态测不了（逐格原因）
+
+- 原型：`?state=` 只有 normal/empty/loading/error/denied/long，**没有任务数 fixture**，`taskData` 硬编码 48 行 → 1/12/220 侧不可渲染。
+- App：debug fixture 只有 `empty / idle / running / tasks48 / tasks220 / logs2000 / error`（`DebugStateFixtures.kt`），**无 1/12、无 loading/denied 持久态**；denied 实测只有 home 通知横幅局部态，不是整层 denied。
+- 统计：不可渲染 35 格 / 无运行时 10 格 / 设备不足 0 格（`EVIDENCE/2026-12-08/g4-states/state-manifest.json`）。
+
+### 7.4 门禁输出（本轮实跑）
+
+```
+python tools/board/refresh.py --check                → exit 0（业务 diff 0，_inputs 一致）
+python tools/board/refresh.py                         → exit 0（连跑两次业务 diff 0，HTML 324,005 B 确定）
+python tools/board/validate_data.py --check           → 674/674 数值叶 100% 覆盖，PASS
+python docs/board/generate_baseline.py --check        → 42 PASS / 0 FAIL
+python scripts/governance/check_core.py --json        → ok=true（20 pass / 0 warn / 0 fail）
+node tools/governance/check_governance.js             → PASS 23 / WARNING 0 / FAIL 0
+node tools/check_freshness.js                         → FRESHNESS: PASS（篡改输入 → FAIL → refresh → PASS 已演示）
+```
+
+### 7.5 未闭环
+
+1. 45 个 G4 状态：需先补 fixture 能力（两侧都要能渲染同 state+fixture）。
+2. 像素门槛：先统一 chrome/字体/fixture 数据，再校准 0.97。
+3. templates G4 / logs / inbox 契约。
+4. formal_release_ready 差四件：上架密钥、release notes、回滚路径、干净设备安装验证。
+5. CI 新防漂移 step 需本次推送后才在远端生效。
+
+## 6. 未闭环（不得当成已完成，本节为同日第一轮记录，数字以 §7 为准）
+
 
 1. pixel 未校准（需 3 面同态同视口 SSIM 存证）
 2. G4 仍需 47 个声明状态的测量（依赖真机/干净 AVD；当前真机 offline）

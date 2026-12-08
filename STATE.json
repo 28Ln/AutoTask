@@ -3,7 +3,7 @@
   "project_id": "PRJ-AUTOTASK-001",
   "name": "AutoTask",
   "phase": "measurement",
-  "current_milestone": "M-V2.2",
+  "current_milestone": "M-V2.3",
   "milestones": [
     {
       "id": "M-V2-CORE",
@@ -28,6 +28,27 @@
       "acceptance": "六视图单文件看板可点开证据；G3 六分类与 G4 分母/2dp/CLIPPED 可机读；像素门禁校准后才能转正式；G4 至少 5 面全状态测完才算达线",
       "evidence": "EVIDENCE/2026-12-08/",
       "updated_at": "2026-12-08T23:59:00+08:00"
+    },
+    {
+      "id": "M-V2.3",
+      "name": "V1.1：唯一信源 + 一键刷新 + 测量补课",
+      "status": "in_progress",
+      "as_of": "2026-12-08",
+      "done": [
+        "唯一信源：docs/board/SOURCE-OF-TRUTH.md（692→674 数值叶子逐条 source/as_of/status）+ tools/board/validate_data.py 100% 覆盖",
+        "一键更新：tools/board/refresh.py（采集→合并→重建→门禁→diff 摘要），幂等 0 业务 diff",
+        "head 语义改为测量时 commit；新鲜度按 _inputs sha256 判定；CI 新增防漂移 step",
+        "templates 立正式契约 + G3 绑定（12 锚点/10 bound/2 exempt），全仓 30 锚点/28 bound",
+        "G4 用 AVD 补测：5/50 状态、19/450=4.2%（home 5/250、tasks 14/200），仍 FAIL",
+        "像素校准：3 对 SSIM 0.629/0.581/0.732 全部 <0.97 → 阈值不转正（provisional）",
+        "installer_signed：本地测试 keystore 签 release 测试包，apksigner v2 通过，证书 SHA-256 入账"
+      ],
+      "not_done": [
+        "45 个声明状态因两侧 fixture 能力不对称不可测（不可渲染 35 / 无运行时 10）",
+        "templates G4 未测；logs/inbox 仍 DRAFT",
+        "formal_release_ready / controlled_handoff_ready 仍 false"
+      ],
+      "evidence": "EVIDENCE/2026-12-08/"
     }
   ],
   "tasks": [
@@ -38,14 +59,13 @@
     "TASK-0005"
   ],
   "blockers": [
-    "D01/D02/D03: 真机 RPT0220428003767 已接入但 adb 反复 offline（安装 APK 时掉线）；需解锁并在华为开发者选项打开 USB 调试 + USB 安装/仅充电允许 ADB；模拟器 x86_64 不能替代",
+    "D01/D02/D03: 真机 RPT0220428003767 adb 反复 offline；本轮改用 AVD（BusBench_Clean, android-36）跑测量，真机仍未接入",
     "P4 只到 13/14 normal：run 仍为 SIMULATED；需真实引擎跑一次非交易任务",
-    "Logs/Run 页面对真实 run 的 force-stop 复读未稳定抓图；文件层已证明",
-    "TASK-0005 target task 示例：执行动作和自定义手势 not actually run; import dialog reports 已导入 but task list still shows only 2 samples; independent log body page missing",
-    "MEAS-1: 像素门槛 SSIM 0.97 仍 provisional_uncalibrated，账本只允许 PROVISIONAL/NOT MEASURED，尚未产生任何像素分数",
-    "MEAS-2: G4 分母不缩（450 锚点×状态格），实测仅 16/450 = 3.6%，home 4/250、tasks 12/200，两页均 FAIL；需要设备跑剩余 47 个声明状态",
-    "MEAS-3: 三标志仍全 false——无 release 签名（installer_signed）、无干净 clone 复现 + 第二操作者验收（controlled_handoff_ready）、无已签名 release 产物（formal_release_ready）",
-    "MEAS-4: P2 下一批 5 面只完成原型 section/状态/候选存在性侦察，未立 G2 契约、未测 G1，不得写成已测"
+    "MEAS-1: 像素门槛 SSIM 0.97 已完成 3 对校准但全部 <0.97（0.629/0.581/0.732），阈值保持 provisional_uncalibrated，不产生 accepted；见 EVIDENCE/2026-12-08/pixel-calibration/",
+    "MEAS-2: G4 分母不缩（450 格），实测 19/450=4.2%（home 5/250、tasks 14/200），两页 FAIL；剩余 45 格在当前原型/APK 下不可测（不可渲染 35 / 无运行时 10），需先补 fixture 能力",
+    "MEAS-3: formal_release_ready / controlled_handoff_ready 仍 false；installer_signed 已 true（本地测试 keystore，非上架密钥）",
+    "MEAS-4: P2 五面中仅 templates 到 G1/G2/G3；home/tasks 已有契约；logs/inbox 仍 DRAFT 侦察，未立契约",
+    "MEAS-5: templates G4 未测（无运行时 IR）"
   ],
   "truth": {
     "intent": "PROJECT.md",
@@ -54,20 +74,23 @@
     "decisions": "docs/00-canon/"
   },
   "last_verified": {
-    "commit": "3b55449",
-    "at": "2026-12-08T23:59:00+08:00",
-    "by": "P0 定尺 + P1 清账：19 批原子提交清空 52 项脏工作区；新增 MEASUREMENT-RULES/RULER/thresholds；G3 bound 18/18；G4 16/450 且两页 FAIL；三标志全 false；六视图看板 41 项自检；check_core 20/0/0、check_governance 23/23、check_evidence 0 FAIL、freshness/dashboard/progress/repo 全 PASS。"
+    "commit": "a35d282",
+    "at": "2026-12-08T16:40:00+08:00",
+    "by": "V1.1 收口：唯一信源（SOURCE-OF-TRUTH + validate_data 674/674）+ 一键刷新（refresh.py 幂等）+ head 语义改测量时 commit + CI 防漂移 step；templates 契约定稿（30 锚点/28 bound）；G4 AVD 补测 19/450；像素 3 对校准 0.629/0.581/0.732 未过；installer_signed 证据齐。门禁：board 42 PASS/0 FAIL、validate 100%、check_core ok、check_governance 23/23、freshness PASS。"
   },
   "next_actions": [
-    "选 1 面（建议 templates）把 DRAFT 升成 G2 契约：人裁决锚点归属与状态口径后跑 bind_anchors.py --check，再排设备跑 G1/G4。",
-    "像素校准：3 个面同数据态 + 同视口 SSIM 存证到 EVIDENCE/<date>/pixel-calibration/，转正后改 thresholds.json 的 status。",
-    "发布线：配置 release keystore、apksigner verify、证书 SHA-256 入账，才有资格把 installer_signed 置 true。"
+    "推送本轮提交并盯 CI（含新 board 防漂移 step）",
+    "补 fixture 能力（原型任务数 fixture / App loading-denied fixture）以解锁剩余 45 个 G4 状态",
+    "templates G4（需运行时 IR）与 logs/inbox G1/G2 契约",
+    "像素：先统一 chrome/字体/fixture 数据再校准 0.97",
+    "正式发布：上架密钥、release notes、回滚路径、干净设备安装验证"
   ],
   "ci": {
-    "latest_run": 36,
-    "head": "3b55449",
+    "latest_run": 37,
+    "head": "a35d282",
     "conclusion": "success",
-    "url": "https://github.com/28Ln/AutoTask/actions/runs/47983791674",
-    "verified_at": "2026-12-08T12:10:00+08:00"
+    "url": "https://github.com/28Ln/AutoTask/actions/runs/47984554818",
+    "verified_at": "2026-12-08T12:20:00+08:00",
+    "note": "本轮新增 CI 防漂移 step 需下一次推送后生效"
   }
 }

@@ -1,5 +1,38 @@
 # HANDOFF
 
+## 2026-12-08 V1.1：唯一信源 + 一键刷新 + 测量补课（收口）
+
+- 分支/commit：`main`；起点 `a35d282`（CI #37 绿）→ 本批（原子提交见下）。
+- 做了什么：
+  - **A 唯一信源**：`docs/board/SOURCE-OF-TRUTH.md`（每个当前数字 → 唯一来源字段/命令 → as_of → status；三层关系：repo+EVIDENCE → data JSON → HTML）；`tools/board/validate_data.py`（枚举数值叶子，要求 `_provenance` 100% 覆盖）；5 个 data JSON 加 `_provenance`（674 个数值叶逐条登记）。并行口径清理：`workflow/metrics.json` 标 `status=historical` + `superseded_by`，`GAP-ANALYSIS.md` 加"2026-12-03 历史快照"banner，`TRUTH.md` 加显示源指针（4 处最小改动）。`COMMIT-PLAN.md §4` 六条待决项**全部裁决**（重复证据保留并登记同哈希、本机路径本轮不脱敏、12-04 纳入证据批、LF→CRLF 整文件随主题提交）。
+  - **B 一键更新**：`tools/board/refresh.py`（采集 pulse → 合并派生数据（保留 `_provenance`、补 `_inputs`）→ 重建 HTML → 4 道门禁 → 业务 diff 摘要；`--check` 只算不写；幂等）；**head 语义改为"数据测量时的 commit"**，新鲜度改按 `_inputs` sha256 判定（`tools/check_freshness.js` 重写：metrics 降级 historical、board `_inputs` digest 门禁、head 仅 ancestor 校验）；`docs/board/REFRESH.md`；CI 新增防漂移 step（`refresh --check && validate_data --check && generate_baseline --check`，本地 exit 0）。
+  - **C 测量补课**：AVD（BusBench_Clean / android-36，390×844）补测 G4 → **5/50 状态、19/450 = 4.2%**（home 5/250 = 2.0%、tasks 14/200 = 7.0%），两页仍 FAIL；45 格逐格原因入 `state-manifest.json`（不可渲染 35 / 无运行时 10）。像素 3 对同态同视口 SSIM = **0.629 / 0.581 / 0.732**，全部 <0.97 → 阈值**不转正**，保持 provisional。templates 立正式契约 + G3（12 锚点 / 10 bound / 2 exempt），全仓 **30 锚点 / 28 bound / 2 exempt**。`installer_signed`：本地测试 keystore 签 release 测试包（39,625,702 B），`apksigner verify` 通过（v2=true），证书 SHA-256 `E7B8BA0C…6F72AC6` 入账，keystore 与密码不入库。
+  - **D 交付**：看板发布到 **https://tcnn6hxs2924.doubao.link/app/app_17kk1xmnbmb**（app_id `app_17kk1xmnbmb`，登记在 `docs/board/PUBLISH.md`，复发布必须带同一 app_id）。
+- 证明了什么：
+  - `refresh.py --check` exit 0、连跑两次**业务 diff 0**、HTML 字节数确定；`validate_data --check` 674/674 100%；`generate_baseline --check` **42 PASS / 0 FAIL**；`check_core` ok(20/0/0)；`check_governance` 23/23；`check_freshness` PASS（并演示"篡改输入 → FAIL → refresh → PASS"）。
+  - TASK 卡状态改变 → 一条 `refresh.py` 让看板计数从 56 变 55，回滚后恢复 56（一条命令更新看板已证）。
+  - G4 的 19/450 与像素 3 对 SSIM 都是真跑出来的，含截图、dump、IR、diff 与复现命令。
+- 没做什么 / 卡在哪：
+  - 剩余 **45 个 G4 状态不可测**：原型只有 `state=` 无任务数 fixture（`taskData` 硬编码 48 行），App debug fixture 只有 `empty/idle/running/tasks48/tasks220/logs2000/error`，无 1/12、无 loading/denied 持久态。
+  - **像素未转正**：0.97 在三对全图对比下不可达，差异来自 chrome（状态栏/底部导航）、约 16–20px 纵向偏移、字体族、fixture 数据不同；先统一 chrome/字体/数据再校准。
+  - `formal_release_ready` / `controlled_handoff_ready` 仍 **false**（无上架密钥、无 release notes/回滚路径、无第二操作者独立验收）。
+  - templates G4 未测（无运行时 IR）；logs / inbox 仍是 DRAFT。
+- 下一步 3 件：
+  1. 补 fixture 能力（原型任务数 fixture + App loading/denied 持久态），解锁剩余 45 格后重跑 G4。
+  2. 统一 chrome/字体/fixture 数据后重做像素校准，≥0.97 才把 `thresholds.json` 的 `status` 从 `provisional_uncalibrated` 改正式。
+  3. logs/inbox 立 G2 契约 + templates 补 G4 运行时 IR；同时补 `formal_release_ready` 缺的四件（上架密钥、release notes、回滚路径、干净设备安装验证）。
+- 下一个 AI 必须先跑：
+  ```powershell
+  python tools/board/refresh.py --check
+  python tools/board/validate_data.py --check
+  python docs/board/generate_baseline.py --check
+  python scripts/governance/check_core.py --json
+  node tools/governance/check_governance.js
+  node tools/check_freshness.js
+  python tools/ui-ir/bind_anchors.py --check
+  ```
+  然后读 `docs/board/SOURCE-OF-TRUTH.md`（数字从哪来）、`docs/board/REFRESH.md`（怎么刷新）、`docs/governance/MEASUREMENT-RULES.md`（唯一尺子）。
+
 ## 2026-12-08：P0 定尺 + P1 清账（19 批原子提交）
 
 - 分支/commit：`main`；清账前 `8c11463`（52 项未提交）→ 本批终止于 `f7012c3`（工作树已清空，`git status` 干净）。
