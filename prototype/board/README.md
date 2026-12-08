@@ -169,6 +169,7 @@ python prototype/board/tools/refresh_board.py --check   # 只算不写
 - 壳保留 QT 模板自带的 1 处远程字体样式表（非图片/非数据），离线时回落系统字体；未新增任何远程图片或图床。
 - **除该字体外 0 远程资源、0 远程图**（gate check6 只认 `assets/prototypes/` 本地 PNG；其余脚本/样式均内联或本地相对路径）。
 - 该字体 `<link>` 是 QT 原始壳自带，**不得删除**：删除会改变壳结构归一化 SHA 并破坏 check1 的 ALLOWED-DIFF 还原；离线时浏览器自动回退到壳内系统字体栈。详见 `SHELL-DIFF.md` 第 5 节。
+- **静态资产索引（发布可打包性）**：18 张 PNG 以隐藏 `<img src="assets/prototypes/...">` 出现在 HTML 里（`#asset-index`，由 `generate_baseline.py` 按 sample 实际引用自动生成、每张一行），专供发布爬虫打包；页面渲染仍用 BOARD_DATA 的路径。发布爬虫只扫静态 `src/url()/link`，只写在 JS 数据字符串里的图片路径不会被打包（2026-12-09 首次发布曾因此 `file_count=2`、线上全裂图）；gate check6 已加断言：剔除 `window.BOARD_DATA` 脚本后，sample 里每张 PNG 必须有静态 `src`/CSS `url()` 引用，否则 FAIL 并列出缺失路径。
 
 ---
 

@@ -10,13 +10,15 @@
 | online_url | https://tcnn6hxs2924.doubao.link/app/app_17kk1xmnbmb |
 | 入口文件 | `prototype/board/PROJECT-BASELINE.html`（由 `prototype/board/tools/generate_baseline.py` 生成，禁止手改） |
 | 随包资源 | `prototype/board/assets/prototypes/`（18 张本地 PNG：14 张原始原型 + 4 张 2026-12-09 补拍 sheet；禁止远程图床） |
-| local sha256 | `B874A6205A85877F394B8738ADF0CF83F5D7F0BB781881CB0584296F1E9E5A32` |
-| online sha256 | PENDING（Organizer 发布并 `+release-get` 到 finished 后回填；未回填前 gate check10 标 NOT_PUBLISHED，不判红） |
-| release_id | `7716842910589603002` —— **旧板 release（历史）**：2026-12-08 finished，对应已归档的 `docs/archive/board-20261208/`；新板发布后由 Organizer 回填新 release_id |
+| local sha256 | `43496E31188715A413503EABF2D7D25AA075C2503999CD3DEEA109A14E685A29` |
+| online sha256 | `43496E31188715A413503EABF2D7D25AA075C2503999CD3DEEA109A14E685A29`（= 线上包内 `index.html` 实测 sha，与 local 一致；证据 `EVIDENCE/2026-12-09/publish/online-manifest.json`） |
+| release_id | `7716991912502840322` —— **当前线上 release**：2026-12-09 01:51:57（UTC+8）`finished`，`file_count=20`、`zip_size_bytes=4456844`（1 HTML + 18 PNG）；旧板 release `7716842910589603002`（2026-12-08）与缺陷 release `7716989149773695942`（01:40 accepted、file_count=2，漏打包资产）均为历史 |
 | 可见范围 | 默认仅创建者可见；发飞书群/单聊时自动授予查看权限 |
 
 > **local sha 同步说明**：上表 local sha256 必须等于磁盘 `prototype/board/PROJECT-BASELINE.html` 的实际 SHA256。
 > HTML 每次由生成器重建后必须同步此值（`Get-FileHash` 取新值回填本表）；**gate check10 目前只校 online 与 local，不校本文件登记的 local sha 与磁盘是否一致**，因此回填责任在发布前人工/Organizer，过期 sha 不会被门禁判红，但会误导发布核对。
+
+> **2026-12-09 发布裂图修复（静态资产索引）**：首次新板发布 release `7716989149773695942`（返回 `file_count=2`、`zip_size_bytes=41499`）只打包了 index.html 与字体 link，18 张 PNG 因路径仅存在于 `window.BOARD_DATA` JS 字符串中、发布爬虫扫不到而漏打包，线上全裂图。已由 `generate_baseline.py` 在 `</body>` 前注入隐藏静态资产索引 `#asset-index`（18 条 `<img src="assets/prototypes/*.png">`，按 sample 实际引用生成）修复；`board_gate.py` check6 新增发布可打包性断言（剔除 BOARD_DATA 后逐路径查静态 `src`/`url()`，旧 B874 实测 FAIL=18、新 HTML PASS=0）。重新发布后请核对 `file_count ≥ 19`、zip ≥ 2 MB，并比对线上 HTML/资源 sha，再回填 online sha256 与新 release_id；`7716989149773695942` 为已知缺陷 release（历史，勿再用）。
 
 ## 发布命令（Organizer 收口时在 prototype/board 目录执行）
 

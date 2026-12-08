@@ -1,5 +1,44 @@
 # HANDOFF
 
+## 2026-12-09 QT 模板壳封板（唯一 active 看板 + 唯一数据源 + 唯一 URL）
+
+- 分支/commit：`main`；起点 `7ecd1f6`（CI #38 绿）→ 本批原子提交：`d465030`（数据迁移+旧板归档+门径改道）、`d363226`（新板 prototype/board 29 文件）、`9be7717`（当日证据）、`f354709`（旧看板 HTML 删除侧）+ 本批收尾提交（发布/回执/STATE/HANDOFF/STATUS）。
+- 做了什么：
+  - **唯一 active 入口**：`prototype/board/PROJECT-BASELINE.html`（QT 脱敏壳落地；去掉 BOARD_DATA + 项目名归一化 + 空白归一化后与模板**逐字符相等**，仅 3 条 ALLOWED-DIFF：项目名占位、叙事数据钩子、响应式防溢出补丁）。六视图 / CSS 变量 / inspector / 过滤器 / hash 路由 / 移动端断点全保留；QT 专属文案 14 处改成数据驱动。
+  - **旧板归档**：`docs/board/` 整目录 + `docs/PROJECT_STATUS.html` → `docs/archive/board-20261208/`（`git mv`，无删除）；`docs/board/README.md` 仅 redirect；`validate-dashboard.js` 改为"旧 HTML 已归档"模式（保留 CSV↔metrics↔progress 等值 + redirect 存在性）。
+  - **唯一数据源**：`docs/board/data` → `docs/board-data`（733 数值叶 100% `_provenance`）；`prototype/board/data/source-registry.json` 215 条字段映射（canonical 路径 + as_of + status），覆盖 sample 203 个标量叶 100%；生成器只在内存适配六键，**不落第二套数值 JSON**。
+  - **门禁加严**：`prototype/board/tools/board_gate.py` 12 项（壳结构 SHA / manifest=磁盘 / alignment=契约 / page=data / 每面 source+screenshot / 缩略图本地且**发布可打包** / 无死链 / 唯一 active 入口 / 唯一 URL / online=local SHA / 0 accepted→Not Ready / 总分 NOT MEASURED）。
+  - **发布**：复用 `app_17kk1xmnbmb`，release `7716991912502840322` finished，`file_count=20`（1 HTML + 18 PNG），线上 `index.html` sha = 本地 sha = `43496E31…5A29`。
+  - **抓到一个真缺陷并修掉**：新壳图片路径只在 `window.BOARD_DATA` 的 JS 里，首轮发布只打包 2 个文件（`file_count=2`），线上会全裂图。修法：生成器在 `</body>` 前输出 18 条隐藏静态 `<img src>` 资产索引（按 sample 引用生成），`board_gate` check6 新增"发布可打包性"断言（旧 HTML 实测 FAIL=18、新 HTML PASS=0）。
+- 证明了什么（证据都在 `EVIDENCE/2026-12-09/`）：
+  - `board_gate --check` **PASS=11/WARN=0/FAIL=0**；`validate_data --check` **733/733**；`refresh --check` / `generate --check` / `refresh_board --check` 全 exit 0。
+  - 12 张渲染（6 路由 × 1440×1000 / 390×844）：0 console / 0 page error / 0 裂图 / 0 横向溢出（`shell/assertions.json`）。
+  - fresh clone（HEAD + 工作树补丁）内 gate **11/0/1/0**、generate exit 0（`fresh-clone-gate.txt`）。
+  - 线上包解包 + 本地渲染：18 图 0 裂 0 console、Not Ready / NOT MEASURED 均在、无溢出（`publish/`）。
+  - 独立只读审计（`audit/C-AUDIT-01.md`）：分母 63=23+21+16+3、20/41/2、契约 14/63、G1–G5=2/2/3/0/0、30/28/2、19/450、治理 56.4、链路 43.7 全部独立复算命中；壳 SHA 独立重算复现。
+- 没做什么 / 卡在哪：
+  - **P0≤3 未达成**：`governance.blockers=6`；真实 P0 任务口径 17 个里 done 3 / doing 6 / todo 8（未完成 14）。这是产品侧现实，看板按事实显示 Not Ready。
+  - **总分/原型分仍 NOT MEASURED**；`accepted=0`；`formal_release_ready` / `controlled_handoff_ready` 仍 false。
+  - 4 个 measured sheet 的截图已补拍进包，但 canonical `surfaces.json.screenshot` 未回填（维护者权限）。
+  - `profile.gate.p0_failed` 字段名与口径不符（实为 blockers 计数），本轮只标注不改 schema。
+  - 真机仍 offline；G4 仅 AVD 测 19/450；像素 SSIM 三对 0.629/0.581/0.732 仍 <0.97。
+- 下一步 3 件：
+  1. 补 fixture 能力（原型任务数 fixture、App loading/denied 持久态）→ 解锁剩余 431 个 G4 格。
+  2. 统一 chrome/字体/fixture 后重跑像素校准，≥0.97 才把 `thresholds.json` 转正。
+  3. 回填 4 个 sheet 的 canonical screenshot；logs/inbox 立 G1/G2 契约、templates 补 G4。
+- 下一个 AI 必须先跑：
+  ```powershell
+  python prototype/board/tools/board_gate.py --check
+  python tools/board/refresh.py --check
+  python tools/board/validate_data.py --check
+  python prototype/board/tools/refresh_board.py --check
+  python scripts/governance/check_core.py --json
+  node tools/governance/check_governance.js
+  node tools/check_freshness.js
+  node tools/validate-dashboard.js
+  ```
+  然后读 `EVIDENCE/2026-12-09/RECEIPT.md`（一页回执：唯一入口/唯一分数/分子分母/P0/线上=本地/未证据项）。
+
 ## 2026-12-08 V1.1：唯一信源 + 一键刷新 + 测量补课（收口）
 
 - 分支/commit：`main`；起点 `a35d282`（CI #37 绿）→ 本批（原子提交见下）。

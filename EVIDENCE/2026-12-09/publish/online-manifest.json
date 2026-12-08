@@ -1,0 +1,97 @@
+[
+  {
+    "path": "index.html",
+    "bytes": 157112,
+    "sha256": "43496E31188715A413503EABF2D7D25AA075C2503999CD3DEEA109A14E685A29"
+  },
+  {
+    "path": "assets/prototypes/01-home-dark.png",
+    "bytes": 218786,
+    "sha256": "787156B8C267EB010C2ED5D2AED9BAE03FD5912A53C76DC0049C2EEF0F22A4BC"
+  },
+  {
+    "path": "assets/prototypes/02-tasks-dark.png",
+    "bytes": 207541,
+    "sha256": "CEFCBEB45AA443E33393E82E720DE4D33D63C5E04E35149BA55171A6D5F2A700"
+  },
+  {
+    "path": "assets/prototypes/03-detail-dark.png",
+    "bytes": 210593,
+    "sha256": "2901D19EDD1067FFFAB88A937C19EA4CF37BA1E7D5618C5D65F44B8DDF46EB92"
+  },
+  {
+    "path": "assets/prototypes/04-editor-dark.png",
+    "bytes": 186042,
+    "sha256": "4EEAABC7687013F6C6747A4164C7EB232FB5C81A547AD443AABA5BD02C5667FA"
+  },
+  {
+    "path": "assets/prototypes/05-templates-dark.png",
+    "bytes": 209361,
+    "sha256": "A27954F1398FA5477C286048C3E95B016724A3CE8C06050DC993575056C8C1B1"
+  },
+  {
+    "path": "assets/prototypes/06-tools-dark.png",
+    "bytes": 195126,
+    "sha256": "AA9B6DEAC62B892CAC5C838339995DF7B9A4412E25B991A9DFD9F906219F2DA9"
+  },
+  {
+    "path": "assets/prototypes/07-inbox-dark.png",
+    "bytes": 180484,
+    "sha256": "9BE3F64D4A40CD35343573C7BBED987E8C892DFC4B410325F7883A4C22A11F92"
+  },
+  {
+    "path": "assets/prototypes/08-logs-dark.png",
+    "bytes": 174496,
+    "sha256": "953686FEE6733037A8F054DB38749158E96CAB987B1DE297C8ECB2BA329EE5A5"
+  },
+  {
+    "path": "assets/prototypes/09-run-dark.png",
+    "bytes": 212287,
+    "sha256": "AD22580582DEDE8B006D2CD35579637A9F2B8F841D2B0F42344E3B0B2D347D1B"
+  },
+  {
+    "path": "assets/prototypes/10-settings-dark.png",
+    "bytes": 172696,
+    "sha256": "A6B2C7D315355D687B9162C5A75431E9F01C8B32A52F1E6870F5941005C36E73"
+  },
+  {
+    "path": "assets/prototypes/11-permissions-dark.png",
+    "bytes": 194197,
+    "sha256": "53790D56D5A1667BD457B5C34D58ED05249053C0B941C36FCFE16188AB21FF12"
+  },
+  {
+    "path": "assets/prototypes/12-signal-dark.png",
+    "bytes": 178998,
+    "sha256": "F26EF8B2EBE119AE1F27FEC85A7770F12A93878F69E96116EDE3C7471907579F"
+  },
+  {
+    "path": "assets/prototypes/13-llm-dark.png",
+    "bytes": 168951,
+    "sha256": "591EF47990A5890F6AA8F5BF5F1B8E8D0EFD9FB375AEA69A83C44495568ADF31"
+  },
+  {
+    "path": "assets/prototypes/14-system-dark.png",
+    "bytes": 197451,
+    "sha256": "4AB020364876F6E26373A141F1734211C3DCF9B1804A36B076F641652A3626C8"
+  },
+  {
+    "path": "assets/prototypes/sheet-delete-confirm.png",
+    "bytes": 443102,
+    "sha256": "6EF05E3859DB7BC0DBF5C990C906591DA391B8FE7008E4B062ED661949E8AF5C"
+  },
+  {
+    "path": "assets/prototypes/sheet-pack-detail.png",
+    "bytes": 428905,
+    "sha256": "D4C0B9B564F80882E0857BA9C3E0BB9126986D75D74812D1B7A602FA31796359"
+  },
+  {
+    "path": "assets/prototypes/sheet-signal-test.png",
+    "bytes": 422943,
+    "sha256": "D42BA529A927E2E49CF0F028D7561E8911FCFC0CD7EA1BCA29050265141B4A65"
+  },
+  {
+    "path": "assets/prototypes/sheet-task-more.png",
+    "bytes": 428728,
+    "sha256": "B21CED626F71268FD0DCBA23CA1CAC8A4F994D6BF91DCAFA6CF2F55D4EFDEF56"
+  }
+]

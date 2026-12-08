@@ -442,6 +442,31 @@ def check_5_source_screenshot(rep: Report):
                 + (f"；{len(infos)} 面走 evidence 兜底：" + "；".join(infos[:3]) if infos else ""))
 
 
+ASSET_PNG_TOKEN_RE = re.compile(r"assets/prototypes/[A-Za-z0-9_./-]+\.png", re.I)
+
+
+def static_asset_gaps(html: str, sample: dict) -> list[str]:
+    """发布可打包性断言：sample 里出现的每个 assets/prototypes/*.png，
+    剔除 window.BOARD_DATA 数据脚本后，必须在静态 HTML 中以 src="..." 或 CSS url(...) 出现。
+
+    发布爬虫只扫静态 src / url() / <link>，扫不到 BOARD_DATA JS 字符串里的路径；
+    只存在于 JS 数据里的图片发布后不会被打包，线上会裂图。返回缺失路径列表（空=通过）。"""
+    static_html = BOARD_DATA_SCRIPT_RE.sub("", html)
+    sample_text = json.dumps(sample, ensure_ascii=False)
+    paths = set()
+    for m in ASSET_PNG_TOKEN_RE.finditer(sample_text):
+        p = m.group(0).replace("\\", "/")
+        idx = p.find("assets/prototypes/")
+        paths.add(p[idx:])
+    missing = []
+    for p in sorted(paths):
+        src_ok = re.search(r'src\s*=\s*["\']' + re.escape(p) + r'["\']', static_html, re.I)
+        url_ok = re.search(r'url\(\s*["\']?' + re.escape(p) + r'["\']?\s*\)', static_html, re.I)
+        if not (src_ok or url_ok):
+            missing.append(p)
+    return missing
+
+
 def check_6_assets(rep: Report, html: str):
     # 同时扫属性引用与注入 JSON/JS 里的 assets/ 路径 token（运行时才渲染成 <img>）
     attr_refs = set(re.findall(r"(?:src|href)\s*=\s*[\"']([^\"']+)[\"']", html, re.I))
@@ -470,11 +495,31 @@ def check_6_assets(rep: Report, html: str):
         fails.append(f"assets/prototypes 文件数 {len(disk_pngs)} > 50")
     if len(asset_refs) > 50:
         fails.append(f"HTML 引用 assets 数 {len(asset_refs)} > 50")
-    if fails:
-        rep.add(6, "缩略图本地且不超限", "FAIL", "; ".join(fails[:8]), "把图片复制到 prototype/board/assets/ 并改本地相对路径；压缩到 2MB 内；删除远程图床引用")
+
+    # 发布可打包性断言：sample 里的每张 PNG 必须在剔除 BOARD_DATA 后有静态 src/url() 引用
+    gap_msg = ""
+    if SAMPLE.exists():
+        try:
+            sample = load_json(SAMPLE)
+            gaps = static_asset_gaps(html, sample)
+            if gaps:
+                gap_msg = (
+                    f"发布可打包性：{len(gaps)} 个 assets/prototypes/*.png 剔除 BOARD_DATA 后无静态 src/url() 引用"
+                    f"（仅存在于 JS 数据字符串）：{', '.join(gaps)}；"
+                    "发布爬虫只扫 src/url()/link，JS 里的路径会导致线上裂图"
+                )
+        except Exception as exc:  # noqa: BLE001
+            gap_msg = f"发布可打包性断言执行异常：{type(exc).__name__}: {exc}"
+
+    if fails or gap_msg:
+        detail = "; ".join(fails[:8])
+        if gap_msg:
+            detail = (detail + "\n       " if detail else "") + gap_msg
+        rep.add(6, "缩略图本地且不超限", "FAIL", detail,
+                "把图片复制到 prototype/board/assets/ 并改本地相对路径；运行 generate_baseline.py 重建以在 </body> 前生成隐藏 <img src> 静态资产索引（供发布爬虫打包）；压缩到 2MB 内；删除远程图床引用")
     else:
         rep.add(6, "缩略图本地且不超限", "PASS",
-                f"引用 {len(asset_refs)} 个本地资产，磁盘 {len(disk_pngs)} 张 PNG，合计 {total_size/1024:.0f} KB，无 http(s) 图片")
+                f"引用 {len(asset_refs)} 个本地资产，磁盘 {len(disk_pngs)} 张 PNG，合计 {total_size/1024:.0f} KB，无 http(s) 图片；静态资产索引覆盖 sample 全部 PNG（发布可打包）")
 
 
 def check_7_dead_links(rep: Report, html: str):
@@ -591,20 +636,51 @@ def check_9_unique_url(rep: Report):
 
 def check_10_online_sha(rep: Report, local_sha: str):
     if not PUBLISH_NEW.exists():
-        rep.add(10, "online SHA=local SHA", "FAIL", "PUBLISH.md 缺失", "写 PUBLISH.md 并回填 online sha256")
+        rep.add(10, "online SHA=local SHA", "FAIL", "PUBLISH.md 缺失", "写 PUBLISH.md 并回填 local/online sha256")
         return
     doc = PUBLISH_NEW.read_text(encoding="utf-8")
+
+    # 1) PUBLISH.md 登记的 local sha256 必须等于磁盘实算值（防 HTML 重建后忘同步、把旧值当线上值）
+    local_reg = None
+    for ln in doc.splitlines():
+        if re.search(r"local\s*sha256", ln, re.I):
+            m_local = re.search(r"[0-9a-f]{64}", ln, re.I)
+            if m_local:
+                local_reg = m_local.group(0).upper()
+                break
+    local_problem = ""
+    if local_reg is None:
+        local_problem = ("PUBLISH.md 未登记 local sha256（PENDING/空）；已发布状态下 local sha 必须是真值。"
+                          "HTML 每次由生成器重建后必须用 Get-FileHash 同步此值。")
+    elif local_reg != local_sha:
+        local_problem = (f"PUBLISH.md 登记 local sha={local_reg[:16]}… 与磁盘实算 {local_sha[:16]}… 不一致；"
+                         "HTML 重建后未同步 PUBLISH.md（这次差点因此把 8C17/43496 的旧值当成线上值）。")
+
+    # 2) online sha 与 local 比对（未发布为 INFO，不判红）
     m = re.search(r"online[_\s-]*sha256\s*[:：|]\s*`?([0-9a-f]{64}|PENDING|TBD|NOT_PUBLISHED|空)?", doc, re.I)
+    online_status, online_detail = "INFO", ""
     if not m:
-        rep.add(10, "online SHA=local SHA", "INFO", "PUBLISH.md 未登记 online sha256；未发布状态标 NOT_PUBLISHED（不判红）")
-        return
-    val = (m.group(1) or "").upper()
-    if val in ("", "PENDING", "TBD", "NOT_PUBLISHED"):
-        rep.add(10, "online SHA=local SHA", "INFO", f"NOT_PUBLISHED（online sha256={val or 'PENDING'}）；本地 SHA={local_sha[:16]}…，发布后由 Organizer 回填")
-    elif val == local_sha:
-        rep.add(10, "online SHA=local SHA", "PASS", f"线上与本地 SHA 一致：{local_sha[:16]}…")
+        online_status, online_detail = "INFO", "PUBLISH.md 未登记 online sha256；未发布状态标 NOT_PUBLISHED（不判红）"
     else:
-        rep.add(10, "online SHA=local SHA", "FAIL", f"online={val[:16]}… 与 local={local_sha[:16]}… 不一致",
+        val = (m.group(1) or "").upper()
+        if val in ("", "PENDING", "TBD", "NOT_PUBLISHED"):
+            online_status = "INFO"
+            online_detail = f"NOT_PUBLISHED（online sha256={val or 'PENDING'}）；本地 SHA={local_sha[:16]}…，发布后由 Organizer 回填"
+        elif val == local_sha:
+            online_status = "PASS"
+            online_detail = f"线上与本地 SHA 一致：{local_sha[:16]}…"
+        else:
+            online_status = "FAIL"
+            online_detail = f"online={val[:16]}… 与 local={local_sha[:16]}… 不一致"
+
+    if local_problem:
+        rep.add(10, "online SHA=local SHA", "FAIL",
+                local_problem + ("；" + online_detail if online_detail else ""),
+                "重新运行 generate_baseline.py 后用 Get-FileHash 取磁盘 sha256 回填 PUBLISH.md 的 local sha256；"
+                "若线上已发布，再把 release-get 得到的 online sha256 回填。")
+    else:
+        rep.add(10, "online SHA=local SHA", online_status,
+                f"PUBLISH.md local sha 与磁盘一致（{local_sha[:16]}…）；{online_detail}",
                 "重新发布当前 HTML（lark-cli apps +deploy --app-id app_17kk1xmnbmb），轮询 finished 后把线上 sha256 回填 PUBLISH.md")
 
 

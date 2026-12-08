@@ -49,6 +49,28 @@
         "formal_release_ready / controlled_handoff_ready 仍 false"
       ],
       "evidence": "EVIDENCE/2026-12-08/"
+    },
+    {
+      "id": "M-V2.4",
+      "title": "QT 模板壳封板：唯一 active 看板 + 唯一数据源 + 唯一 URL",
+      "status": "in_progress",
+      "as_of": "2026-12-09",
+      "acceptance": "prototype/board/PROJECT-BASELINE.html 为唯一 active 入口（旧板归档）；board_gate.py --check 全绿（12 项）；canonical docs/board-data 733/733 provenance；fresh clone 可跑 gate；6 路由 x 桌面/移动 0 console/0 裂图/0 溢出；复用 app_17kk1xmnbmb 且 online SHA=local SHA；0 accepted -> Not Ready；总分 NOT MEASURED",
+      "done": [
+        "唯一 active 入口：prototype/board/PROJECT-BASELINE.html（QT 壳，结构等价：去 BOARD_DATA + 项目名/空白归一化后逐字符相等，3 条 ALLOWED-DIFF）",
+        "旧 docs/board/ 与 docs/PROJECT_STATUS.html 归档到 docs/archive/board-20261208/，docs/board/README.md 仅 redirect",
+        "唯一数据源：docs/board/data -> docs/board-data（733 数值叶 100% _provenance），source-registry 215 条映射覆盖 sample 203 标量叶",
+        "board_gate.py 12 项加严（含新增 check6 发布可打包性断言）：PASS=11/WARN=0/FAIL=0；refresh_board.py 链 refresh->generate->gate 幂等",
+        "发布：复用 app_17kk1xmnbmb，release 7716991912502840322 finished，file_count=20，online index.html sha=local sha=43496E31…5A29",
+        "测试：6 路由 x 1440x1000/390x844 共 12 张，0 console/0 裂图/0 横向溢出；fresh clone gate 11/0/1/0；导出包渲染 18 图 0 裂",
+        "发现并修掉线上裂图缺陷：图片路径只在 BOARD_DATA JS 里 -> 首轮发布只打 2 个文件；改为生成器输出 18 条隐藏静态 <img src> 资产索引"
+      ],
+      "not_done": [
+        "4 个 measured 面（sheet-pack-detail/task-more/delete-confirm/signal-test）截图已补拍进包，但 canonical surfaces.json.screenshot 未回填（维护者权限）",
+        "profile.gate.p0_failed 字段名口径不符（实为 governance.blockers=6）；P0 任务口径 17 个 done 3 / 未完成 14，P0<=3 未达成",
+        "总分/原型分仍 NOT MEASURED；accepted 仍 0 -> Not Ready"
+      ],
+      "evidence": "EVIDENCE/2026-12-09/"
     }
   ],
   "tasks": [
@@ -74,16 +96,16 @@
     "decisions": "docs/00-canon/"
   },
   "last_verified": {
-    "commit": "a35d282",
-    "at": "2026-12-08T16:40:00+08:00",
-    "by": "V1.1 收口：唯一信源（SOURCE-OF-TRUTH + validate_data 674/674）+ 一键刷新（refresh.py 幂等）+ head 语义改测量时 commit + CI 防漂移 step；templates 契约定稿（30 锚点/28 bound）；G4 AVD 补测 19/450；像素 3 对校准 0.629/0.581/0.732 未过；installer_signed 证据齐。门禁：board 42 PASS/0 FAIL、validate 100%、check_core ok、check_governance 23/23、freshness PASS。"
+    "commit": "f354709",
+    "at": "2026-12-09T03:00:00+08:00",
+    "by": "QT 模板壳封板：唯一 active 入口 prototype/board（gate 11/0/1/0）、唯一数据源 docs/board-data（733/733）、旧板归档、发布复用 app_17kk1xmnbmb（online sha=local sha 43496E31…）。P0<=3 未达成（blockers 6 / P0 未完成 14），accepted=0，页面 Not Ready，总分 NOT MEASURED。"
   },
   "next_actions": [
-    "推送本轮提交并盯 CI（含新 board 防漂移 step）",
-    "补 fixture 能力（原型任务数 fixture / App loading-denied fixture）以解锁剩余 45 个 G4 状态",
-    "templates G4（需运行时 IR）与 logs/inbox G1/G2 契约",
-    "像素：先统一 chrome/字体/fixture 数据再校准 0.97",
-    "正式发布：上架密钥、release notes、回滚路径、干净设备安装验证"
+    "推送本轮提交并盯 CI（board 防漂移 step 已改为 refresh/validate_data/新板 generate/board_gate）",
+    "补 fixture 能力（原型任务数 fixture / App loading-denied 持久态）以解锁剩余 431 个 G4 状态格",
+    "统一 chrome/字体/fixture 后重跑像素校准（>=0.97 才转正）；logs/inbox 立 G1/G2 契约、templates 补 G4",
+    "回填 canonical surfaces.json 的 4 个 sheet screenshot 字段（维护者执行）",
+    "正式发布前置：上架密钥、release notes、回滚路径、干净设备安装验证"
   ],
   "ci": {
     "latest_run": 37,

@@ -674,14 +674,57 @@ def validate(data: dict) -> list:
     return errors
 
 
+ASSET_PNG_TOKEN_RE = re.compile(r"assets/prototypes/[A-Za-z0-9_./-]+\.png", re.I)
+
+
+def collect_asset_paths(data: dict) -> list[str]:
+    """从组装后的 sample 数据里收集实际引用的 assets/prototypes/*.png（去重排序），
+    并与磁盘 assets/prototypes 取并集，保证 18 张图都进静态索引、不漏。
+    注意：sample 里 sheet 截图可能是 prototype/board/assets/... 仓库相对路径，统一截成
+    板内相对路径 assets/prototypes/<file>。"""
+    refs = set()
+    for m in ASSET_PNG_TOKEN_RE.finditer(json.dumps(data, ensure_ascii=False)):
+        p = m.group(0).replace("\\", "/")
+        idx = p.find("assets/prototypes/")
+        refs.add(p[idx:])
+    disk = {f"assets/prototypes/{p.name}" for p in ASSETS_DIR.glob("*.png")} if ASSETS_DIR.exists() else set()
+    return sorted(refs | disk)
+
+
+def build_asset_index_html(data: dict) -> str:
+    """生成发布爬虫可见的静态资产索引（隐藏 <img src>）。
+
+    发布爬虫只扫 HTML 静态 src / CSS url() / <link>，扫不到 BOARD_DATA JS 字符串里的
+    图片路径；若只把路径放在 JS 数据里，发布打包会漏图、线上全裂。这里把每张 PNG 以
+    1x1 隐藏 <img src> 写进静态 HTML 供爬虫打包；页面运行时渲染仍走 BOARD_DATA。
+    每张图单独一行，便于 Select-String 逐行核对命中数。"""
+    paths = collect_asset_paths(data)
+    # 注意：不要在本块里写 HTML 注释（含 -->），会破坏 SHELL-DIFF 的 ALLOWED-DIFF 机器块解析；
+    # 用途说明写在 README 与本函数 docstring。
+    lines = [
+        '<div id="asset-index" data-asset-index="publish-crawler" hidden aria-hidden="true">',
+    ]
+    for p in paths:
+        lines.append(f'  <img src="{p}" alt="" width="1" height="1">')
+    lines.append("</div>")
+    return "\n".join(lines)
+
+
 def render_html_bytes(data: dict) -> bytes:
-    """二进制替换唯一占位符，保证除占位符外其他字节与壳模板完全一致。"""
+    """二进制替换唯一占位符注入 BOARD_DATA，并在 </body> 前插入静态资产索引；
+    除占位符替换与索引插入外，其余字节与壳模板一致。"""
     shell = SHELL_PATH.read_bytes()
     token = b"__BOARD_DATA__"
     if shell.count(token) != 1:
         raise RuntimeError(f"壳模板占位符 __BOARD_DATA__ 出现次数异常：{shell.count(token)}（应为 1）")
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
-    return shell.replace(token, payload)
+    html = shell.replace(token, payload)
+    index = build_asset_index_html(data).encode("utf-8")
+    if b"</body>" in html:
+        html = html.replace(b"</body>", index + b"\n</body>", 1)
+    else:
+        html = html + b"\n" + index
+    return html
 
 
 def main(argv=None) -> int:
