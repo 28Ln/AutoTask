@@ -1,5 +1,8 @@
 # AutoTask 标准差距分析（Phase 1）
 
+> ⚠️ **2026-12-03 历史判断，不是当前值；当前值见 [`docs/board/SOURCE-OF-TRUTH.md`](../board/SOURCE-OF-TRUTH.md)。**
+> 本文件中的 **29 PASS / 22 PARTIAL / 2 FAIL / 1 BLOCKED** 是 2026-12-03 标准判定快照（54 项未按 2026-12-06/07 口径重算）；当前看板数字以 `docs/board/data/*.json` 为准。以下正文保留作为历史审计记录，不再作为当前状态引用。
+
 > 标准：`AI 多项目统一工程治理标准 V1.0`
 > 项目：`PRJ-AUTOTASK-001`
 > 基线：`main` @ `0540203`，2026-12-03；当前快照：`2026-12-03`（R2 `d54d615`）

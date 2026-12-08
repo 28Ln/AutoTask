@@ -1,10 +1,12 @@
 # AutoTask Truth
 
+> 📌 **当前显示值以 `docs/board/data/*.json` 为准，来源与复核见 [`docs/board/SOURCE-OF-TRUTH.md`](../board/SOURCE-OF-TRUTH.md)。** 本文件是 canon 事实记录，文中带日期的快照（如 §0 的 2026-12-06 指标、2026-12-03 标准判定）均为历史记录；看板对外数字不得直接引用本文件旧值。
+
 > 只写**已验证**的事实。推断、计划、评分、愿景一律不写在这里。
 > 最后验证：2026-12-05（TASK-0004：tasks normal + tasks48、tasks empty + 0-tasks @390×844 dark 两对 UI IR gate PASS；comparable=true / geometry=0 / missing=0 / touch=0；text WARN 不阻断；AT-1TO1-009 仍 doing；1:1 仍 0/14）。
 > 当前 HEAD 以 `git log -1` 为准；tag `consolidation-2026-12-02` 指向 `593220e`。
 
-## 0. 当前快照（2026-12-06）
+## 0. 历史快照（2026-12-06；当前显示值见 docs/board/data/*.json 与 docs/board/SOURCE-OF-TRUTH.md）
 
 | 项 | 值 | 证据 | 等级 |
 |---|---|---|---|
@@ -17,8 +19,8 @@
 | 构建 | `assembleDebug` PASS；APK 118,661,491 B；SHA256 `F9C6B40C190441025C85166C8B79304D45D521BD3209EDD02B52DD8DCA48F60D`；arm64-v8a + x86_64 | 命令输出、APK zip | E0 |
 | JVM | 129 唯一（app 117 + engine 12），0 失败、0 跳过 | `app/build/test-results/`、`tasker-engine/build/test-results/` | E0 |
 | Lint | 0 error / 626 warnings，BUILD SUCCESSFUL | `app/build/reports/lint-results-debug.txt` | E0 |
-| 治理 | `check_governance` 23/23 PASS；标准判定 **PARTIAL**（29 PASS / 22 PARTIAL / 2 FAIL / 1 BLOCKED） | 命令输出、`docs/governance/GAP-ANALYSIS.md` | E0/E1 |
-| 数据链 | `workflow/metrics.json` 是唯一当前指标；`progress-state`、`PROGRESS` 自动块、看板、CSV 都是派生视图 | `tools/progress.js`、`tools/check_freshness.js` | E0 |
+| 治理 | `check_governance` 23/23 PASS；标准判定 **PARTIAL**（29 PASS / 22 PARTIAL / 2 FAIL / 1 BLOCKED，2026-12-03 历史快照；当前治理分 56.4 与四子项见 `docs/board/data/governance.json`） | 命令输出、`docs/governance/GAP-ANALYSIS.md` | E0/E1 |
+| 数据链 | `workflow/metrics.json` 为 workflow 机器指标历史快照（as_of 2026-12-06，已标 status=historical/superseded_by）；对外显示唯一数据源是 `docs/board/data/*.json`；`progress-state`、`PROGRESS` 自动块、看板、CSV 都是派生视图 | `tools/progress.js`、`tools/check_freshness.js` | E0 |
 | 证据分级 | E0 命令/构建输出（APK、lint、test-results，不入库）；E1 入库证据 24/24；E2 本地未入库截图约 400；E3 合成数据（debug fixture 等） | `workflow/ui-1to1-closeout-state.json`、R1 盘点 | E1 |
 | 根目录 | 11 个受控入口 + 8 个本地忽略项；R3 起 `check_root_whitelist.js` 拒绝根级杂物 | `git ls-files`、命令输出 | E0 |
 | 仓库规模 | 以 `git ls-files` 实时为准；R2 提交时 1284 | `git ls-files` | E0 |

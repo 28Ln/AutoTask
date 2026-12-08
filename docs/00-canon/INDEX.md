@@ -31,6 +31,10 @@
 - `docs/exports/`：由 canon 生成的表格/导出；只读快照。
 - `design/`：UI 设计基准与预览；不是产品架构或当前进度。
 - `board/`：项目控制室（六视图静态快照 + 生成器 + data/*.json 副本）；**派生只读**，数字只能来自上游 STATE/metrics/workflow/evidence，重跑 `generate_baseline.py` 即可重建，不得在此手改数字或另立口径。
+  - `board/SOURCE-OF-TRUTH.md`：每个当前数字的唯一来源索引（字段/命令 + as_of + status）；**与 canon 冲突时以 canon 为准，与 data JSON 冲突时以 data JSON 为准**。
+  - `board/REFRESH.md`：一键刷新用法与 head 语义（head = 数据测量时的 commit，不追 HEAD；新鲜度按 `_inputs` sha256 判定）。
+  - `board/PUBLISH.md`：线上看板地址与 app_id（复发布必须复用同一 app_id）。
+  - 机器校验：`tools/board/validate_data.py --check`（数值叶 `_provenance` 覆盖 100%）。
 - `.claude/`、`.agents/`、`skills-lock.json`：本地 AI 工具配置；不进入版本库，不是项目规则。
 - 根目录 `AutoTask-*.xlsx`：已清理；新导出只进 `docs/exports/`。
 

@@ -34,14 +34,52 @@
 
 无硬命中：无私钥/证书、无 AKIA/sk-/ghp_/Bearer/密钥赋值、无 `build/`/apk/aab/jks/local.properties、无 >2MB 文件（最大 713,754 B）。卫生项（私有仓可接受、公开前脱敏）：17 个证据 JSON 含本机绝对路径（`file:///` 前缀）源字段，2 个 md 含本机路径示例；真机序列号 `RPT0220428003767` 出现在 STATE/HANDOFF/TRUTH/AI-HANDOFF/CSV/board data 等；`ssh://git@...` 为远端 URL 误报。详见 `SECRET-SCAN.md`。
 
-## 4. 待人工确认（不猜、不硬塞）
+## 4. 已裁决（2026-12-08 复盘；原“待人工确认”条目）
+
+> 裁决日期：2026-12-08。原则：证据只增不删、用户文件不动、本任务不执行 git add/commit/push；以下为书面裁决与处置动作，实际提交由负责人按 §1 批次表执行。依据均为仓库内可复现命令（`git ls-files` / `git log` / `Get-FileHash` / `git show`）。
+
+### 4.0 裁决汇总
+
+| 条目 | 结论 | 处置动作 |
+|---|---|---|
+| §4.1 侦察期活跃漂移（10 文件 + RULER.md/governance.json 改写） | 做（已入库） | 不再单独成批；已随 `36f53a6`/`6933328`/`5814316`/`fc75b0e` 等提交；后续新漂移按独立主题批处理 |
+| §4.2 B4i `MEASUREMENT-RULES.md` | 做（已入库） | 随 `fc75b0e` 入库，依赖文件已先落地，无悬空引用 |
+| §4.3 两组完全重复证据文件 | 保留（不删除、不去重） | 两份原件保留，本节索引同一 SHA-256；未来 manifest 仅可加别名/索引 |
+| §4.4 本机路径 / 设备序列号 | 部分做（本轮不脱敏） | 私有仓保留原样；公开前新增脱敏副本，不删原件 |
+| §4.5 B1 是否纳入 `EVIDENCE/2026-12-04` | 做（纳入，不剔除） | 已跟踪入库；B1 维持 12-04~07 全量 |
+| §4.6 LF→CRLF 整文件重写 | 接受（整文件随主题提交） | 不做换行归一化拆分；commit message 注明；本轮不做换行转换 |
+
 
 1. **侦察期活跃漂移（10 文件，未入表）**：`EVIDENCE/2026-12-08/g3-bindings/{REPORT.md,bindings-summary.json}`、`EVIDENCE/2026-12-08/g4-eval/{SUMMARY.md,g4-state.json}`、`design/final/contract/{thresholds.json,home.bindings.json,tasks.bindings.json,anchor-binding.schema.json}`、`tools/ui-ir/{bind_anchors.py,g4_eval.py}`；另 `design/final/contract/RULER.md`、`docs/board/data/governance.json` 在窗口内被改写（字节数未变）。属 2026-12-08 G3/G4 测量工作流（MEASUREMENT-RULES.md 落地），与 12-04~07 主题不同；需负责人确认随本计划提交还是等该工作流收尾单独成批。
+
+> **裁决（2026-12-08）｜结论：做（已入库，不再单独成批）**
+> 依据：`git ls-files` 显示 10 个漂移文件与 `design/final/contract/RULER.md`、`docs/board/data/governance.json` 均已被跟踪；`git log --oneline -- <paths>` 显示它们分别随 `36f53a6`（契约/阈值/绑定账）、`6933328`（`bind_anchors.py`/`g4_eval.py`）、`5814316`（G3/G4 证据）、`fc75b0e`（MEASUREMENT-RULES.md 与本计划）、`b6ce96e`/`b9bfe68`/`a35d282`（看板数据与 CI 记录）入库；当前 HEAD=`a35d282`。
+> 处置动作：§1 批次表作为 2026-12-08 侦察快照保留，实际提交以 `git log` 为准；若后续再出现 G3/G4 工作流新漂移，按“独立主题批（建议 B4j）在 B4b/B4c 之后、B5 之前提交，提交前重跑 G-ev/G-gov/G-board/G-core”处理，不混入 12-04~07 证据批。
 2. **B4i `docs/governance/MEASUREMENT-RULES.md`**：12-08 新建，引用 `thresholds.json`/`bind_anchors.py`/`g4_eval.py`（即第 1 项漂移文件）；建议与第 1 项同批或确认依赖完整后再提，避免提交悬空引用。
+
+> **裁决（2026-12-08）｜结论：做（已入库）**
+> 依据：`git ls-files docs/governance/MEASUREMENT-RULES.md` 命中；`git log` 显示随 `fc75b0e docs(governance): add G1-G5 measurement rules and commit plan` 提交；其引用的 `thresholds.json`、`bind_anchors.py`、`g4_eval.py` 已分别在 `36f53a6`、`6933328`、`5814316` 落地，依赖完整。
+> 处置动作：无需补提；后续修改尺子必须按 `MEASUREMENT-RULES.md §8` 同步 `thresholds.json` 与变更记录，避免新悬空引用。
 3. **重复证据文件**：`EVIDENCE/2026-12-07/e2e-01/16-run.mp4`≡`run.mp4`（SHA256 `743EE299…`）；`EVIDENCE/2026-12-05/task-0004/android-tasks-empty-0tasks.xml`≡`android-tasks-restored.xml`（`C8A779F1…`）。本轮禁止删除；建议保留原件，后续由负责人决定是否在 manifest 去重。
+
+> **裁决（2026-12-08）｜结论：保留（不删除、不做 manifest 去重），索引到同一内容**
+> 依据：`Get-FileHash -Algorithm SHA256` 实测两组文件哈希完全一致：`EVIDENCE/2026-12-07/e2e-01/16-run.mp4` ≡ `run.mp4` = `743EE29949E3290D4655B3DB3D20A2B771CF3459366863234FA6BCB47750A133`；`EVIDENCE/2026-12-05/task-0004/android-tasks-empty-0tasks.xml` ≡ `android-tasks-restored.xml` = `C8A779F123BA92390F356DBBF370C3CA05B180C6F40F1AF48966168C4ACE2700`；四个文件均已被 git 跟踪。
+> 处置动作：证据只增不删，两份原件全部保留；在本节登记为同一内容（同 SHA-256）。未来若做 manifest 去重，只能新增别名/索引指向同一哈希，**不得删除任一原件**；本轮不修改任何证据文件。
 4. **本机路径/设备序列号**：见 §3；私有远端可随证据入库，公开前须脱敏。
+
+> **裁决（2026-12-08）｜结论：部分做（本轮不脱敏、不改动证据）**
+> 依据：§3 安全扫描无硬密钥/证书；远端为私有仓 `ssh://ssh.github.com:443/28Ln/AutoTask.git`，本机绝对路径与真机序列号 `RPT0220428003767` 作为证据上下文可接受；公开/转公开前必须脱敏。
+> 处置动作：当前保留原样、不修改证据；公开前由负责人对证据**新增脱敏副本**（路径替换为 `<repo>`、序列号替换为 `<device-id>`），原始证据不删除；本轮不执行任何脱敏写操作。
 5. **B1 范围**：负责人背景写“EVIDENCE/2026-12-05~07”，但 `EVIDENCE/2026-12-04/task-0003/` 与 `ui-ir-research/` 同为未跟踪证据且被 STATE/HANDOFF 引用，已并入 B1；若只提 05~07 需负责人明示（不建议遗漏）。
+
+> **裁决（2026-12-08）｜结论：做（纳入 B1，不剔除 `EVIDENCE/2026-12-04`）**
+> 依据：`git ls-files` 显示 `EVIDENCE/2026-12-04/task-0003/`（含 `REPORT.md`、p4/p4b IR 证据与截图）与 `EVIDENCE/2026-12-04/ui-ir-research/REPORT.md` 均已跟踪；它们被 `docs/board/data/contract.json#/rows/0/evidence`、`docs/00-canon/TRUTH.md`、HANDOFF 引用，且 G-ev 要求证据先于 B5。
+> 处置动作：B1 路径清单维持包含 12-04（12-04~07 全量）；实际已随清账提交入库，无需补提；未来重跑证据批仍不得遗漏 12-04。
 6. **LF→CRLF 整文件重写**：`design/final/autotask-ui-final-v2.html`、`item_task_row.xml`、`STATE.json`、`AI-HANDOFF.md`、`workflow/metrics.json` 等在工作区为 CRLF、HEAD 为 LF，`git diff -w` 后语义改动很小；无法在不重写文件的情况下拆分换行归一化，建议整文件随主题提交，message 不声称纯语义改动。
+
+> **裁决（2026-12-08）｜结论：接受（整文件随主题提交，不做换行归一化拆分）**
+> 依据：`core.autocrlf=false`、仓库无 `.gitattributes`；侦察时点（HEAD `8c11463`）曾出现工作区 CRLF/HEAD LF 的整文件 diff；当前 HEAD=`a35d282` 抽样 5 个文件 blob 均为 CRLF（`design/final/autotask-ui-final-v2.html` 2197、`app/src/main/res/layout/item_task_row.xml` 121、`STATE.json` 72、`docs/governance/AI-HANDOFF.md` 183、`workflow/metrics.json` 257 个 CRLF、0 bare LF），清账提交已按整文件落地，任务开始时工作树干净。
+> 处置动作：后续若再遇同类整文件换行重写，按“整文件随对应主题提交，commit message 注明含 CRLF/LF 换行归一化、不声称纯语义改动”处理；不强制拆分、不批量转换历史文件；本轮不做任何换行转换（本任务新增/修改的 JSON 均保留各自既有 EOL）。
 
 ## 5. 依赖顺序（强制）
 
@@ -50,7 +88,7 @@
 3. **B4b 契约 + B4c 工具/harness 先于 B4f app**：app 的稳定 id 是 IR 桥接键，yaml G2.5 命令引用 tools/ps1/契约；B4e P0 修复可独立先提（其证据在 B1 的 e2e-01）。
 4. **B3b 派生数据在 B1 与 B4c 之后**：`PROGRESS.md` 自动块由 `node tools/progress.js` 生成，`metrics.json`/`progress-state.json`/`ui-1to1-closeout-state.json` 为机器数据；提交前跑 G-prog/G-dash 核对。
 5. **B5 最后**：STATE/HANDOFF/AI-HANDOFF/STATUS 记录最终快照；STATUS.md 先跑 G-render 再提交；B5 后若 HEAD 移动导致 progress-state 锚点过期，由负责人决定是否补一个 `chore(progress)` 刷新提交（本计划不自动改文件）。
-6. B4i 与 §4.1 漂移工作流绑定，独立于上述顺序，待确认后插入。
+6. B4i 与 §4.1 漂移工作流绑定，独立于上述顺序；2026-12-08 已裁决并随 `36f53a6`/`6933328`/`5814316`/`fc75b0e` 入库（见 §4.1/§4.2），无需再插入。
 
 ## 6. 回滚方式（单批可逆，不 force push）
 
