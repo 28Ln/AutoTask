@@ -70,7 +70,15 @@ python tools/ui-ir/bind_anchors.py --check             → CHECK PASSED（18/18�
 python tools/ui-ir/g4_eval.py --check                  → 21/21 passed
 ```
 
-## 5. 未闭环（不得当成已完成）
+## 5. 推送与远端 CI
+
+- 推送：`git push origin main` → `8c11463..3b55449`（fast-forward，24 个提交，无 force）
+- **Android CI #36 @3b55449：completed successfully，4m13s**（https://github.com/28Ln/AutoTask/actions/runs/47983791674 ）
+- 对照：上一轮 `#35 @8c11463` failed（卡在 Repository gates，其后 check_core/证据/数据链全 skipped）→ **根因（registry/asset-manifest 重生成未入库）已消除**
+- 说明：`lint` 步骤仍为 `continue-on-error`（非阻断），日志里会看到 exit code 1 的 annotation，不代表门禁失败
+- 账本记录：`docs/board/data/governance.json#ci` 与 `#drift[0]` 已登记 #35→#36
+
+## 6. 未闭环（不得当成已完成）
 
 1. pixel 未校准（需 3 面同态同视口 SSIM 存证）
 2. G4 仍需 47 个声明状态的测量（依赖真机/干净 AVD；当前真机 offline）

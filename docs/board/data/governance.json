@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-07",
+ "as_of": "2026-12-08",
  "head": "f7012c3",
  "head_date": "2026-12-04T02:55:24+08:00",
  "repo": "C:\\Users\\Administrator\\Desktop\\automation\\repos\\autotask",
@@ -132,6 +132,13 @@
  },
  "drift": [
   {
+   "item": "远端 CI 红绿（Repository gates）",
+   "from": "#35@8c11463 failed（Repository gates 失败，其后 check_core/证据/数据链全部 skipped）",
+   "to": "#36@3b55449 completed successfully（4m13s，2026-12-08；24 个提交一并验证）",
+   "status": "已修复并复验：根因是 registry/asset-manifest 重生成未入库；本轮入库后远端绿",
+   "source": "https://github.com/28Ln/AutoTask/actions/runs/47983791674"
+  },
+  {
    "item": "远端 CI 是否实际触发",
    "from": "TRUTH.md §6、docs/governance/AI-HANDOFF.md §9、GAP-ANALYSIS §G（2026-12-03）：远端尚未实际触发/未取到 CI 运行记录",
    "to": "2026-12-07 本轮 GitHub API/网页实测：Android CI 至少 #15-#35 次运行；#35@8c11463 failed、#33/#34 success",
@@ -255,5 +262,20 @@
   },
   "ruler": "design/final/contract/RULER.md"
  },
- "head_note": "数据盘点发生在 8c11463 的脏工作树上；清账后该工作树等价提交为 f7012c3"
+ "head_note": "数据盘点发生在 8c11463 的脏工作树上；清账后该工作树等价提交为 f7012c3",
+ "ci": {
+  "latest_run": 36,
+  "head": "3b55449",
+  "conclusion": "success",
+  "duration": "4m13s",
+  "url": "https://github.com/28Ln/AutoTask/actions/runs/47983791674",
+  "previous": {
+   "run": 35,
+   "head": "8c11463",
+   "conclusion": "failure",
+   "url": "https://github.com/28Ln/AutoTask/actions/runs/47614833587"
+  },
+  "note": "本地门禁与远端门禁现已一致；lint 仍为 continue-on-error（非阻断），不影响结论",
+  "as_of": "2026-12-08"
+ }
 }

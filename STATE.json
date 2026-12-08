@@ -54,7 +54,7 @@
     "decisions": "docs/00-canon/"
   },
   "last_verified": {
-    "commit": "f7012c3",
+    "commit": "3b55449",
     "at": "2026-12-08T23:59:00+08:00",
     "by": "P0 定尺 + P1 清账：19 批原子提交清空 52 项脏工作区；新增 MEASUREMENT-RULES/RULER/thresholds；G3 bound 18/18；G4 16/450 且两页 FAIL；三标志全 false；六视图看板 41 项自检；check_core 20/0/0、check_governance 23/23、check_evidence 0 FAIL、freshness/dashboard/progress/repo 全 PASS。"
   },
@@ -62,5 +62,12 @@
     "选 1 面（建议 templates）把 DRAFT 升成 G2 契约：人裁决锚点归属与状态口径后跑 bind_anchors.py --check，再排设备跑 G1/G4。",
     "像素校准：3 个面同数据态 + 同视口 SSIM 存证到 EVIDENCE/<date>/pixel-calibration/，转正后改 thresholds.json 的 status。",
     "发布线：配置 release keystore、apksigner verify、证书 SHA-256 入账，才有资格把 installer_signed 置 true。"
-  ]
+  ],
+  "ci": {
+    "latest_run": 36,
+    "head": "3b55449",
+    "conclusion": "success",
+    "url": "https://github.com/28Ln/AutoTask/actions/runs/47983791674",
+    "verified_at": "2026-12-08T12:10:00+08:00"
+  }
 }

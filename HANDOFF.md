@@ -16,6 +16,7 @@
   - 全量门禁复核：`check_evidence` 0 FAIL、`check_freshness` PASS、`validate-dashboard` PASS、`progress --check` PASS、`check_repo` / `check_repo_hygiene` / `check_root_whitelist` PASS、`check_presets app/src/main/assets/presets.xtsks` ALL INVARIANTS PASS。
   - 证据路径现在都在版本库内（`EVIDENCE/2026-12-04~08`），看板链接在干净 clone 上可解析。
   - 治理反漂移：`TRUTH.md §6` 的"远端 CI 尚未触发"已被证伪并改写（远端有 #15–#35；`#34@f09348e` 成功、`#35@8c11463` 卡在 Repository gates）。
+  - **推送与远端 CI**：`git push origin main` = `8c11463..3b55449`（fast-forward，24 提交，无 force）；**Android CI #36 @3b55449 completed successfully（4m13s）**，`#35` 的 Repository gates 红已被消除（根因 registry/asset-manifest 重生成未入库）。https://github.com/28Ln/AutoTask/actions/runs/47983791674
 - 没做什么 / 卡在哪：
   - **P2 五面只做了前置侦察**（原型 section/状态/生产候选存在性），未立契约、未测 G1；这 5 面仍是"未测"，不得写成已测。产物：`design/final/contract/DRAFT-{home,tasks,templates,logs,inbox}.sections.json`（`status=DRAFT_ONLY_NOT_A_CONTRACT`）与 `EVIDENCE/2026-12-08/p2-next-batch/READINESS.md`。三个下一步提示：templates 66.7% 最规整、建议下一面；inbox 57.1% 不建议先做；5 面共有"状态口径含 long / 共享件归属"需人裁决 15 条、设备阻塞 5 条。
   - **像素门槛未校准**：SSIM 0.97 仍 `provisional_uncalibrated`，账本里只有 PROVISIONAL / NOT MEASURED，没有分数。
