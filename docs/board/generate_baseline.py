@@ -1336,9 +1336,12 @@ def main():
     amap = asset_map()
     gen_time = _dt.datetime.now().astimezone().isoformat(timespec="seconds")
     html_text = build_html(d, state_blockers, amap, gen_time)
-    OUT_HTML.write_text(html_text, encoding="utf-8")
-
-    print(f"[ok] 写入 {OUT_HTML} ({len(html_text.encode('utf-8'))} bytes)")
+    # --check 只校验、不落盘：避免每次跑门禁都把带时间戳的 HTML 变成脏文件
+    if not args.check:
+        OUT_HTML.write_text(html_text, encoding="utf-8")
+        print(f"[ok] 写入 {OUT_HTML} ({len(html_text.encode('utf-8'))} bytes)")
+    else:
+        print(f"[check] 只在内存构建，不写 {OUT_HTML.name} ({len(html_text.encode('utf-8'))} bytes)")
     if copied:
         print(f"[ok] 复制预览图 {len(copied)} 张 -> {ASSET_DIR}")
     print(f"[ok] assets 映射 {len(amap)} 张；STATE blockers {len(state_blockers)} 条（只读）")
