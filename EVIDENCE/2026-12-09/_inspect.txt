@@ -1,0 +1,609 @@
+========================= surfaces
+as_of: '2026-12-07'
+head: 'f7012c3'
+denominator_source: '分母=原型侧定义的屏幕面与生产侧实际入口的并集，按‘用户可感知的独立屏幕/覆盖层’计：(1) 原型侧 14 个 page section（grep design/final/autotask-ui-final-v2.html 得 14 个 <section class="screen" id=...>）+ 6 个 J
+denominator: dict len=3
+  total: 63
+  by_kind: dict len=5
+    page: 23
+    dialog: 21
+    login: 0
+    sheet: 16
+    system: 3
+  by_state: dict len=4
+    measured: 20
+    uncovered: 0
+    no_prototype: 41
+    deprecated: 2
+canonical_variant: dict len=3
+  file: 'design/final/autotask-ui-final-v2.html'
+  why: 'PROTOTYPE_INDEX.md 第 5 节、design/final/README.md 第 1 节、docs/audit/2026-12-02-full-inventory.md 第 2.1 节均声明它是唯一原型；Glob design/final/**/*.html 仅命中该文件；manifests/pro
+  other_variants: '旧 v1、旧 A/B/C 变体、80 entries 设计包 zip 已从工作树移除（PROTOTYPE_INDEX.md:63、design/final/README.md:5、full-inventory.md:13），历史仅存 git。本次盘点未在 design/final 发现其他 HTML；处置：不恢复、不
+surfaces: list len=63
+  [0]:
+    id: 'home'
+    name: '工作台'
+    kind: 'page'
+    prototype_exists: True
+    prototype_ref: 'design/final/autotask-ui-final-v2.html#home'
+    states: list len=6
+      [0]:
+    screenshot: 'docs/audit/evidence/ui-states/home-normal-390.png'
+    production_entry: 'app/src/main/java/top/xjunz/tasker/ui/home/PlatformWorkbenchSection.kt（PlatformPageFragment.kt:143-145 挂载）'
+    production_exists: True
+    stage: 'G0'
+    status_class: 'measured'
+    evidence: list len=6
+      [0]:
+    note: '两面均存在且经 2026-12-02 审计对照；G0 全局 PASS（full-inventory.md 第3.2节），本页 G2 任务 AT-1TO1-008 仍 todo，故 stage 只记 G0；1:1 0/14 达标，accepted=false。'
+    accepted: False
+gaps: dict len=3
+  uncovered: list len=0
+  no_prototype: list len=41
+    [0]:
+  deprecated: list len=2
+    [0]:
+head_note: '数据盘点发生在 8c11463 的脏工作树上；清账后该工作树等价提交为 f7012c3'
+_provenance: <199 keys skipped>
+_inputs: list len=2
+  [0]:
+    path: 'design/final/autotask-ui-final-v2.html'
+    sha256: '92bce4bcaae98b64c0f909bee057dd7970bf8dd731e411874526082b28c0eb01'
+_refresh: dict len=8
+  generated_at: '2026-12-08T16:11:22+08:00'
+  source_head: 'a35d282'
+  head: 'a35d282'
+  branch: 'main'
+  dirty: 'true'
+  dirty_count: '27'
+  tool: 'tools/board/refresh.py'
+  note: 'head=本次刷新运行时 HEAD（刷新动作位置）；顶层 head 为业务数据测量/合并时 commit，允许落后。'
+========================= contract
+as_of: '2026-12-08'
+head: 'a35d282'
+ledger: 'third-book-contract-matrix'
+gate_definition: dict len=5
+  G1: '测量：真实视口下提取参数快照，路径/尺寸/样式可复现'
+  G2: '契约：roles/components/states/tolerances 写清，有人裁决'
+  G3: '绑定：每个锚点有合法归属 direct/component/layout/series/dynamic/exempt'
+  G4: '几何：几何覆盖率 >=95%，关键偏差 <=2dp（像素可以先不过）'
+  G5: '验收：状态/行为/可访问性 + 同数据态像素 <= 门槛，才可 accepted=true'
+totals: dict len=18
+  surfaces: 14
+  G1: 2
+  G2: 2
+  G3: 3
+  G4: 0
+  G5: 0
+  accepted: 0
+  anchors: 30
+  bound: 28
+  coverage_ratio: None
+  coverage_ratio_contracted_surfaces: 0.6111
+  coverage_basis: '两套分母必须分开读：账本覆盖 = 有测量锚点×状态格 / 锚点×声明状态 = 19/450（home 5/250、tasks 14/200）；templates 尚未做运行时测量，其 G4 标 NOT_MEASURED 且不计入分母扩大（分母规则只覆盖已声明 5×5 的 home/tasks）；未跑状态计入分母、标 
+  coverage_state_cells: '19/450'
+  coverage_state_cells_ratio: 0.0422
+  g4_pass_routes: list len=0
+  exempt: 2
+  unknown: 0
+  machine_contracts: 3
+rows: list len=14
+  [0]:
+    id: 'home'
+    name: '首页/工作台'
+    task_ids: list len=1
+      [0]:
+    gates: dict len=5
+      G1: True
+      G2: True
+      G3: True
+      G4: False
+      G5: False
+    stage: 'G3'
+    anchors: 10
+    bound: 10
+    coverage: 0.016
+    geometry: dict len=2
+      coverage: 0.016
+      max_delta_dp: 2.0
+    pixel: dict len=6
+      status: 'PROVISIONAL'
+      metric: 'ssim'
+      threshold: 0.97
+      score: None
+      can_produce_accepted: False
+      note: 'provisional_uncalibrated；校准前不写分数、不产生 accepted'
+    accepted: False
+    evidence: list len=5
+      [0]:
+    note: "契约 design/final/contract/home.contract.json：10 个 order 节（锚点），状态 5 个；checker docs/audit/evidence/1to1/2026-12-04/home-contract.json ok=True {'pass': 19, 'warn':
+    g3: dict len=9
+      status: 'BOUND'
+      anchors: 10
+      bound: 10
+      exempt: 0
+      unknown: 0
+      classes: dict len=3
+      source: 'design/final/contract/home.bindings.json'
+      checker: 'python tools/ui-ir/bind_anchors.py --check'
+      note: 'exempt 与 unknown 均不计 bound；分母不缩'
+    g4: dict len=12
+      status: 'FAIL'
+      states_measured: 2
+      states_total: 25
+      coverage: 0.02
+      numerator: 5
+      denominator: 250
+      measured_anchor_union_coverage: 0.4
+      max_delta_non_scroll_dp: 2.0
+      geometry_pass: True
+      g4_pass: False
+      fail_reasons: list len=2
+      source: 'EVIDENCE/2026-12-08/g4-eval/g4-state.json'
+    stage_note: '阶段 = 该面已通过的最后一关；G4 未过则不因 G3 通过而升级为 accepted'
+g4_not_accepted: list len=0
+near_g4_not_accepted: list len=2
+  [0]:
+    id: 'home'
+    pixel_diff_pct: None
+    threshold_pct: None
+    evidence: 'EVIDENCE/2026-12-06/recheck/gate-home-empty/diff-home-empty-vs-empty.json'
+    reason: '未达严格 G4：coverage=0.4（>=0.95 不满足），max_delta_dp=2（<=2 不满足/部分满足）；仅有 390 dark 单/双态 IR，像素层未测，accepted=false。'
+next_batch: list len=5
+  [0]:
+    id: 'tasks'
+    why: '已有契约 + 2 对 comparable IR gate（2026-12-06 recheck 复跑 PASS），补 loading/error/denied/long 与 360/420/light 即可向 G3/G4 推进；注意 normal 对 row y=-4dp 超 G4 的 2dp 口径（工具 4dp 
+blockers: list len=6
+  [0]:
+    id: 'G3-TAXONOMY-MISSING'
+    detail: 'G3 要求每个锚点有 direct/component/layout/series/dynamic/exempt 合法归属；现有 contract/IR/checker 均无该字段或枚举。EVIDENCE/2026-12-04/ui-ir-research/REPORT.md §7.3 仅提案 bound/manua
+    needs: '必须由人裁决：先定六分类枚举、落库位置（contract 扩展或独立绑定账）与 exempt 条件；AI 可起草 schema/脚本，但口径需 design/qa 确认。'
+task_graph: dict len=10
+  file: 'workflow/ui-1to1-closeout-tasks.json'
+  total: 22
+  done: 3
+  doing: 10
+  todo: 9
+  blocked: 0
+  by_gate: dict len=6
+    G0: dict len=1
+      done: 3
+    G1: dict len=1
+      doing: 4
+    G2: dict len=2
+      doing: 6
+      todo: 1
+    G3: dict len=1
+      todo: 3
+    G4: dict len=1
+      todo: 3
+    G5: dict len=1
+      todo: 2
+  surface_task_map: dict len=14
+    home: list len=1
+      [0]:
+    tasks: list len=1
+      [0]:
+    templates: list len=1
+      [0]:
+    tools: list len=1
+      [0]:
+    detail: list len=1
+      [0]:
+    editor: list len=1
+      [0]:
+    inbox: list len=1
+      [0]:
+    logs: list len=1
+      [0]:
+    run: list len=1
+      [0]:
+    settings: list len=1
+      [0]:
+    permissions: list len=1
+      [0]:
+    signal: list len=1
+      [0]:
+    llm: list len=1
+      [0]:
+    system: list len=1
+      [0]:
+  cross_cutting_tasks: list len=15
+    [0]:
+  note: '任务图 gate（G0-G5 工作流阶段）与本账 G1-G5 契约阶段是两套口径，勿混用。'
+caliber_notes: list len=4
+  [0]:
+rules: dict len=6
+  source: 'docs/governance/MEASUREMENT-RULES.md'
+  as_of: '2026-12-08'
+  g3: dict len=3
+    classes: list len=6
+      [0]:
+    exempt_excluded_from_bound: True
+    checker: 'python tools/ui-ir/bind_anchors.py --check'
+  g4: dict len=10
+    coverage_min: 0.95
+    delta_dp: 2
+    tool_delta_dp: 4
+    denominator: 'contract_anchors_x_declared_states'
+    denominator_rule: '每页分母 = 契约全部锚点数 × stateModel.screenState(5) × dataFixture(5) = 锚点 × 25 个声明状态（交叉乘积）。没跑的状态标 NOT_MEASURED，不得剔除、不得换小分母；可见态覆盖只能作为诊断列，不能替代分母。'
+    coverage_rule: '按状态：anchors_measured / anchors_total（有有效几何证据的锚点才算测量）；页面级诊断并集 = 有测量锚点并集 / 18（home 10 + tasks 8）。'
+    clipped: 'axis_only_excluded_with_reason_and_screenshot'
+    clipped_rule: '滚动容器内节点：交叉轴按 2dp；滚动轴只有在‘节点完全可见且 offset 与原型快照一致’时才比较，否则标 CLIPPED，记录原因 + 截图证据路径，只排除该轴、不排除节点、不放宽到 4dp。'
+    tool_tolerance_note: 'tools/ui-ir/diff-ir.js 的 4dp 阈值是工具容差（tool_delta_dp），不得修改；AutoTask 账本判定一律 delta_dp=2。'
+    pass_rule: '该页所有声明状态都有测量 + 总覆盖 ≥ coverage_min(0.95) + 非裁剪轴关键偏差 ≤ delta_dp(2dp)。'
+  pixel: dict len=7
+    metric: 'ssim'
+    threshold: 0.97
+    status: 'provisional_uncalibrated'
+    use: 'candidate_ranking_only'
+    can_produce_accepted: False
+    calibration_required: dict len=3
+      surfaces_min: 3
+      same_state: True
+      same_viewport: True
+    note: 'provisional SSIM 0.97 仅用于候选排序；校准前像素列只能写 NOT_MEASURED / PROVISIONAL，不写分数，永远不能产生 accepted=true。外部项目 Sleepware 的百分比阈值属于其他项目，不进入 AutoTask 账本或任何配置/页面。'
+  ruler: 'design/final/contract/RULER.md'
+g4_source: 'EVIDENCE/2026-12-08/g4-states/g4-state.json'
+bindings_source: 'design/final/contract/*.bindings.json'
+head_note: '数据盘点发生在 8c11463 的脏工作树上；清账后该工作树等价提交为 f7012c3'
+_provenance: <207 keys skipped>
+task_cards: dict len=9
+  total: 5
+  done: 3
+  doing: 0
+  todo: 0
+  blocked: 0
+  checked: 56
+  unchecked: 5
+  cards: list len=5
+    [0]:
+      id: 'TASK-0001'
+      status: 'done'
+      checked: 6
+      unchecked: 0
+      path: 'TASKS/TASK-0001-v2-core.md'
+  source: 'TASKS/TASK-*.md（tools/board/refresh.py 解析状态行与 checkbox）'
+_inputs: list len=15
+  [0]:
+    path: 'EVIDENCE/2026-12-08/g3-bindings/bindings-summary.json'
+    sha256: 'f7189e5f83493135685d1c0732de8caaed8c24d1ef058a3f58065c8668679953'
+_refresh: dict len=8
+  generated_at: '2026-12-08T16:11:22+08:00'
+  source_head: 'a35d282'
+  head: 'a35d282'
+  branch: 'main'
+  dirty: 'true'
+  dirty_count: '27'
+  tool: 'tools/board/refresh.py'
+  note: 'head=本次刷新运行时 HEAD（刷新动作位置）；顶层 head 为业务数据测量/合并时 commit，允许落后。'
+g4_source_note: 'g4-eval/g4-state.json（16/450）为同日更早快照，标历史；当前源为 g4-states（19/450，5/50 状态）。两者分母同为 450，口径未变。'
+========================= governance
+as_of: '2026-12-08'
+head: 'a35d282'
+head_date: '2026-12-04T02:55:24+08:00'
+repo: 'C:\\Users\\Administrator\\Desktop\\automation\\repos\\autotask'
+method: '只读盘点：本轮实跑 node/python 门禁、git 只读命令、GitHub Actions 公开 API/网页；未修改仓库、未提交。分数为盘点员按显式公式的审计打分，非项目自报。'
+subitems: list len=4
+  [0]:
+    key: 'traceability'
+    name: '可回溯/远端备份'
+    weight: 0.25
+    score: 66.3
+    formula: 'score=0.35*本地版本与证据可追溯(88)+0.25*契约/哈希/调用日志(90)+0.20*远端备份同步(55)+0.20*备份恢复演练(10)；子权重为盘点员自定义，分项分由本轮 E0 命令与 E1 入库证据评定'
+    source: 'git rev-parse/ls-remote/tag; EVIDENCE/ 目录树; scripts/governance/check_evidence.py; tools/governance/check_governance.js; docs/governance/GAP-ANALYSIS.md §H6; do
+    as_of: '2026-12-07 本轮 E0；H6 备份/恢复 FAIL 为 2026-12-03 历史判断未复评'
+    tier: 'E0+E1'
+    historical: False
+    evidence: list len=7
+      [0]:
+composite: dict len=3
+  score: 56.4
+  formula: '治理复合分=0.25*traceability+0.25*consistency+0.25*gate_effectiveness+0.25*ci_coverage=(66.3+67.1+61.9+30.25)/4=56.39≈56.4；四本子项等权，权重为本轮盘点口径（任务硬性要求四子项各 0.25）'
+  note: '本轮实测+显式公式的审计复合分（2026-12-07）。注意不可与 EVIDENCE/2026-12-07/8h-sprint/SCORECARD.md 的治理 87.0 直接比较：87.0 是冲刺卡口径（check_core25+check_gov25+evidence10+GAP25+taskgraph15），只
+flags: dict len=7
+  formal_release_ready: False
+  controlled_handoff_ready: False
+  installer_signed: True
+  apk_sha256: 'debug: F9C6B40C190441025C85166C8B79304D45D521BD3209EDD02B52DD8DCA48F60D（app-debug.apk，2026-12-04 E0）；release-test: 3C6BACDFF172C78F4D52D5BF0379BE034E5380714A58
+  signing_cert_sha256: 'E7B8BA0CF635718703CC0D1F59540BB7DBA516A8CC2515AA94E45EBBB6F72AC6'
+  signing_evidence: 'EVIDENCE/2026-12-08/release-signing/'
+  installer_signed_scope: 'local_test_keystore_not_store_key'
+external_evidence: list len=6
+  [0]:
+    item: '干净单次真实 E2E 运行样本（符合 EVIDENCE-CONTRACT 四元组 runId/traceId/signalId/evidence）'
+    have: False
+    note: '2026-12-07 e2e-01 有 runs-646.jsonl 646 条（43 success/603 fail）但为模拟器常驻触发循环、非独立干净样本，且缺 traceId/signalId；metrics.real_e2e 仍为 0（as_of 2026-12-06，STATE 2026-12-07 维持
+cold_start: dict len=5
+  total_phases: 4
+  passed: 4
+  first_blocked: 'R1-R4 冷启动阶段本身无 BLOCKED（R2 初判 FAIL 为 2026-12-03 历史判断，已由 R3 修复/R4 冷启动复审计关闭）；当前第一个外部 BLOCKED 是 I1：arm64 真机 offline + 币安测试账号缺失，阻塞真机 E2E 与正式发布（GAP-ANALYSIS §I）'
+  source: 'docs/audit/2026-12-03-root-integrity-audit.md §3.7/§4（R1 冻结/R2 对抗/R3 修复/R4 复审计）; docs/00-canon/PROGRESS.md 2026-12-03 R4 行; docs/00-canon/TRUTH.md §0; docs/gov
+  note: '另：UI 1:1 验收门 G0-G5（workflow/ui-1to1-closeout.yaml）当前 G0/G2.5 PASS、G1/G2 DOING、G3/G4/G5 TODO（workflow/metrics.json gates，as_of 2026-12-06），第一个未完成门为 G3（状态/视口/证据 
+drift: list len=11
+  [0]:
+    item: 'installer_signed 标志'
+    from: 'false（只有 debug 签名 APK）'
+    to: 'true（本地测试 keystore 签 release 测试包，apksigner verify 通过 v2，证书 SHA-256 入账）'
+    status: '证据齐；正式上架密钥与正式发布证据仍缺，故 formal_release_ready 仍 false'
+    source: 'EVIDENCE/2026-12-08/release-signing/{certificate.json,apksigner-verify.txt,REPORT.md}'
+standard: dict len=7
+  status: 'PARTIAL'
+  pass: 29
+  partial: 22
+  fail: 2
+  blocked: 1
+  source: 'docs/governance/GAP-ANALYSIS.md（标准判定 2026-12-03 快照；2026-12-06 仅复跑 check_governance 23/23，54 项未重算）'
+  as_of: '2026-12-03（历史判断，未复评）'
+blockers: list len=6
+  [0]:
+flag_definitions: dict len=3
+  formal_release_ready: '干净 tag 构建的已签名 release 产物；版本/构建号明确；干净设备可安装；P0 验收关闭；有 release notes 与回滚路径。'
+  controlled_handoff_ready: '干净 clone + 文档可复现构建/测试/看板；无本地专属依赖；证据链接可解析；第二操作者可独立跑完验收。'
+  installer_signed: 'release APK/AAB 用非 debug keystore 签名；apksigner verify 通过；证书 SHA-256 入账；debug.keystore 不算。'
+flag_missing: dict len=3
+  formal_release_ready: list len=4
+    [0]:
+  controlled_handoff_ready: list len=2
+    [0]:
+  installer_signed: list len=0
+flag_prev_notes: dict len=4
+  formal_release_note: '无正式发布闭环：docs/RELEASE.md §12 自述‘条件可交付’、§6 正式签名缺失(D22)；app/build/outputs/apk 仅 debug 产物；docs/exports/release/ 空目录；无绑定设计/素材版本的 release manifest（GAP H5 PARTIAL，202
+  controlled_handoff_note: '流程层受控交接标志=存在且机器强制：AGENTS.md §5 要求收尾必写 HANDOFF.md（含做了什么/证据/未做/下一步/先跑命令），check_core.py 本轮 20/20 PASS 含 HANDOFF 章节检查；HANDOFF.md 最新节为 2026-12-07，另有 docs/governance
+  installer_signed_note: '无 release 正式签名：app/build.gradle:26-39 release signingConfig 仅在 local.properties 四键齐全时用 xjunz，否则回退 signingConfigs.debug（app/build.gradle:63-65）；无入库 keystore/jks
+  installer_signed: '旧口径按 debug 签名判 false；2026-12-08 用本地测试 keystore(.secrets/，不入库) 签 release 测试包，apksigner verify 通过（v2=true），证书 SHA-256 入账，故转 true。注意：这是测试密钥，不是上架密钥，formal_release_
+flag_rule_source: 'docs/governance/MEASUREMENT-RULES.md §6（2026-12-08 定尺）'
+measurement_rules: dict len=5
+  source: 'docs/governance/MEASUREMENT-RULES.md'
+  g4: dict len=5
+    coverage_min: 0.95
+    delta_dp: 2
+    tool_delta_dp: 4
+    denominator: 'contract_anchors_x_declared_states'
+    clipped: 'axis_only_excluded_with_reason_and_screenshot'
+  g3: dict len=2
+    classes: list len=6
+      [0]:
+    exempt_excluded_from_bound: True
+  pixel: dict len=4
+    metric: 'ssim'
+    threshold: 0.97
+    status: 'provisional_uncalibrated'
+    can_produce_accepted: False
+  ruler: 'design/final/contract/RULER.md'
+head_note: '数据盘点发生在 8c11463 的脏工作树上；清账后该工作树等价提交为 f7012c3'
+ci: dict len=8
+  latest_run: 36
+  head: '3b55449'
+  conclusion: 'success'
+  duration: '4m13s'
+  url: 'https://github.com/28Ln/AutoTask/actions/runs/47983791674'
+  previous: dict len=4
+    run: 35
+    head: '8c11463'
+    conclusion: 'failure'
+    url: 'https://github.com/28Ln/AutoTask/actions/runs/47614833587'
+  note: '本地门禁与远端门禁现已一致；lint 仍为 continue-on-error（非阻断），不影响结论'
+  as_of: '2026-12-08'
+_provenance: <39 keys skipped>
+drift_auto: dict len=9
+  generated_at: '2026-12-08T16:11:35+08:00'
+  head: 'a35d282'
+  branch: 'main'
+  dirty: 'true'
+  dirty_count: 27
+  ahead_of_origin: 0
+  behind_origin: 0
+  dirty_paths: list len=27
+    [0]:
+  note: 'refresh.py 离线从本地 git 派生（不 fetch、不联网）；人工 drift 叙述与 ci 远端块保留不改。'
+_inputs: list len=2
+  [0]:
+    path: 'docs/governance/MEASUREMENT-RULES.md'
+    sha256: 'fdb2adbe8a2849c4ff335147e0416812b2e1a64abcdc0243e9b13f9334f006ed'
+_refresh: dict len=8
+  generated_at: '2026-12-08T16:11:22+08:00'
+  source_head: 'a35d282'
+  head: 'a35d282'
+  branch: 'main'
+  dirty: 'true'
+  dirty_count: '27'
+  tool: 'tools/board/refresh.py'
+  note: 'head=本次刷新运行时 HEAD（刷新动作位置）；顶层 head 为业务数据测量/合并时 commit，允许落后。'
+========================= chain
+as_of: '2026-12-07'
+head: 'f7012c3'
+repo: 'C:\\Users\\Administrator\\Desktop\\automation\\repos\\autotask'
+method: '按价值流分段（不按组织架构），7 段权重合计 1.00；每段分数为盘点员按‘代码/证据真实存在 + 本轮可复跑 + 验收闭环’的审计打分，证据标注 E0 本地命令/E1 入库证据/E2 本地未入库/E3 合成（本账未用）。2026-12-03 旧审计‘真实 E2E 0’与 2026-12-07 模拟器样本日期不同，分
+score_rubric: '段分口径（审计员自定义，非项目自报）：0.40 真实代码/入库证据存在性 + 0.30 本轮可复跑或可观察（E0/E2）+ 0.30 该段价值流验收闭环度（干净样本/外部证据/回灌/发布）；三项各按 0-100 评定后加权，再结合段内硬证据人工校准。'
+segments: list len=7
+  [0]:
+    id: 'define'
+    name: '定义任务包'
+    weight: 0.12
+    score: 45
+    formula: 'score=0.40*代码/契约存在(70)+0.30*本轮可复跑(85)+0.30*验收闭环(30)≈58.5，再按 v2 App 未接/编辑器非流程树校准为 45；口径见 score_rubric'
+    source: 'tools/xtsk.js; tools/governance/check_governance.js; app/src/main/assets/presets.xtsks; manifests/task-package-contract.json; docs/00-canon/TRUTH.md §3; docs/g
+    as_of: '2026-12-07（E0 门禁本轮；TRUTH/GAP 为 2026-12-05/2026-12-03 历史）'
+    tier: 'E0+E1'
+    input: '用户/原型任务定义、.xtsk/.xtsks 任务包、presets.xtsks、v2 manifest 契约'
+    output: '可校验/可导入的任务对象（XTask、presets、任务包契约）'
+    evidence: list len=3
+      [0]:
+    verdict: '半能用'
+    note: 'v1 包契约、CLI 与自测可用；v2 schema 到 App 读取、真实流程树编辑器未闭环，任务定义端到端不完整。'
+total: dict len=6
+  score: 43.7
+  formula: '链路总分=Σ(weight_i*score_i)=0.12*45+0.15*50+0.20*42+0.15*55+0.13*45+0.10*45+0.15*25=43.65≈43.7；权重为本轮盘点按价值流重要性自定义（执行/触发/记录权重更高），分数为审计打分而非项目自报'
+  as_of: '2026-12-07'
+  historical: False
+  tier: 'E0+E1+E2'
+  cross_check: '与 EVIDENCE/2026-12-07/8h-sprint/SCORECARD.md 九段口径 40.6/100 接近（分段与权重不同，且本轮纳入 2026-12-07 模拟器 runs 证据）；冲刺卡整体 56.7/100=0.30*治理87.0+0.25*流程49.8+0.45*链路40.3（2026-12-
+deliverable: '总分不等于可交付：43.7/100 只证明模拟器上的局部链路与 debug 包，发布与外部证据未闭环。正式可发至少还缺：①TASK-0005 目标 7 步任务一次干净单次成功 run（real_e2e 转 1 的验收 4/6-8，含 runId/traceId/signalId 四元组）；②独立日志正文页与收件箱真实
+head_note: '数据盘点发生在 8c11463 的脏工作树上；清账后该工作树等价提交为 f7012c3'
+_provenance: <16 keys skipped>
+_inputs: list len=3
+  [0]:
+    path: 'EVIDENCE/2026-12-07/8h-sprint/SCORECARD.md'
+    sha256: '4e91565775c42b36e10b8a66cdc2478888114e3715d44f8d1b7cfd8e55a9c372'
+_refresh: dict len=8
+  generated_at: '2026-12-08T16:11:22+08:00'
+  source_head: 'a35d282'
+  head: 'a35d282'
+  branch: 'main'
+  dirty: 'true'
+  dirty_count: '27'
+  tool: 'tools/board/refresh.py'
+  note: 'head=本次刷新运行时 HEAD（刷新动作位置）；顶层 head 为业务数据测量/合并时 commit，允许落后。'
+========================= pulse
+generated_at: '2026-12-08T16:11:22+08:00'
+repo: 'autotask'
+window: dict len=4
+  days: 7
+  since_arg: '7 days ago'
+  generated_at: '2026-12-08T16:11:22+08:00'
+  timezone: 'UTC+8'
+window_days: 7
+branch_current: 'main'
+branches: list len=1
+  [0]:
+    name: 'main'
+    sha: 'a35d282'
+    date: '2026-12-08'
+    subject: 'docs(governance): record CI run 36 success and close the red-gate drift'
+    ahead: 0
+    behind: 0
+    upstream: 'origin/main'
+    upstream_ahead: 0
+    upstream_behind: 0
+    current: True
+commits: list len=84
+  [0]:
+    sha: 'a35d282'
+    date: '2026-12-08'
+    author: 'Ln28'
+    subject: 'docs(governance): record CI run 36 success and close the red-gate drift'
+    type: 'docs'
+    direction: '文档'
+    scope: 'governance'
+    modules: list len=5
+      [0]:
+    files: 8
+uncommitted: list len=27
+  [0]:
+    status: 'M'
+    xy: 'M '
+    staged: True
+    path: '.github/workflows/android.yml'
+    module: 'CI'
+dirty: list len=27
+  [0]:
+    status: 'M'
+    xy: 'M '
+    staged: True
+    path: '.github/workflows/android.yml'
+    module: 'CI'
+origin: dict len=10
+  remote: 'origin'
+  url: 'ssh://git@ssh.github.com:443/28Ln/AutoTask.git'
+  remote_tracking_ref: 'origin/main'
+  ref_present_locally: True
+  main_behind_origin_main: 0
+  main_ahead_of_origin_main: 0
+  current_upstream: 'origin/main'
+  current_upstream_ahead: 0
+  current_upstream_behind: 0
+  note: '未执行 git fetch；ahead/behind 仅基于本地 remote-tracking 引用，不代表远端实时状态。若 origin/main 本地引用缺失则对应字段为 null。'
+summary: dict len=14
+  commits: 84
+  branches: 1
+  uncommitted: 27
+  dirty: 27
+  directions: dict len=6
+    功能: 7
+    修复: 9
+    文档: 44
+    测试: 3
+    维护: 14
+    其他: 7
+  raw_prefixes: dict len=8
+    docs: 44
+    chore: 14
+    fix: 9
+    feat: 7
+    ci: 3
+    test: 3
+    workflow: 3
+    ui: 1
+  other_prefixes: dict len=3
+    ci: 3
+    workflow: 3
+    ui: 1
+  modules: dict len=25
+    项目真值: 47
+    工作流: 37
+    根目录: 25
+    审计文档: 22
+    证据: 18
+    文档: 16
+    文档导出: 13
+    治理文档: 13
+    设计: 11
+    应用: 10
+    工具: 9
+    注册清单: 8
+    清单: 8
+    CI: 7
+    任务卡: 5
+    文档归档: 5
+    治理工具: 3
+    任务引擎: 2
+    治理脚本: 2
+    UI工具: 1
+    UI自动化: 1
+    共享库: 1
+    审计工具: 1
+    脚本: 1
+    辅助套件: 1
+  daily: dict len=5
+    2026-12-01: 10
+    2026-12-02: 22
+    2026-12-03: 20
+    2026-12-04: 7
+    2026-12-08: 25
+  uncommitted_status: dict len=2
+    M: 18
+    ??: 9
+  uncommitted_staged: 1
+  uncommitted_not_staged: 26
+  uncommitted_modules: dict len=10
+    文档: 9
+    设计: 4
+    证据: 4
+    工具: 2
+    根目录: 2
+    治理文档: 2
+    CI: 1
+    工作流: 1
+    应用: 1
+    项目真值: 1
+  current_branch_vs_main: dict len=3
+    branch: 'main'
+    ahead: 0
+    behind: 0
+head: 'a35d282'
+_provenance: <217 keys skipped>
+_inputs: list len=1
+  [0]:
+    path: 'docs/board/collect_git_pulse.py'
+    sha256: '517627dc8ce667388fe2ec7ecbdf8c6c20c18a260c3b1eec1e3de6b364095759'
+_refresh: dict len=8
+  generated_at: '2026-12-08T16:11:22+08:00'
+  source_head: 'a35d282'
+  head: 'a35d282'
+  branch: 'main'
+  dirty: 'true'
+  dirty_count: '27'
+  tool: 'tools/board/refresh.py'
+  note: 'head=本次刷新运行时 HEAD（刷新动作位置）；顶层 head 为业务数据测量/合并时 commit，允许落后。'
+as_of: '2026-12-08'

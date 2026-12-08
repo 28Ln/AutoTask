@@ -1,0 +1,73 @@
+{
+  "source": "design/final/autotask-ui-final-v2.html",
+  "viewport": {
+    "width": 1440,
+    "height": 1000,
+    "device_scale_factor": 1
+  },
+  "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "console_errors": [],
+  "sheets": [
+    {
+      "id": "sheet-pack-detail",
+      "ok": true,
+      "file": "prototype/board/assets/prototypes/sheet-pack-detail.png",
+      "bytes": 428905,
+      "title": "日常效率",
+      "box": {
+        "x": 659,
+        "y": 473.609375,
+        "width": 388,
+        "height": 443.390625
+      },
+      "body_len": 188,
+      "error": null
+    },
+    {
+      "id": "sheet-task-more",
+      "ok": true,
+      "file": "prototype/board/assets/prototypes/sheet-task-more.png",
+      "bytes": 428728,
+      "title": "任务操作",
+      "box": {
+        "x": 659,
+        "y": 659,
+        "width": 388,
+        "height": 258
+      },
+      "body_len": 67,
+      "error": null
+    },
+    {
+      "id": "sheet-delete-confirm",
+      "ok": true,
+      "file": "prototype/board/assets/prototypes/sheet-delete-confirm.png",
+      "bytes": 443102,
+      "title": "删除任务",
+      "box": {
+        "x": 659,
+        "y": 784.25,
+        "width": 388,
+        "height": 132.75
+      },
+      "body_len": 27,
+      "error": null
+    },
+    {
+      "id": "sheet-signal-test",
+      "ok": true,
+      "file": "prototype/board/assets/prototypes/sheet-signal-test.png",
+      "bytes": 422943,
+      "title": "发送测试信号",
+      "box": {
+        "x": 659,
+        "y": 631.53125,
+        "width": 388,
+        "height": 285.46875
+      },
+      "body_len": 59,
+      "error": null
+    }
+  ],
+  "all_ok": true
+}

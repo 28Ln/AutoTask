@@ -1,0 +1,148 @@
+{
+  "generated_at": "2026-12-09",
+  "source_html": "prototype/board/PROJECT-BASELINE.html",
+  "local_sha256": "B874A6205A85877F394B8738ADF0CF83F5D7F0BB781881CB0584296F1E9E5A32",
+  "online_sha256": "PENDING（Organizer 发布后回填 prototype/board/PUBLISH.md）",
+  "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "viewports": [
+    "1440",
+    "390"
+  ],
+  "routes": [
+    "board",
+    "prototypes",
+    "contract",
+    "governance",
+    "chain",
+    "pulse"
+  ],
+  "total_shots": 12,
+  "all_passed": true,
+  "assertion_rules": [
+    "console error = 0",
+    "img naturalWidth > 0（0 裂图）",
+    "documentElement.scrollWidth <= clientWidth + 1（无横向溢出）"
+  ],
+  "shots": [
+    {
+      "route": "board",
+      "viewport": "1440",
+      "file": "EVIDENCE/2026-12-09/shell/board-1440.png",
+      "console_errors": [],
+      "page_errors": [],
+      "broken_images": [],
+      "overflow_px": 0,
+      "passed": true
+    },
+    {
+      "route": "prototypes",
+      "viewport": "1440",
+      "file": "EVIDENCE/2026-12-09/shell/prototypes-1440.png",
+      "console_errors": [],
+      "page_errors": [],
+      "broken_images": [],
+      "overflow_px": 0,
+      "passed": true
+    },
+    {
+      "route": "contract",
+      "viewport": "1440",
+      "file": "EVIDENCE/2026-12-09/shell/contract-1440.png",
+      "console_errors": [],
+      "page_errors": [],
+      "broken_images": [],
+      "overflow_px": 0,
+      "passed": true
+    },
+    {
+      "route": "governance",
+      "viewport": "1440",
+      "file": "EVIDENCE/2026-12-09/shell/governance-1440.png",
+      "console_errors": [],
+      "page_errors": [],
+      "broken_images": [],
+      "overflow_px": 0,
+      "passed": true
+    },
+    {
+      "route": "chain",
+      "viewport": "1440",
+      "file": "EVIDENCE/2026-12-09/shell/chain-1440.png",
+      "console_errors": [],
+      "page_errors": [],
+      "broken_images": [],
+      "overflow_px": 0,
+      "passed": true
+    },
+    {
+      "route": "pulse",
+      "viewport": "1440",
+      "file": "EVIDENCE/2026-12-09/shell/pulse-1440.png",
+      "console_errors": [],
+      "page_errors": [],
+      "broken_images": [],
+      "overflow_px": 0,
+      "passed": true
+    },
+    {
+      "route": "board",
+      "viewport": "390",
+      "file": "EVIDENCE/2026-12-09/shell/board-390.png",
+      "console_errors": [],
+      "page_errors": [],
+      "broken_images": [],
+      "overflow_px": 0,
+      "passed": true
+    },
+    {
+      "route": "prototypes",
+      "viewport": "390",
+      "file": "EVIDENCE/2026-12-09/shell/prototypes-390.png",
+      "console_errors": [],
+      "page_errors": [],
+      "broken_images": [],
+      "overflow_px": 0,
+      "passed": true
+    },
+    {
+      "route": "contract",
+      "viewport": "390",
+      "file": "EVIDENCE/2026-12-09/shell/contract-390.png",
+      "console_errors": [],
+      "page_errors": [],
+      "broken_images": [],
+      "overflow_px": 0,
+      "passed": true
+    },
+    {
+      "route": "governance",
+      "viewport": "390",
+      "file": "EVIDENCE/2026-12-09/shell/governance-390.png",
+      "console_errors": [],
+      "page_errors": [],
+      "broken_images": [],
+      "overflow_px": 0,
+      "passed": true
+    },
+    {
+      "route": "chain",
+      "viewport": "390",
+      "file": "EVIDENCE/2026-12-09/shell/chain-390.png",
+      "console_errors": [],
+      "page_errors": [],
+      "broken_images": [],
+      "overflow_px": 0,
+      "passed": true
+    },
+    {
+      "route": "pulse",
+      "viewport": "390",
+      "file": "EVIDENCE/2026-12-09/shell/pulse-390.png",
+      "console_errors": [],
+      "page_errors": [],
+      "broken_images": [],
+      "overflow_px": 0,
+      "passed": true
+    }
+  ]
+}

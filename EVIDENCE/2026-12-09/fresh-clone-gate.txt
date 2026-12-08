@@ -1,0 +1,33 @@
+==============================================================================
+AutoTask prototype/board 门禁（QT 语义 + 加严）
+==============================================================================
+本地 HTML：prototype\board\PROJECT-BASELINE.html  sha256=B874A6205A85877F394B8738ADF0CF83F5D7F0BB781881CB0584296F1E9E5A32
+
+[PASS] 1. 壳结构 SHA
+       模板 4EF8C6369D773E9C… ≠ 产出 72FD5145646F73DA…；3 条登记差异全部匹配（≤3）
+[PASS] 2. manifest=磁盘
+       63 面 prototype_ref/screenshot 与磁盘对账一致（denominator.total=63）
+[PASS] 3. alignment=契约
+       G1–G5=[2, 2, 3, 0, 0]，anchors/bound/exempt=30/28/2，G4=19/450，bindings=3 份
+[PASS] 4. page=data
+       抽取 41 个数字 token，全部能在 board-data.sample.json 找到同值
+[PASS] 5. 每面 source+screenshot
+       63 面均有 evidence；screenshot 为存在路径/NO PROTOTYPE/evidence 本地截图兜底；3 面走 evidence 兜底：tools: screenshot 字段空，evidence 含本地截图 docs/audit/evidence/ui-states/2026-12-02-actual-tools.png（建议维护者回填 screenshot）；llm: screenshot 字段空，evidence 含本地截图 docs/audit/evidence/ui-states/2026-12-02-actual-llm.png（建议维护者回填 screenshot）；system: screenshot 字段空，evidence 含本地截图 docs/audit/evidence/ui-states/2026-12-02-actual-system.png（建议维护者回填 screenshot）
+[PASS] 6. 缩略图本地且不超限
+       引用 18 个本地资产，磁盘 18 张 PNG，合计 4327 KB，无 http(s) 图片
+[PASS] 7. 无死链
+       hash 路由 6 个齐全，本地引用均可解析
+[PASS] 8. 唯一 active 入口
+       active 唯一：prototype\board\PROJECT-BASELINE.html；归档 2 个（docs/archive/board-20261208/）；docs/board/README.md redirect 正常；壳源文件不计入：['prototype\\board\\PROJECT-BASELINE.qt-original.html', 'prototype\\board\\PROJECT-BASELINE.template.html']
+[PASS] 9. 唯一 URL
+       唯一 app_id=app_17kk1xmnbmb，与 docs/archive/board-20261208/PUBLISH.md 一致
+[INFO] 10. online SHA=local SHA
+       NOT_PUBLISHED（online sha256=PENDING）；本地 SHA=B874A6205A85877F…，发布后由 Organizer 回填
+[PASS] 11. 0 accepted → Not Ready
+       accepted=0：页面含 Not Ready，无 Ready/shippable:true 字样
+[PASS] 12. 总分 NOT MEASURED
+       profile.scores.total=null，页面显示 NOT MEASURED，无编造总分
+
+==============================================================================
+汇总：PASS=11  WARN=0  INFO=1  FAIL=0
+结果：PASS（WARN/INFO 不阻断；--check exit 0）。

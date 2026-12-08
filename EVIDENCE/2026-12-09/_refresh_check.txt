@@ -1,0 +1,114 @@
+[refresh_board] ROOT=C:\Users\Administrator\Desktop\automation\repos\autotask
+[refresh_board] 模式：CHECK（只读，不写盘）
+[refresh_board] 刷新前 HTML sha256：8D2C7FA8C8276712F161C7B2E2A2E92D2C58C37488D8D22DB0243DF7B9C52974
+
+==============================================================================
+[STEP] 1/3 采集 git 脉搏 + 刷新 docs/board-data（tools/board/refresh.py）
+       $ C:\Users\Administrator\AppData\Local\DoubaoWork\User Data\sandbox_runtime\bases\ca52cca8393ceb2a8741a52854fa7fa0\python\python.exe C:\Users\Administrator\Desktop\automation\repos\autotask\tools\board\refresh.py --check
+==============================================================================
+[refresh] HEAD=7ecd1f6 branch=main dirty=55 ahead=0 behind=0 mode=CHECK
+
+=== diff 摘要（业务字段；generated_at/_inputs/_refresh/_provenance 已忽略）===
+  surfaces.json: 无业务 diff
+  contract.json: 无业务 diff
+  governance.json: 无业务 diff
+  chain.json: 无业务 diff
+  pulse.json: 无业务 diff
+  合计业务变化叶子：0
+
+[CHECK] 无业务漂移、_inputs 一致；开始只读门禁…
+
+--- 门禁：validate_data.py --check（692 数值叶子 _provenance 覆盖） ---
+[PASS] governance.json: 39/39 数值叶子 100% 覆盖；source/as_of/status 合法
+[PASS] pulse.json: 272/272 数值叶子 100% 覆盖；source/as_of/status 合法
+[PASS] surfaces.json: 199/199 数值叶子 100% 覆盖；source/as_of/status 合法
+
+合计：733/733 数值叶子已覆盖；扫描 5 个 JSON 文件
+RESULT: PASS
+[validate_data.py --check（692 数值叶子 _provenance 覆盖）] PASS (exit 0)
+
+--- 门禁：board_gate.py --check（12 项：壳 SHA/manifest/契约/data/图/入口/URL/SHA/Not Ready） ---
+[PASS] 12. 总分 NOT MEASURED
+       profile.scores.total=null，页面显示 NOT MEASURED，无编造总分
+
+==============================================================================
+汇总：PASS=11  WARN=0  INFO=1  FAIL=0
+结果：PASS（WARN/INFO 不阻断；--check exit 0）。
+[board_gate.py --check（12 项：壳 SHA/manifest/契约/data/图/入口/URL/SHA/Not Ready）] PASS (exit 0)
+
+--- 门禁：check_core.py --json（V2.0-Core 治理） ---
+      "level": "PASS",
+      "code": "duplicates",
+      "message": "no duplicate STATE/STATUS"
+    }
+  ]
+}
+[check_core.py --json（V2.0-Core 治理）] PASS (exit 0)
+
+--- 门禁：check_governance.js（治理文档/注册表/哈希） ---
+[PASS] CI governance gate — governance check is in Android CI
+[PASS] tracked secrets — no tracked local.properties / keystore / .env / .jks
+[PASS] document drift scan — no known drift
+---
+SUMMARY: PASS 23 / WARNING 0 / FAIL 0 / BLOCKED 0
+RESULT: PASS
+[check_governance.js（治理文档/注册表/哈希）] PASS (exit 0)
+
+[CHECK] PASS：refresh --check exit 0。
+[OK] 1/3 采集 git 脉搏 + 刷新 docs/board-data（tools/board/refresh.py） exit 0
+
+==============================================================================
+[STEP] 2/3 重建 PROJECT-BASELINE.html（generate_baseline.py）
+       $ C:\Users\Administrator\AppData\Local\DoubaoWork\User Data\sandbox_runtime\bases\ca52cca8393ceb2a8741a52854fa7fa0\python\python.exe C:\Users\Administrator\Desktop\automation\repos\autotask\prototype\board\tools\generate_baseline.py --check
+==============================================================================
+[INFO] source-registry.json 存在，已可读（覆盖率由 board_gate.py 校验）
+[CHECK] 内存构建 OK：六键齐全，apps=63，html 字节数=154793；未写盘。
+[OK] 2/3 重建 PROJECT-BASELINE.html（generate_baseline.py） exit 0
+
+==============================================================================
+[STEP] 3/3 看板门禁（board_gate.py --check，12 项）
+       $ C:\Users\Administrator\AppData\Local\DoubaoWork\User Data\sandbox_runtime\bases\ca52cca8393ceb2a8741a52854fa7fa0\python\python.exe C:\Users\Administrator\Desktop\automation\repos\autotask\prototype\board\tools\board_gate.py --check
+==============================================================================
+==============================================================================
+AutoTask prototype/board 门禁（QT 语义 + 加严）
+==============================================================================
+本地 HTML：prototype\board\PROJECT-BASELINE.html  sha256=8D2C7FA8C8276712F161C7B2E2A2E92D2C58C37488D8D22DB0243DF7B9C52974
+
+[PASS] 1. 壳结构 SHA
+       模板 4EF8C6369D773E9C… ≠ 产出 290A6686DD9C4DE6…；3 条登记差异全部匹配（≤3）
+[PASS] 2. manifest=磁盘
+       63 面 prototype_ref/screenshot 与磁盘对账一致（denominator.total=63）
+[PASS] 3. alignment=契约
+       G1–G5=[2, 2, 3, 0, 0]，anchors/bound/exempt=30/28/2，G4=19/450，bindings=3 份
+[PASS] 4. page=data
+       抽取 41 个数字 token，全部能在 board-data.sample.json 找到同值
+[PASS] 5. 每面 source+screenshot
+       63 面均有 evidence；screenshot 为存在路径/NO PROTOTYPE/evidence 本地截图兜底；3 面走 evidence 兜底：tools: screenshot 字段空，evidence 含本地截图 docs/audit/evidence/ui-states/2026-12-02-actual-tools.png（建议维护者回填 screenshot）；llm: screenshot 字段空，evidence 含本地截图 docs/audit/evidence/ui-states/2026-12-02-actual-llm.png（建议维护者回填 screenshot）；system: screenshot 字段空，evidence 含本地截图 docs/audit/evidence/ui-states/2026-12-02-actual-system.png（建议维护者回填 screenshot）
+[PASS] 6. 缩略图本地且不超限
+       引用 18 个本地资产，磁盘 18 张 PNG，合计 4327 KB，无 http(s) 图片
+[PASS] 7. 无死链
+       hash 路由 6 个齐全，本地引用均可解析
+[PASS] 8. 唯一 active 入口
+       active 唯一：prototype\board\PROJECT-BASELINE.html；归档 2 个（docs/archive/board-20261208/）；docs/board/README.md redirect 正常；壳源文件不计入：['prototype\\board\\PROJECT-BASELINE.qt-original.html', 'prototype\\board\\PROJECT-BASELINE.template.html']
+[PASS] 9. 唯一 URL
+       唯一 app_id=app_17kk1xmnbmb，与 docs/archive/board-20261208/PUBLISH.md 一致
+[INFO] 10. online SHA=local SHA
+       NOT_PUBLISHED（online sha256=PENDING）；本地 SHA=8D2C7FA8C8276712…，发布后由 Organizer 回填
+[PASS] 11. 0 accepted → Not Ready
+       accepted=0：页面含 Not Ready，无 Ready/shippable:true 字样
+[PASS] 12. 总分 NOT MEASURED
+       profile.scores.total=null，页面显示 NOT MEASURED，无编造总分
+
+==============================================================================
+汇总：PASS=11  WARN=0  INFO=1  FAIL=0
+结果：PASS（WARN/INFO 不阻断；--check exit 0）。
+[OK] 3/3 看板门禁（board_gate.py --check，12 项） exit 0
+
+##############################################################################
+[refresh_board] diff 摘要
+  HTML sha256 前：8D2C7FA8C8276712F161C7B2E2A2E92D2C58C37488D8D22DB0243DF7B9C52974
+  HTML sha256 后：8D2C7FA8C8276712F161C7B2E2A2E92D2C58C37488D8D22DB0243DF7B9C52974
+  HTML 是否变化：否（字节一致）
+  步骤退出码：refresh=0  generate=0  gate=0
+  结论：全链路通过。
+##############################################################################
