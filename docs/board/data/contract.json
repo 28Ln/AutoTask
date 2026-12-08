@@ -1,6 +1,6 @@
 {
  "as_of": "2026-12-08",
- "head": "8c11463",
+ "head": "f7012c3",
  "ledger": "third-book-contract-matrix",
  "gate_definition": {
   "G1": "测量：真实视口下提取参数快照，路径/尺寸/样式可复现",
@@ -918,5 +918,6 @@
   "ruler": "design/final/contract/RULER.md"
  },
  "g4_source": "EVIDENCE/2026-12-08/g4-eval/g4-state.json",
- "bindings_source": "design/final/contract/*.bindings.json"
+ "bindings_source": "design/final/contract/*.bindings.json",
+ "head_note": "数据盘点发生在 8c11463 的脏工作树上；清账后该工作树等价提交为 f7012c3"
 }

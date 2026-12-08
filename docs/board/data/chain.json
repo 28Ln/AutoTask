@@ -1,151 +1,152 @@
 {
-  "as_of": "2026-12-07",
-  "head": "8c11463",
-  "repo": "C:\\Users\\Administrator\\Desktop\\automation\\repos\\autotask",
-  "method": "按价值流分段（不按组织架构），7 段权重合计 1.00；每段分数为盘点员按‘代码/证据真实存在 + 本轮可复跑 + 验收闭环’的审计打分，证据标注 E0 本地命令/E1 入库证据/E2 本地未入库/E3 合成（本账未用）。2026-12-03 旧审计‘真实 E2E 0’与 2026-12-07 模拟器样本日期不同，分别标注、不互相覆盖。",
-  "score_rubric": "段分口径（审计员自定义，非项目自报）：0.40 真实代码/入库证据存在性 + 0.30 本轮可复跑或可观察（E0/E2）+ 0.30 该段价值流验收闭环度（干净样本/外部证据/回灌/发布）；三项各按 0-100 评定后加权，再结合段内硬证据人工校准。",
-  "segments": [
-    {
-      "id": "define",
-      "name": "定义任务包",
-      "weight": 0.12,
-      "score": 45,
-      "formula": "score=0.40*代码/契约存在(70)+0.30*本轮可复跑(85)+0.30*验收闭环(30)≈58.5，再按 v2 App 未接/编辑器非流程树校准为 45；口径见 score_rubric",
-      "source": "tools/xtsk.js; tools/governance/check_governance.js; app/src/main/assets/presets.xtsks; manifests/task-package-contract.json; docs/00-canon/TRUTH.md §3; docs/governance/GAP-ANALYSIS.md #3",
-      "as_of": "2026-12-07（E0 门禁本轮；TRUTH/GAP 为 2026-12-05/2026-12-03 历史）",
-      "tier": "E0+E1",
-      "input": "用户/原型任务定义、.xtsk/.xtsks 任务包、presets.xtsks、v2 manifest 契约",
-      "output": "可校验/可导入的任务对象（XTask、presets、任务包契约）",
-      "evidence": [
-        "E0 2026-12-07 check_governance.js ‘task package contract’ PASS：内置 validate_xtsk 自测 11 tasks/0 warnings；tools/xtsk.js 真实存在（Node CLI）",
-        "E0 app/src/main/assets/presets.xtsks 与 manifests/task-package-contract.json 存在；registry/task-registry.json 被门禁校验",
-        "E1 docs/00-canon/TRUTH.md §3（2026-12-05）：App 读取 v2 manifest 尚未接入，COMPATIBILITY 记录；GAP-ANALYSIS #3（2026-12-03 历史判断未复评）：编辑器 012 仍是摘要+旧 FlowEditorDialog，非真实流程树"
-      ],
-      "verdict": "半能用",
-      "note": "v1 包契约、CLI 与自测可用；v2 schema 到 App 读取、真实流程树编辑器未闭环，任务定义端到端不完整。"
-    },
-    {
-      "id": "trigger",
-      "name": "事件触发",
-      "weight": 0.15,
-      "score": 50,
-      "formula": "score=0.40*代码/契约存在(80)+0.30*本轮可复跑(70)+0.30*验收闭环(20)≈57，按外部真实信号为 0 校准为 50；口径见 score_rubric",
-      "source": "app/src/main/java/top/xjunz/tasker/bridge/SignalHub.kt; SignalContract.kt; tools/governance/check_governance.js; EVIDENCE/2026-12-07/e2e-01/; EVIDENCE/2026-12-07/8h-sprint/SCORECARD.md",
-      "as_of": "2026-12-07（E0 契约门禁 + E2 模拟器样本；SCORECARD 为 2026-12-07 E2 未入库）",
-      "tier": "E0+E1+E2",
-      "input": "HTTP /signal、/poll、/healthz，界面动作，定时/常驻调度",
-      "output": "SignalHub 接收信号 → RiskGate → 任务派发",
-      "evidence": [
-        "E0 2026-12-07 check_governance ‘signal contract’ PASS（SignalHub.kt 17 个 builder、SignalContractTest 17 例）；app/src/main/java/top/xjunz/tasker/bridge/SignalHub.kt、SignalContract.kt 真实存在",
-        "E2 EVIDENCE/2026-12-07/e2e-01/15-real-action-toast.png 与 16-run.mp4：模拟器界面动作触发并出现 toast（本地未入库，非外部信号）",
-        "E1 EVIDENCE/2026-12-07/8h-sprint/SCORECARD.md（2026-12-07，E2 未入库）：真实外部信号 E2E 为 0，无 signal_id 实录；docs/audit/evidence/e2e/signal-llm.md 不存在（check_evidence 25 WARN 之一）"
-      ],
-      "verdict": "半能用",
-      "note": "HTTP 契约+JVM 单测+模拟器界面触发成立；外部真实信号、定时触发与 signal_id 全链路样本缺失。"
-    },
-    {
-      "id": "execute",
-      "name": "引擎执行",
-      "weight": 0.20,
-      "score": 42,
-      "formula": "score=0.40*代码/契约存在(80)+0.30*本轮可复跑(55)+0.30*验收闭环(15)≈50.5，按目标任务/真机/交易缺失与循环触发校准为 42；口径见 score_rubric",
-      "source": "tasker-engine/src; workflow/metrics.json; EVIDENCE/2026-12-07/e2e-01/runs-646.jsonl; success-run.json; STATE.json; docs/governance/GAP-ANALYSIS.md §I",
-      "as_of": "2026-12-07（E2 运行样本；metrics E0 2026-12-04/06；STATE 2026-12-07）",
-      "tier": "E0+E1+E2",
-      "input": "任务包 + 触发信号",
-      "output": "A11y/Shizuku/UiAutomator 动作执行与步骤级结果",
-      "evidence": [
-        "E2 EVIDENCE/2026-12-07/e2e-01/runs-646.jsonl：646 条记录（43 success/603 fail）；success-run.json 为示例任务 5855d6c‘进入退出应用提示’3/3 步、46ms；16-run.mp4 录屏（均本地未入库）",
-        "E0 tasker-engine/ 54 个 .kt 文件；metrics.json engine_jvm_tests=12（E0 2026-12-04/06）；tasker-engine 内 LocalTaskManager.kt、XTask.kt 等真实存在",
-        "E1 STATE.json blockers（2026-12-07）：TASK-0005 目标 7 步手势任务未真正 run；arm64 真机 RPT0220428003767 offline、币安账号缺失（GAP I1 BLOCKED，2026-12-03 历史未解除）"
-      ],
-      "verdict": "半能用",
-      "note": "模拟器上非交易示例任务有真实执行样本（2026-12-07，晚于 2026-12-03 旧审计‘真实 E2E 0’，二者日期不同不可混用）；但 646 条是常驻触发循环、约 6% 成功率不代表质量，目标手势任务/arm64 真机/交易执行均缺。"
-    },
-    {
-      "id": "record",
-      "name": "运行记录",
-      "weight": 0.15,
-      "score": 55,
-      "formula": "score=0.40*代码/契约存在(75)+0.30*本轮可复跑(70)+0.30*验收闭环(25)≈58.5，按四元组缺失/无干净样本校准为 55；口径见 score_rubric",
-      "source": "app/src/main/java/top/xjunz/tasker/task/run/RunStore.kt; RunRepository.kt; RunLiveness.kt; EVIDENCE/2026-12-07/e2e-01/runs-646.jsonl; docs/governance/EVIDENCE-CONTRACT.md §3; workflow/metrics.json; STATE.json",
-      "as_of": "2026-12-07（E2 样本 + E0 代码；契约为 E1）",
-      "tier": "E0+E1+E2",
-      "input": "执行开始/结束与步骤事件",
-      "output": "runs.jsonl 结构化记录、RunStore/RunRepository 持久化与查询",
-      "evidence": [
-        "E2 runs-646.jsonl 字段含 id/taskId/startedAt/endedAt/successful/durationMs/completedSteps/totalSteps；success-run.json 可解析",
-        "E0 app/src/main/java/top/xjunz/tasker/task/run/RunStore.kt、RunRepository.kt、RunLiveness.kt 真实存在",
-        "E1 docs/governance/EVIDENCE-CONTRACT.md §3：引擎尚未生成 runId/traceId，真实链 0 样本；workflow/metrics.json real_e2e=0（as_of 2026-12-06），STATE.json 2026-12-07 维持 real_e2e=0 待 TASK-0005 验收 4/6-8"
-      ],
-      "verdict": "半能用",
-      "note": "记录写入/捕获/页面读取在模拟器打通；但不符合证据契约四元组（缺 runId/traceId/signalId），且无干净单次成功样本，不能作为验收级运行证据。"
-    },
-    {
-      "id": "review",
-      "name": "复核查看",
-      "weight": 0.13,
-      "score": 45,
-      "formula": "score=0.40*代码/契约存在(70)+0.30*本轮可复跑(60)+0.30*验收闭环(15)≈51，按日志页/收件箱/1:1 缺失校准为 45；口径见 score_rubric",
-      "source": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/; InboxConfirmController.kt; EVIDENCE/2026-12-07/e2e-01/13-run-page-646.png; 14-run-detail-failed.png; REPORT.md; EVIDENCE/2026-12-07/8h-sprint/SCORECARD.md; GAP-ANALYSIS",
-      "as_of": "2026-12-07（E2 截图/报告；GAP 1:1 为 2026-12-03 历史）",
-      "tier": "E0+E1+E2",
-      "input": "runs、日志、收件箱、任务详情与截图",
-      "output": "Run 列表/失败详情/日志页/收件箱确认等复核 UI",
-      "evidence": [
-        "E2 EVIDENCE/2026-12-07/e2e-01/13-run-page-646.png（Run 页显示 646 条）、14-run-detail-failed.png（FAILED AT STEP 01 + trace id）",
-        "E0 app/src/main/java/top/xjunz/tasker/ui/platform/pages/ 下 Run/Logs/Inbox 页面与 InboxConfirmController.kt 真实存在",
-        "E1 EVIDENCE/2026-12-07/e2e-01/REPORT.md §4：独立日志正文页缺失（G8 5/10）；8h-sprint SCORECARD 收件箱 50/100；GAP-ANALYSIS 1:1 0/14（2026-12-03 历史判断未复评）"
-      ],
-      "verdict": "半能用",
-      "note": "Run 列表与失败详情可见；独立日志正文、收件箱逐条确认的真实样本、1:1 视觉验收均未闭环。"
-    },
-    {
-      "id": "import_export",
-      "name": "导入导出",
-      "weight": 0.10,
-      "score": 45,
-      "formula": "score=0.40*代码/契约存在(75)+0.30*本轮可复跑(60)+0.30*验收闭环(20)≈54，按导入后列表未增/无回灌校准为 45；口径见 score_rubric",
-      "source": "app/src/main/java/top/xjunz/tasker/task/import/TaskImporter.kt; ui/.../TaskCommandController.kt; tools/xtsk.js; EVIDENCE/2026-12-07/e2e-01/REPORT.md; STATE.json; docs/00-canon/TRUTH.md §3",
-      "as_of": "2026-12-07（E0 代码/契约 + E2 界面；STATE 2026-12-07）",
-      "tier": "E0+E1+E2",
-      "input": ".xtsk/.xtsks 文件、SAF 目录、系统分享",
-      "output": "批量导入去重、导出 .xtsks/分享文件",
-      "evidence": [
-        "E0 app/src/main/java/top/xjunz/tasker/task/import/TaskImporter.kt 与 ui/.../TaskCommandController.kt 真实存在；tools/xtsk.js 契约自测 PASS",
-        "E2 EVIDENCE/2026-12-07/e2e-01/REPORT.md §2：2026-12-07 G4 导入 4 个任务在模拟器界面 PASS",
-        "E1 STATE.json blockers（2026-12-07）：导入弹窗提示‘已导入’但任务列表仍只显示 2 个示例；SCORECARD 导出/复用 50/100；TRUTH.md §3 v2 manifest App 未读取"
-      ],
-      "verdict": "半能用",
-      "note": "v1 导入导出代码、单测与界面入口存在；本轮导入后列表未增加、无导出→回灌往返验证、v2 包未接，复用闭环未证明。"
-    },
-    {
-      "id": "release",
-      "name": "打包发布",
-      "weight": 0.15,
-      "score": 25,
-      "formula": "score=0.40*代码/产物存在(55)+0.30*本轮可复跑(40)+0.30*验收闭环(5)≈34，按无正式签名/manifest/远端红 CI 校准为 25；口径见 score_rubric",
-      "source": "app/build.gradle; app/build/outputs/apk/debug/app-debug.apk; docs/RELEASE.md; docs/exports/release/; .github/workflows/android.yml; GitHub Actions run #35; docs/governance/GAP-ANALYSIS.md §H5",
-      "as_of": "2026-12-07（E0 本地产物/配置 + GitHub API；GAP H5 为 2026-12-03 历史）",
-      "tier": "E0+E1",
-      "input": "已验证代码、证据、release 签名、设计/素材版本绑定",
-      "output": "可分发 release APK、正式 tag、release manifest 与发布记录",
-      "evidence": [
-        "E0 app/build/outputs/apk/debug/app-debug.apk 存在（118,661,491 字节，SHA256 F9C6B40C…48F60D，metrics.json 2026-12-04 E0 本地构建，debug 签名）；git tag 8 个（历史标签）",
-        "E0 app/build.gradle:63-65 release 无 local.properties 签名键时回退 signingConfigs.debug；git ls-files 无 *.keystore/*.jks；docs/exports/release/ 为空目录",
-        "E1 docs/RELEASE.md §12 自述‘条件可交付’、§6 正式签名缺失 D22；GAP-ANALYSIS H5 PARTIAL（2026-12-03 历史）：无绑定设计/素材版本的 release manifest；GitHub CI #35@8c11463 failed 且 android.yml 无 assembleDebug 步骤"
-      ],
-      "verdict": "不是",
-      "note": "正式发布段不成立：无 release APK、无正式签名、无 release manifest、远端最新 CI 红；debug 演示包可安装但不等于可交付。"
-    }
-  ],
-  "total": {
-    "score": 43.7,
-    "formula": "链路总分=Σ(weight_i*score_i)=0.12*45+0.15*50+0.20*42+0.15*55+0.13*45+0.10*45+0.15*25=43.65≈43.7；权重为本轮盘点按价值流重要性自定义（执行/触发/记录权重更高），分数为审计打分而非项目自报",
-    "as_of": "2026-12-07",
-    "historical": false,
-    "tier": "E0+E1+E2",
-    "cross_check": "与 EVIDENCE/2026-12-07/8h-sprint/SCORECARD.md 九段口径 40.6/100 接近（分段与权重不同，且本轮纳入 2026-12-07 模拟器 runs 证据）；冲刺卡整体 56.7/100=0.30*治理87.0+0.25*流程49.8+0.45*链路40.3（2026-12-07 E2 未入库），口径不同不可直接等同。"
+ "as_of": "2026-12-07",
+ "head": "f7012c3",
+ "repo": "C:\\Users\\Administrator\\Desktop\\automation\\repos\\autotask",
+ "method": "按价值流分段（不按组织架构），7 段权重合计 1.00；每段分数为盘点员按‘代码/证据真实存在 + 本轮可复跑 + 验收闭环’的审计打分，证据标注 E0 本地命令/E1 入库证据/E2 本地未入库/E3 合成（本账未用）。2026-12-03 旧审计‘真实 E2E 0’与 2026-12-07 模拟器样本日期不同，分别标注、不互相覆盖。",
+ "score_rubric": "段分口径（审计员自定义，非项目自报）：0.40 真实代码/入库证据存在性 + 0.30 本轮可复跑或可观察（E0/E2）+ 0.30 该段价值流验收闭环度（干净样本/外部证据/回灌/发布）；三项各按 0-100 评定后加权，再结合段内硬证据人工校准。",
+ "segments": [
+  {
+   "id": "define",
+   "name": "定义任务包",
+   "weight": 0.12,
+   "score": 45,
+   "formula": "score=0.40*代码/契约存在(70)+0.30*本轮可复跑(85)+0.30*验收闭环(30)≈58.5，再按 v2 App 未接/编辑器非流程树校准为 45；口径见 score_rubric",
+   "source": "tools/xtsk.js; tools/governance/check_governance.js; app/src/main/assets/presets.xtsks; manifests/task-package-contract.json; docs/00-canon/TRUTH.md §3; docs/governance/GAP-ANALYSIS.md #3",
+   "as_of": "2026-12-07（E0 门禁本轮；TRUTH/GAP 为 2026-12-05/2026-12-03 历史）",
+   "tier": "E0+E1",
+   "input": "用户/原型任务定义、.xtsk/.xtsks 任务包、presets.xtsks、v2 manifest 契约",
+   "output": "可校验/可导入的任务对象（XTask、presets、任务包契约）",
+   "evidence": [
+    "E0 2026-12-07 check_governance.js ‘task package contract’ PASS：内置 validate_xtsk 自测 11 tasks/0 warnings；tools/xtsk.js 真实存在（Node CLI）",
+    "E0 app/src/main/assets/presets.xtsks 与 manifests/task-package-contract.json 存在；registry/task-registry.json 被门禁校验",
+    "E1 docs/00-canon/TRUTH.md §3（2026-12-05）：App 读取 v2 manifest 尚未接入，COMPATIBILITY 记录；GAP-ANALYSIS #3（2026-12-03 历史判断未复评）：编辑器 012 仍是摘要+旧 FlowEditorDialog，非真实流程树"
+   ],
+   "verdict": "半能用",
+   "note": "v1 包契约、CLI 与自测可用；v2 schema 到 App 读取、真实流程树编辑器未闭环，任务定义端到端不完整。"
   },
-  "deliverable": "总分不等于可交付：43.7/100 只证明模拟器上的局部链路与 debug 包，发布与外部证据未闭环。正式可发至少还缺：①TASK-0005 目标 7 步任务一次干净单次成功 run（real_e2e 转 1 的验收 4/6-8，含 runId/traceId/signalId 四元组）；②独立日志正文页与收件箱真实确认样本；③arm64 真机 + 币安测试账号外部证据（I1 BLOCKED）；④release 正式签名与绑定设计/素材版本的 release manifest；⑤v2 manifest App 读取与导入→导出→回灌往返；⑥远端主分支 CI 干净提交转绿（#35 现红于 Repository gates）与分支保护/必需检查。"
+  {
+   "id": "trigger",
+   "name": "事件触发",
+   "weight": 0.15,
+   "score": 50,
+   "formula": "score=0.40*代码/契约存在(80)+0.30*本轮可复跑(70)+0.30*验收闭环(20)≈57，按外部真实信号为 0 校准为 50；口径见 score_rubric",
+   "source": "app/src/main/java/top/xjunz/tasker/bridge/SignalHub.kt; SignalContract.kt; tools/governance/check_governance.js; EVIDENCE/2026-12-07/e2e-01/; EVIDENCE/2026-12-07/8h-sprint/SCORECARD.md",
+   "as_of": "2026-12-07（E0 契约门禁 + E2 模拟器样本；SCORECARD 为 2026-12-07 E2 未入库）",
+   "tier": "E0+E1+E2",
+   "input": "HTTP /signal、/poll、/healthz，界面动作，定时/常驻调度",
+   "output": "SignalHub 接收信号 → RiskGate → 任务派发",
+   "evidence": [
+    "E0 2026-12-07 check_governance ‘signal contract’ PASS（SignalHub.kt 17 个 builder、SignalContractTest 17 例）；app/src/main/java/top/xjunz/tasker/bridge/SignalHub.kt、SignalContract.kt 真实存在",
+    "E2 EVIDENCE/2026-12-07/e2e-01/15-real-action-toast.png 与 16-run.mp4：模拟器界面动作触发并出现 toast（本地未入库，非外部信号）",
+    "E1 EVIDENCE/2026-12-07/8h-sprint/SCORECARD.md（2026-12-07，E2 未入库）：真实外部信号 E2E 为 0，无 signal_id 实录；docs/audit/evidence/e2e/signal-llm.md 不存在（check_evidence 25 WARN 之一）"
+   ],
+   "verdict": "半能用",
+   "note": "HTTP 契约+JVM 单测+模拟器界面触发成立；外部真实信号、定时触发与 signal_id 全链路样本缺失。"
+  },
+  {
+   "id": "execute",
+   "name": "引擎执行",
+   "weight": 0.2,
+   "score": 42,
+   "formula": "score=0.40*代码/契约存在(80)+0.30*本轮可复跑(55)+0.30*验收闭环(15)≈50.5，按目标任务/真机/交易缺失与循环触发校准为 42；口径见 score_rubric",
+   "source": "tasker-engine/src; workflow/metrics.json; EVIDENCE/2026-12-07/e2e-01/runs-646.jsonl; success-run.json; STATE.json; docs/governance/GAP-ANALYSIS.md §I",
+   "as_of": "2026-12-07（E2 运行样本；metrics E0 2026-12-04/06；STATE 2026-12-07）",
+   "tier": "E0+E1+E2",
+   "input": "任务包 + 触发信号",
+   "output": "A11y/Shizuku/UiAutomator 动作执行与步骤级结果",
+   "evidence": [
+    "E2 EVIDENCE/2026-12-07/e2e-01/runs-646.jsonl：646 条记录（43 success/603 fail）；success-run.json 为示例任务 5855d6c‘进入退出应用提示’3/3 步、46ms；16-run.mp4 录屏（均本地未入库）",
+    "E0 tasker-engine/ 54 个 .kt 文件；metrics.json engine_jvm_tests=12（E0 2026-12-04/06）；tasker-engine 内 LocalTaskManager.kt、XTask.kt 等真实存在",
+    "E1 STATE.json blockers（2026-12-07）：TASK-0005 目标 7 步手势任务未真正 run；arm64 真机 RPT0220428003767 offline、币安账号缺失（GAP I1 BLOCKED，2026-12-03 历史未解除）"
+   ],
+   "verdict": "半能用",
+   "note": "模拟器上非交易示例任务有真实执行样本（2026-12-07，晚于 2026-12-03 旧审计‘真实 E2E 0’，二者日期不同不可混用）；但 646 条是常驻触发循环、约 6% 成功率不代表质量，目标手势任务/arm64 真机/交易执行均缺。"
+  },
+  {
+   "id": "record",
+   "name": "运行记录",
+   "weight": 0.15,
+   "score": 55,
+   "formula": "score=0.40*代码/契约存在(75)+0.30*本轮可复跑(70)+0.30*验收闭环(25)≈58.5，按四元组缺失/无干净样本校准为 55；口径见 score_rubric",
+   "source": "app/src/main/java/top/xjunz/tasker/task/run/RunStore.kt; RunRepository.kt; RunLiveness.kt; EVIDENCE/2026-12-07/e2e-01/runs-646.jsonl; docs/governance/EVIDENCE-CONTRACT.md §3; workflow/metrics.json; STATE.json",
+   "as_of": "2026-12-07（E2 样本 + E0 代码；契约为 E1）",
+   "tier": "E0+E1+E2",
+   "input": "执行开始/结束与步骤事件",
+   "output": "runs.jsonl 结构化记录、RunStore/RunRepository 持久化与查询",
+   "evidence": [
+    "E2 runs-646.jsonl 字段含 id/taskId/startedAt/endedAt/successful/durationMs/completedSteps/totalSteps；success-run.json 可解析",
+    "E0 app/src/main/java/top/xjunz/tasker/task/run/RunStore.kt、RunRepository.kt、RunLiveness.kt 真实存在",
+    "E1 docs/governance/EVIDENCE-CONTRACT.md §3：引擎尚未生成 runId/traceId，真实链 0 样本；workflow/metrics.json real_e2e=0（as_of 2026-12-06），STATE.json 2026-12-07 维持 real_e2e=0 待 TASK-0005 验收 4/6-8"
+   ],
+   "verdict": "半能用",
+   "note": "记录写入/捕获/页面读取在模拟器打通；但不符合证据契约四元组（缺 runId/traceId/signalId），且无干净单次成功样本，不能作为验收级运行证据。"
+  },
+  {
+   "id": "review",
+   "name": "复核查看",
+   "weight": 0.13,
+   "score": 45,
+   "formula": "score=0.40*代码/契约存在(70)+0.30*本轮可复跑(60)+0.30*验收闭环(15)≈51，按日志页/收件箱/1:1 缺失校准为 45；口径见 score_rubric",
+   "source": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/; InboxConfirmController.kt; EVIDENCE/2026-12-07/e2e-01/13-run-page-646.png; 14-run-detail-failed.png; REPORT.md; EVIDENCE/2026-12-07/8h-sprint/SCORECARD.md; GAP-ANALYSIS",
+   "as_of": "2026-12-07（E2 截图/报告；GAP 1:1 为 2026-12-03 历史）",
+   "tier": "E0+E1+E2",
+   "input": "runs、日志、收件箱、任务详情与截图",
+   "output": "Run 列表/失败详情/日志页/收件箱确认等复核 UI",
+   "evidence": [
+    "E2 EVIDENCE/2026-12-07/e2e-01/13-run-page-646.png（Run 页显示 646 条）、14-run-detail-failed.png（FAILED AT STEP 01 + trace id）",
+    "E0 app/src/main/java/top/xjunz/tasker/ui/platform/pages/ 下 Run/Logs/Inbox 页面与 InboxConfirmController.kt 真实存在",
+    "E1 EVIDENCE/2026-12-07/e2e-01/REPORT.md §4：独立日志正文页缺失（G8 5/10）；8h-sprint SCORECARD 收件箱 50/100；GAP-ANALYSIS 1:1 0/14（2026-12-03 历史判断未复评）"
+   ],
+   "verdict": "半能用",
+   "note": "Run 列表与失败详情可见；独立日志正文、收件箱逐条确认的真实样本、1:1 视觉验收均未闭环。"
+  },
+  {
+   "id": "import_export",
+   "name": "导入导出",
+   "weight": 0.1,
+   "score": 45,
+   "formula": "score=0.40*代码/契约存在(75)+0.30*本轮可复跑(60)+0.30*验收闭环(20)≈54，按导入后列表未增/无回灌校准为 45；口径见 score_rubric",
+   "source": "app/src/main/java/top/xjunz/tasker/task/import/TaskImporter.kt; ui/.../TaskCommandController.kt; tools/xtsk.js; EVIDENCE/2026-12-07/e2e-01/REPORT.md; STATE.json; docs/00-canon/TRUTH.md §3",
+   "as_of": "2026-12-07（E0 代码/契约 + E2 界面；STATE 2026-12-07）",
+   "tier": "E0+E1+E2",
+   "input": ".xtsk/.xtsks 文件、SAF 目录、系统分享",
+   "output": "批量导入去重、导出 .xtsks/分享文件",
+   "evidence": [
+    "E0 app/src/main/java/top/xjunz/tasker/task/import/TaskImporter.kt 与 ui/.../TaskCommandController.kt 真实存在；tools/xtsk.js 契约自测 PASS",
+    "E2 EVIDENCE/2026-12-07/e2e-01/REPORT.md §2：2026-12-07 G4 导入 4 个任务在模拟器界面 PASS",
+    "E1 STATE.json blockers（2026-12-07）：导入弹窗提示‘已导入’但任务列表仍只显示 2 个示例；SCORECARD 导出/复用 50/100；TRUTH.md §3 v2 manifest App 未读取"
+   ],
+   "verdict": "半能用",
+   "note": "v1 导入导出代码、单测与界面入口存在；本轮导入后列表未增加、无导出→回灌往返验证、v2 包未接，复用闭环未证明。"
+  },
+  {
+   "id": "release",
+   "name": "打包发布",
+   "weight": 0.15,
+   "score": 25,
+   "formula": "score=0.40*代码/产物存在(55)+0.30*本轮可复跑(40)+0.30*验收闭环(5)≈34，按无正式签名/manifest/远端红 CI 校准为 25；口径见 score_rubric",
+   "source": "app/build.gradle; app/build/outputs/apk/debug/app-debug.apk; docs/RELEASE.md; docs/exports/release/; .github/workflows/android.yml; GitHub Actions run #35; docs/governance/GAP-ANALYSIS.md §H5",
+   "as_of": "2026-12-07（E0 本地产物/配置 + GitHub API；GAP H5 为 2026-12-03 历史）",
+   "tier": "E0+E1",
+   "input": "已验证代码、证据、release 签名、设计/素材版本绑定",
+   "output": "可分发 release APK、正式 tag、release manifest 与发布记录",
+   "evidence": [
+    "E0 app/build/outputs/apk/debug/app-debug.apk 存在（118,661,491 字节，SHA256 F9C6B40C…48F60D，metrics.json 2026-12-04 E0 本地构建，debug 签名）；git tag 8 个（历史标签）",
+    "E0 app/build.gradle:63-65 release 无 local.properties 签名键时回退 signingConfigs.debug；git ls-files 无 *.keystore/*.jks；docs/exports/release/ 为空目录",
+    "E1 docs/RELEASE.md §12 自述‘条件可交付’、§6 正式签名缺失 D22；GAP-ANALYSIS H5 PARTIAL（2026-12-03 历史）：无绑定设计/素材版本的 release manifest；GitHub CI #35@8c11463 failed 且 android.yml 无 assembleDebug 步骤"
+   ],
+   "verdict": "不是",
+   "note": "正式发布段不成立：无 release APK、无正式签名、无 release manifest、远端最新 CI 红；debug 演示包可安装但不等于可交付。"
+  }
+ ],
+ "total": {
+  "score": 43.7,
+  "formula": "链路总分=Σ(weight_i*score_i)=0.12*45+0.15*50+0.20*42+0.15*55+0.13*45+0.10*45+0.15*25=43.65≈43.7；权重为本轮盘点按价值流重要性自定义（执行/触发/记录权重更高），分数为审计打分而非项目自报",
+  "as_of": "2026-12-07",
+  "historical": false,
+  "tier": "E0+E1+E2",
+  "cross_check": "与 EVIDENCE/2026-12-07/8h-sprint/SCORECARD.md 九段口径 40.6/100 接近（分段与权重不同，且本轮纳入 2026-12-07 模拟器 runs 证据）；冲刺卡整体 56.7/100=0.30*治理87.0+0.25*流程49.8+0.45*链路40.3（2026-12-07 E2 未入库），口径不同不可直接等同。"
+ },
+ "deliverable": "总分不等于可交付：43.7/100 只证明模拟器上的局部链路与 debug 包，发布与外部证据未闭环。正式可发至少还缺：①TASK-0005 目标 7 步任务一次干净单次成功 run（real_e2e 转 1 的验收 4/6-8，含 runId/traceId/signalId 四元组）；②独立日志正文页与收件箱真实确认样本；③arm64 真机 + 币安测试账号外部证据（I1 BLOCKED）；④release 正式签名与绑定设计/素材版本的 release manifest；⑤v2 manifest App 读取与导入→导出→回灌往返；⑥远端主分支 CI 干净提交转绿（#35 现红于 Repository gates）与分支保护/必需检查。",
+ "head_note": "数据盘点发生在 8c11463 的脏工作树上；清账后该工作树等价提交为 f7012c3"
 }

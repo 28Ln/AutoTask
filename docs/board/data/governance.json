@@ -1,6 +1,6 @@
 {
  "as_of": "2026-12-07",
- "head": "8c11463",
+ "head": "f7012c3",
  "head_date": "2026-12-04T02:55:24+08:00",
  "repo": "C:\\Users\\Administrator\\Desktop\\automation\\repos\\autotask",
  "method": "只读盘点：本轮实跑 node/python 门禁、git 只读命令、GitHub Actions 公开 API/网页；未修改仓库、未提交。分数为盘点员按显式公式的审计打分，非项目自报。",
@@ -254,5 +254,6 @@
    "can_produce_accepted": false
   },
   "ruler": "design/final/contract/RULER.md"
- }
+ },
+ "head_note": "数据盘点发生在 8c11463 的脏工作树上；清账后该工作树等价提交为 f7012c3"
 }
