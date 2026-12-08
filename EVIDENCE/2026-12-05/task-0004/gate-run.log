@@ -1,0 +1,71 @@
+﻿== UI IR gate ==
+screen=tasks state=normal fixture=tasks48 viewport=390x844 theme=dark
+out=EVIDENCE/2026-12-05/task-0004/gate-tasks-normal-tasks48
+PASS contract_schema              schema is autotask.ui-contract/v1
+PASS contract_route               route is tasks
+PASS contract_state_model         state and data fixture are modeled separately
+PASS android_source_present       androidSource found: app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt
+PASS section_ids_present          all code-assembled section ids exist and are assigned
+PASS layout_present               layout found: app/src/main/res/layout/fragment_workbench.xml
+WARN section_order_manual         code-assembled page: section order verified by runtime UI IR, not static source order
+PASS hardcoded_hex                no hardcoded hex colors in layout
+PASS literal_text_size            no literal sp textSize in layout
+PASS touch_target                 all literal clickable targets are >= 48dp
+PASS imagebutton_content_description all ImageButtons have contentDescription
+PASS drawable_refs                8 referenced drawable(s) exist
+PASS semantic_colors              13 contract colors exist in both themes
+PASS copy_ok                      autotask_tasks_title = 任务库
+PASS copy_ok                      autotask_tasks_head_count = %1$d TASKS · %2$d GROUPS
+PASS copy_ok                      autotask_tasks_search_hint = 搜索任务名 / 分组 / 描述
+PASS copy_ok                      autotask_tasks_manage = 管理
+PASS copy_ok                      autotask_tasks_empty_title = 还没有任务
+PASS copy_ok                      autotask_tasks_empty_body = 从模板开始，或新建一个。任务不会凭空出现。
+PASS copy_ok                      autotask_tasks_empty_filter = 没有匹配的任务。换个关键词，或清除筛选。任务不会因为搜索而消失。
+PASS copy_ok                      autotask_action_new_task = 新建任务
+PASS icon_map_drawables           39 icon-map drawables exist
+WARN state_behavior_manual        state behavior (empty keep/zero, loading skeleton, error/denied actions) requires runtime or screenshot verification; this checker does not claim it
+
+RESULT: PASS  pass=21 warn=2 fail=0
+report: EVIDENCE/2026-12-05/task-0004/gate-tasks-normal-tasks48/contract.json
+wrote EVIDENCE\2026-12-05\task-0004\gate-tasks-normal-tasks48\html-tasks-normal-390.json  sections=8  viewport=390x844
+VISIBLE head         nodes= 11 texts=2 fonts=10,24
+VISIBLE search       nodes=  4 texts=0 fonts=-
+VISIBLE filters      nodes=  6 texts=5 fonts=12
+VISIBLE meta         nodes=  3 texts=2 fonts=12
+VISIBLE list         nodes= 57 texts=19 fonts=10,12,16
+VISIBLE row          nodes= 51 texts=16 fonts=10,12,16
+hidden  footer       nodes=  0 texts=0 fonts=-
+hidden  empty        nodes=  0 texts=0 fonts=-
+wrote EVIDENCE\2026-12-05\task-0004\gate-tasks-normal-tasks48\android-tasks-normal-tasks48-390.json  sections=8  viewport=390x844
+VISIBLE head         nodes= 10 texts=3 bounds=16,100,358x53
+VISIBLE search       nodes=  5 texts=1 bounds=16,161,358x48
+VISIBLE filters      nodes=  6 texts=4 bounds=16,219,358x48
+VISIBLE meta         nodes=  1 texts=1 bounds=16,267,358x31
+VISIBLE list         nodes=111 texts=11 bounds=16,298,358x448
+VISIBLE row          nodes=117 texts=9 bounds=16,370,358x376
+absent  footer       nodes=  0 texts=0 bounds=-
+absent  empty        nodes=  0 texts=0 bounds=-
+comparable=true
+coordinateSpace=y-origin:head (html 84, android 100)
+geometry: mismatch=0 unavailable=2
+section      present  visible(html/android)  texts(onlyHtml/onlyAndroid)  fonts(onlyHtml/onlyAndroid)  touchFail(h/a)
+head         true    true /true    0/  1   0/  0   0/  0
+search       true    true /true    0/  1   0/  0   0/  0
+filters      true    true /true    4/  3   0/  0   0/  0
+meta         true    true /true    1/  0   0/  0   0/  0
+list         true    true /true   19/ 11   0/  0   0/  0
+row          true    true /true   16/  9   0/  0   0/  0
+footer       false   false/false   0/  0   0/  0   0/  0
+empty        false   false/false   0/  0   0/  0   0/  0
+wrote EVIDENCE\2026-12-05\task-0004\gate-tasks-normal-tasks48\diff-tasks-normal-vs-normal.json
+
+== result ==
+comparable=True
+missingSections=0
+touchFailures html=0 android=0
+textMismatchSections=6 fontMismatchSections=0
+geometryMismatch=0 geometryUnavailable=2
+WARN text/font mismatch sections: text=6 font=0
+WARN geometry unavailable sections: footer, empty
+artifacts: EVIDENCE/2026-12-05/task-0004/gate-tasks-normal-tasks48
+GATE PASS
