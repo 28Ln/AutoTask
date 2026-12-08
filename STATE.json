@@ -2,8 +2,8 @@
   "schema_version": "2.0",
   "project_id": "PRJ-AUTOTASK-001",
   "name": "AutoTask",
-  "phase": "migration",
-  "current_milestone": "M-V2.1",
+  "phase": "measurement",
+  "current_milestone": "M-V2.2",
   "milestones": [
     {
       "id": "M-V2-CORE",
@@ -20,16 +20,32 @@
       "acceptance": "RunStore/日志/诊断/LLM key/证据门禁可复现；P4 设备证据与 P5 清理完成前不标 done",
       "evidence": "EVIDENCE/2026-12-04/task-0002/",
       "updated_at": "2026-12-04T01:40:00+08:00"
+    },
+    {
+      "id": "M-V2.2",
+      "title": "可视化进度全链路跟踪（六视图 + G1–G5 量尺）",
+      "status": "in_progress",
+      "acceptance": "六视图单文件看板可点开证据；G3 六分类与 G4 分母/2dp/CLIPPED 可机读；像素门禁校准后才能转正式；G4 至少 5 面全状态测完才算达线",
+      "evidence": "EVIDENCE/2026-12-08/g3-bindings/ · g4-eval/ · docs/board/AUTOTASK-BASELINE.html",
+      "updated_at": "2026-12-08T23:59:00+08:00"
     }
   ],
   "tasks": [
     "TASK-0001",
-    "TASK-0002"
+    "TASK-0002",
+    "TASK-0003",
+    "TASK-0004",
+    "TASK-0005"
   ],
   "blockers": [
-    "D01/D02/D03: 缺 arm64 真机，影响 G2 与真实 E2E；模拟器 x86_64 不能替代",
+    "D01/D02/D03: 真机 RPT0220428003767 已接入但 adb 反复 offline（安装 APK 时掉线）；需解锁并在华为开发者选项打开 USB 调试 + USB 安装/仅充电允许 ADB；模拟器 x86_64 不能替代",
     "P4 只到 13/14 normal：run 仍为 SIMULATED；需真实引擎跑一次非交易任务",
-    "Logs/Run 页面对真实 run 的 force-stop 复读未稳定抓图；文件层已证明"
+    "Logs/Run 页面对真实 run 的 force-stop 复读未稳定抓图；文件层已证明",
+    "TASK-0005 target task 示例：执行动作和自定义手势 not actually run; import dialog reports 已导入 but task list still shows only 2 samples; independent log body page missing",
+    "MEAS-1: 像素门槛 SSIM 0.97 仍 provisional_uncalibrated，账本只允许 PROVISIONAL/NOT MEASURED，尚未产生任何像素分数",
+    "MEAS-2: G4 分母不缩（450 锚点×状态格），实测仅 16/450 = 3.6%，home 4/250、tasks 12/200，两页均 FAIL；需要设备跑剩余 47 个声明状态",
+    "MEAS-3: 三标志仍全 false——无 release 签名（installer_signed）、无干净 clone 复现 + 第二操作者验收（controlled_handoff_ready）、无已签名 release 产物（formal_release_ready）",
+    "MEAS-4: P2 下一批 5 面只完成原型 section/状态/候选存在性侦察，未立 G2 契约、未测 G1，不得写成已测"
   ],
   "truth": {
     "intent": "PROJECT.md",
@@ -38,13 +54,13 @@
     "decisions": "docs/00-canon/"
   },
   "last_verified": {
-    "commit": "427ac787f22085643649b3d653f149c0eba6455f",
-    "at": "2026-12-04T01:40:00+08:00",
-    "by": "check_core 20 PASS; check_evidence 0 FAIL; 8 node gates PASS; check_all PASS; JVM 129 tests 0 fail; instrumented 4 tests 0 fail; P4 13 normal + 4 fixture"
+    "commit": "f7012c3",
+    "at": "2026-12-08T23:59:00+08:00",
+    "by": "P0 定尺 + P1 清账：19 批原子提交清空 52 项脏工作区；新增 MEASUREMENT-RULES/RULER/thresholds；G3 bound 18/18；G4 16/450 且两页 FAIL；三标志全 false；六视图看板 41 项自检；check_core 20/0/0、check_governance 23/23、check_evidence 0 FAIL、freshness/dashboard/progress/repo 全 PASS。"
   },
   "next_actions": [
-    "P4 收尾：补 run normal（真实引擎跑一次非交易任务）或在看板保持 13/14 normal，不刷成 14",
-    "可选清理：按 unused-resources 清单分批删 drawable 低风险项，每批跑 lint/JVM/instrumented",
-    "真机 E2E：arm64 上抓 run id/Logs/Run/诊断包；没有真机就保持 real_e2e=0"
+    "选 1 面（建议 templates）把 DRAFT 升成 G2 契约：人裁决锚点归属与状态口径后跑 bind_anchors.py --check，再排设备跑 G1/G4。",
+    "像素校准：3 个面同数据态 + 同视口 SSIM 存证到 EVIDENCE/<date>/pixel-calibration/，转正后改 thresholds.json 的 status。",
+    "发布线：配置 release keystore、apksigner verify、证书 SHA-256 入账，才有资格把 installer_signed 置 true。"
   ]
 }

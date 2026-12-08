@@ -3,7 +3,7 @@
 > 用途：对话账户迁移后，下一个 AI 只读这一份就能知道项目是什么、现在在哪、什么不能信、下一件事做什么。
 > 本文件是**交接索引与当前快照**，不是第二份蓝图/真值/台账/进度。事实冲突时，仍以 `docs/00-canon/` 和代码/命令验证为准。
 > 生成时间：2026-12-03；生成锚点：`d54d615`（R2 审计提交）。最新版本以 `git log -1` 为准。
-> 当前状态：**R1–R4 完成；业务冻结解除，下一件 011/012。**
+> 当前状态：**R1–R4 完成；UI IR G2.5 home empty、tasks normal、tasks empty 三对 GATE PASS；1:1 仍 0/14，AT-1TO1-009 仍 doing。**
 
 ## 0. 新 AI 先读什么
 
@@ -48,21 +48,22 @@
 
 ## 3. 当前状态快照
 
-> 快照日期 2026-12-03；当前值以 `workflow/metrics.json` 和 `PROGRESS.md` 自动块为准。本表只给交接所需的稳定事实，不复制所有指标。
+> 快照日期 2026-12-04；当前值以 `workflow/metrics.json` 和 `PROGRESS.md` 自动块为准。本表只给交接所需的稳定事实，不复制所有指标。
 
 | 项 | 值 |
 |---|---|
 | 仓库收口 | C0–C5 PASS；`repo-consolidation` 14/14 done |
-| UI 1:1 | G0 PASS、G1 PASS、G2 DOING；22 条 = 7 done / 6 doing / 9 todo |
-| 当前可开工 | R4 已过，011/012 可恢复；G2 未过，1:1 仍 0/14 |
+| UI 1:1 | G0 PASS、G1 DOING、G2 DOING、G2.5 PASS；22 条 = 3 done / 10 doing / 9 todo |
+| UI IR G2.5 | home empty P4b + tasks normal+tasks48 + tasks empty+0-tasks：missing=0 / geometry=0 / touch=0；check-ui-contract home 19/2/0、tasks 21/2/0；textMismatch 2/6/4 非阻断；GATE PASS（各仅 390 dark） |
+| 当前可开工 | R4 已过，011/012 可恢复；G2 仍未过，1:1 仍 0/14 |
 | 14 页 1:1 | **0/14 达到 10/10**；均值 51.3% |
 | 页面功能 | 79.3%；三维折算 75.7% |
 | 原型 | 14/14 页、84/84 状态可切；唯一原型 `design/final/autotask-ui-final-v2.html` |
 | 图标/组件 | 39/39 映射；15 个组件 12 PASS / 3 PARTIAL |
-| 设备证据 | 5/84 生产状态截图；G2 仍未过 |
+| 设备证据 | 13/84 生产状态截图；home empty、tasks normal+tasks48、tasks empty+0-tasks 另有 debug fixture IR gate；真机 RPT0220428003767 offline；G2 仍未过；1:1 0/14 |
 | 数据链 | `workflow/metrics.json` 唯一当前指标；progress-state / PROGRESS / 看板 / CSV 派生 |
-| 证据 | 入库 19/19；构建产物 2 个 E0 本地 |
-| 测试/构建 | JVM 122 / 0 失败；lint 0 error / 626 warnings；`assembleDebug` PASS |
+| 证据 | 入库 24/24；构建产物 2 个 E0 本地 |
+| 测试/构建 | JVM 129 / 0 失败；lint 0 error / 626 warnings；`assembleDebug` PASS |
 | 治理 | 23/23 PASS；标准判定 PARTIAL（29 PASS / 22 PARTIAL / 2 FAIL / 1 BLOCKED） |
 | 债务 | 活跃 8 条：D01/D02/D03/D20/D22/D23/D26/D29 |
 
@@ -85,7 +86,7 @@
 ### 已完成（有代码/命令/证据）
 
 - R1 冻结盘点完成（`7f948a6`）；R2 二次对抗完成，结果 FAIL（`d54d615`）；R3 唯一指标 / 证据分级 / 根白名单 / 新鲜度门禁已落地，待 R4 复审计。
-- G1 共享组件 004/005/006/007 全部 done；G1 PASS。
+- G1 共享组件 004/005/006/007 代码完成，截图证据未齐，状态保持 doing；G1 仍 DOING。
 - `PlatformSheet` 统一底部弹层；`PlatformChoiceSheet` 单选；`PlatformFilterRow` chips；`Motion` 7 类动效有调用点。
 - 任务行改为 `item_task_row.xml`，Paging 适配器按 viewType inflate。
 - 39 个 `ic_autotask_*` 图标生成并映射；4 个底栏图标逐字节一致；`check_icon_map.js` PASS。
