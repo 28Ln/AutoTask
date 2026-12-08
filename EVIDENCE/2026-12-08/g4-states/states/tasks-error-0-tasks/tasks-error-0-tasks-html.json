@@ -1,0 +1,319 @@
+{
+  "schema": "autotask.ui-ir/v1",
+  "platform": "html",
+  "route": "tasks",
+  "screenState": "error",
+  "dataFixture": "0-tasks",
+  "theme": "dark",
+  "viewport": {
+    "w": 390,
+    "h": 844,
+    "unit": "px"
+  },
+  "fontScale": 1,
+  "source": "file:///C:/Users/Administrator/Desktop/automation/repos/autotask/design/final/autotask-ui-final-v2.html?screen=tasks&state=error&theme=dark&w=390&dev=0",
+  "generatedAt": "2026-12-08T07:15:10.117Z",
+  "sections": [
+    {
+      "id": "head",
+      "role": "PageHead",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 84,
+        "w": 358,
+        "h": 54
+      },
+      "clippedBottom": false,
+      "nodeCount": 11,
+      "texts": [
+        "任务库",
+        "48 TASKS · 6 GROUPS"
+      ],
+      "fontSizes": [
+        10,
+        24
+      ],
+      "colors": [
+        "#e8f4f1",
+        "#708783",
+        "#9db2ae",
+        "#111d22"
+      ],
+      "touchTargets": [
+        {
+          "id": null,
+          "class": "iconbtn",
+          "tag": "button",
+          "text": null,
+          "w": 48,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": null,
+          "class": "iconbtn",
+          "tag": "button",
+          "text": null,
+          "w": 48,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        }
+      ],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#tasks .pagehead",
+        "rootCount": 1,
+        "rootTags": [
+          "div.pagehead"
+        ]
+      }
+    },
+    {
+      "id": "search",
+      "role": "SearchBox",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 146,
+        "w": 358,
+        "h": 48
+      },
+      "clippedBottom": false,
+      "nodeCount": 4,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [
+        "#e8f4f1",
+        "#0d151a",
+        "#708783"
+      ],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#tasks .searchbox",
+        "rootCount": 1,
+        "rootTags": [
+          "div#searchBox.searchbox"
+        ]
+      }
+    },
+    {
+      "id": "filters",
+      "role": "FilterChips",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 204,
+        "w": 358,
+        "h": 48
+      },
+      "clippedBottom": false,
+      "nodeCount": 6,
+      "texts": [
+        "全部 48",
+        "常驻 37",
+        "一次性 11",
+        "异常 2",
+        "已停用 5"
+      ],
+      "fontSizes": [
+        12
+      ],
+      "colors": [
+        "#e8f4f1",
+        "#5eead4",
+        "#708783"
+      ],
+      "touchTargets": [
+        {
+          "id": null,
+          "class": "on",
+          "tag": "button",
+          "text": "全部 48",
+          "w": 70,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": null,
+          "class": null,
+          "tag": "button",
+          "text": "常驻 37",
+          "w": 70,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": null,
+          "class": null,
+          "tag": "button",
+          "text": "一次性 11",
+          "w": 82,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": null,
+          "class": null,
+          "tag": "button",
+          "text": "异常 2",
+          "w": 64,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": null,
+          "class": null,
+          "tag": "button",
+          "text": "已停用 5",
+          "w": 39,
+          "h": 48,
+          "clipped": true,
+          "under48": false
+        }
+      ],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#tasks .filters",
+        "rootCount": 1,
+        "rootTags": [
+          "div#taskFilters.filters"
+        ]
+      }
+    },
+    {
+      "id": "meta",
+      "role": "ListMeta",
+      "present": true,
+      "visible": false,
+      "bounds": null,
+      "clippedBottom": false,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#tasks .listmeta",
+        "rootCount": 1,
+        "rootTags": [
+          "div.listmeta.st-hidden"
+        ]
+      }
+    },
+    {
+      "id": "list",
+      "role": "TaskList",
+      "present": true,
+      "visible": false,
+      "bounds": null,
+      "clippedBottom": false,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#tasks #taskList",
+        "rootCount": 1,
+        "rootTags": [
+          "div#taskList.st-hidden"
+        ]
+      }
+    },
+    {
+      "id": "row",
+      "role": "TaskRow",
+      "present": true,
+      "visible": false,
+      "bounds": null,
+      "clippedBottom": false,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#tasks .taskrow",
+        "rootCount": 14,
+        "rootTags": [
+          "div.taskrow",
+          "div.taskrow",
+          "div.taskrow",
+          "div.taskrow.off",
+          "div.taskrow",
+          "div.taskrow",
+          "div.taskrow",
+          "div.taskrow",
+          "div.taskrow",
+          "div.taskrow",
+          "div.taskrow",
+          "div.taskrow",
+          "div.taskrow",
+          "div.taskrow"
+        ]
+      }
+    },
+    {
+      "id": "footer",
+      "role": "LoadMore",
+      "present": true,
+      "visible": false,
+      "bounds": null,
+      "clippedBottom": false,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#tasks #taskFooter",
+        "rootCount": 1,
+        "rootTags": [
+          "div#taskFooter.st-hidden"
+        ]
+      }
+    },
+    {
+      "id": "empty",
+      "role": "EmptyState",
+      "present": false,
+      "visible": false,
+      "bounds": null,
+      "clippedBottom": false,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#tasks .empty",
+        "rootCount": 0,
+        "rootTags": []
+      }
+    }
+  ]
+}

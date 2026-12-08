@@ -1,0 +1,619 @@
+Starting a Gradle Daemon (subsequent builds will be faster)
+
+> Configure project :app
+WARNING: The option setting 'android.experimental.legacyTransform.forceNonIncremental=true' is experimental.
+The current default is 'false'.
+[signing] release signing configured: storeFile=.secrets/autotask-test-release.jks, keyAlias=autotask-test (password hidden)
+
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:mergeReleaseJniLibFolders
+> Task :assists:preBuild UP-TO-DATE
+> Task :assists:preReleaseBuild UP-TO-DATE
+> Task :assists:mergeReleaseJniLibFolders
+> Task :assists:mergeReleaseNativeLibs NO-SOURCE
+> Task :assists-log:preBuild UP-TO-DATE
+> Task :assists-log:preReleaseBuild UP-TO-DATE
+> Task :assists:copyReleaseJniLibsProjectOnly
+> Task :assists-log:mergeReleaseJniLibFolders
+> Task :assists-log:mergeReleaseNativeLibs NO-SOURCE
+> Task :assists-log:copyReleaseJniLibsProjectOnly
+> Task :assists-mp:preBuild UP-TO-DATE
+> Task :assists-mp:preReleaseBuild UP-TO-DATE
+> Task :assists-mp:mergeReleaseJniLibFolders
+> Task :assists-mp:mergeReleaseNativeLibs NO-SOURCE
+> Task :assists-mp:copyReleaseJniLibsProjectOnly
+> Task :assists-opcv:preBuild UP-TO-DATE
+> Task :assists-opcv:preReleaseBuild UP-TO-DATE
+> Task :assists-opcv:mergeReleaseJniLibFolders
+> Task :assists-opcv:mergeReleaseNativeLibs NO-SOURCE
+> Task :coroutine-ui-automator:preBuild UP-TO-DATE
+> Task :coroutine-ui-automator:preReleaseBuild UP-TO-DATE
+> Task :assists-opcv:copyReleaseJniLibsProjectOnly
+> Task :coroutine-ui-automator:mergeReleaseJniLibFolders
+> Task :coroutine-ui-automator:mergeReleaseNativeLibs NO-SOURCE
+> Task :shared-library:preBuild UP-TO-DATE
+> Task :coroutine-ui-automator:copyReleaseJniLibsProjectOnly
+> Task :shared-library:preReleaseBuild UP-TO-DATE
+> Task :shared-library:mergeReleaseJniLibFolders
+> Task :shared-library:mergeReleaseNativeLibs NO-SOURCE
+> Task :tasker-engine:preBuild UP-TO-DATE
+> Task :tasker-engine:preReleaseBuild UP-TO-DATE
+> Task :shared-library:copyReleaseJniLibsProjectOnly
+> Task :tasker-engine:mergeReleaseJniLibFolders
+> Task :tasker-engine:mergeReleaseNativeLibs NO-SOURCE
+> Task :tasker-engine:copyReleaseJniLibsProjectOnly
+> Task :ui-automator:preBuild UP-TO-DATE
+> Task :ui-automator:preReleaseBuild UP-TO-DATE
+> Task :ui-automator:mergeReleaseJniLibFolders
+> Task :ui-automator:mergeReleaseNativeLibs NO-SOURCE
+> Task :shared-library:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :ui-automator:copyReleaseJniLibsProjectOnly
+> Task :shared-library:generateReleaseBuildConfig UP-TO-DATE
+> Task :shared-library:generateReleaseResValues UP-TO-DATE
+> Task :shared-library:generateReleaseResources UP-TO-DATE
+> Task :shared-library:packageReleaseResources UP-TO-DATE
+> Task :shared-library:processReleaseNavigationResources UP-TO-DATE
+> Task :shared-library:parseReleaseLocalResources UP-TO-DATE
+> Task :shared-library:generateReleaseRFile UP-TO-DATE
+> Task :shared-library:compileReleaseKotlin UP-TO-DATE
+> Task :shared-library:javaPreCompileRelease UP-TO-DATE
+> Task :shared-library:compileReleaseJavaWithJavac UP-TO-DATE
+> Task :shared-library:bundleLibCompileToJarRelease UP-TO-DATE
+> Task :tasker-engine:compileReleaseAidl UP-TO-DATE
+> Task :tasker-engine:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :tasker-engine:generateReleaseResValues UP-TO-DATE
+> Task :tasker-engine:generateReleaseResources UP-TO-DATE
+> Task :tasker-engine:packageReleaseResources UP-TO-DATE
+> Task :tasker-engine:processReleaseNavigationResources UP-TO-DATE
+> Task :tasker-engine:parseReleaseLocalResources UP-TO-DATE
+> Task :tasker-engine:generateReleaseRFile UP-TO-DATE
+> Task :ui-automator:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :ui-automator:generateReleaseResValues UP-TO-DATE
+> Task :ui-automator:generateReleaseResources UP-TO-DATE
+> Task :ui-automator:packageReleaseResources UP-TO-DATE
+> Task :ui-automator:processReleaseNavigationResources UP-TO-DATE
+> Task :ui-automator:parseReleaseLocalResources UP-TO-DATE
+> Task :ui-automator:generateReleaseRFile UP-TO-DATE
+> Task :ui-automator:compileReleaseKotlin NO-SOURCE
+> Task :ui-automator:javaPreCompileRelease UP-TO-DATE
+> Task :ui-automator:compileReleaseJavaWithJavac UP-TO-DATE
+> Task :ui-automator:bundleLibCompileToJarRelease UP-TO-DATE
+> Task :tasker-engine:compileReleaseKotlin UP-TO-DATE
+> Task :tasker-engine:javaPreCompileRelease UP-TO-DATE
+> Task :tasker-engine:compileReleaseJavaWithJavac UP-TO-DATE
+> Task :tasker-engine:mergeReleaseGeneratedProguardFiles
+> Task :coroutine-ui-automator:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :coroutine-ui-automator:generateReleaseResValues
+> Task :tasker-engine:exportReleaseConsumerProguardFiles
+> Task :coroutine-ui-automator:generateReleaseResources
+> Task :coroutine-ui-automator:packageReleaseResources
+> Task :coroutine-ui-automator:processReleaseNavigationResources
+> Task :assists:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :coroutine-ui-automator:javaPreCompileRelease
+> Task :assists:generateReleaseResValues
+> Task :coroutine-ui-automator:parseReleaseLocalResources
+> Task :assists:dataBindingMergeDependencyArtifactsRelease
+> Task :assists:generateReleaseResources
+> Task :coroutine-ui-automator:generateReleaseRFile
+> Task :assists:packageReleaseResources
+> Task :assists:processReleaseNavigationResources
+> Task :assists-log:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :assists:javaPreCompileRelease
+> Task :assists-log:generateReleaseBuildConfig
+> Task :assists-log:generateReleaseResValues
+> Task :assists:parseReleaseLocalResources
+> Task :assists-log:generateReleaseResources
+> Task :assists:dataBindingGenBaseClassesRelease
+> Task :assists:generateReleaseRFile
+> Task :assists-log:packageReleaseResources
+> Task :assists-log:processReleaseNavigationResources
+> Task :assists-mp:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :assists-log:javaPreCompileRelease
+> Task :assists-log:parseReleaseLocalResources
+> Task :assists-mp:generateReleaseResValues
+> Task :assists-log:generateReleaseRFile
+> Task :assists-mp:generateReleaseResources
+> Task :assists-mp:packageReleaseResources
+> Task :assists-mp:processReleaseNavigationResources
+> Task :assists-mp:javaPreCompileRelease
+> Task :assists-opcv:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :assists-opcv:generateReleaseResValues
+> Task :assists-mp:parseReleaseLocalResources
+> Task :assists-opcv:generateReleaseResources
+> Task :assists-mp:generateReleaseRFile
+> Task :assists-opcv:packageReleaseResources
+> Task :assists-opcv:processReleaseNavigationResources
+> Task :assists-opcv:javaPreCompileRelease
+> Task :assists-opcv:parseReleaseLocalResources
+> Task :shared-library:mergeReleaseGeneratedProguardFiles
+> Task :assists-opcv:generateReleaseRFile
+> Task :ui-automator:mergeReleaseGeneratedProguardFiles
+> Task :shared-library:exportReleaseConsumerProguardFiles
+> Task :tasker-engine:bundleLibRuntimeToJarRelease UP-TO-DATE
+> Task :shared-library:bundleLibRuntimeToJarRelease UP-TO-DATE
+> Task :ui-automator:exportReleaseConsumerProguardFiles
+> Task :ui-automator:bundleLibRuntimeToJarRelease UP-TO-DATE
+> Task :coroutine-ui-automator:extractProguardFiles UP-TO-DATE
+> Task :shared-library:processReleaseJavaRes UP-TO-DATE
+> Task :ui-automator:processReleaseJavaRes NO-SOURCE
+> Task :assists:prepareReleaseArtProfile
+> Task :assists-log:prepareReleaseArtProfile
+> Task :assists-mp:prepareReleaseArtProfile
+> Task :assists-opcv:prepareReleaseArtProfile
+> Task :coroutine-ui-automator:prepareReleaseArtProfile
+> Task :shared-library:prepareReleaseArtProfile
+> Task :tasker-engine:prepareReleaseArtProfile
+> Task :ui-automator:prepareReleaseArtProfile
+> Task :coroutine-ui-automator:processReleaseManifest
+> Task :app:checkReleaseDuplicateClasses
+> Task :app:mergeReleaseArtProfile
+> Task :coroutine-ui-automator:generateReleaseLibraryProguardRules
+> Task :app:mergeReleaseNativeLibs
+> Task :app:buildKotlinToolingMetadata
+> Task :hidden-apis:preBuild UP-TO-DATE
+> Task :hidden-apis:preReleaseBuild UP-TO-DATE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:generateReleaseResValues
+> Task :app:dataBindingMergeDependencyArtifactsRelease
+> Task :app:generateReleaseResources
+> Task :hidden-apis:compileReleaseAidl
+> Task :app:stripReleaseDebugSymbols
+
+> Task :app:mergeReleaseResources
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:554:4: Multiple substitutions specified in non-positional format of string resource string/format_coordinate. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:203:4: Multiple substitutions specified in non-positional format of string resource string/format_copy_file. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:499:4: Multiple substitutions specified in non-positional format of string resource string/format_drag. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:93:4: Multiple substitutions specified in non-positional format of string resource string/format_duration. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:164:4: Multiple substitutions specified in non-positional format of string resource string/format_error_min_max_not_in_scope. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:412:4: Multiple substitutions specified in non-positional format of string resource string/format_gesture_desc. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:585:4: Multiple substitutions specified in non-positional format of string resource string/format_import_tasks_failed. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:220:4: Multiple substitutions specified in non-positional format of string resource string/format_move_file. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:224:4: Multiple substitutions specified in non-positional format of string resource string/format_perform_input_text. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:121:4: Multiple substitutions specified in non-positional format of string resource string/format_pkg_collection_desc. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:188:4: Multiple substitutions specified in non-positional format of string resource string/format_range. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:320:4: Multiple substitutions specified in non-positional format of string resource string/format_scoped_distance_name. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:565:4: Multiple substitutions specified in non-positional format of string resource string/format_scroll_args. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:507:4: Multiple substitutions specified in non-positional format of string resource string/format_simple_vibration_pattern. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:394:4: Multiple substitutions specified in non-positional format of string resource string/format_snapshot_filename. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:312:4: Multiple substitutions specified in non-positional format of string resource string/format_swipe_args. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:451:4: Multiple substitutions specified in non-positional format of string resource string/format_task_archive_name. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:351:4: Multiple substitutions specified in non-positional format of string resource string/format_task_snapshot_info_1. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:391:4: Multiple substitutions specified in non-positional format of string resource string/format_task_snapshots. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\strings.xml:421:4: Multiple substitutions specified in non-positional format of string resource string/format_wait_for_idle_desc. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\options.xml:86:4: Multiple substitutions specified in non-positional format of string resource string/is_certain_app. Did you mean to add the formatted="false" attribute?
+C:\Users\Administrator\Desktop\automation\repos\autotask\app\src\main\res\values\options.xml:87:4: Multiple substitutions specified in non-positional format of string resource string/not_is_certain_app. Did you mean to add the formatted="false" attribute?
+
+> Task :app:extractReleaseNativeSymbolTables
+> Task :app:compileReleaseAidl
+> Task :coroutine-ui-automator:compileReleaseKotlin
+> Task :app:packageReleaseResources
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :coroutine-ui-automator:compileReleaseJavaWithJavac
+> Task :coroutine-ui-automator:mergeReleaseGeneratedProguardFiles
+> Task :coroutine-ui-automator:exportReleaseConsumerProguardFiles
+> Task :coroutine-ui-automator:processReleaseJavaRes
+> Task :app:processReleaseNavigationResources
+> Task :app:dataBindingTriggerRelease
+> Task :app:generateReleaseBuildConfig
+> Task :assists:writeReleaseAarMetadata
+> Task :assists-log:writeReleaseAarMetadata
+> Task :assists-mp:writeReleaseAarMetadata
+> Task :assists-opcv:writeReleaseAarMetadata
+> Task :coroutine-ui-automator:writeReleaseAarMetadata
+> Task :shared-library:writeReleaseAarMetadata
+> Task :tasker-engine:writeReleaseAarMetadata
+> Task :ui-automator:writeReleaseAarMetadata
+> Task :coroutine-ui-automator:mergeReleaseJavaResource
+> Task :app:compileReleaseNavigationResources
+> Task :app:checkReleaseAarMetadata
+> Task :app:parseReleaseLocalResources
+> Task :app:dataBindingGenBaseClassesRelease
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease
+> Task :assists:extractDeepLinksRelease
+> Task :assists-log:extractDeepLinksRelease
+> Task :assists:processReleaseManifest
+> Task :assists-mp:extractDeepLinksRelease
+> Task :assists-log:processReleaseManifest
+> Task :assists-opcv:extractDeepLinksRelease
+> Task :assists-mp:processReleaseManifest
+> Task :coroutine-ui-automator:extractDeepLinksRelease
+> Task :assists-opcv:processReleaseManifest
+> Task :shared-library:extractDeepLinksRelease
+> Task :tasker-engine:extractDeepLinksRelease
+> Task :shared-library:processReleaseManifest
+> Task :ui-automator:extractDeepLinksRelease
+> Task :tasker-engine:processReleaseManifest
+> Task :ui-automator:processReleaseManifest
+> Task :coroutine-ui-automator:bundleLibCompileToJarRelease
+> Task :app:processReleaseMainManifest
+> Task :app:processReleaseManifest
+> Task :hidden-apis:generateReleaseResValues
+> Task :hidden-apis:generateReleaseResources
+> Task :hidden-apis:packageReleaseResources
+> Task :hidden-apis:processReleaseNavigationResources
+> Task :hidden-apis:parseReleaseLocalResources
+> Task :hidden-apis:javaPreCompileRelease
+> Task :tasker-engine:bundleLibCompileToJarRelease UP-TO-DATE
+> Task :hidden-apis:generateReleaseRFile
+> Task :app:javaPreCompileRelease
+> Task :hidden-apis:compileReleaseJavaWithJavac
+> Task :app:extractProguardFiles UP-TO-DATE
+> Task :tasker-engine:processReleaseJavaRes UP-TO-DATE
+> Task :app:mergeReleaseStartupProfile
+> Task :hidden-apis:bundleLibCompileToJarRelease
+> Task :app:mergeReleaseShaders
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :assists:mergeReleaseShaders
+> Task :assists:compileReleaseShaders NO-SOURCE
+> Task :assists:generateReleaseAssets UP-TO-DATE
+> Task :assists:mergeReleaseAssets
+> Task :assists-log:mergeReleaseShaders
+> Task :assists-log:compileReleaseShaders NO-SOURCE
+> Task :assists-log:generateReleaseAssets UP-TO-DATE
+> Task :assists-log:mergeReleaseAssets
+> Task :assists-mp:mergeReleaseShaders
+> Task :assists-mp:compileReleaseShaders NO-SOURCE
+> Task :assists-mp:generateReleaseAssets UP-TO-DATE
+> Task :assists-mp:mergeReleaseAssets
+> Task :assists-opcv:mergeReleaseShaders
+> Task :assists-opcv:compileReleaseShaders NO-SOURCE
+> Task :assists-opcv:generateReleaseAssets UP-TO-DATE
+> Task :assists-opcv:mergeReleaseAssets
+> Task :coroutine-ui-automator:mergeReleaseShaders
+> Task :coroutine-ui-automator:compileReleaseShaders NO-SOURCE
+> Task :coroutine-ui-automator:generateReleaseAssets UP-TO-DATE
+> Task :coroutine-ui-automator:mergeReleaseAssets
+> Task :shared-library:mergeReleaseShaders
+> Task :shared-library:compileReleaseShaders NO-SOURCE
+> Task :shared-library:generateReleaseAssets UP-TO-DATE
+> Task :shared-library:mergeReleaseAssets
+> Task :tasker-engine:mergeReleaseShaders
+> Task :tasker-engine:compileReleaseShaders NO-SOURCE
+> Task :tasker-engine:generateReleaseAssets UP-TO-DATE
+> Task :tasker-engine:mergeReleaseAssets
+> Task :ui-automator:mergeReleaseShaders
+> Task :ui-automator:compileReleaseShaders NO-SOURCE
+> Task :ui-automator:generateReleaseAssets UP-TO-DATE
+> Task :ui-automator:mergeReleaseAssets
+> Task :app:mergeReleaseAssets
+
+> Task :assists:compileReleaseKotlin
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/assists/src/main/java/com/ven/assists/AssistsCore.kt:955:9 'fun getBoundsInParent(p0: Rect!): Unit' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/assists/src/main/java/com/ven/assists/AssistsCore.kt:1323:55 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/assists/src/main/java/com/ven/assists/AssistsCore.kt:1872:44 'fun removeView(view: View?): Unit' is deprecated. ʹ��removeWindow.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/assists/src/main/java/com/ven/assists/AssistsCore.kt:1924:44 'fun removeView(view: View?): Unit' is deprecated. ʹ��removeWindow.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/assists/src/main/java/com/ven/assists/AssistsCore.kt:2238:25 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/assists/src/main/java/com/ven/assists/window/AssistsWindowManager.kt:69:23 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/assists/src/main/java/com/ven/assists/window/AssistsWindowManager.kt:69:38 'fun getMetrics(p0: DisplayMetrics!): Unit' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/assists/src/main/java/com/ven/assists/window/AssistsWindowManager.kt:488:45 'fun removeView(view: View?): Unit' is deprecated. ʹ��removeWindow.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/assists/src/main/java/com/ven/assists/window/AssistsWindowWrapper.kt:269:88 'fun removeView(view: View?): Unit' is deprecated. ʹ��removeWindow.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/assists/src/main/java/com/ven/assists/window/WindowMinimizeManager.kt:204:30 'fun removeView(view: View?): Unit' is deprecated. ʹ��removeWindow.
+
+> Task :app:compressReleaseAssets
+> Task :app:extractReleaseVersionControlInfo
+> Task :assists:extractProguardFiles UP-TO-DATE
+> Task :assists:prepareLintJarForPublish UP-TO-DATE
+> Task :assists-log:extractProguardFiles UP-TO-DATE
+> Task :assists-log:prepareLintJarForPublish UP-TO-DATE
+> Task :assists-mp:extractProguardFiles UP-TO-DATE
+> Task :assists-mp:prepareLintJarForPublish UP-TO-DATE
+> Task :assists-opcv:extractProguardFiles UP-TO-DATE
+> Task :assists-opcv:prepareLintJarForPublish UP-TO-DATE
+> Task :shared-library:createFullJarRelease
+> Task :shared-library:extractProguardFiles UP-TO-DATE
+> Task :shared-library:generateReleaseLintModel
+> Task :assists:compileReleaseJavaWithJavac
+> Task :assists:mergeReleaseGeneratedProguardFiles
+> Task :assists:exportReleaseConsumerProguardFiles
+> Task :assists:processReleaseJavaRes
+> Task :assists:bundleLibCompileToJarRelease
+> Task :assists:bundleLibRuntimeToJarRelease
+> Task :assists:generateReleaseLintModel
+> Task :coroutine-ui-automator:minifyReleaseWithR8
+> Task :coroutine-ui-automator:bundleLibRuntimeToJarRelease
+> Task :assists:createFullJarRelease
+> Task :coroutine-ui-automator:createFullJarRelease
+> Task :shared-library:prepareLintJarForPublish UP-TO-DATE
+> Task :ui-automator:createFullJarRelease
+> Task :ui-automator:extractProguardFiles UP-TO-DATE
+> Task :ui-automator:generateReleaseLintModel
+> Task :ui-automator:prepareLintJarForPublish UP-TO-DATE
+> Task :coroutine-ui-automator:generateReleaseLintModel
+> Task :coroutine-ui-automator:prepareLintJarForPublish UP-TO-DATE
+> Task :hidden-apis:bundleLibRuntimeToJarRelease
+> Task :hidden-apis:processReleaseJavaRes
+> Task :hidden-apis:createFullJarRelease
+> Task :hidden-apis:extractProguardFiles UP-TO-DATE
+> Task :hidden-apis:prepareLintJarForPublish UP-TO-DATE
+> Task :hidden-apis:processReleaseManifest
+> Task :tasker-engine:createFullJarRelease
+> Task :hidden-apis:generateReleaseLintModel
+> Task :tasker-engine:extractProguardFiles UP-TO-DATE
+> Task :tasker-engine:generateReleaseLintModel
+> Task :tasker-engine:prepareLintJarForPublish UP-TO-DATE
+> Task :tasker-engine:stripReleaseDebugSymbols NO-SOURCE
+> Task :tasker-engine:checkReleaseAarMetadata
+> Task :tasker-engine:copyReleaseJniLibsProjectAndLocalJars
+> Task :tasker-engine:extractDeepLinksForAarRelease
+> Task :tasker-engine:extractReleaseAnnotations
+> Task :tasker-engine:mergeReleaseConsumerProguardFiles
+> Task :coroutine-ui-automator:stripReleaseDebugSymbols NO-SOURCE
+> Task :coroutine-ui-automator:checkReleaseAarMetadata
+> Task :coroutine-ui-automator:copyReleaseJniLibsProjectAndLocalJars
+> Task :tasker-engine:mergeReleaseJavaResource
+> Task :coroutine-ui-automator:extractDeepLinksForAarRelease
+> Task :tasker-engine:syncReleaseLibJars
+> Task :tasker-engine:bundleReleaseLocalLintAar
+> Task :coroutine-ui-automator:extractReleaseAnnotations
+> Task :coroutine-ui-automator:mergeReleaseConsumerProguardFiles
+> Task :coroutine-ui-automator:syncReleaseLibJars
+> Task :coroutine-ui-automator:bundleReleaseLocalLintAar
+> Task :assists-log:stripReleaseDebugSymbols NO-SOURCE
+> Task :assists-log:checkReleaseAarMetadata
+> Task :assists-log:copyReleaseJniLibsProjectAndLocalJars
+> Task :assists-log:extractDeepLinksForAarRelease
+> Task :assists-opcv:stripReleaseDebugSymbols NO-SOURCE
+> Task :assists-opcv:checkReleaseAarMetadata
+> Task :assists-opcv:copyReleaseJniLibsProjectAndLocalJars
+> Task :assists-opcv:extractDeepLinksForAarRelease
+> Task :assists-mp:stripReleaseDebugSymbols NO-SOURCE
+> Task :assists-mp:checkReleaseAarMetadata
+> Task :assists-mp:copyReleaseJniLibsProjectAndLocalJars
+> Task :assists-mp:extractDeepLinksForAarRelease
+> Task :assists:stripReleaseDebugSymbols NO-SOURCE
+> Task :assists:copyReleaseJniLibsProjectAndLocalJars
+> Task :assists:checkReleaseAarMetadata
+> Task :assists:extractDeepLinksForAarRelease
+> Task :assists:extractReleaseAnnotations
+> Task :assists:mergeReleaseConsumerProguardFiles
+> Task :shared-library:stripReleaseDebugSymbols NO-SOURCE
+> Task :shared-library:checkReleaseAarMetadata
+> Task :shared-library:copyReleaseJniLibsProjectAndLocalJars
+> Task :shared-library:extractDeepLinksForAarRelease
+> Task :assists:mergeReleaseJavaResource
+> Task :shared-library:extractReleaseAnnotations
+> Task :assists:syncReleaseLibJars
+> Task :assists:bundleReleaseLocalLintAar
+> Task :shared-library:mergeReleaseConsumerProguardFiles
+> Task :ui-automator:checkReleaseAarMetadata
+> Task :ui-automator:stripReleaseDebugSymbols NO-SOURCE
+> Task :ui-automator:copyReleaseJniLibsProjectAndLocalJars
+> Task :shared-library:mergeReleaseJavaResource
+> Task :ui-automator:extractDeepLinksForAarRelease
+> Task :shared-library:syncReleaseLibJars
+> Task :shared-library:bundleReleaseLocalLintAar
+> Task :ui-automator:extractReleaseAnnotations
+> Task :ui-automator:mergeReleaseConsumerProguardFiles
+> Task :hidden-apis:checkReleaseAarMetadata
+> Task :app:processReleaseManifestForPackage
+> Task :ui-automator:mergeReleaseJavaResource
+> Task :assists-log:compileReleaseKotlin
+
+> Task :assists-mp:compileReleaseKotlin
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/assists-mp/src/main/java/com/ven/assists/mp/MPManager.kt:185:24 'fun <T : Parcelable!> getParcelableExtra(p0: String!): T?' is deprecated. Deprecated in Java.
+
+> Task :ui-automator:syncReleaseLibJars
+> Task :assists-log:compileReleaseJavaWithJavac
+> Task :assists-log:mergeReleaseGeneratedProguardFiles
+> Task :assists-mp:compileReleaseJavaWithJavac NO-SOURCE
+> Task :assists-log:exportReleaseConsumerProguardFiles
+> Task :assists-mp:mergeReleaseGeneratedProguardFiles
+> Task :assists-mp:bundleLibCompileToJarRelease
+> Task :assists-mp:exportReleaseConsumerProguardFiles
+> Task :assists-log:bundleLibRuntimeToJarRelease
+> Task :assists-mp:bundleLibRuntimeToJarRelease
+> Task :assists-log:bundleLibCompileToJarRelease
+> Task :assists-log:processReleaseJavaRes
+> Task :assists-mp:processReleaseJavaRes
+> Task :assists-log:createFullJarRelease
+> Task :assists-log:generateReleaseLintModel
+> Task :assists-mp:createFullJarRelease
+> Task :assists-mp:generateReleaseLintModel
+> Task :assists-log:extractReleaseAnnotations
+> Task :assists-log:mergeReleaseConsumerProguardFiles
+> Task :assists-log:mergeReleaseJavaResource
+> Task :assists-mp:extractReleaseAnnotations
+> Task :assists-log:syncReleaseLibJars
+> Task :assists-log:bundleReleaseLocalLintAar
+> Task :assists-mp:mergeReleaseConsumerProguardFiles
+> Task :assists-mp:mergeReleaseJavaResource
+> Task :ui-automator:bundleReleaseLocalLintAar
+> Task :assists-mp:syncReleaseLibJars
+> Task :assists-mp:bundleReleaseLocalLintAar
+> Task :hidden-apis:mergeReleaseJniLibFolders
+> Task :hidden-apis:mergeReleaseNativeLibs NO-SOURCE
+> Task :hidden-apis:stripReleaseDebugSymbols NO-SOURCE
+> Task :hidden-apis:copyReleaseJniLibsProjectAndLocalJars
+> Task :hidden-apis:extractDeepLinksForAarRelease
+> Task :hidden-apis:extractReleaseAnnotations
+> Task :hidden-apis:mergeReleaseShaders
+> Task :hidden-apis:compileReleaseShaders NO-SOURCE
+> Task :hidden-apis:generateReleaseAssets UP-TO-DATE
+> Task :hidden-apis:mergeReleaseAssets
+> Task :hidden-apis:mergeReleaseGeneratedProguardFiles
+> Task :hidden-apis:mergeReleaseConsumerProguardFiles
+> Task :hidden-apis:prepareReleaseArtProfile
+> Task :hidden-apis:writeReleaseAarMetadata
+> Task :hidden-apis:mergeReleaseJavaResource
+> Task :hidden-apis:syncReleaseLibJars
+> Task :hidden-apis:bundleReleaseLocalLintAar
+> Task :assists:writeReleaseLintModelMetadata
+> Task :assists-log:writeReleaseLintModelMetadata
+> Task :assists-opcv:compileReleaseKotlin
+> Task :assists-opcv:compileReleaseJavaWithJavac NO-SOURCE
+> Task :assists-opcv:mergeReleaseGeneratedProguardFiles
+> Task :assists-opcv:exportReleaseConsumerProguardFiles
+> Task :assists-opcv:bundleLibRuntimeToJarRelease
+> Task :assists-opcv:bundleLibCompileToJarRelease
+> Task :assists-opcv:processReleaseJavaRes
+> Task :assists-opcv:createFullJarRelease
+> Task :assists-opcv:generateReleaseLintModel
+> Task :assists-opcv:extractReleaseAnnotations
+> Task :assists-opcv:mergeReleaseConsumerProguardFiles
+> Task :assists-mp:writeReleaseLintModelMetadata
+> Task :assists-opcv:mergeReleaseJavaResource
+> Task :assists-opcv:writeReleaseLintModelMetadata
+> Task :assists-opcv:syncReleaseLibJars
+> Task :assists-opcv:bundleReleaseLocalLintAar
+> Task :shared-library:writeReleaseLintModelMetadata
+> Task :ui-automator:writeReleaseLintModelMetadata
+> Task :coroutine-ui-automator:writeReleaseLintModelMetadata
+> Task :hidden-apis:writeReleaseLintModelMetadata
+> Task :tasker-engine:writeReleaseLintModelMetadata
+> Task :assists:generateReleaseLintVitalModel
+> Task :assists-log:generateReleaseLintVitalModel
+> Task :assists-mp:generateReleaseLintVitalModel
+> Task :assists-opcv:generateReleaseLintVitalModel
+> Task :coroutine-ui-automator:generateReleaseLintVitalModel
+> Task :hidden-apis:generateReleaseLintVitalModel
+> Task :shared-library:generateReleaseLintVitalModel
+> Task :tasker-engine:generateReleaseLintVitalModel
+> Task :ui-automator:generateReleaseLintVitalModel
+> Task :app:processReleaseResources
+> Task :app:collectReleaseDependencies
+> Task :app:sdkReleaseDependencyData
+> Task :app:validateSigningRelease
+> Task :app:writeReleaseAppMetadata
+> Task :app:writeReleaseSigningConfigVersions
+> Task :assists-log:lintVitalAnalyzeRelease
+> Task :assists-mp:lintVitalAnalyzeRelease
+> Task :assists-opcv:lintVitalAnalyzeRelease
+> Task :coroutine-ui-automator:lintVitalAnalyzeRelease
+> Task :shared-library:lintVitalAnalyzeRelease
+> Task :assists:lintVitalAnalyzeRelease
+> Task :ui-automator:lintVitalAnalyzeRelease
+> Task :hidden-apis:lintVitalAnalyzeRelease
+> Task :tasker-engine:lintVitalAnalyzeRelease
+> Task :app:kaptGenerateStubsReleaseKotlin
+w: Support for language version 2.0+ in kapt is in Alpha and must be enabled explicitly. Falling back to 1.9.
+
+> Task :app:kaptReleaseKotlin
+> Task :app:compileReleaseKotlin
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/applet/option/registry/UiObjectCriterionRegistry.kt:273:16 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/inspector/overlay/GestureShowcaseOverlay.kt:49:45 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/inspector/overlay/GestureShowcaseOverlay.kt:67:31 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/inspector/overlay/GestureShowcaseOverlay.kt:85:40 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/inspector/overlay/NodeInfoOverlay.kt:46:41 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/inspector/overlay/NodeInfoOverlay.kt:52:43 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/inspector/overlay/NodeInfoOverlay.kt:89:18 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/inspector/overlay/NodeTreeOverlay.kt:41:75 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/inspector/overlay/NodeTreeOverlay.kt:54:56 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/inspector/overlay/NodeTreeOverlay.kt:59:58 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/inspector/overlay/TaskAssistantOverlay.kt:53:34 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/inspector/overlay/TaskAssistantOverlay.kt:56:63 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/llm/LlmClient.kt:92:9 This declaration needs opt-in. Its usage should be marked with '@kotlinx.serialization.ExperimentalSerializationApi' or '@OptIn(kotlinx.serialization.ExperimentalSerializationApi::class)'
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/task/risk/SignalHub.kt:380:18 'fun addAction(p0: Int, p1: CharSequence!, p2: PendingIntent!): Notification.Builder!' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/EntryRouterActivity.kt:42:13 'fun overridePendingTransition(p0: Int, p1: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/EntryRouterActivity.kt:54:9 'fun overridePendingTransition(p0: Int, p1: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/base/BaseBottomSheetDialog.kt:43:26 Java type mismatch: inferred type is 'java.lang.Class<in CapturedType(*)!>?', but 'java.lang.Class<*>' was expected.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/base/BaseDialogFragment.kt:77:26 Java type mismatch: inferred type is 'java.lang.Class<in CapturedType(*)!>?', but 'java.lang.Class<*>' was expected.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/base/BaseFragment.kt:27:26 Java type mismatch: inferred type is 'java.lang.Class<in CapturedType(*)!>?', but 'java.lang.Class<*>' was expected.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/main/AboutFragment.kt:89:60 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/main/AboutFragment.kt:92:44 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/motion/Motion.kt:88:22 'fun overridePendingTransition(p0: Int, p1: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/platform/PlatformMainActivity.kt:142:16 'var statusBarColor: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/platform/PlatformMainActivity.kt:143:16 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/platform/PlatformSubpageActivity.kt:223:16 'var statusBarColor: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/platform/PlatformSubpageActivity.kt:224:16 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/platform/PlatformSubpageActivity.kt:1208:43 'fun overridePendingTransition(p0: Int, p1: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/FlowItemTouchHelperCallback.kt:121:24 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/FlowItemTouchHelperCallback.kt:122:45 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/FlowItemTouchHelperCallback.kt:133:24 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/FlowItemTouchHelperCallback.kt:134:45 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/FlowItemTouchHelperCallback.kt:148:35 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/FlowItemTouchHelperCallback.kt:168:47 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/FlowItemTouchHelperCallback.kt:186:31 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/FlowItemTouchHelperCallback.kt:188:25 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/FlowItemTouchHelperCallback.kt:209:46 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/FlowItemTouchHelperCallback.kt:250:28 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/FlowItemTouchHelperCallback.kt:252:25 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/FlowItemTouchHelperCallback.kt:270:30 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/TaskFlowAdapter.kt:99:42 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/TaskFlowAdapter.kt:104:44 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/TaskFlowAdapter.kt:113:42 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/TaskFlowAdapter.kt:117:43 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/TaskFlowAdapter.kt:121:43 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/TaskSnapshotSelectorDialog.kt:35:50 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/VarargTextEditorDialog.kt:107:32 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/VarargTextEditorDialog.kt:130:45 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/VarargTextEditorDialog.kt:139:52 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/VarargTextEditorDialog.kt:140:60 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/VarargTextEditorDialog.kt:144:37 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/VarargTextEditorDialog.kt:147:56 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/VarargTextEditorDialog.kt:149:60 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/VarargTextEditorDialog.kt:157:25 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/VarargTextEditorDialog.kt:160:44 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/VarargTextEditorDialog.kt:162:48 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/VarargTextEditorDialog.kt:176:36 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/VarargTextEditorDialog.kt:177:59 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/VarargTextEditorDialog.kt:178:47 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/VibrationPatternEditorDialog.kt:136:50 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/VibrationPatternEditorDialog.kt:140:50 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/VibrationPatternEditorDialog.kt:144:31 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/editor/VibrationPatternEditorDialog.kt:168:31 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/selector/AppletCandidatesAdapter.kt:46:42 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/selector/AppletCandidatesAdapter.kt:50:43 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/selector/AppletCandidatesAdapter.kt:54:43 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/selector/AppletCandidatesAdapter.kt:59:42 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/selector/AppletCandidatesAdapter.kt:62:39 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/selector/AppletCandidatesAdapter.kt:66:39 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/selector/AppletSelectorDialog.kt:65:50 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/selector/AppletSelectorDialog.kt:84:32 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/selector/AppletSelectorDialog.kt:91:35 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/selector/AppletSelectorDialog.kt:92:48 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/selector/argument/ActivityInfoAdapter.kt:30:59 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/selector/argument/ArgumentsEditorDialog.kt:389:27 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/selector/argument/ArgumentsEditorDialog.kt:398:45 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/selector/argument/ArgumentsEditorDialog.kt:398:79 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/selector/argument/ArgumentsEditorDialog.kt:401:32 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/selector/argument/ComponentSelectorDialog.kt:90:63 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/selector/argument/ComponentSelectorDialog.kt:114:65 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/selector/argument/EnumSelectorDialog.kt:70:43 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/selector/argument/PackageInfoAdapter.kt:43:48 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/showcase/BaseTaskShowcaseFragment.kt:98:25 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/showcase/BaseTaskShowcaseFragment.kt:103:25 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/showcase/BaseTaskShowcaseFragment.kt:108:25 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/showcase/BaseTaskShowcaseFragment.kt:113:36 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/showcase/BaseTaskShowcaseFragment.kt:121:25 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/showcase/BaseTaskShowcaseFragment.kt:126:36 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/showcase/BaseTaskShowcaseFragment.kt:139:27 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/showcase/BaseTaskShowcaseFragment.kt:149:27 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/showcase/BaseTaskShowcaseFragment.kt:181:27 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/showcase/BaseTaskShowcaseFragment.kt:263:39 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/showcase/BaseTaskShowcaseFragment.kt:264:33 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/task/showcase/TaskListDialog.kt:84:50 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/ui/widget/PopupListMenu.kt:43:67 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/app/src/main/java/top/xjunz/tasker/util/ReflectionUtil.kt:41:16 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'java.lang.Class<in kotlin.Any!>?'.
+
+> Task :app:compileReleaseJavaWithJavac
+> Task :app:processReleaseJavaRes
+> Task :app:generateReleaseLintVitalReportModel
+> Task :app:mergeReleaseJavaResource
+> Task :app:transformReleaseClassesWithAsm
+> Task :app:lintVitalAnalyzeRelease
+> Task :app:lintVitalReportRelease
+> Task :app:lintVitalRelease
+> Task :app:mergeReleaseGeneratedProguardFiles
+> Task :app:expandReleaseArtProfileWildcards
+> Task :app:minifyReleaseWithR8
+> Task :app:compileReleaseArtProfile
+> Task :app:convertShrunkResourcesToBinaryRelease
+> Task :app:optimizeReleaseResources
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:assembleRelease
+
+[Incubating] Problems report is available at: file:///C:/Users/Administrator/Desktop/automation/repos/autotask/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.13/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 9m 6s
+391 actionable tasks: 336 executed, 55 up-to-date

@@ -1,0 +1,25 @@
+# apksigner verify evidence (installer_signed local test keystore)
+# as_of=2026-12-08
+# command: apksigner verify --verbose --print-certs <apk>
+# apk_path: C:\Users\Administrator\Desktop\automation\repos\autotask\app\build\outputs\apk\release\app-release.apk
+# apk_size_bytes: 39625702
+# apk_sha256: 3C6BACDFF172C78F4D52D5BF0379BE034E5380714A58CCEE742971BC161A2406
+# apksigner_exit_code: 0
+# NOTE: password/keystore private material is NOT included; keystore lives in ~/.autotask-signing/ (gitignored).
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=AutoTask Test, OU=Local, O=AutoTask, C=CN
+Signer #1 certificate SHA-256 digest: e7b8ba0cf635718703cc0d1f59540bb7dba516a8cc2515aa94e45ebbb6f72ac6
+Signer #1 certificate SHA-1 digest: d22028b35b3c3552f96751758fde44c937040ed7
+Signer #1 certificate MD5 digest: 89666006905c3655aa65319b8eb6c21c
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 6a405a45e553050f06950535c42034d20aebb7d9cd2f713606ad4f29f138078b
+Signer #1 public key SHA-1 digest: 9070645145cd915980cb15a9f68c10de7003c06a
+Signer #1 public key MD5 digest: c36a5aa497847ebd20792d91504741f7

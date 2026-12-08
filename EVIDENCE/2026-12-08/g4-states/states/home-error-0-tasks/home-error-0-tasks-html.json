@@ -1,0 +1,295 @@
+{
+  "schema": "autotask.ui-ir/v1",
+  "platform": "html",
+  "route": "home",
+  "screenState": "error",
+  "dataFixture": "0-tasks",
+  "theme": "dark",
+  "viewport": {
+    "w": 390,
+    "h": 844,
+    "unit": "px"
+  },
+  "fontScale": 1,
+  "source": "file:///C:/Users/Administrator/Desktop/automation/repos/autotask/design/final/autotask-ui-final-v2.html?screen=home&state=error&theme=dark&w=390&dev=0",
+  "generatedAt": "2026-12-08T07:15:05.005Z",
+  "sections": [
+    {
+      "id": "brand",
+      "role": "BrandHeader",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 70,
+        "w": 362,
+        "h": 57
+      },
+      "clippedBottom": false,
+      "nodeCount": 17,
+      "texts": [
+        "AUTOTASK",
+        "PLATFORM · 2.1.0",
+        "2"
+      ],
+      "fontSizes": [
+        6,
+        10,
+        16
+      ],
+      "colors": [
+        "#e8f4f1",
+        "color(srgb 0.027451 0.0470588 0.0627451 / 0.86)",
+        "#04201c",
+        "#708783",
+        "#9db2ae",
+        "#111d22",
+        "#5eead4"
+      ],
+      "touchTargets": [
+        {
+          "id": null,
+          "class": "iconbtn",
+          "tag": "button",
+          "text": null,
+          "w": 48,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": null,
+          "class": "iconbtn",
+          "tag": "button",
+          "text": null,
+          "w": 48,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        }
+      ],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": ".brandrow",
+        "rootCount": 1,
+        "rootTags": [
+          "header.brandrow"
+        ]
+      }
+    },
+    {
+      "id": "hero",
+      "role": "Hero",
+      "present": true,
+      "visible": false,
+      "bounds": null,
+      "clippedBottom": false,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": ".hero",
+        "rootCount": 1,
+        "rootTags": [
+          "div.hero.st-hidden"
+        ]
+      }
+    },
+    {
+      "id": "metrics",
+      "role": "MetricRow",
+      "present": true,
+      "visible": false,
+      "bounds": null,
+      "clippedBottom": false,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": ".metrics",
+        "rootCount": 1,
+        "rootTags": [
+          "div.metrics.st-hidden"
+        ]
+      }
+    },
+    {
+      "id": "notification",
+      "role": "PermissionBanner",
+      "present": true,
+      "visible": false,
+      "bounds": null,
+      "clippedBottom": false,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": ".inline-banner",
+        "rootCount": 10,
+        "rootTags": [
+          "div.inline-banner.st-hidden",
+          "div.inline-banner.accent",
+          "div.inline-banner.accent",
+          "div.inline-banner.danger",
+          "div.inline-banner.accent",
+          "div.inline-banner",
+          "div.inline-banner.accent",
+          "div.inline-banner.accent",
+          "div.inline-banner.danger",
+          "div.inline-banner"
+        ]
+      }
+    },
+    {
+      "id": "empty",
+      "role": "EmptyState",
+      "present": false,
+      "visible": false,
+      "bounds": null,
+      "clippedBottom": false,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": ".state-layer.home-empty",
+        "rootCount": 0,
+        "rootTags": []
+      }
+    },
+    {
+      "id": "running",
+      "role": "RunningCard",
+      "present": true,
+      "visible": false,
+      "bounds": null,
+      "clippedBottom": false,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": ".active-card",
+        "rootCount": 1,
+        "rootTags": [
+          "div.active-card.st-hidden"
+        ]
+      }
+    },
+    {
+      "id": "quick",
+      "role": "QuickStartGrid",
+      "present": true,
+      "visible": false,
+      "bounds": null,
+      "clippedBottom": false,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": ".quick-grid",
+        "rootCount": 1,
+        "rootTags": [
+          "div.quick-grid.st-hidden"
+        ]
+      }
+    },
+    {
+      "id": "inbox",
+      "role": "InboxCard",
+      "present": true,
+      "visible": false,
+      "bounds": null,
+      "clippedBottom": false,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": ".inbox-strip",
+        "rootCount": 1,
+        "rootTags": [
+          "div.inbox-strip.st-hidden"
+        ]
+      }
+    },
+    {
+      "id": "recent",
+      "role": "RecentRuns",
+      "present": true,
+      "visible": false,
+      "bounds": null,
+      "clippedBottom": false,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": ".runrow",
+        "rootCount": 6,
+        "rootTags": [
+          "div.runrow",
+          "div.runrow",
+          "div.runrow",
+          "div.runrow",
+          "div.runrow",
+          "div.runrow"
+        ]
+      }
+    },
+    {
+      "id": "checks",
+      "role": "PlatformChecks",
+      "present": true,
+      "visible": false,
+      "bounds": null,
+      "clippedBottom": false,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": ".health-row",
+        "rootCount": 4,
+        "rootTags": [
+          "div.health-row.st-hidden",
+          "div.health-row.st-hidden",
+          "div.health-row.st-hidden",
+          "div.health-row.st-hidden"
+        ]
+      }
+    }
+  ]
+}

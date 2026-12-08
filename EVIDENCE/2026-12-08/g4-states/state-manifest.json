@@ -1,0 +1,618 @@
+{
+  "schema": "autotask.g4-state-manifest/v1",
+  "as_of": "2026-12-08T15:26:43+08:00",
+  "source_g4_state": "EVIDENCE/2026-12-08/g4-states/g4-state.json",
+  "denominator": {
+    "anchor_state_cells": 450,
+    "states_total": 50,
+    "anchors_total": 18
+  },
+  "summary": {
+    "states_measured": 5,
+    "states_not_measured": 45,
+    "reason_category_counts_not_measured": {
+      "不可渲染": 35,
+      "无运行时": 10,
+      "设备不足": 0,
+      "其他": 0
+    },
+    "coverage_numerator": 19,
+    "coverage_denominator": 450,
+    "coverage": 0.042,
+    "global_g4_pass": false,
+    "accepted": false
+  },
+  "capability_facts": {
+    "html_prototype": {
+      "file": "design/final/autotask-ui-final-v2.html",
+      "url_params": "screen / state(normal|empty|loading|error|denied|long) / orient / w / dev / theme；全文无 fixture/tasks/count 任务数参数（L1877 params 仅 state/orient/w/dev）。",
+      "task_data": "taskData 硬编码 48 行（L1428，计数 L1541 taskData.length=48）；normal 固定渲染该数据集。",
+      "empty": "renderHomeEmpty(L1902)/renderTasksEmpty(L1942) 固定归零，不接受任务数。",
+      "loading_error_denied": "render() 通用状态层：loading 骨架(L2015)、error(L1997)、denied(L1999)，与任务数无关。"
+    },
+    "android_debug_fixture": {
+      "file": "app/src/debug/java/top/xjunz/tasker/ui/platform/fixture/DebugStateFixtures.kt",
+      "toggle": "files/ui_fixture.mode（TOGGLE_FILE L22），apply() L30。",
+      "modes": "error 抛异常(L33)；empty tasks=[]/runs=[] (L34)；idle(L35)；running(L39)；tasks220(L40)；tasks48(L41)；logs2000(L42)；else 原样(L43)。无 tasks1/tasks12，无 loading/denied 模式。",
+      "loading_runtime": "PlatformTaskListSection.renderLoading()(L211) 仅首屏 init(L200) 瞬态，resume 后被 render(L203)/renderError(L220) 取代，无 fixture 可稳定停留。",
+      "denied_runtime": "home 仅可关闭通知横幅 workbench_notification_banner，按 areNotificationsEnabled 显隐(PlatformWorkbenchSection.kt L366-367)；无 denied 整态；tasks 无权限 denied 态。探针：probes/home-denied-0-tasks-android.xml/.png。"
+    }
+  },
+  "cells": [
+    {
+      "route": "home",
+      "screenState": "normal",
+      "dataFixture": "0-tasks",
+      "g4_status": "NOT_MEASURED",
+      "measured": false,
+      "reason_category": "不可渲染",
+      "reason": "HTML normal 固定渲染硬编码 48 行（taskData L1428），无 0/1/12 任务数参数；Android debug 包无 normal+0/1/12 模式（仅 empty/tasks48/tasks220 等，DebugStateFixtures.kt L33-43），normal/0-tasks、normal/1-task、normal/12-tasks 两侧均无法同态呈现。",
+      "evidence": null
+    },
+    {
+      "route": "home",
+      "screenState": "normal",
+      "dataFixture": "1-task",
+      "g4_status": "NOT_MEASURED",
+      "measured": false,
+      "reason_category": "不可渲染",
+      "reason": "HTML normal 固定渲染硬编码 48 行（taskData L1428），无 0/1/12 任务数参数；Android debug 包无 normal+0/1/12 模式（仅 empty/tasks48/tasks220 等，DebugStateFixtures.kt L33-43），normal/0-tasks、normal/1-task、normal/12-tasks 两侧均无法同态呈现。",
+      "evidence": null
+    },
+    {
+      "route": "home",
+      "screenState": "normal",
+      "dataFixture": "12-tasks",
+      "g4_status": "NOT_MEASURED",
+      "measured": false,
+      "reason_category": "不可渲染",
+      "reason": "HTML normal 固定渲染硬编码 48 行（taskData L1428），无 0/1/12 任务数参数；Android debug 包无 normal+0/1/12 模式（仅 empty/tasks48/tasks220 等，DebugStateFixtures.kt L33-43），normal/0-tasks、normal/1-task、normal/12-tasks 两侧均无法同态呈现。",
+      "evidence": null
+    },
+    {
+      "route": "home",
+      "screenState": "normal",
+      "dataFixture": "48-tasks",
+      "g4_status": "NOT_MEASURED",
+      "measured": false,
+      "reason_category": "不可渲染",
+      "reason": "HTML home normal 为静态工作台，不随任务数 fixture 变化（无 fixture 参数）；Android tasks48 注入任务列表数据，home 工作台不把它渲染成同构 48 任务列表，两侧 fixture 语义/结构不对齐，无法同 state+fixture 配对。",
+      "evidence": null
+    },
+    {
+      "route": "home",
+      "screenState": "normal",
+      "dataFixture": "220-tasks",
+      "g4_status": "NOT_MEASURED",
+      "measured": false,
+      "reason_category": "不可渲染",
+      "reason": "HTML 原型任务数硬编码 48（taskData L1428；计数 L1541），URL 无任务数/fixture 参数（L1877），无法渲染 normal/220-tasks；Android 虽有 tasks220 模式（DebugStateFixtures.kt L40，已抓单侧佐证 states/tasks-normal-220-tasks/），但缺 HTML 同态侧，不能构成 G4 配对。",
+      "evidence": null
+    },
+    {
+      "route": "home",
+      "screenState": "empty",
+      "dataFixture": "0-tasks",
+      "g4_status": "PARTIAL",
+      "measured": true,
+      "reason_category": "MEASURED",
+      "reason": "g4_eval 状态=PARTIAL；已测可比锚点的非裁剪轴偏差均 <= 2dp；滚动裁剪轴已按口径排除（只排除轴、不排除节点）。状态级 pass 只代表已测几何；G4 页面通过另需全部声明状态有测量且总覆盖 >= 0.95。",
+      "evidence": {
+        "diff": "EVIDENCE/2026-12-08/g4-states/states/home-empty-0-tasks/diff-home-empty-0-tasks.json",
+        "html_ir": "EVIDENCE/2026-12-08/g4-states/states/home-empty-0-tasks/home-empty-0-tasks-html.json",
+        "android_ir": "EVIDENCE/2026-12-08/g4-states/states/home-empty-0-tasks/home-empty-0-tasks-android.json",
+        "screenshots": [
+          "EVIDENCE/2026-12-08/g4-states/states/home-empty-0-tasks/home-empty-0-tasks-android.png",
+          "EVIDENCE/2026-12-08/g4-states/states/home-empty-0-tasks/home-empty-0-tasks-html.png"
+        ],
+        "anchors_measured": 4,
+        "anchors_total": 10,
+        "pass": true,
+        "clipped_anchors": [],
+        "violations": []
+      }
+    },
+    {
+      "route": "home",
+      "screenState": "empty",
+      "dataFixture": "1-task",
+      "g4_status": "NOT_MEASURED",
+      "measured": false,
+      "reason_category": "不可渲染",
+      "reason": "HTML empty 专用渲染固定归零（renderHomeEmpty L1902 / renderTasksEmpty L1942），无任务数参数；Android empty 模式固定 tasks=emptyList()（DebugStateFixtures.kt L34，即 0 任务）。两侧 empty 都只能呈现 0-tasks，empty/1-task、empty/12-tasks、empty/48-tasks、empty/220-tasks 无法呈现。",
+      "evidence": null
+    },
+    {
+      "route": "home",
+      "screenState": "empty",
+      "dataFixture": "12-tasks",
+      "g4_status": "NOT_MEASURED",
+      "measured": false,
+      "reason_category": "不可渲染",
+      "reason": "HTML empty 专用渲染固定归零（renderHomeEmpty L1902 / renderTasksEmpty L1942），无任务数参数；Android empty 模式固定 tasks=emptyList()（DebugStateFixtures.kt L34，即 0 任务）。两侧 empty 都只能呈现 0-tasks，empty/1-task、empty/12-tasks、empty/48-tasks、empty/220-tasks 无法呈现。",
+      "evidence": null
+    },
+    {
+      "route": "home",
+      "screenState": "empty",
+      "dataFixture": "48-tasks",
+      "g4_status": "NOT_MEASURED",
+      "measured": false,
+      "reason_category": "不可渲染",
+      "reason": "HTML empty 专用渲染固定归零（renderHomeEmpty L1902 / renderTasksEmpty L1942），无任务数参数；Android empty 模式固定 tasks=emptyList()（DebugStateFixtures.kt L34，即 0 任务）。两侧 empty 都只能呈现 0-tasks，empty/1-task、empty/12-tasks、empty/48-tasks、empty/220-tasks 无法呈现。",
+      "evidence": null
+    },
+    {
+      "route": "home",
+      "screenState": "empty",
+      "dataFixture": "220-tasks",
+      "g4_status": "NOT_MEASURED",
+      "measured": false,
+      "reason_category": "不可渲染",
+      "reason": "HTML empty 专用渲染固定归零（renderHomeEmpty L1902 / renderTasksEmpty L1942），无任务数参数；Android empty 模式固定 tasks=emptyList()（DebugStateFixtures.kt L34，即 0 任务）。两侧 empty 都只能呈现 0-tasks，empty/1-task、empty/12-tasks、empty/48-tasks、empty/220-tasks 无法呈现。",
+      "evidence": null
+    },
+    {
+      "route": "home",
+      "screenState": "loading",
+      "dataFixture": "0-tasks",
+      "g4_status": "NOT_MEASURED",
+      "measured": false,
+      "reason_category": "无运行时",
+      "reason": "Android debug 包无持久 loading fixture（DebugStateFixtures.kt L33-43 无 loading 分支）；renderLoading() 仅首屏瞬态骨架（PlatformTaskListSection.kt L200/L211），无法稳定停留抓取；HTML 虽有 ?state=loading 骨架（autotask-ui-final-v2.html L2015），但缺同态 Android 运行时，不能配对。",
+      "evidence": null
+    },
+    {
+      "route": "home",
+      "screenState": "loading",
+      "dataFixture": "1-task",
+      "g4_status": "NOT_MEASURED",
+      "measured": false,
+      "reason_category": "无运行时",
+      "reason": "Android debug 包无持久 loading fixture（DebugStateFixtures.kt L33-43 无 loading 分支）；renderLoading() 仅首屏瞬态骨架（PlatformTaskListSection.kt L200/L211），无法稳定停留抓取；HTML 虽有 ?state=loading 骨架（autotask-ui-final-v2.html L2015），但缺同态 Android 运行时，不能配对。",
+      "evidence": null
+    },
+    {
+      "route": "home",
+      "screenState": "loading",
+      "dataFixture": "12-tasks",
+      "g4_status": "NOT_MEASURED",
+      "measured": false,
+      "reason_category": "无运行时",
+      "reason": "Android debug 包无持久 loading fixture（DebugStateFixtures.kt L33-43 无 loading 分支）；renderLoading() 仅首屏瞬态骨架（PlatformTaskListSection.kt L200/L211），无法稳定停留抓取；HTML 虽有 ?state=loading 骨架（autotask-ui-final-v2.html L2015），但缺同态 Android 运行时，不能配对。",
+      "evidence": null
+    },
+    {
+      "route": "home",
+      "screenState": "loading",
+      "dataFixture": "48-tasks",
+      "g4_status": "NOT_MEASURED",
+      "measured": false,
+      "reason_category": "无运行时",
+      "reason": "Android debug 包无持久 loading fixture（DebugStateFixtures.kt L33-43 无 loading 分支）；renderLoading() 仅首屏瞬态骨架（PlatformTaskListSection.kt L200/L211），无法稳定停留抓取；HTML 虽有 ?state=loading 骨架（autotask-ui-final-v2.html L2015），但缺同态 Android 运行时，不能配对。",
+      "evidence": null
+    },
+    {
+      "route": "home",
+      "screenState": "loading",
+      "dataFixture": "220-tasks",
+      "g4_status": "NOT_MEASURED",
+      "measured": false,
+      "reason_category": "无运行时",
+      "reason": "Android debug 包无持久 loading fixture（DebugStateFixtures.kt L33-43 无 loading 分支）；renderLoading() 仅首屏瞬态骨架（PlatformTaskListSection.kt L200/L211），无法稳定停留抓取；HTML 虽有 ?state=loading 骨架（autotask-ui-final-v2.html L2015），但缺同态 Android 运行时，不能配对。",
+      "evidence": null
+    },
+    {
+      "route": "home",
+      "screenState": "error",
+      "dataFixture": "0-tasks",
+      "g4_status": "PARTIAL",
+      "measured": true,
+      "reason_category": "MEASURED",
+      "reason": "g4_eval 状态=PARTIAL；存在非裁剪轴关键偏差 > 2dp：[{\"anchor\": \"brand\", \"axis\": \"w\", \"delta\": -4, \"limit_dp\": 2.0}]",
+      "evidence": {
+        "diff": "EVIDENCE/2026-12-08/g4-states/states/home-error-0-tasks/diff-home-error-0-tasks.json",
+        "html_ir": "EVIDENCE/2026-12-08/g4-states/states/home-error-0-tasks/home-error-0-tasks-html.json",
+        "android_ir": "EVIDENCE/2026-12-08/g4-states/states/home-error-0-tasks/home-error-0-tasks-android.json",
+        "screenshots": [
+          "EVIDENCE/2026-12-08/g4-states/states/home-error-0-tasks/home-error-0-tasks-android.png",
+          "EVIDENCE/2026-12-08/g4-states/states/home-error-0-tasks/home-error-0-tasks-html.png"
+        ],
+        "anchors_measured": 1,
+        "anchors_total": 10,
+        "pass": false,
+        "clipped_anchors": [],
+        "violations": [
+          {
+            "anchor": "brand",
+            "axis": "w",
+            "delta": -4,
+            "limit_dp": 2.0
+          }
+        ]
+      }
+    },
+    {
+      "route": "home",
+      "screenState": "error",
+      "dataFixture": "1-task",
+      "g4_status": "NOT_MEASURED",
+      "measured": false,
+      "reason_category": "不可渲染",
+      "reason": "error 态由错误层取代数据：HTML ?state=error 通用错误层（L1997），Android error fixture 抛异常进入 renderError（DebugStateFixtures.kt L33；PlatformTaskListSection.kt L220）。两侧错误态均不携带可区分任务数，HTML 无任务数 fixture 参数、Android error 不注入任务，故 error/1-task、error/12-tasks、error/48-tasks、error/220-tasks 无法按 fixture 区分；仅 error/0-tasks 有同态证据（已测）。",
+      "evidence": null
+    },
+    {
+      "route": "home",
+      "screenState": "error",
+      "dataFixture": "12-tasks",
+      "g4_status": "NOT_MEASURED",
+      "measured": false,
+      "reason_category": "不可渲染",
+      "reason": "error 态由错误层取代数据：HTML ?state=error 通用错误层（L1997），Android error fixture 抛异常进入 renderError（DebugStateFixtures.kt L33；PlatformTaskListSection.kt L220）。两侧错误态均不携带可区分任务数，HTML 无任务数 fixture 参数、Android error 不注入任务，故 error/1-task、error/12-tasks、error/48-tasks、error/220-tasks 无法按 fixture 区分；仅 error/0-tasks 有同态证据（已测）。",
+      "evidence": null
+    },
+    {
+      "route": "home",
+      "screenState": "error",
+      "dataFixture": "48-tasks",
+      "g4_status": "NOT_MEASURED",
+      "measured": false,
+      "reason_category": "不可渲染",
+      "reason": "error 态由错误层取代数据：HTML ?state=error 通用错误层（L1997），Android error fixture 抛异常进入 renderError（DebugStateFixtures.kt L33；PlatformTaskListSection.kt L220）。两侧错误态均不携带可区分任务数，HTML 无任务数 fixture 参数、Android error 不注入任务，故 error/1-task、error/12-tasks、error/48-tasks、error/220-tasks 无法按 fixture 区分；仅 error/0-tasks 有同态证据（已测）。",
+      "evidence": null
+    },
+    {
+      "route": "home",
+      "screenState": "error",
+      "dataFixture": "220-tasks",
+      "g4_status": "NOT_MEASURED",
+      "measured": false,
+      "reason_category": "不可渲染",
+      "reason": "error 态由错误层取代数据：HTML ?state=error 通用错误层（L1997），Android error fixture 抛异常进入 renderError（DebugStateFixtures.kt L33；PlatformTaskListSection.kt L220）。两侧错误态均不携带可区分任务数，HTML 无任务数 fixture 参数、Android error 不注入任务，故 error/1-task、error/12-tasks、error/48-tasks、error/220-tasks 无法按 fixture 区分；仅 error/0-tasks 有同态证据（已测）。",
+      "evidence": null
+    },
+    {
+      "route": "home",
+      "screenState": "denied",
+      "dataFixture": "0-tasks",
+      "g4_status": "NOT_MEASURED",
+      "measured": false,
+      "reason_category": "不可渲染",
+      "reason": "Android 平台页未实现 denied 整态：home 仅有可关闭通知横幅 workbench_notification_banner（PlatformWorkbenchSection.kt L366-367），撤销 POST_NOTIFICATIONS 探针实证仅出现该横幅（probes/home-denied-0-tasks-android.xml/.png），与 HTML ?state=denied 通用整层（autotask-ui-final-v2.html L1999）结构不可比；tasks 无权限 denied 态。",
+      "evidence": null
+    },
+    {
+      "route": "home",
+      "screenState": "denied",
+      "dataFixture": "1-task",
+      "g4_status": "NOT_MEASURED",
+      "measured": false,
+      "reason_category": "不可渲染",
+      "reason": "Android 平台页未实现 denied 整态：home 仅有可关闭通知横幅 workbench_notification_banner（PlatformWorkbenchSection.kt L366-367），撤销 POST_NOTIFICATIONS 探针实证仅出现该横幅（probes/home-denied-0-tasks-android.xml/.png），与 HTML ?state=denied 通用整层（autotask-ui-final-v2.html L1999）结构不可比；tasks 无权限 denied 态。",
+      "evidence": null
+    },
+    {
+      "route": "home",
+      "screenState": "denied",
+      "dataFixture": "12-tasks",
+      "g4_status": "NOT_MEASURED",
+      "measured": false,
+      "reason_category": "不可渲染",
+      "reason": "Android 平台页未实现 denied 整态：home 仅有可关闭通知横幅 workbench_notification_banner（PlatformWorkbenchSection.kt L366-367），撤销 POST_NOTIFICATIONS 探针实证仅出现该横幅（probes/home-denied-0-tasks-android.xml/.png），与 HTML ?state=denied 通用整层（autotask-ui-final-v2.html L1999）结构不可比；tasks 无权限 denied 态。",
+      "evidence": null
+    },
+    {
+      "route": "home",
+      "screenState": "denied",
+      "dataFixture": "48-tasks",
+      "g4_status": "NOT_MEASURED",
+      "measured": false,
+      "reason_category": "不可渲染",
+      "reason": "Android 平台页未实现 denied 整态：home 仅有可关闭通知横幅 workbench_notification_banner（PlatformWorkbenchSection.kt L366-367），撤销 POST_NOTIFICATIONS 探针实证仅出现该横幅（probes/home-denied-0-tasks-android.xml/.png），与 HTML ?state=denied 通用整层（autotask-ui-final-v2.html L1999）结构不可比；tasks 无权限 denied 态。",
+      "evidence": null
+    },
+    {
+      "route": "home",
+      "screenState": "denied",
+      "dataFixture": "220-tasks",
+      "g4_status": "NOT_MEASURED",
+      "measured": false,
+      "reason_category": "不可渲染",
+      "reason": "Android 平台页未实现 denied 整态：home 仅有可关闭通知横幅 workbench_notification_banner（PlatformWorkbenchSection.kt L366-367），撤销 POST_NOTIFICATIONS 探针实证仅出现该横幅（probes/home-denied-0-tasks-android.xml/.png），与 HTML ?state=denied 通用整层（autotask-ui-final-v2.html L1999）结构不可比；tasks 无权限 denied 态。",
+      "evidence": null
+    },
+    {
+      "route": "tasks",
+      "screenState": "normal",
+      "dataFixture": "0-tasks",
+      "g4_status": "NOT_MEASURED",
+      "measured": false,
+      "reason_category": "不可渲染",
+      "reason": "HTML normal 固定渲染硬编码 48 行（taskData L1428），无 0/1/12 任务数参数；Android debug 包无 normal+0/1/12 模式（仅 empty/tasks48/tasks220 等，DebugStateFixtures.kt L33-43），normal/0-tasks、normal/1-task、normal/12-tasks 两侧均无法同态呈现。",
+      "evidence": null
+    },
+    {
+      "route": "tasks",
+      "screenState": "normal",
+      "dataFixture": "1-task",
+      "g4_status": "NOT_MEASURED",
+      "measured": false,
+      "reason_category": "不可渲染",
+      "reason": "HTML normal 固定渲染硬编码 48 行（taskData L1428），无 0/1/12 任务数参数；Android debug 包无 normal+0/1/12 模式（仅 empty/tasks48/tasks220 等，DebugStateFixtures.kt L33-43），normal/0-tasks、normal/1-task、normal/12-tasks 两侧均无法同态呈现。",
+      "evidence": null
+    },
+    {
+      "route": "tasks",
+      "screenState": "normal",
+      "dataFixture": "12-tasks",
+      "g4_status": "NOT_MEASURED",
+      "measured": false,
+      "reason_category": "不可渲染",
+      "reason": "HTML normal 固定渲染硬编码 48 行（taskData L1428），无 0/1/12 任务数参数；Android debug 包无 normal+0/1/12 模式（仅 empty/tasks48/tasks220 等，DebugStateFixtures.kt L33-43），normal/0-tasks、normal/1-task、normal/12-tasks 两侧均无法同态呈现。",
+      "evidence": null
+    },
+    {
+      "route": "tasks",
+      "screenState": "normal",
+      "dataFixture": "48-tasks",
+      "g4_status": "CLIPPED_ANCHOR",
+      "measured": true,
+      "reason_category": "MEASURED",
+      "reason": "g4_eval 状态=CLIPPED_ANCHOR；已测可比锚点的非裁剪轴偏差均 <= 2dp；滚动裁剪轴已按口径排除（只排除轴、不排除节点）。状态级 pass 只代表已测几何；G4 页面通过另需全部声明状态有测量且总覆盖 >= 0.95。",
+      "evidence": {
+        "diff": "EVIDENCE/2026-12-08/g4-states/states/tasks-normal-48-tasks/diff-tasks-normal-48-tasks.json",
+        "html_ir": "EVIDENCE/2026-12-08/g4-states/states/tasks-normal-48-tasks/tasks-normal-48-tasks-html.json",
+        "android_ir": "EVIDENCE/2026-12-08/g4-states/states/tasks-normal-48-tasks/tasks-normal-48-tasks-android.json",
+        "screenshots": [
+          "EVIDENCE/2026-12-08/g4-states/states/tasks-normal-48-tasks/tasks-normal-48-tasks-android.png",
+          "EVIDENCE/2026-12-08/g4-states/states/tasks-normal-48-tasks/tasks-normal-48-tasks-html.png"
+        ],
+        "anchors_measured": 6,
+        "anchors_total": 8,
+        "pass": true,
+        "clipped_anchors": [
+          "list",
+          "row"
+        ],
+        "violations": []
+      }
+    },
+    {
+      "route": "tasks",
+      "screenState": "normal",
+      "dataFixture": "220-tasks",
+      "g4_status": "NOT_MEASURED",
+      "measured": false,
+      "reason_category": "不可渲染",
+      "reason": "HTML 原型任务数硬编码 48（taskData L1428；计数 L1541），URL 无任务数/fixture 参数（L1877），无法渲染 normal/220-tasks；Android 虽有 tasks220 模式（DebugStateFixtures.kt L40，已抓单侧佐证 states/tasks-normal-220-tasks/），但缺 HTML 同态侧，不能构成 G4 配对。",
+      "evidence": null
+    },
+    {
+      "route": "tasks",
+      "screenState": "empty",
+      "dataFixture": "0-tasks",
+      "g4_status": "PARTIAL",
+      "measured": true,
+      "reason_category": "MEASURED",
+      "reason": "g4_eval 状态=PARTIAL；已测可比锚点的非裁剪轴偏差均 <= 2dp；滚动裁剪轴已按口径排除（只排除轴、不排除节点）。状态级 pass 只代表已测几何；G4 页面通过另需全部声明状态有测量且总覆盖 >= 0.95。",
+      "evidence": {
+        "diff": "EVIDENCE/2026-12-08/g4-states/states/tasks-empty-0-tasks/diff-tasks-empty-0-tasks.json",
+        "html_ir": "EVIDENCE/2026-12-08/g4-states/states/tasks-empty-0-tasks/tasks-empty-0-tasks-html.json",
+        "android_ir": "EVIDENCE/2026-12-08/g4-states/states/tasks-empty-0-tasks/tasks-empty-0-tasks-android.json",
+        "screenshots": [
+          "EVIDENCE/2026-12-08/g4-states/states/tasks-empty-0-tasks/tasks-empty-0-tasks-android.png",
+          "EVIDENCE/2026-12-08/g4-states/states/tasks-empty-0-tasks/tasks-empty-0-tasks-html.png"
+        ],
+        "anchors_measured": 6,
+        "anchors_total": 8,
+        "pass": true,
+        "clipped_anchors": [],
+        "violations": []
+      }
+    },
+    {
+      "route": "tasks",
+      "screenState": "empty",
+      "dataFixture": "1-task",
+      "g4_status": "NOT_MEASURED",
+      "measured": false,
+      "reason_category": "不可渲染",
+      "reason": "HTML empty 专用渲染固定归零（renderHomeEmpty L1902 / renderTasksEmpty L1942），无任务数参数；Android empty 模式固定 tasks=emptyList()（DebugStateFixtures.kt L34，即 0 任务）。两侧 empty 都只能呈现 0-tasks，empty/1-task、empty/12-tasks、empty/48-tasks、empty/220-tasks 无法呈现。",
+      "evidence": null
+    },
+    {
+      "route": "tasks",
+      "screenState": "empty",
+      "dataFixture": "12-tasks",
+      "g4_status": "NOT_MEASURED",
+      "measured": false,
+      "reason_category": "不可渲染",
+      "reason": "HTML empty 专用渲染固定归零（renderHomeEmpty L1902 / renderTasksEmpty L1942），无任务数参数；Android empty 模式固定 tasks=emptyList()（DebugStateFixtures.kt L34，即 0 任务）。两侧 empty 都只能呈现 0-tasks，empty/1-task、empty/12-tasks、empty/48-tasks、empty/220-tasks 无法呈现。",
+      "evidence": null
+    },
+    {
+      "route": "tasks",
+      "screenState": "empty",
+      "dataFixture": "48-tasks",
+      "g4_status": "NOT_MEASURED",
+      "measured": false,
+      "reason_category": "不可渲染",
+      "reason": "HTML empty 专用渲染固定归零（renderHomeEmpty L1902 / renderTasksEmpty L1942），无任务数参数；Android empty 模式固定 tasks=emptyList()（DebugStateFixtures.kt L34，即 0 任务）。两侧 empty 都只能呈现 0-tasks，empty/1-task、empty/12-tasks、empty/48-tasks、empty/220-tasks 无法呈现。",
+      "evidence": null
+    },
+    {
+      "route": "tasks",
+      "screenState": "empty",
+      "dataFixture": "220-tasks",
+      "g4_status": "NOT_MEASURED",
+      "measured": false,
+      "reason_category": "不可渲染",
+      "reason": "HTML empty 专用渲染固定归零（renderHomeEmpty L1902 / renderTasksEmpty L1942），无任务数参数；Android empty 模式固定 tasks=emptyList()（DebugStateFixtures.kt L34，即 0 任务）。两侧 empty 都只能呈现 0-tasks，empty/1-task、empty/12-tasks、empty/48-tasks、empty/220-tasks 无法呈现。",
+      "evidence": null
+    },
+    {
+      "route": "tasks",
+      "screenState": "loading",
+      "dataFixture": "0-tasks",
+      "g4_status": "NOT_MEASURED",
+      "measured": false,
+      "reason_category": "无运行时",
+      "reason": "Android debug 包无持久 loading fixture（DebugStateFixtures.kt L33-43 无 loading 分支）；renderLoading() 仅首屏瞬态骨架（PlatformTaskListSection.kt L200/L211），无法稳定停留抓取；HTML 虽有 ?state=loading 骨架（autotask-ui-final-v2.html L2015），但缺同态 Android 运行时，不能配对。",
+      "evidence": null
+    },
+    {
+      "route": "tasks",
+      "screenState": "loading",
+      "dataFixture": "1-task",
+      "g4_status": "NOT_MEASURED",
+      "measured": false,
+      "reason_category": "无运行时",
+      "reason": "Android debug 包无持久 loading fixture（DebugStateFixtures.kt L33-43 无 loading 分支）；renderLoading() 仅首屏瞬态骨架（PlatformTaskListSection.kt L200/L211），无法稳定停留抓取；HTML 虽有 ?state=loading 骨架（autotask-ui-final-v2.html L2015），但缺同态 Android 运行时，不能配对。",
+      "evidence": null
+    },
+    {
+      "route": "tasks",
+      "screenState": "loading",
+      "dataFixture": "12-tasks",
+      "g4_status": "NOT_MEASURED",
+      "measured": false,
+      "reason_category": "无运行时",
+      "reason": "Android debug 包无持久 loading fixture（DebugStateFixtures.kt L33-43 无 loading 分支）；renderLoading() 仅首屏瞬态骨架（PlatformTaskListSection.kt L200/L211），无法稳定停留抓取；HTML 虽有 ?state=loading 骨架（autotask-ui-final-v2.html L2015），但缺同态 Android 运行时，不能配对。",
+      "evidence": null
+    },
+    {
+      "route": "tasks",
+      "screenState": "loading",
+      "dataFixture": "48-tasks",
+      "g4_status": "NOT_MEASURED",
+      "measured": false,
+      "reason_category": "无运行时",
+      "reason": "Android debug 包无持久 loading fixture（DebugStateFixtures.kt L33-43 无 loading 分支）；renderLoading() 仅首屏瞬态骨架（PlatformTaskListSection.kt L200/L211），无法稳定停留抓取；HTML 虽有 ?state=loading 骨架（autotask-ui-final-v2.html L2015），但缺同态 Android 运行时，不能配对。",
+      "evidence": null
+    },
+    {
+      "route": "tasks",
+      "screenState": "loading",
+      "dataFixture": "220-tasks",
+      "g4_status": "NOT_MEASURED",
+      "measured": false,
+      "reason_category": "无运行时",
+      "reason": "Android debug 包无持久 loading fixture（DebugStateFixtures.kt L33-43 无 loading 分支）；renderLoading() 仅首屏瞬态骨架（PlatformTaskListSection.kt L200/L211），无法稳定停留抓取；HTML 虽有 ?state=loading 骨架（autotask-ui-final-v2.html L2015），但缺同态 Android 运行时，不能配对。",
+      "evidence": null
+    },
+    {
+      "route": "tasks",
+      "screenState": "error",
+      "dataFixture": "0-tasks",
+      "g4_status": "PARTIAL",
+      "measured": true,
+      "reason_category": "MEASURED",
+      "reason": "g4_eval 状态=PARTIAL；已测可比锚点的非裁剪轴偏差均 <= 2dp；滚动裁剪轴已按口径排除（只排除轴、不排除节点）。状态级 pass 只代表已测几何；G4 页面通过另需全部声明状态有测量且总覆盖 >= 0.95。",
+      "evidence": {
+        "diff": "EVIDENCE/2026-12-08/g4-states/states/tasks-error-0-tasks/diff-tasks-error-0-tasks.json",
+        "html_ir": "EVIDENCE/2026-12-08/g4-states/states/tasks-error-0-tasks/tasks-error-0-tasks-html.json",
+        "android_ir": "EVIDENCE/2026-12-08/g4-states/states/tasks-error-0-tasks/tasks-error-0-tasks-android.json",
+        "screenshots": [
+          "EVIDENCE/2026-12-08/g4-states/states/tasks-error-0-tasks/tasks-error-0-tasks-android.png",
+          "EVIDENCE/2026-12-08/g4-states/states/tasks-error-0-tasks/tasks-error-0-tasks-html.png"
+        ],
+        "anchors_measured": 2,
+        "anchors_total": 8,
+        "pass": true,
+        "clipped_anchors": [],
+        "violations": []
+      }
+    },
+    {
+      "route": "tasks",
+      "screenState": "error",
+      "dataFixture": "1-task",
+      "g4_status": "NOT_MEASURED",
+      "measured": false,
+      "reason_category": "不可渲染",
+      "reason": "error 态由错误层取代数据：HTML ?state=error 通用错误层（L1997），Android error fixture 抛异常进入 renderError（DebugStateFixtures.kt L33；PlatformTaskListSection.kt L220）。两侧错误态均不携带可区分任务数，HTML 无任务数 fixture 参数、Android error 不注入任务，故 error/1-task、error/12-tasks、error/48-tasks、error/220-tasks 无法按 fixture 区分；仅 error/0-tasks 有同态证据（已测）。",
+      "evidence": null
+    },
+    {
+      "route": "tasks",
+      "screenState": "error",
+      "dataFixture": "12-tasks",
+      "g4_status": "NOT_MEASURED",
+      "measured": false,
+      "reason_category": "不可渲染",
+      "reason": "error 态由错误层取代数据：HTML ?state=error 通用错误层（L1997），Android error fixture 抛异常进入 renderError（DebugStateFixtures.kt L33；PlatformTaskListSection.kt L220）。两侧错误态均不携带可区分任务数，HTML 无任务数 fixture 参数、Android error 不注入任务，故 error/1-task、error/12-tasks、error/48-tasks、error/220-tasks 无法按 fixture 区分；仅 error/0-tasks 有同态证据（已测）。",
+      "evidence": null
+    },
+    {
+      "route": "tasks",
+      "screenState": "error",
+      "dataFixture": "48-tasks",
+      "g4_status": "NOT_MEASURED",
+      "measured": false,
+      "reason_category": "不可渲染",
+      "reason": "error 态由错误层取代数据：HTML ?state=error 通用错误层（L1997），Android error fixture 抛异常进入 renderError（DebugStateFixtures.kt L33；PlatformTaskListSection.kt L220）。两侧错误态均不携带可区分任务数，HTML 无任务数 fixture 参数、Android error 不注入任务，故 error/1-task、error/12-tasks、error/48-tasks、error/220-tasks 无法按 fixture 区分；仅 error/0-tasks 有同态证据（已测）。",
+      "evidence": null
+    },
+    {
+      "route": "tasks",
+      "screenState": "error",
+      "dataFixture": "220-tasks",
+      "g4_status": "NOT_MEASURED",
+      "measured": false,
+      "reason_category": "不可渲染",
+      "reason": "error 态由错误层取代数据：HTML ?state=error 通用错误层（L1997），Android error fixture 抛异常进入 renderError（DebugStateFixtures.kt L33；PlatformTaskListSection.kt L220）。两侧错误态均不携带可区分任务数，HTML 无任务数 fixture 参数、Android error 不注入任务，故 error/1-task、error/12-tasks、error/48-tasks、error/220-tasks 无法按 fixture 区分；仅 error/0-tasks 有同态证据（已测）。",
+      "evidence": null
+    },
+    {
+      "route": "tasks",
+      "screenState": "denied",
+      "dataFixture": "0-tasks",
+      "g4_status": "NOT_MEASURED",
+      "measured": false,
+      "reason_category": "不可渲染",
+      "reason": "Android 平台页未实现 denied 整态：home 仅有可关闭通知横幅 workbench_notification_banner（PlatformWorkbenchSection.kt L366-367），撤销 POST_NOTIFICATIONS 探针实证仅出现该横幅（probes/home-denied-0-tasks-android.xml/.png），与 HTML ?state=denied 通用整层（autotask-ui-final-v2.html L1999）结构不可比；tasks 无权限 denied 态。",
+      "evidence": null
+    },
+    {
+      "route": "tasks",
+      "screenState": "denied",
+      "dataFixture": "1-task",
+      "g4_status": "NOT_MEASURED",
+      "measured": false,
+      "reason_category": "不可渲染",
+      "reason": "Android 平台页未实现 denied 整态：home 仅有可关闭通知横幅 workbench_notification_banner（PlatformWorkbenchSection.kt L366-367），撤销 POST_NOTIFICATIONS 探针实证仅出现该横幅（probes/home-denied-0-tasks-android.xml/.png），与 HTML ?state=denied 通用整层（autotask-ui-final-v2.html L1999）结构不可比；tasks 无权限 denied 态。",
+      "evidence": null
+    },
+    {
+      "route": "tasks",
+      "screenState": "denied",
+      "dataFixture": "12-tasks",
+      "g4_status": "NOT_MEASURED",
+      "measured": false,
+      "reason_category": "不可渲染",
+      "reason": "Android 平台页未实现 denied 整态：home 仅有可关闭通知横幅 workbench_notification_banner（PlatformWorkbenchSection.kt L366-367），撤销 POST_NOTIFICATIONS 探针实证仅出现该横幅（probes/home-denied-0-tasks-android.xml/.png），与 HTML ?state=denied 通用整层（autotask-ui-final-v2.html L1999）结构不可比；tasks 无权限 denied 态。",
+      "evidence": null
+    },
+    {
+      "route": "tasks",
+      "screenState": "denied",
+      "dataFixture": "48-tasks",
+      "g4_status": "NOT_MEASURED",
+      "measured": false,
+      "reason_category": "不可渲染",
+      "reason": "Android 平台页未实现 denied 整态：home 仅有可关闭通知横幅 workbench_notification_banner（PlatformWorkbenchSection.kt L366-367），撤销 POST_NOTIFICATIONS 探针实证仅出现该横幅（probes/home-denied-0-tasks-android.xml/.png），与 HTML ?state=denied 通用整层（autotask-ui-final-v2.html L1999）结构不可比；tasks 无权限 denied 态。",
+      "evidence": null
+    },
+    {
+      "route": "tasks",
+      "screenState": "denied",
+      "dataFixture": "220-tasks",
+      "g4_status": "NOT_MEASURED",
+      "measured": false,
+      "reason_category": "不可渲染",
+      "reason": "Android 平台页未实现 denied 整态：home 仅有可关闭通知横幅 workbench_notification_banner（PlatformWorkbenchSection.kt L366-367），撤销 POST_NOTIFICATIONS 探针实证仅出现该横幅（probes/home-denied-0-tasks-android.xml/.png），与 HTML ?state=denied 通用整层（autotask-ui-final-v2.html L1999）结构不可比；tasks 无权限 denied 态。",
+      "evidence": null
+    }
+  ]
+}

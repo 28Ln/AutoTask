@@ -1,0 +1,348 @@
+{
+  "schema": "autotask.ui-ir/v1",
+  "platform": "html",
+  "route": "templates",
+  "screenState": "long",
+  "dataFixture": "long-block-40rows",
+  "theme": "dark",
+  "viewport": {
+    "w": 390,
+    "h": 844,
+    "unit": "px"
+  },
+  "fontScale": 1,
+  "source": "file:///C:/Users/Administrator/Desktop/automation/repos/autotask/design/final/autotask-ui-final-v2.html?screen=templates&state=long&theme=dark&w=390&dev=0",
+  "generatedAt": "2026-12-08T07:13:11.518Z",
+  "sections": [
+    {
+      "id": "head",
+      "role": "PageHead",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 70,
+        "w": 358,
+        "h": 2
+      },
+      "clippedBottom": false,
+      "nodeCount": 1,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [
+        "#e8f4f1"
+      ],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#templates .pagehead",
+        "rootCount": 1,
+        "rootTags": [
+          "div.pagehead"
+        ]
+      }
+    },
+    {
+      "id": "banner",
+      "role": "InfoBanner",
+      "present": true,
+      "visible": false,
+      "bounds": null,
+      "clippedBottom": false,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#templates .inline-banner.accent",
+        "rootCount": 1,
+        "rootTags": [
+          "div.inline-banner.accent"
+        ]
+      }
+    },
+    {
+      "id": "filters",
+      "role": "FilterChips",
+      "present": true,
+      "visible": false,
+      "bounds": null,
+      "clippedBottom": false,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#templates #packFilters",
+        "rootCount": 1,
+        "rootTags": [
+          "div#packFilters.filters"
+        ]
+      }
+    },
+    {
+      "id": "grid",
+      "role": "PackGrid",
+      "present": true,
+      "visible": false,
+      "bounds": null,
+      "clippedBottom": false,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#templates #packTemplates",
+        "rootCount": 1,
+        "rootTags": [
+          "div#packTemplates.templates-grid"
+        ]
+      }
+    },
+    {
+      "id": "pack",
+      "role": "PackCard",
+      "present": true,
+      "visible": false,
+      "bounds": null,
+      "clippedBottom": false,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#templates .pack",
+        "rootCount": 3,
+        "rootTags": [
+          "div.pack",
+          "div.pack",
+          "div.pack.risk"
+        ]
+      }
+    },
+    {
+      "id": "packEmpty",
+      "role": "FilterEmptyState",
+      "present": true,
+      "visible": false,
+      "bounds": null,
+      "clippedBottom": false,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#templates #packEmpty",
+        "rootCount": 1,
+        "rootTags": [
+          "div#packEmpty.empty"
+        ]
+      }
+    },
+    {
+      "id": "import",
+      "role": "ImportBox",
+      "present": true,
+      "visible": false,
+      "bounds": null,
+      "clippedBottom": false,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#templates .importbox",
+        "rootCount": 1,
+        "rootTags": [
+          "div.importbox"
+        ]
+      }
+    },
+    {
+      "id": "note",
+      "role": "PageNote",
+      "present": true,
+      "visible": false,
+      "bounds": null,
+      "clippedBottom": false,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#templates .note",
+        "rootCount": 2,
+        "rootTags": [
+          "div.note",
+          "div.note"
+        ]
+      }
+    },
+    {
+      "id": "recent",
+      "role": "RecentSectionHead",
+      "present": true,
+      "visible": false,
+      "bounds": null,
+      "clippedBottom": false,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#templates .section",
+        "rootCount": 1,
+        "rootTags": [
+          "div.section"
+        ]
+      }
+    },
+    {
+      "id": "logrow",
+      "role": "RecentImportRow",
+      "present": true,
+      "visible": false,
+      "bounds": null,
+      "clippedBottom": false,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#templates .logrow",
+        "rootCount": 2,
+        "rootTags": [
+          "div.logrow",
+          "div.logrow"
+        ]
+      }
+    },
+    {
+      "id": "state",
+      "role": "StateLayer",
+      "present": false,
+      "visible": false,
+      "bounds": null,
+      "clippedBottom": false,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#templates .state-layer[data-kind]",
+        "rootCount": 0,
+        "rootTags": []
+      }
+    },
+    {
+      "id": "long",
+      "role": "LongContentBlock",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 78,
+        "w": 358,
+        "h": 702
+      },
+      "clippedBottom": true,
+      "nodeCount": 82,
+      "texts": [
+        "长内容压力 · 40 条超长名称 · 左列固定、中列截断、右列状态不被挤走",
+        "08:07",
+        "第 1 条数据名称非常长 · 包含多段触发条件与分组说明 · 中文与 English Mixed Content 测试溢出截断",
+        "SUCCESS",
+        "08:14",
+        "第 2 条数据名称非常长 · 包含多段触发条件与分组说明 · 中文与 English Mixed Content 测试溢出截断",
+        "08:21",
+        "第 3 条数据名称非常长 · 包含多段触发条件与分组说明 · 中文与 English Mixed Content 测试溢出截断",
+        "08:28",
+        "第 4 条数据名称非常长 · 包含多段触发条件与分组说明 · 中文与 English Mixed Content 测试溢出截断",
+        "08:35",
+        "第 5 条数据名称非常长 · 包含多段触发条件与分组说明 · 中文与 English Mixed Content 测试溢出截断",
+        "09:42",
+        "第 6 条数据名称非常长 · 包含多段触发条件与分组说明 · 中文与 English Mixed Content 测试溢出截断",
+        "09:49",
+        "第 7 条数据名称非常长 · 包含多段触发条件与分组说明 · 中文与 English Mixed Content 测试溢出截断",
+        "09:56",
+        "第 8 条数据名称非常长 · 包含多段触发条件与分组说明 · 中文与 English Mixed Content 测试溢出截断",
+        "09:03",
+        "第 9 条数据名称非常长 · 包含多段触发条件与分组说明 · 中文与 English Mixed Content 测试溢出截断",
+        "09:10",
+        "第 10 条数据名称非常长 · 包含多段触发条件与分组说明 · 中文与 English Mixed Content 测试溢出截断",
+        "09:17",
+        "第 11 条数据名称非常长 · 包含多段触发条件与分组说明 · 中文与 English Mixed Content 测试溢出截断",
+        "10:24",
+        "第 12 条数据名称非常长 · 包含多段触发条件与分组说明 · 中文与 English Mixed Content 测试溢出截断",
+        "10:31",
+        "第 13 条数据名称非常长 · 包含多段触发条件与分组说明 · 中文与 English Mixed Content 测试溢出截断",
+        "10:38",
+        "第 14 条数据名称非常长 · 包含多段触发条件与分组说明 · 中文与 English Mixed Content 测试溢出截断",
+        "10:45",
+        "第 15 条数据名称非常长 · 包含多段触发条件与分组说明 · 中文与 English Mixed Content 测试溢出截断",
+        "10:52",
+        "第 16 条数据名称非常长 · 包含多段触发条件与分组说明 · 中文与 English Mixed Content 测试溢出截断",
+        "10:59",
+        "第 17 条数据名称非常长 · 包含多段触发条件与分组说明 · 中文与 English Mixed Content 测试溢出截断",
+        "11:06",
+        "第 18 条数据名称非常长 · 包含多段触发条件与分组说明 · 中文与 English Mixed Content 测试溢出截断",
+        "11:13",
+        "第 19 条数据名称非常长 · 包含多段触发条件与分组说明 · 中文与 English Mixed Content 测试溢出截断",
+        "11:20",
+        "第 20 条数据名称非常长 · 包含多段触发条件与分组说明 · 中文与 English Mixed Content 测试溢出截断"
+      ],
+      "fontSizes": [
+        7,
+        8,
+        10
+      ],
+      "colors": [
+        "#e8f4f1",
+        "#ffb86b",
+        "#708783",
+        "#5eead4"
+      ],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#templates .long-block",
+        "rootCount": 1,
+        "rootTags": [
+          "div.long-block"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "schema": "autotask.pixel-calibration/v1",
+  "as_of": "2026-12-08T15:22:07+08:00",
+  "threshold_provisional": 0.97,
+  "threshold_status": "provisional_uncalibrated",
+  "accepted": false,
+  "overall": {
+    "pairs": 3,
+    "all_meet_0_97": false,
+    "recommendation": "未全部达到 0.97：保持 provisional_uncalibrated；实测 SSIM 见 pairs，HTML 与 Android 渲染仍有可见差异，阈值需重定或先修差异。"
+  },
+  "pairs": [
+    {
+      "pair_id": "pair1-home-empty-0-tasks",
+      "route": "home",
+      "state": "empty",
+      "fixture": "0-tasks",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "device_scale_factor": 1
+      },
+      "ssim": 0.629341,
+      "ssim_rgb_mean": 0.631879,
+      "threshold": 0.97,
+      "meets_threshold": false,
+      "status": "provisional_uncalibrated",
+      "calculation": {
+        "metric": "SSIM (standard, mean over full image)",
+        "color_space_primary": "grayscale BT.601",
+        "window": "8x8 uniform box mean",
+        "padding": "reflect",
+        "constants": {
+          "C1": 6.502500000000001,
+          "C2": 58.522499999999994
+        },
+        "resize_to_viewport": {
+          "html": false,
+          "android": false
+        },
+        "alignment": "both images 390x844 pixels; no crop; no translation search"
+      },
+      "screenshots": {
+        "html": "pair1-home-empty-0-tasks-html.png",
+        "android": "pair1-home-empty-0-tasks-android.png"
+      },
+      "as_of": "2026-12-08T15:22:07+08:00",
+      "accepted": false,
+      "note": "SSIM 仅为 provisional 候选；转正前不得作为 accepted 依据。"
+    },
+    {
+      "pair_id": "pair2-tasks-normal-48-tasks",
+      "route": "tasks",
+      "state": "normal",
+      "fixture": "48-tasks",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "device_scale_factor": 1
+      },
+      "ssim": 0.580776,
+      "ssim_rgb_mean": 0.583033,
+      "threshold": 0.97,
+      "meets_threshold": false,
+      "status": "provisional_uncalibrated",
+      "calculation": {
+        "metric": "SSIM (standard, mean over full image)",
+        "color_space_primary": "grayscale BT.601",
+        "window": "8x8 uniform box mean",
+        "padding": "reflect",
+        "constants": {
+          "C1": 6.502500000000001,
+          "C2": 58.522499999999994
+        },
+        "resize_to_viewport": {
+          "html": false,
+          "android": false
+        },
+        "alignment": "both images 390x844 pixels; no crop; no translation search"
+      },
+      "screenshots": {
+        "html": "pair2-tasks-normal-48-tasks-html.png",
+        "android": "pair2-tasks-normal-48-tasks-android.png"
+      },
+      "as_of": "2026-12-08T15:22:07+08:00",
+      "accepted": false,
+      "note": "SSIM 仅为 provisional 候选；转正前不得作为 accepted 依据。"
+    },
+    {
+      "pair_id": "pair3-tasks-empty-0-tasks",
+      "route": "tasks",
+      "state": "empty",
+      "fixture": "0-tasks",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "device_scale_factor": 1
+      },
+      "ssim": 0.731915,
+      "ssim_rgb_mean": 0.733414,
+      "threshold": 0.97,
+      "meets_threshold": false,
+      "status": "provisional_uncalibrated",
+      "calculation": {
+        "metric": "SSIM (standard, mean over full image)",
+        "color_space_primary": "grayscale BT.601",
+        "window": "8x8 uniform box mean",
+        "padding": "reflect",
+        "constants": {
+          "C1": 6.502500000000001,
+          "C2": 58.522499999999994
+        },
+        "resize_to_viewport": {
+          "html": false,
+          "android": false
+        },
+        "alignment": "both images 390x844 pixels; no crop; no translation search"
+      },
+      "screenshots": {
+        "html": "pair3-tasks-empty-0-tasks-html.png",
+        "android": "pair3-tasks-empty-0-tasks-android.png"
+      },
+      "as_of": "2026-12-08T15:22:07+08:00",
+      "accepted": false,
+      "note": "SSIM 仅为 provisional 候选；转正前不得作为 accepted 依据。"
+    }
+  ]
+}

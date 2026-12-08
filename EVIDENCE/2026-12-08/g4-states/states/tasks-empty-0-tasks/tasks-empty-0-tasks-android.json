@@ -1,0 +1,501 @@
+{
+  "schema": "autotask.ui-ir/v1",
+  "platform": "android-runtime",
+  "route": "tasks",
+  "screenState": "empty",
+  "dataFixture": "0-tasks",
+  "theme": "dark",
+  "viewport": {
+    "w": 390,
+    "h": 844,
+    "unit": "dp"
+  },
+  "fontScale": null,
+  "source": "EVIDENCE/2026-12-08/g4-states/states/tasks-empty-0-tasks/tasks-empty-0-tasks-android.xml",
+  "generatedAt": "2026-12-08T07:14:50.536Z",
+  "runtime": {
+    "uiDump": true,
+    "fontMetrics": false,
+    "colorMetrics": false,
+    "note": "UIAutomator exposes text, bounds and clickability; it does not expose computed text size or color."
+  },
+  "sections": [
+    {
+      "id": "head",
+      "role": "PageHead",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 100,
+        "w": 358,
+        "h": 53
+      },
+      "clippedBottom": false,
+      "nodeCount": 10,
+      "texts": [
+        "任务库",
+        "0 TASKS · 0 GROUPS",
+        "管理"
+      ],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [
+        {
+          "id": "autotask_tasks_manage",
+          "class": "android.widget.Button",
+          "text": "管理",
+          "contentDesc": null,
+          "w": 88,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": "autotask_tasks_new",
+          "class": "android.widget.ImageButton",
+          "text": null,
+          "contentDesc": "新建任务",
+          "w": 48,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": "autotask_tasks_manage",
+          "class": "android.widget.Button",
+          "text": "管理",
+          "contentDesc": null,
+          "w": 88,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": "autotask_tasks_new",
+          "class": "android.widget.ImageButton",
+          "text": null,
+          "contentDesc": "新建任务",
+          "w": 48,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        }
+      ],
+      "fontSizesUnknown": true,
+      "colorsUnknown": true,
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "androidIds": [
+          "autotask_tasks_head",
+          "autotask_tasks_title",
+          "autotask_tasks_count",
+          "autotask_tasks_manage",
+          "autotask_tasks_new"
+        ],
+        "matchedIds": [
+          "autotask_tasks_head",
+          "autotask_tasks_title",
+          "autotask_tasks_count",
+          "autotask_tasks_manage",
+          "autotask_tasks_new"
+        ],
+        "rootIds": [
+          "autotask_tasks_head",
+          "autotask_tasks_title",
+          "autotask_tasks_count",
+          "autotask_tasks_manage",
+          "autotask_tasks_new"
+        ],
+        "contentDescs": [
+          "新建任务"
+        ],
+        "clippedNodes": 0
+      }
+    },
+    {
+      "id": "search",
+      "role": "SearchBox",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 161,
+        "w": 358,
+        "h": 48
+      },
+      "clippedBottom": false,
+      "nodeCount": 5,
+      "texts": [
+        "搜索任务名 / 分组 / 描述"
+      ],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [
+        {
+          "id": "autotask_tasks_search_input",
+          "class": "android.widget.EditText",
+          "text": "搜索任务名 / 分组 / 描述",
+          "contentDesc": null,
+          "w": 314,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": "autotask_tasks_search_input",
+          "class": "android.widget.EditText",
+          "text": "搜索任务名 / 分组 / 描述",
+          "contentDesc": null,
+          "w": 314,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        }
+      ],
+      "fontSizesUnknown": true,
+      "colorsUnknown": true,
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "androidIds": [
+          "autotask_tasks_search",
+          "autotask_tasks_search_input",
+          "autotask_tasks_search_clear"
+        ],
+        "matchedIds": [
+          "autotask_tasks_search",
+          "autotask_tasks_search_input"
+        ],
+        "rootIds": [
+          "autotask_tasks_search",
+          "autotask_tasks_search_input"
+        ],
+        "contentDescs": [
+          "搜索任务名 / 分组 / 描述"
+        ],
+        "clippedNodes": 0
+      }
+    },
+    {
+      "id": "filters",
+      "role": "FilterChips",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 219,
+        "w": 358,
+        "h": 48
+      },
+      "clippedBottom": false,
+      "nodeCount": 6,
+      "texts": [
+        "全部 0",
+        "常驻 0",
+        "一次性 0",
+        "异常 0"
+      ],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [
+        {
+          "id": null,
+          "class": "android.widget.Button",
+          "text": "全部 0",
+          "contentDesc": "全部 0",
+          "w": 88,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": null,
+          "class": "android.widget.Button",
+          "text": "常驻 0",
+          "contentDesc": "常驻 0",
+          "w": 88,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": null,
+          "class": "android.widget.Button",
+          "text": "一次性 0",
+          "contentDesc": "一次性 0",
+          "w": 88,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": null,
+          "class": "android.widget.Button",
+          "text": "异常 0",
+          "contentDesc": "异常 0",
+          "w": 70,
+          "h": 48,
+          "clipped": true,
+          "under48": false
+        }
+      ],
+      "fontSizesUnknown": true,
+      "colorsUnknown": true,
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "androidIds": [
+          "autotask_tasks_filters"
+        ],
+        "matchedIds": [
+          "autotask_tasks_filters"
+        ],
+        "rootIds": [
+          "autotask_tasks_filters"
+        ],
+        "contentDescs": [
+          "全部 0",
+          "常驻 0",
+          "一次性 0",
+          "异常 0"
+        ],
+        "clippedNodes": 1
+      }
+    },
+    {
+      "id": "meta",
+      "role": "ListMeta",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 267,
+        "w": 358,
+        "h": 31
+      },
+      "clippedBottom": false,
+      "nodeCount": 1,
+      "texts": [
+        "0 个任务 · 已显示 0"
+      ],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "fontSizesUnknown": true,
+      "colorsUnknown": true,
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "androidIds": [
+          "autotask_tasks_meta"
+        ],
+        "matchedIds": [
+          "autotask_tasks_meta"
+        ],
+        "rootIds": [
+          "autotask_tasks_meta"
+        ],
+        "contentDescs": [],
+        "clippedNodes": 0
+      }
+    },
+    {
+      "id": "list",
+      "role": "TaskList",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 298,
+        "w": 358,
+        "h": 448
+      },
+      "clippedBottom": false,
+      "nodeCount": 15,
+      "texts": [
+        "还没有任务",
+        "从模板开始，或新建一个。任务不会凭空出现。",
+        "新建任务",
+        "模板"
+      ],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [
+        {
+          "id": null,
+          "class": "android.widget.Button",
+          "text": "新建任务",
+          "contentDesc": null,
+          "w": 88,
+          "h": 48,
+          "clipped": true,
+          "under48": false
+        },
+        {
+          "id": null,
+          "class": "android.widget.Button",
+          "text": "模板",
+          "contentDesc": null,
+          "w": 88,
+          "h": 48,
+          "clipped": true,
+          "under48": false
+        },
+        {
+          "id": null,
+          "class": "android.widget.Button",
+          "text": "新建任务",
+          "contentDesc": null,
+          "w": 88,
+          "h": 48,
+          "clipped": true,
+          "under48": false
+        },
+        {
+          "id": null,
+          "class": "android.widget.Button",
+          "text": "模板",
+          "contentDesc": null,
+          "w": 88,
+          "h": 48,
+          "clipped": true,
+          "under48": false
+        }
+      ],
+      "fontSizesUnknown": true,
+      "colorsUnknown": true,
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "androidIds": [
+          "autotask_tasks_list",
+          "autotask_tasks_list_legacy"
+        ],
+        "matchedIds": [
+          "autotask_tasks_list",
+          "autotask_tasks_list_legacy"
+        ],
+        "rootIds": [
+          "autotask_tasks_list",
+          "autotask_tasks_list_legacy"
+        ],
+        "contentDescs": [],
+        "clippedNodes": 4
+      }
+    },
+    {
+      "id": "row",
+      "role": "TaskRow",
+      "present": false,
+      "visible": false,
+      "bounds": null,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "fontSizesUnknown": true,
+      "colorsUnknown": true,
+      "declaredVisibility": "absent",
+      "runtimeStateUnknown": false,
+      "meta": {
+        "androidIds": [
+          "task_card",
+          "task_row",
+          "task_title",
+          "task_meta",
+          "task_health",
+          "task_status",
+          "task_switch",
+          "task_more"
+        ],
+        "matchedIds": []
+      }
+    },
+    {
+      "id": "footer",
+      "role": "LoadMore",
+      "present": false,
+      "visible": false,
+      "bounds": null,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "fontSizesUnknown": true,
+      "colorsUnknown": true,
+      "declaredVisibility": "absent",
+      "runtimeStateUnknown": false,
+      "meta": {
+        "androidIds": [
+          "autotask_tasks_footer"
+        ],
+        "matchedIds": []
+      }
+    },
+    {
+      "id": "empty",
+      "role": "EmptyState",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 298,
+        "w": 358,
+        "h": 212
+      },
+      "clippedBottom": false,
+      "nodeCount": 5,
+      "texts": [
+        "还没有任务",
+        "从模板开始，或新建一个。任务不会凭空出现。",
+        "新建任务",
+        "模板"
+      ],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [
+        {
+          "id": null,
+          "class": "android.widget.Button",
+          "text": "新建任务",
+          "contentDesc": null,
+          "w": 88,
+          "h": 48,
+          "clipped": true,
+          "under48": false
+        },
+        {
+          "id": null,
+          "class": "android.widget.Button",
+          "text": "模板",
+          "contentDesc": null,
+          "w": 88,
+          "h": 48,
+          "clipped": true,
+          "under48": false
+        }
+      ],
+      "fontSizesUnknown": true,
+      "colorsUnknown": true,
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "androidIds": [
+          "autotask_tasks_empty"
+        ],
+        "matchedIds": [
+          "autotask_tasks_empty"
+        ],
+        "rootIds": [
+          "autotask_tasks_empty"
+        ],
+        "contentDescs": [],
+        "clippedNodes": 2
+      }
+    }
+  ]
+}

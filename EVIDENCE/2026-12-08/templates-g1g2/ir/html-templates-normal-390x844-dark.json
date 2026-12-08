@@ -1,0 +1,678 @@
+{
+  "schema": "autotask.ui-ir/v1",
+  "platform": "html",
+  "route": "templates",
+  "screenState": "normal",
+  "dataFixture": "packData-3packs",
+  "theme": "dark",
+  "viewport": {
+    "w": 390,
+    "h": 844,
+    "unit": "px"
+  },
+  "fontScale": 1,
+  "source": "file:///C:/Users/Administrator/Desktop/automation/repos/autotask/design/final/autotask-ui-final-v2.html?screen=templates&state=normal&theme=dark&w=390&dev=0",
+  "generatedAt": "2026-12-08T07:12:58.400Z",
+  "sections": [
+    {
+      "id": "head",
+      "role": "PageHead",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 84,
+        "w": 358,
+        "h": 60
+      },
+      "clippedBottom": false,
+      "nodeCount": 8,
+      "texts": [
+        "模板包",
+        "3 PACKS · 15 TASKS"
+      ],
+      "fontSizes": [
+        6.5,
+        25
+      ],
+      "colors": [
+        "#e8f4f1",
+        "#708783",
+        "#9db2ae",
+        "#111d22"
+      ],
+      "touchTargets": [
+        {
+          "id": null,
+          "class": "iconbtn",
+          "tag": "button",
+          "text": null,
+          "w": 48,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        }
+      ],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#templates .pagehead",
+        "rootCount": 1,
+        "rootTags": [
+          "div.pagehead"
+        ]
+      }
+    },
+    {
+      "id": "banner",
+      "role": "InfoBanner",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 153,
+        "w": 358,
+        "h": 43
+      },
+      "clippedBottom": false,
+      "nodeCount": 6,
+      "texts": [
+        "模板是任务包，不是平台身份",
+        "安装后进入任务库，可编辑、分享、导出。事件合约只是第 3 个场景包。"
+      ],
+      "fontSizes": [
+        6.5,
+        8
+      ],
+      "colors": [
+        "#e8f4f1",
+        "#5eead4",
+        "#9db2ae"
+      ],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#templates .inline-banner.accent",
+        "rootCount": 1,
+        "rootTags": [
+          "div.inline-banner.accent"
+        ]
+      }
+    },
+    {
+      "id": "filters",
+      "role": "FilterChips",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 205,
+        "w": 358,
+        "h": 22
+      },
+      "clippedBottom": false,
+      "nodeCount": 5,
+      "texts": [
+        "全部 3",
+        "效率",
+        "微信",
+        "场景包"
+      ],
+      "fontSizes": [
+        8.5
+      ],
+      "colors": [
+        "#e8f4f1",
+        "#5eead4",
+        "#708783"
+      ],
+      "touchTargets": [
+        {
+          "id": null,
+          "class": "on",
+          "tag": "button",
+          "text": "全部 3",
+          "w": 42,
+          "h": 22,
+          "clipped": false,
+          "under48": true
+        },
+        {
+          "id": null,
+          "class": null,
+          "tag": "button",
+          "text": "效率",
+          "w": 35,
+          "h": 22,
+          "clipped": false,
+          "under48": true
+        },
+        {
+          "id": null,
+          "class": null,
+          "tag": "button",
+          "text": "微信",
+          "w": 35,
+          "h": 22,
+          "clipped": false,
+          "under48": true
+        },
+        {
+          "id": null,
+          "class": null,
+          "tag": "button",
+          "text": "场景包",
+          "w": 44,
+          "h": 22,
+          "clipped": false,
+          "under48": true
+        }
+      ],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#templates #packFilters",
+        "rootCount": 1,
+        "rootTags": [
+          "div#packFilters.filters"
+        ]
+      }
+    },
+    {
+      "id": "grid",
+      "role": "PackGrid",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 232,
+        "w": 358,
+        "h": 353
+      },
+      "clippedBottom": false,
+      "nodeCount": 45,
+      "texts": [
+        "PK-01",
+        "日常效率",
+        "签到 · 通知转发 · 剪贴板收藏 · 夜间静音",
+        "6 TASKS",
+        "STARTER",
+        "TIME",
+        "NOTIFY",
+        "NO-SHIZUKU",
+        "推荐 · 约 2 分钟",
+        "IMPORT →",
+        "PK-02",
+        "微信自动化",
+        "朋友圈 · 拦截微信 · 进出提示 · 自定义手势",
+        "4 TASKS",
+        "EXAMPLE",
+        "UI EVENTS",
+        "A11Y",
+        "来自 examples.xtsks",
+        "PK-03",
+        "事件合约",
+        "导航 · 页面临测 · 控件树 · UP / DOWN 下单",
+        "5 TASKS",
+        "SCENARIO",
+        "HIGH RISK",
+        "CONFIRM",
+        "P0 未过不接真实资金",
+        "INBOX →"
+      ],
+      "fontSizes": [
+        5.5,
+        6,
+        7,
+        7.8,
+        9.5,
+        13
+      ],
+      "colors": [
+        "#e8f4f1",
+        "#0d151a",
+        "#708783",
+        "#7ee2b8",
+        "#04201c",
+        "#5eead4",
+        "#9db2ae",
+        "#111d22",
+        "#ff8a80",
+        "#ffb86b"
+      ],
+      "touchTargets": [
+        {
+          "id": null,
+          "class": "pack",
+          "tag": "div",
+          "text": null,
+          "w": 358,
+          "h": 112,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": null,
+          "class": "btn.primary",
+          "tag": "button",
+          "text": "IMPORT →",
+          "w": 55,
+          "h": 26,
+          "clipped": false,
+          "under48": true
+        },
+        {
+          "id": null,
+          "class": "pack",
+          "tag": "div",
+          "text": null,
+          "w": 358,
+          "h": 112,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": null,
+          "class": "btn",
+          "tag": "button",
+          "text": "IMPORT →",
+          "w": 55,
+          "h": 26,
+          "clipped": false,
+          "under48": true
+        },
+        {
+          "id": null,
+          "class": "pack.risk",
+          "tag": "div",
+          "text": null,
+          "w": 358,
+          "h": 112,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": null,
+          "class": "btn.danger",
+          "tag": "button",
+          "text": "INBOX →",
+          "w": 50,
+          "h": 26,
+          "clipped": false,
+          "under48": true
+        }
+      ],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#templates #packTemplates",
+        "rootCount": 1,
+        "rootTags": [
+          "div#packTemplates.templates-grid"
+        ]
+      }
+    },
+    {
+      "id": "pack",
+      "role": "PackCard",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 232,
+        "w": 358,
+        "h": 353
+      },
+      "clippedBottom": false,
+      "nodeCount": 44,
+      "texts": [
+        "PK-01",
+        "日常效率",
+        "签到 · 通知转发 · 剪贴板收藏 · 夜间静音",
+        "6 TASKS",
+        "STARTER",
+        "TIME",
+        "NOTIFY",
+        "NO-SHIZUKU",
+        "推荐 · 约 2 分钟",
+        "IMPORT →",
+        "PK-02",
+        "微信自动化",
+        "朋友圈 · 拦截微信 · 进出提示 · 自定义手势",
+        "4 TASKS",
+        "EXAMPLE",
+        "UI EVENTS",
+        "A11Y",
+        "来自 examples.xtsks",
+        "PK-03",
+        "事件合约",
+        "导航 · 页面临测 · 控件树 · UP / DOWN 下单",
+        "5 TASKS",
+        "SCENARIO",
+        "HIGH RISK",
+        "CONFIRM",
+        "P0 未过不接真实资金",
+        "INBOX →"
+      ],
+      "fontSizes": [
+        5.5,
+        6,
+        7,
+        7.8,
+        9.5,
+        13
+      ],
+      "colors": [
+        "#e8f4f1",
+        "#0d151a",
+        "#708783",
+        "#7ee2b8",
+        "#04201c",
+        "#5eead4",
+        "#9db2ae",
+        "#111d22",
+        "#ff8a80",
+        "#ffb86b"
+      ],
+      "touchTargets": [
+        {
+          "id": null,
+          "class": "pack",
+          "tag": "div",
+          "text": null,
+          "w": 358,
+          "h": 112,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": null,
+          "class": "btn.primary",
+          "tag": "button",
+          "text": "IMPORT →",
+          "w": 55,
+          "h": 26,
+          "clipped": false,
+          "under48": true
+        },
+        {
+          "id": null,
+          "class": "pack",
+          "tag": "div",
+          "text": null,
+          "w": 358,
+          "h": 112,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": null,
+          "class": "btn",
+          "tag": "button",
+          "text": "IMPORT →",
+          "w": 55,
+          "h": 26,
+          "clipped": false,
+          "under48": true
+        },
+        {
+          "id": null,
+          "class": "pack.risk",
+          "tag": "div",
+          "text": null,
+          "w": 358,
+          "h": 112,
+          "clipped": false,
+          "under48": false
+        },
+        {
+          "id": null,
+          "class": "btn.danger",
+          "tag": "button",
+          "text": "INBOX →",
+          "w": 50,
+          "h": 26,
+          "clipped": false,
+          "under48": true
+        }
+      ],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#templates .pack",
+        "rootCount": 3,
+        "rootTags": [
+          "div.pack",
+          "div.pack",
+          "div.pack.risk"
+        ]
+      }
+    },
+    {
+      "id": "packEmpty",
+      "role": "FilterEmptyState",
+      "present": true,
+      "visible": false,
+      "bounds": null,
+      "clippedBottom": false,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#templates #packEmpty",
+        "rootCount": 1,
+        "rootTags": [
+          "div#packEmpty.empty"
+        ]
+      }
+    },
+    {
+      "id": "import",
+      "role": "ImportBox",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 588,
+        "w": 358,
+        "h": 45
+      },
+      "clippedBottom": false,
+      "nodeCount": 3,
+      "texts": [
+        "＋ 从文件导入任务包",
+        ".xtsk / .xtsks · 支持整个文件夹"
+      ],
+      "fontSizes": [
+        5.5,
+        7
+      ],
+      "colors": [
+        "#e8f4f1",
+        "#111d22",
+        "#9db2ae",
+        "#708783"
+      ],
+      "touchTargets": [
+        {
+          "id": null,
+          "class": "importbox",
+          "tag": "div",
+          "text": null,
+          "w": 358,
+          "h": 45,
+          "clipped": false,
+          "under48": true
+        }
+      ],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#templates .importbox",
+        "rootCount": 1,
+        "rootTags": [
+          "div.importbox"
+        ]
+      }
+    },
+    {
+      "id": "note",
+      "role": "PageNote",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 643,
+        "w": 358,
+        "h": 12
+      },
+      "clippedBottom": false,
+      "nodeCount": 1,
+      "texts": [
+        "平台自带 4 个示例任务与 5 个事件合约预置任务；模板页只负责发现与安装。"
+      ],
+      "fontSizes": [
+        7.8
+      ],
+      "colors": [
+        "#708783"
+      ],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#templates .note",
+        "rootCount": 2,
+        "rootTags": [
+          "div.note",
+          "div.note"
+        ]
+      }
+    },
+    {
+      "id": "recent",
+      "role": "RecentSectionHead",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 671,
+        "w": 358,
+        "h": 16
+      },
+      "clippedBottom": false,
+      "nodeCount": 3,
+      "texts": [
+        "最近导入",
+        "RECENT"
+      ],
+      "fontSizes": [
+        7.5,
+        11.5
+      ],
+      "colors": [
+        "#e8f4f1",
+        "#708783"
+      ],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#templates .section",
+        "rootCount": 1,
+        "rootTags": [
+          "div.section"
+        ]
+      }
+    },
+    {
+      "id": "logrow",
+      "role": "RecentImportRow",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 695,
+        "w": 358,
+        "h": 80
+      },
+      "clippedBottom": false,
+      "nodeCount": 12,
+      "texts": [
+        "11.27",
+        "PK-01 日常效率",
+        "6 个任务 · 未自动启用",
+        "IMPORTED",
+        "11.26",
+        "examples.xtsks",
+        "4 个示例任务 · 保留两者"
+      ],
+      "fontSizes": [
+        5.5,
+        7,
+        9
+      ],
+      "colors": [
+        "#e8f4f1",
+        "#708783",
+        "#7ee2b8"
+      ],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#templates .logrow",
+        "rootCount": 2,
+        "rootTags": [
+          "div.logrow",
+          "div.logrow"
+        ]
+      }
+    },
+    {
+      "id": "state",
+      "role": "StateLayer",
+      "present": false,
+      "visible": false,
+      "bounds": null,
+      "clippedBottom": false,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#templates .state-layer[data-kind]",
+        "rootCount": 0,
+        "rootTags": []
+      }
+    },
+    {
+      "id": "long",
+      "role": "LongContentBlock",
+      "present": false,
+      "visible": false,
+      "bounds": null,
+      "clippedBottom": false,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#templates .long-block",
+        "rootCount": 0,
+        "rootTags": []
+      }
+    }
+  ]
+}

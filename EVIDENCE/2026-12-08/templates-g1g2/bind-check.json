@@ -1,0 +1,350 @@
+{
+  "schema": "autotask.ui-anchor-binding/v1",
+  "as_of": "2026-12-08",
+  "ok": true,
+  "routes": [
+    {
+      "route": "home",
+      "contract": "design/final/contract/home.contract.json",
+      "binding": "design/final/contract/home.bindings.json",
+      "anchors": 10,
+      "bound": 10,
+      "exempt": 0,
+      "unknown": 0,
+      "invalid": 0,
+      "errors": []
+    },
+    {
+      "route": "tasks",
+      "contract": "design/final/contract/tasks.contract.json",
+      "binding": "design/final/contract/tasks.bindings.json",
+      "anchors": 8,
+      "bound": 8,
+      "exempt": 0,
+      "unknown": 0,
+      "invalid": 0,
+      "errors": []
+    },
+    {
+      "route": "templates",
+      "contract": "design/final/contract/templates.contract.json",
+      "binding": "design/final/contract/templates.bindings.json",
+      "anchors": 12,
+      "bound": 10,
+      "exempt": 2,
+      "unknown": 0,
+      "invalid": 0,
+      "errors": []
+    }
+  ],
+  "totals": {
+    "anchors": 30,
+    "bound": 28,
+    "exempt": 2,
+    "unknown": 0,
+    "invalid": 0
+  },
+  "per_anchor": [
+    {
+      "route": "home",
+      "id": "brand",
+      "class": "layout",
+      "bound": true,
+      "target": "app/src/main/res/layout/fragment_workbench.xml#workbench_brand_row",
+      "evidence_count": 3,
+      "note": "品牌行是静态 XML 水平容器（57dp），聚合品牌图标、标题、平台文案、主题与通知按钮，属容器布局而非单一控件，归 layout。",
+      "errors": []
+    },
+    {
+      "route": "home",
+      "id": "hero",
+      "class": "direct",
+      "bound": true,
+      "target": "app/src/main/res/layout/fragment_workbench.xml#workbench_hero",
+      "evidence_count": 3,
+      "note": "原型 .hero 主标题直接对应静态 TextView workbench_hero；workbench_kicker/workbench_hero_desc 是同区兄弟节点。",
+      "errors": []
+    },
+    {
+      "route": "home",
+      "id": "metrics",
+      "class": "layout",
+      "bound": true,
+      "target": "app/src/main/res/layout/fragment_workbench.xml#workbench_metric_row",
+      "evidence_count": 2,
+      "note": "指标行是静态水平 LinearLayout 容器，内含 today/success/inbox/resident 四张指标卡，属布局容器。",
+      "errors": []
+    },
+    {
+      "route": "home",
+      "id": "notification",
+      "class": "layout",
+      "bound": true,
+      "target": "app/src/main/res/layout/fragment_workbench.xml#workbench_notification_banner",
+      "evidence_count": 2,
+      "note": "通知权限横幅是静态 MaterialCardView 容器（默认 gone，denied 态显示），含标题/正文/去开启/本次不再提示。",
+      "errors": []
+    },
+    {
+      "route": "home",
+      "id": "empty",
+      "class": "layout",
+      "bound": true,
+      "target": "app/src/main/res/layout/fragment_workbench.xml#workbench_empty_card",
+      "evidence_count": 2,
+      "note": "空态卡是静态 LinearLayout 容器（minHeight 223dp），聚合图标、标题、正文与新建/模板两个按钮。",
+      "errors": []
+    },
+    {
+      "route": "home",
+      "id": "running",
+      "class": "layout",
+      "bound": true,
+      "target": "app/src/main/res/layout/fragment_workbench.xml#workbench_running_card",
+      "evidence_count": 2,
+      "note": "正在执行卡是静态 MaterialCardView 容器，内部含标题、状态芯片、计时、进度、当前步骤与操作区。",
+      "errors": []
+    },
+    {
+      "route": "home",
+      "id": "quick",
+      "class": "layout",
+      "bound": true,
+      "target": "app/src/main/res/layout/fragment_workbench.xml#workbench_quick_grid",
+      "evidence_count": 2,
+      "note": "快速开始是静态 GridLayout（2 列 2 行）容器，新建/手势/点击/导入四个入口卡均在 XML 内。",
+      "errors": []
+    },
+    {
+      "route": "home",
+      "id": "inbox",
+      "class": "layout",
+      "bound": true,
+      "target": "app/src/main/res/layout/fragment_workbench.xml#workbench_inbox_card",
+      "evidence_count": 2,
+      "note": "收件箱卡是静态 MaterialCardView 容器，含计数、标题、正文与 REVIEW 入口。",
+      "errors": []
+    },
+    {
+      "route": "home",
+      "id": "recent",
+      "class": "series",
+      "bound": true,
+      "target": "app/src/main/res/layout/item_recent_run.xml#recent_title",
+      "evidence_count": 4,
+      "note": "最近运行是重复行集合：bindRecent() 对每条 Run inflate item_recent_run.xml 后 addView（最多 3 行），一个锚点代表 N 行，归 series。",
+      "errors": []
+    },
+    {
+      "route": "home",
+      "id": "checks",
+      "class": "layout",
+      "bound": true,
+      "target": "app/src/main/res/layout/fragment_workbench.xml#workbench_checks_container",
+      "evidence_count": 3,
+      "note": "平台检查区根是静态垂直 LinearLayout 容器（workbench_checks_container）；4 个检查行由 bindChecks() 运行时注入容器，锚点绑定到静态容器 id，归 layout。",
+      "errors": []
+    },
+    {
+      "route": "tasks",
+      "id": "head",
+      "class": "dynamic",
+      "bound": true,
+      "target": "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt#autotask_tasks_head",
+      "evidence_count": 3,
+      "note": "tasks 页为 Kotlin 组装、无 fragment_tasks.xml；头部行在 buildHeader() 中 new LinearLayout 并赋 id（ids.xml 仅声明稳定 id），属运行时注入，归 dynamic。",
+      "errors": []
+    },
+    {
+      "route": "tasks",
+      "id": "search",
+      "class": "dynamic",
+      "bound": true,
+      "target": "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt#autotask_tasks_search",
+      "evidence_count": 3,
+      "note": "搜索卡 MaterialCardView 在 buildSearch() 中代码创建并赋 id；搜索输入框 autotask_tasks_search_input 与清除按钮 autotask_tasks_search_clear 同为代码创建。",
+      "errors": []
+    },
+    {
+      "route": "tasks",
+      "id": "filters",
+      "class": "component",
+      "bound": true,
+      "target": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/PlatformFilterRow.kt#PlatformFilterRow",
+      "evidence_count": 4,
+      "note": "筛选 chips 复用共享自定义 View PlatformFilterRow（HorizontalScrollView，tasks/templates/logs 共用）；在 buildFilterRow() 实例化并赋 autotask_tasks_filters，归 component。",
+      "errors": []
+    },
+    {
+      "route": "tasks",
+      "id": "meta",
+      "class": "dynamic",
+      "bound": true,
+      "target": "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt#autotask_tasks_meta",
+      "evidence_count": 2,
+      "note": "列表元信息 TextView 在 init 中代码创建并赋 id（metaText），随筛选/分页/加载状态更新文案，无静态布局节点。",
+      "errors": []
+    },
+    {
+      "route": "tasks",
+      "id": "list",
+      "class": "dynamic",
+      "bound": true,
+      "target": "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt#autotask_tasks_list",
+      "evidence_count": 3,
+      "note": "列表宿主 FrameLayout（listHost）在 init 中代码创建并赋 autotask_tasks_list，内含 legacy ScrollView（autotask_tasks_list_legacy）与 Paging RecyclerView；具体任务行由 row 锚点单独绑定。",
+      "errors": []
+    },
+    {
+      "route": "tasks",
+      "id": "row",
+      "class": "series",
+      "bound": true,
+      "target": "app/src/main/res/layout/item_task_row.xml#task_card",
+      "evidence_count": 4,
+      "note": "任务行是重复条目：inflateTaskRow() 与 TaskPagingAdapter 均 inflate item_task_row.xml，一个锚点代表 N 个任务行；task_title/task_meta/task_health/task_status/task_switch/task_more 等子 id 都在该行布局内。",
+      "errors": []
+    },
+    {
+      "route": "tasks",
+      "id": "footer",
+      "class": "dynamic",
+      "bound": true,
+      "target": "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt#autotask_tasks_footer",
+      "evidence_count": 2,
+      "note": "加载更多按钮在 rebuild() 中以 outlineButton 代码创建并赋 id，仅在存在更多数据时 addView 到列表尾部。",
+      "errors": []
+    },
+    {
+      "route": "tasks",
+      "id": "empty",
+      "class": "dynamic",
+      "bound": true,
+      "target": "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt#autotask_tasks_empty",
+      "evidence_count": 2,
+      "note": "空态容器在空态渲染分支中代码创建并赋 id（含清除筛选按钮），tasks 页无 fragment_tasks.xml 静态节点。",
+      "errors": []
+    },
+    {
+      "route": "templates",
+      "id": "head",
+      "class": "dynamic",
+      "bound": true,
+      "target": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt#headerRow",
+      "evidence_count": 4,
+      "note": "页头行 headerRow 是 rebuild() 中代码 new 的水平 LinearLayout（:85-104），内含标题块（:89-101）与 importIconButton()（:147-165）；templates 无 fragment_templates.xml 静态节点、ids.xml 也无 templates 稳定 id，属运行时注入，归 dynamic。",
+      "errors": []
+    },
+    {
+      "route": "templates",
+      "id": "banner",
+      "class": "dynamic",
+      "bound": true,
+      "target": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt#banner",
+      "evidence_count": 3,
+      "note": "说明横幅由 banner() 代码构建 MaterialCardView（:167-182，kit.card 内放 BodySmall 文案），rebuild() 在 :108-114 注入；对应原型 #templates .inline-banner.accent。",
+      "errors": []
+    },
+    {
+      "route": "templates",
+      "id": "filters",
+      "class": "component",
+      "bound": true,
+      "target": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/PlatformFilterRow.kt#PlatformFilterRow",
+      "evidence_count": 4,
+      "note": "筛选 chips 复用共享自定义 View PlatformFilterRow（HorizontalScrollView，tasks/templates/logs 共用）；TemplatesPage 在 :117 实例化、:121 调 render() 灌入 ALL/EFFICIENCY/WECHAT/SCENARIO 四个 Option，归 component。",
+      "errors": []
+    },
+    {
+      "route": "templates",
+      "id": "grid",
+      "class": "layout",
+      "bound": true,
+      "target": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt#visible.forEach",
+      "evidence_count": 2,
+      "note": "原型 #packTemplates 是 flex 纵向网格容器（design/final/autotask-ui-final-v2.html:348 .templates-grid{display:flex;flex-direction:column}）；生产无独立网格 ViewGroup，packCard 由 visible.forEach 直接 addView 到 TemplatesPage 根 LinearLayout（:134，根类声明 :34）。锚点绑定到卡片注入点/根容器，归 layout。",
+      "errors": []
+    },
+    {
+      "route": "templates",
+      "id": "pack",
+      "class": "series",
+      "bound": true,
+      "target": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt#packCard",
+      "evidence_count": 3,
+      "note": "模板包卡片是重复条目：rebuild() 对 visible 中每个包调用 packCard(it)（:134），packCard() 代码构建 MaterialCardView（:184-265），一个锚点代表 N 张包卡（原型 3 张 .pack）。生产无 item 布局 XML、无 Adapter，target 指向 Kotlin 卡片工厂 packCard 而非 item xml，归 series。",
+      "errors": []
+    },
+    {
+      "route": "templates",
+      "id": "packEmpty",
+      "class": "exempt",
+      "bound": false,
+      "target": null,
+      "evidence_count": 3,
+      "note": null,
+      "errors": []
+    },
+    {
+      "route": "templates",
+      "id": "import",
+      "class": "dynamic",
+      "bound": true,
+      "target": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt#clickableRow",
+      "evidence_count": 3,
+      "note": "导入入口由 kit.clickableRow() 代码创建（TemplatesPage.kt:137-140，点击回调 host.importFromFile()），对应原型 .importbox（HTML:887）；无静态布局节点，归 dynamic。",
+      "errors": []
+    },
+    {
+      "route": "templates",
+      "id": "note",
+      "class": "dynamic",
+      "bound": true,
+      "target": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt#autotask_tpl_note",
+      "evidence_count": 3,
+      "note": "原型 #templates 内有 2 个 .note（HTML:888 与 :892）；生产主说明 note 在 rebuild() :143 用 kit.note(autotask_tpl_note)，第二条说明由 conflictCard() 内 kit.note(autotask_tpl_conflict_note) 承载（:345）。锚点绑定到主说明注入点，归 dynamic；两条 note 与生产文案的 1:1 对齐留待 G2。",
+      "errors": []
+    },
+    {
+      "route": "templates",
+      "id": "recent",
+      "class": "dynamic",
+      "bound": true,
+      "target": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt#sectionTitle",
+      "evidence_count": 2,
+      "note": "最近导入区块标题由 addRecent() 内 kit.sectionTitle(R.string.autotask_tpl_recent_title, \"RECENT\") 代码创建（:351），对应原型 .section「最近导入 RECENT」（HTML:889）；无静态布局，归 dynamic。",
+      "errors": []
+    },
+    {
+      "route": "templates",
+      "id": "logrow",
+      "class": "dynamic",
+      "bound": true,
+      "target": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt#lastImport",
+      "evidence_count": 3,
+      "note": "原型 .logrow 是 2 行重复导入记录（HTML:890-891，11.27/11.26）；生产 addRecent() 仅在 TaskImporter.lastImport 非空时渲染 1 张聚合 kit.card（:357-365，文案 autotask_tpl_recent_item），无 item 布局 XML、无 Adapter，不满足 series「一锚点代表 N 个重复行模板」的特征，故归 dynamic 而非 series；原型 2 行 vs 生产 1 张聚合卡的结构差异记为 G2 缺口。",
+      "errors": []
+    },
+    {
+      "route": "templates",
+      "id": "state",
+      "class": "dynamic",
+      "bound": true,
+      "target": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/TemplatesPage.kt#renderError",
+      "evidence_count": 5,
+      "note": "通用状态层对应生产已存在的错误/空态注入点：renderError()（:60-68，kit.errorState :63）与 rebuild() 全空分支 kit.emptyState（:75-79）。loading 态生产未调用 kit.skeleton()、denied 态无权限实现，状态覆盖不全；锚点绑定到真实存在的 renderError 注入点，归 dynamic，缺失状态在 REPORT 与契约 states 中如实标注。",
+      "errors": []
+    },
+    {
+      "route": "templates",
+      "id": "long",
+      "class": "exempt",
+      "bound": false,
+      "target": null,
+      "evidence_count": 2,
+      "note": null,
+      "errors": []
+    }
+  ],
+  "errors": []
+}

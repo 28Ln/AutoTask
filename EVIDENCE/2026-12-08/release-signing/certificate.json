@@ -1,0 +1,75 @@
+{
+  "as_of": "2026-12-08",
+  "evidence_type": "installer_signed_local_test_keystore",
+  "installer_signed_evidence": {
+    "status": "present",
+    "scope": "本地测试 release keystore 签名的 release APK；非上架正式密钥，不能据此声称 formal_release_ready",
+    "rule_reference": "docs/governance/MEASUREMENT-RULES.md §6 installer_signed"
+  },
+  "formal_release_ready": false,
+  "formal_release_ready_reason": "本轮仅具备本地测试 keystore 的签名与验证证据；正式发布密钥、release notes、回滚路径、P0 关闭、干净设备安装验证均未完成。",
+  "apk": {
+    "path_repo_relative": "app/build/outputs/apk/release/app-release.apk",
+    "path_absolute": "C:\\Users\\Administrator\\Desktop\\automation\\repos\\autotask\\app\\build\\outputs\\apk\\release\\app-release.apk",
+    "file_name": "app-release.apk",
+    "size_bytes": 39625702,
+    "size_human": "约 37.79 MiB（39,625,702 bytes）",
+    "sha256": "3C6BACDFF172C78F4D52D5BF0379BE034E5380714A58CCEE742971BC161A2406"
+  },
+  "signing_certificate": {
+    "subject": "CN=AutoTask Test, OU=Local, O=AutoTask, C=CN",
+    "issuer": "CN=AutoTask Test, OU=Local, O=AutoTask, C=CN",
+    "self_signed": true,
+    "valid_from": "2026-12-08T15:05:08+08:00",
+    "valid_until": "2036-12-05T15:05:08+08:00",
+    "validity_days": 3650,
+    "signature_algorithm": "SHA256withRSA",
+    "key_algorithm": "RSA",
+    "key_size_bits": 2048,
+    "certificate_sha256": "E7B8BA0CF635718703CC0D1F59540BB7DBA516A8CC2515AA94E45EBBB6F72AC6",
+    "certificate_sha256_colon": "E7:B8:BA:0C:F6:35:71:87:03:CC:0D:1F:59:54:0B:B7:DB:A5:16:A8:CC:25:15:AA:94:E4:5E:BB:B6:F7:2A:C6",
+    "certificate_sha1": "D22028B35B3C3552F96751758FDE44C937040ED7"
+  },
+  "keystore": {
+    "path_repo_relative": "~/.autotask-signing/autotask-test-release.jks",
+    "path_absolute": "C:\\Users\\Administrator\\Desktop\\automation\\repos\\autotask\\~/.autotask-signing\\autotask-test-release.jks",
+    "type": "JKS",
+    "alias": "autotask-test",
+    "store_password_location": "~/.autotask-signing/autotask-test-release.password（本地随机 32 位；gitignored；不入库；不在任何证据/日志中回显明文）",
+    "key_password_location": "同 store_password（本测试 keystore 的 key 密码与 store 密码相同）",
+    "git_ignore_rule": ".gitignore:26 新增 ~/.autotask-signing/（keystore 另被 .gitignore:23 *.jks 覆盖）"
+  },
+  "apksigner_verify": {
+    "tool": "E:\\Program Files\\Android\\SDK\\build-tools\\35.0.0\\apksigner.bat",
+    "tool_version": "0.9（build-tools 35.0.0）",
+    "command": "apksigner verify --verbose --print-certs app/build/outputs/apk/release/app-release.apk",
+    "exit_code": 0,
+    "result": "Verifies",
+    "schemes": {
+      "v1_jarsigning": false,
+      "v2_apk_signature_scheme": true,
+      "v3_apk_signature_scheme": false,
+      "v3_1": false,
+      "v4": false,
+      "source_stamp": false
+    },
+    "at_least_v2_or_v3_passed": true,
+    "full_output_file": "apksigner-verify.txt"
+  },
+  "build": {
+    "command": ".\\gradlew.bat :app:assembleRelease --offline",
+    "gradle_exit_code": 0,
+    "build_result": "BUILD SUCCESSFUL in 9m 6s",
+    "built_at": "2026-12-08T15:15:34+08:00",
+    "version_code": 19,
+    "version_name": "2.1.0-fusion"
+  },
+  "security": {
+    "git_add_commit_or_push": "none performed（未 git add / commit / push）",
+    "private_key_committed": false,
+    "password_in_tracked_files": false,
+    "debug_keystore_used_as_installer_signed_evidence": false,
+    "debug_keystore_modified": false,
+    "keystore_and_password_gitignored": true
+  }
+}

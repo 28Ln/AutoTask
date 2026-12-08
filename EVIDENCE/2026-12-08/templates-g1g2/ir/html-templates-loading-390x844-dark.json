@@ -1,0 +1,330 @@
+{
+  "schema": "autotask.ui-ir/v1",
+  "platform": "html",
+  "route": "templates",
+  "screenState": "loading",
+  "dataFixture": "packData-3packs",
+  "theme": "dark",
+  "viewport": {
+    "w": 390,
+    "h": 844,
+    "unit": "px"
+  },
+  "fontScale": 1,
+  "source": "file:///C:/Users/Administrator/Desktop/automation/repos/autotask/design/final/autotask-ui-final-v2.html?screen=templates&state=loading&theme=dark&w=390&dev=0",
+  "generatedAt": "2026-12-08T07:13:07.173Z",
+  "sections": [
+    {
+      "id": "head",
+      "role": "PageHead",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 84,
+        "w": 358,
+        "h": 60
+      },
+      "clippedBottom": false,
+      "nodeCount": 8,
+      "texts": [
+        "模板包",
+        "3 PACKS · 15 TASKS"
+      ],
+      "fontSizes": [
+        6.5,
+        25
+      ],
+      "colors": [
+        "#e8f4f1",
+        "#708783",
+        "#9db2ae",
+        "#111d22"
+      ],
+      "touchTargets": [
+        {
+          "id": null,
+          "class": "iconbtn",
+          "tag": "button",
+          "text": null,
+          "w": 48,
+          "h": 48,
+          "clipped": false,
+          "under48": false
+        }
+      ],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#templates .pagehead",
+        "rootCount": 1,
+        "rootTags": [
+          "div.pagehead"
+        ]
+      }
+    },
+    {
+      "id": "banner",
+      "role": "InfoBanner",
+      "present": true,
+      "visible": false,
+      "bounds": null,
+      "clippedBottom": false,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#templates .inline-banner.accent",
+        "rootCount": 1,
+        "rootTags": [
+          "div.inline-banner.accent.st-hidden"
+        ]
+      }
+    },
+    {
+      "id": "filters",
+      "role": "FilterChips",
+      "present": true,
+      "visible": false,
+      "bounds": null,
+      "clippedBottom": false,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#templates #packFilters",
+        "rootCount": 1,
+        "rootTags": [
+          "div#packFilters.filters.st-hidden"
+        ]
+      }
+    },
+    {
+      "id": "grid",
+      "role": "PackGrid",
+      "present": true,
+      "visible": false,
+      "bounds": null,
+      "clippedBottom": false,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#templates #packTemplates",
+        "rootCount": 1,
+        "rootTags": [
+          "div#packTemplates.templates-grid.st-hidden"
+        ]
+      }
+    },
+    {
+      "id": "pack",
+      "role": "PackCard",
+      "present": true,
+      "visible": false,
+      "bounds": null,
+      "clippedBottom": false,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#templates .pack",
+        "rootCount": 3,
+        "rootTags": [
+          "div.pack",
+          "div.pack",
+          "div.pack.risk"
+        ]
+      }
+    },
+    {
+      "id": "packEmpty",
+      "role": "FilterEmptyState",
+      "present": true,
+      "visible": false,
+      "bounds": null,
+      "clippedBottom": false,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#templates #packEmpty",
+        "rootCount": 1,
+        "rootTags": [
+          "div#packEmpty.empty.st-hidden"
+        ]
+      }
+    },
+    {
+      "id": "import",
+      "role": "ImportBox",
+      "present": true,
+      "visible": false,
+      "bounds": null,
+      "clippedBottom": false,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#templates .importbox",
+        "rootCount": 1,
+        "rootTags": [
+          "div.importbox.st-hidden"
+        ]
+      }
+    },
+    {
+      "id": "note",
+      "role": "PageNote",
+      "present": true,
+      "visible": false,
+      "bounds": null,
+      "clippedBottom": false,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#templates .note",
+        "rootCount": 2,
+        "rootTags": [
+          "div.note.st-hidden",
+          "div.note.st-hidden"
+        ]
+      }
+    },
+    {
+      "id": "recent",
+      "role": "RecentSectionHead",
+      "present": true,
+      "visible": false,
+      "bounds": null,
+      "clippedBottom": false,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#templates .section",
+        "rootCount": 1,
+        "rootTags": [
+          "div.section.st-hidden"
+        ]
+      }
+    },
+    {
+      "id": "logrow",
+      "role": "RecentImportRow",
+      "present": true,
+      "visible": false,
+      "bounds": null,
+      "clippedBottom": false,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#templates .logrow",
+        "rootCount": 2,
+        "rootTags": [
+          "div.logrow.st-hidden",
+          "div.logrow.st-hidden"
+        ]
+      }
+    },
+    {
+      "id": "state",
+      "role": "StateLayer",
+      "present": true,
+      "visible": true,
+      "bounds": {
+        "x": 16,
+        "y": 144,
+        "w": 358,
+        "h": 439
+      },
+      "clippedBottom": false,
+      "nodeCount": 19,
+      "texts": [
+        "正在加载",
+        "正在读取数据，请稍候。",
+        "加载中 · 模板包 · templates"
+      ],
+      "fontSizes": [
+        8,
+        11,
+        20
+      ],
+      "colors": [
+        "#e8f4f1",
+        "#9db2ae",
+        "#111d22",
+        "#0d151a",
+        "#708783"
+      ],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#templates .state-layer[data-kind]",
+        "rootCount": 1,
+        "rootTags": [
+          "div.state-layer"
+        ]
+      }
+    },
+    {
+      "id": "long",
+      "role": "LongContentBlock",
+      "present": false,
+      "visible": false,
+      "bounds": null,
+      "clippedBottom": false,
+      "nodeCount": 0,
+      "texts": [],
+      "fontSizes": [],
+      "colors": [],
+      "touchTargets": [],
+      "declaredVisibility": null,
+      "runtimeStateUnknown": false,
+      "meta": {
+        "selector": "#templates .long-block",
+        "rootCount": 0,
+        "rootTags": []
+      }
+    }
+  ]
+}
