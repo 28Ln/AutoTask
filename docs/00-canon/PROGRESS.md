@@ -2,7 +2,7 @@
 
 <!-- progress:auto:begin -->
 > **自动进度（唯一机器源）**：`workflow/progress-state.json`；生成 `node tools/progress.js`；校验 `node tools/progress.js --check`。
-> HEAD `7749a52`（生成锚点）· tag `consolidation-2026-12-02` · TRACKED `1632`
+> HEAD `c487773`（生成锚点）· tag `consolidation-2026-12-02` · TRACKED `1633`
 > 任务图：`repo-consolidation` 14/14 done, 0 doing, 0 todo；`ui-1to1-closeout` 3/22 done, 10 doing, 9 todo
 > Gate：G0 PASS / G1 DOING / G2 DOING / G2.5 PASS / G3 TODO / G4 TODO / G5 TODO
 > 指标：JVM 129 · lint 0/626 · 1:1 0/14 达标 · 加权 75.7%（源 `workflow/metrics.json`）
