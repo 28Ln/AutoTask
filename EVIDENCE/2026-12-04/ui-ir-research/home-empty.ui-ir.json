@@ -1,0 +1,518 @@
+{
+  "schema": "autotask.ui-ir/v1",
+  "route": "home",
+  "title": "工作台 / 空态 / 360-420dp / dark",
+  "canvas": {
+    "widthDp": 390,
+    "heightDp": 844,
+    "densityDpi": 420,
+    "fontScale": 1.0,
+    "theme": "dark",
+    "insets": {
+      "topDp": 0,
+      "bottomDp": 0
+    }
+  },
+  "stateModel": {
+    "screenState": "empty",
+    "fixture": "home-empty",
+    "params": {
+      "runs": 0,
+      "failedRuns": 0,
+      "inbox": 0
+    }
+  },
+  "source": {
+    "prototype": "design/final/autotask-ui-final-v2.html",
+    "screen": "home",
+    "uiSpec": "design/final/UI_SPEC.md#4-home",
+    "tokens": "design/final/tokens.json",
+    "contract": "design/final/contract/home.contract.json",
+    "note": "示例只覆盖工作台首屏的 8 个语义节点；不替代现有 home.contract.json。"
+  },
+  "tree": {
+    "id": "home",
+    "component": "Page",
+    "role": "page",
+    "children": [
+      {
+        "id": "home.top_bar",
+        "component": "BrandBar",
+        "role": "header",
+        "tokens": {
+          "height": "size.topbar",
+          "background": "color.bg",
+          "title": "type.h3"
+        },
+        "html": {
+          "selector": "[data-ui-id='home.top_bar']",
+          "dataUiId": "home.top_bar",
+          "note": "原型尚无 data-ui-id，需非视觉标注后启用。"
+        },
+        "android": {
+          "status": "manual",
+          "layout": "fragment_workbench.xml",
+          "id": "workbench_brand_title",
+          "note": "signal 入口在布局中未找到独立 id。"
+        },
+        "a11y": {
+          "role": "heading",
+          "label": "AutoTask 工作台",
+          "order": 1
+        },
+        "actions": [
+          {
+            "id": "open_signal",
+            "trigger": "click",
+            "target": "signal",
+            "critical": false
+          },
+          {
+            "id": "toggle_theme",
+            "trigger": "click",
+            "target": "theme",
+            "critical": false
+          },
+          {
+            "id": "open_inbox",
+            "trigger": "click",
+            "target": "inbox",
+            "critical": false
+          }
+        ]
+      },
+      {
+        "id": "home.heading",
+        "component": "PageHeading",
+        "role": "section",
+        "tokens": {
+          "title": "type.h1",
+          "caption": "type.caption"
+        },
+        "html": {
+          "selector": "[data-ui-id='home.heading']",
+          "dataUiId": "home.heading"
+        },
+        "android": {
+          "status": "bound",
+          "layout": "fragment_workbench.xml",
+          "id": "workbench_hero"
+        },
+        "props": {
+          "title": "工作台",
+          "caption": "本地任务运行概览"
+        }
+      },
+      {
+        "id": "home.metrics",
+        "component": "MetricGrid",
+        "role": "section",
+        "tokens": {
+          "gap": "space.grid",
+          "surface": "color.surface",
+          "radius": "radius.card"
+        },
+        "html": {
+          "selector": "[data-ui-id='home.metrics']",
+          "dataUiId": "home.metrics"
+        },
+        "android": {
+          "status": "bound",
+          "layout": "fragment_workbench.xml",
+          "id": "workbench_metric_row"
+        },
+        "props": {
+          "items": [
+            {
+              "id": "today",
+              "value": "0",
+              "label": "今日运行"
+            },
+            {
+              "id": "success",
+              "value": "—",
+              "label": "成功率"
+            },
+            {
+              "id": "inbox",
+              "value": "0",
+              "label": "待处理"
+            },
+            {
+              "id": "resident",
+              "value": "0",
+              "label": "常驻任务"
+            }
+          ]
+        }
+      },
+      {
+        "id": "home.notice",
+        "component": "NoticeBanner",
+        "role": "banner",
+        "tokens": {
+          "background": "color.surface_2",
+          "text": "color.text_2"
+        },
+        "html": {
+          "selector": "[data-ui-id='home.notice']",
+          "dataUiId": "home.notice"
+        },
+        "android": {
+          "status": "bound",
+          "layout": "fragment_workbench.xml",
+          "id": "workbench_notification_banner"
+        },
+        "states": [
+          {
+            "state": "empty",
+            "visibility": "hide",
+            "reason": "failedRuns=0 时不展示失败提示。"
+          }
+        ]
+      },
+      {
+        "id": "home.quick_start",
+        "component": "QuickStartCard",
+        "role": "card",
+        "tokens": {
+          "background": "color.surface",
+          "radius": "radius.card",
+          "gap": "space.grid"
+        },
+        "html": {
+          "selector": "[data-ui-id='home.quick_start']",
+          "dataUiId": "home.quick_start"
+        },
+        "android": {
+          "status": "manual",
+          "layout": "fragment_workbench.xml",
+          "id": "workbench_empty_card",
+          "note": "empty_card 的用途待设计确认（快速开始 vs 空态），不能当作已绑定。"
+        },
+        "props": {
+          "title": "开始一个任务",
+          "actions": [
+            "新建任务",
+            "从模板开始"
+          ]
+        },
+        "actions": [
+          {
+            "id": "new_task",
+            "trigger": "click",
+            "target": "editor",
+            "critical": true
+          },
+          {
+            "id": "browse_templates",
+            "trigger": "click",
+            "target": "templates",
+            "critical": true
+          }
+        ]
+      },
+      {
+        "id": "home.recent",
+        "component": "Section",
+        "role": "section",
+        "tokens": {
+          "gap": "space.section"
+        },
+        "html": {
+          "selector": "[data-ui-id='home.recent']",
+          "dataUiId": "home.recent"
+        },
+        "android": {
+          "status": "manual",
+          "layout": "fragment_workbench.xml",
+          "note": "Section wrapper 没有独立 id；动态列表在 workbench_checks_container。"
+        },
+        "children": [
+          {
+            "id": "home.recent.list",
+            "component": "TaskList",
+            "role": "list",
+            "html": {
+              "selector": "[data-ui-id='home.recent.list']",
+              "dataUiId": "home.recent.list"
+            },
+            "android": {
+              "status": "bound",
+              "layout": "fragment_workbench.xml",
+              "id": "workbench_checks_container"
+            },
+            "states": [
+              {
+                "state": "empty",
+                "visibility": "hide"
+              }
+            ]
+          },
+          {
+            "id": "home.recent.empty",
+            "component": "EmptyState",
+            "role": "empty",
+            "tokens": {
+              "title": "type.body",
+              "body": "type.body_small",
+              "text": "color.text_2"
+            },
+            "html": {
+              "selector": "[data-ui-id='home.recent.empty']",
+              "dataUiId": "home.recent.empty"
+            },
+            "android": {
+              "status": "missing",
+              "layout": "fragment_workbench.xml",
+              "note": "当前布局没有独立的空态容器；empty_card 可能是快速开始卡，需要设计确认。"
+            },
+            "props": {
+              "title": "还没有运行记录",
+              "body": "从模板开始，或新建一个任务。"
+            },
+            "states": [
+              {
+                "state": "normal",
+                "visibility": "hide"
+              },
+              {
+                "state": "empty",
+                "visibility": "show"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "home.bottom_nav",
+        "component": "BottomNav",
+        "role": "nav",
+        "tokens": {
+          "height": "size.bottomnav",
+          "background": "color.surface",
+          "active": "color.accent"
+        },
+        "html": {
+          "selector": "[data-ui-id='home.bottom_nav']",
+          "dataUiId": "home.bottom_nav"
+        },
+        "android": {
+          "status": "manual",
+          "layout": "activity_main.xml",
+          "note": "底部导航在 Activity 容器中，不在 fragment_workbench.xml。"
+        },
+        "props": {
+          "items": [
+            "工作台",
+            "任务",
+            "模板",
+            "工具"
+          ]
+        },
+        "a11y": {
+          "role": "navigation",
+          "label": "主导航",
+          "order": 99
+        }
+      }
+    ]
+  },
+  "states": [
+    {
+      "id": "empty",
+      "when": {
+        "screenState": "empty",
+        "fixture": "home-empty"
+      },
+      "apply": [
+        {
+          "target": "home.notice",
+          "visibility": "hide",
+          "reason": "failedRuns=0"
+        },
+        {
+          "target": "home.recent.list",
+          "visibility": "hide",
+          "reason": "0 条运行记录"
+        },
+        {
+          "target": "home.recent.empty",
+          "visibility": "show",
+          "reason": "0 条运行记录"
+        }
+      ]
+    },
+    {
+      "id": "normal",
+      "when": {
+        "screenState": "normal",
+        "fixture": "home-normal"
+      },
+      "apply": [
+        {
+          "target": "home.notice",
+          "visibility": "show",
+          "reason": "failedRuns>0"
+        },
+        {
+          "target": "home.recent.list",
+          "visibility": "show"
+        },
+        {
+          "target": "home.recent.empty",
+          "visibility": "hide"
+        }
+      ]
+    }
+  ],
+  "responsive": {
+    "widths": [
+      360,
+      390,
+      420
+    ],
+    "invariants": [
+      "noHorizontalOverflow",
+      "primaryActionVisible",
+      "onlyListsScroll",
+      "minTouch48",
+      "bodyTextMin12",
+      "bottomNavAnchored"
+    ]
+  },
+  "a11y": {
+    "minTouchDp": 48,
+    "bodyMinSp": 12,
+    "contrast": "WCAG_AA",
+    "focusOrder": [
+      "home.top_bar",
+      "home.heading",
+      "home.metrics",
+      "home.quick_start",
+      "home.recent.empty",
+      "home.bottom_nav"
+    ]
+  },
+  "assertions": [
+    {
+      "id": "order_main",
+      "kind": "order",
+      "target": "home.top_bar,home.heading,home.metrics,home.quick_start,home.recent,home.bottom_nav",
+      "expected": [
+        "home.top_bar",
+        "home.heading",
+        "home.metrics",
+        "home.quick_start",
+        "home.recent",
+        "home.bottom_nav"
+      ],
+      "severity": "fail"
+    },
+    {
+      "id": "bounds_heading_gap",
+      "kind": "gap",
+      "target": "home.top_bar,home.heading",
+      "expected": {
+        "from": "home.top_bar",
+        "to": "home.heading",
+        "minDp": 8,
+        "maxDp": 24
+      },
+      "tolerance": {
+        "dp": 2
+      },
+      "severity": "fail"
+    },
+    {
+      "id": "bounds_bottom_anchor",
+      "kind": "bounds",
+      "target": "home.bottom_nav",
+      "expected": {
+        "anchor": "bottom",
+        "heightDp": {
+          "min": 56,
+          "max": 72
+        }
+      },
+      "tolerance": {
+        "dp": 1
+      },
+      "severity": "fail"
+    },
+    {
+      "id": "type_heading_role",
+      "kind": "typeRole",
+      "target": "home.heading",
+      "expected": "h1",
+      "severity": "fail"
+    },
+    {
+      "id": "color_heading",
+      "kind": "colorToken",
+      "target": "home.heading",
+      "expected": "color.text",
+      "tolerance": {
+        "deltaE": 2
+      },
+      "severity": "fail"
+    },
+    {
+      "id": "icon_top_bar",
+      "kind": "icon",
+      "target": "home.top_bar",
+      "expected": [
+        "i-signal",
+        "i-moon",
+        "i-bell"
+      ],
+      "severity": "fail"
+    },
+    {
+      "id": "touch_actions",
+      "kind": "minTouch",
+      "target": "home.top_bar,home.quick_start,home.bottom_nav",
+      "expected": 48,
+      "tolerance": {
+        "dp": 0
+      },
+      "severity": "fail"
+    },
+    {
+      "id": "state_empty_visibility",
+      "kind": "state",
+      "target": "empty",
+      "expected": {
+        "hide": [
+          "home.notice",
+          "home.recent.list"
+        ],
+        "show": [
+          "home.recent.empty"
+        ]
+      },
+      "severity": "fail"
+    },
+    {
+      "id": "responsive_widths",
+      "kind": "responsive",
+      "target": "home",
+      "expected": {
+        "widths": [
+          360,
+          390,
+          420
+        ],
+        "invariants": [
+          "noHorizontalOverflow",
+          "primaryActionVisible",
+          "bottomNavAnchored"
+        ]
+      },
+      "severity": "fail"
+    }
+  ],
+  "evidence": {
+    "note": "本文件是 IR 草案示例，不是已通过的证据；MVE 运行时再生成 observations/ 与 alignment-report.json。"
+  }
+}

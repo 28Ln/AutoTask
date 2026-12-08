@@ -1,0 +1,663 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://autotask.local/schema/autotask.ui-ir/v1",
+  "title": "AutoTask UI IR v1 (draft)",
+  "description": "页面契约 IR。不是渲染树，也不是第二份设计稿；用于把 tokens、页面语义、状态、响应式与验收断言变成机器可检查的对象。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "route",
+    "canvas",
+    "stateModel",
+    "source",
+    "tree",
+    "states",
+    "responsive",
+    "a11y",
+    "assertions"
+  ],
+  "properties": {
+    "schema": {
+      "const": "autotask.ui-ir/v1"
+    },
+    "route": {
+      "type": "string",
+      "enum": [
+        "home",
+        "tasks",
+        "templates",
+        "tools",
+        "detail",
+        "editor",
+        "logs",
+        "inbox",
+        "settings",
+        "permissions",
+        "run",
+        "signal",
+        "llm",
+        "system"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "canvas": {
+      "$ref": "#/$defs/canvas"
+    },
+    "stateModel": {
+      "$ref": "#/$defs/stateModel"
+    },
+    "source": {
+      "$ref": "#/$defs/source"
+    },
+    "tree": {
+      "$ref": "#/$defs/node"
+    },
+    "states": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/stateRule"
+      }
+    },
+    "responsive": {
+      "$ref": "#/$defs/responsive"
+    },
+    "a11y": {
+      "$ref": "#/$defs/a11y"
+    },
+    "assertions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/assertion"
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "nodeId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$",
+      "description": "稳定节点 ID，例如 home.top_bar；页面内唯一，跨版本不复用。"
+    },
+    "tokenRef": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$",
+      "description": "token 引用，例如 color.text、type.h1、size.topbar；不允许写死值。"
+    },
+    "screenState": {
+      "type": "string",
+      "enum": [
+        "normal",
+        "empty",
+        "loading",
+        "error",
+        "denied",
+        "long"
+      ]
+    },
+    "visibility": {
+      "type": "string",
+      "enum": [
+        "keep",
+        "show",
+        "hide",
+        "forbid"
+      ]
+    },
+    "canvas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "widthDp",
+        "heightDp",
+        "densityDpi",
+        "fontScale",
+        "theme"
+      ],
+      "properties": {
+        "widthDp": {
+          "type": "integer",
+          "minimum": 320,
+          "maximum": 840
+        },
+        "heightDp": {
+          "type": "integer",
+          "minimum": 480
+        },
+        "densityDpi": {
+          "type": "integer",
+          "minimum": 120
+        },
+        "fontScale": {
+          "type": "number",
+          "minimum": 0.85,
+          "maximum": 2.0
+        },
+        "theme": {
+          "type": "string",
+          "enum": [
+            "light",
+            "dark"
+          ]
+        },
+        "insets": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "topDp",
+            "bottomDp"
+          ],
+          "properties": {
+            "topDp": {
+              "type": "number",
+              "minimum": 0
+            },
+            "bottomDp": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    "stateModel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "screenState",
+        "fixture"
+      ],
+      "properties": {
+        "screenState": {
+          "$ref": "#/$defs/screenState"
+        },
+        "fixture": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "prototype",
+        "screen",
+        "uiSpec",
+        "tokens"
+      ],
+      "properties": {
+        "prototype": {
+          "type": "string"
+        },
+        "screen": {
+          "type": "string"
+        },
+        "uiSpec": {
+          "type": "string"
+        },
+        "tokens": {
+          "type": "string"
+        },
+        "contract": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "htmlBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "selector"
+      ],
+      "properties": {
+        "selector": {
+          "type": "string",
+          "description": "优先 [data-ui-id='...']；没有标注时用稳定 CSS 选择器。"
+        },
+        "dataUiId": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "androidBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "bound",
+            "missing",
+            "manual"
+          ]
+        },
+        "layout": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "class": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "nodeA11y": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": [
+            "heading",
+            "button",
+            "link",
+            "image",
+            "list",
+            "listitem",
+            "navigation",
+            "status",
+            "none"
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "minTouchDp": {
+          "type": "integer",
+          "minimum": 48
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "nodeState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "visibility"
+      ],
+      "properties": {
+        "state": {
+          "$ref": "#/$defs/screenState"
+        },
+        "visibility": {
+          "$ref": "#/$defs/visibility"
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    },
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "trigger"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "trigger": {
+          "type": "string",
+          "enum": [
+            "click",
+            "longClick",
+            "swipe",
+            "back",
+            "system"
+          ]
+        },
+        "target": {
+          "type": "string"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "critical": {
+          "type": "boolean"
+        }
+      }
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "component",
+        "role"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nodeId"
+        },
+        "component": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "page",
+            "header",
+            "section",
+            "row",
+            "card",
+            "text",
+            "icon",
+            "action",
+            "list",
+            "listItem",
+            "sheet",
+            "banner",
+            "nav",
+            "empty",
+            "metric",
+            "chip",
+            "input"
+          ]
+        },
+        "props": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "tokens": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/tokenRef"
+          }
+        },
+        "html": {
+          "$ref": "#/$defs/htmlBinding"
+        },
+        "android": {
+          "$ref": "#/$defs/androidBinding"
+        },
+        "a11y": {
+          "$ref": "#/$defs/nodeA11y"
+        },
+        "states": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/nodeState"
+          }
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/action"
+          }
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/node"
+          }
+        }
+      }
+    },
+    "stateRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "when",
+        "apply"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "when": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "screenState"
+          ],
+          "properties": {
+            "screenState": {
+              "$ref": "#/$defs/screenState"
+            },
+            "fixture": {
+              "type": "string"
+            },
+            "params": {
+              "type": "object",
+              "additionalProperties": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "apply": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "target",
+              "visibility"
+            ],
+            "properties": {
+              "target": {
+                "$ref": "#/$defs/nodeId"
+              },
+              "visibility": {
+                "$ref": "#/$defs/visibility"
+              },
+              "reason": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "responsive": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "widths",
+        "invariants"
+      ],
+      "properties": {
+        "widths": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "integer",
+            "minimum": 320,
+            "maximum": 840
+          }
+        },
+        "breakpoints": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 320,
+            "maximum": 1200
+          }
+        },
+        "invariants": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "noHorizontalOverflow",
+              "primaryActionVisible",
+              "onlyListsScroll",
+              "minTouch48",
+              "bodyTextMin12",
+              "noPrimaryTextTruncation",
+              "bottomNavAnchored"
+            ]
+          }
+        }
+      }
+    },
+    "a11y": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "minTouchDp",
+        "bodyMinSp",
+        "contrast"
+      ],
+      "properties": {
+        "minTouchDp": {
+          "const": 48
+        },
+        "bodyMinSp": {
+          "const": 12
+        },
+        "contrast": {
+          "type": "string",
+          "enum": [
+            "WCAG_AA"
+          ]
+        },
+        "focusOrder": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/nodeId"
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "assertion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "target",
+        "severity"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "order",
+            "bounds",
+            "gap",
+            "typeRole",
+            "colorToken",
+            "radiusToken",
+            "icon",
+            "minTouch",
+            "state",
+            "responsive",
+            "a11y",
+            "text",
+            "custom"
+          ]
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1,
+          "description": "节点 ID、逗号分隔列表或通配符，例如 home.top_bar.actions.*。"
+        },
+        "expected": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "array",
+            "object",
+            "null"
+          ]
+        },
+        "tolerance": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "dp": {
+              "type": "number",
+              "minimum": 0
+            },
+            "sp": {
+              "type": "number",
+              "minimum": 0
+            },
+            "deltaE": {
+              "type": "number",
+              "minimum": 0
+            },
+            "pct": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          }
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "fail",
+            "warn",
+            "info"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+UI IR research self-check
+date: 2026-12-04
+scope: schema + example structural check (not a full JSON Schema validator run)
+
+files:
+- ui-ir.schema.json: JSON parse OK
+- home-empty.ui-ir.json: JSON parse OK
+- nodes=10 unique=10 states=2 assertions=9
+- result: OK (node IDs unique; state/assertion targets exist)
+
+governance:
+- python scripts/governance/check_core.py --json
+- pass=20 warn=0 fail=0
+
+limitations:
+- This check verifies structure and referential integrity only.
+- A full JSON Schema validation and the home MVE are not executed in this research task.

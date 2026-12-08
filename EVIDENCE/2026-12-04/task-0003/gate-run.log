@@ -1,0 +1,78 @@
+﻿== UI IR gate ==
+screen=home state=empty fixture=0-tasks viewport=390x844 theme=dark
+out=EVIDENCE/2026-12-04/task-0003/gate-home-empty-runtime
+PASS contract_schema              schema is autotask.ui-contract/v1
+PASS contract_route               route is home
+PASS contract_state_model         state and data fixture are modeled separately
+PASS layout_present               layout found: app/src/main/res/layout/fragment_workbench.xml
+PASS section_order                all contract sections exist in declared order
+PASS hardcoded_hex                no hardcoded hex colors in layout
+PASS literal_text_size            no literal sp textSize in layout
+FAIL touch_target                 3 clickable target(s) below 48dp
+PASS imagebutton_content_description all ImageButtons have contentDescription
+PASS drawable_refs                7 referenced drawable(s) exist
+PASS semantic_colors              12 contract colors exist in both themes
+WARN copy_fallback                autotask_workbench_metric_today uses fallback "RUNS" instead of preferred "TODAY RUNS"
+PASS copy_ok                      autotask_workbench_metric_success = SUCCESS
+PASS copy_ok                      autotask_workbench_metric_inbox = INBOX
+PASS copy_ok                      autotask_workbench_metric_resident = RESIDENT
+PASS copy_ok                      autotask_workbench_empty_title = 还没有任务
+PASS copy_ok                      autotask_workbench_quick_title = 快速开始
+PASS copy_ok                      autotask_workbench_section_running = 正在执行
+PASS copy_ok                      autotask_workbench_permission_title = 通知权限未开启
+PASS icon_map_drawables           39 icon-map drawables exist
+WARN state_behavior_manual        state behavior (empty keep/zero, loading skeleton, error/denied actions) requires runtime or screenshot verification; this checker does not claim it
+
+RESULT: FAIL  pass=18 warn=2 fail=1
+report: EVIDENCE/2026-12-04/task-0003/gate-home-empty-runtime/contract.json
+wrote EVIDENCE\2026-12-04\task-0003\gate-home-empty-runtime\html-home-empty-390.json  sections=10  viewport=390x844
+VISIBLE brand        nodes= 17 texts=3 fonts=6,7,13
+VISIBLE hero         nodes=  5 texts=4 fonts=6.5,9.5,31
+VISIBLE metrics      nodes= 21 texts=13 fonts=7,21
+hidden  notification nodes=  0 texts=0 fonts=-
+VISIBLE empty        nodes=  9 texts=4 fonts=11,18
+hidden  running      nodes=  0 texts=0 fonts=-
+hidden  quick        nodes=  0 texts=0 fonts=-
+hidden  inbox        nodes=  0 texts=0 fonts=-
+hidden  recent       nodes=  0 texts=0 fonts=-
+hidden  checks       nodes=  0 texts=0 fonts=-
+wrote EVIDENCE\2026-12-04\task-0003\gate-home-empty-runtime\android-home-empty-0-tasks-390.json  sections=10  viewport=390x844
+VISIBLE brand        nodes=  4 texts=2 bounds=76,104,294x48
+VISIBLE hero         nodes=  3 texts=3 bounds=20,176,350x171
+VISIBLE metrics      nodes= 21 texts=10 bounds=20,363,350x86
+absent  notification nodes=  0 texts=0 bounds=-
+VISIBLE empty        nodes=  6 texts=4 bounds=20,461,350x128
+VISIBLE running      nodes= 10 texts=5 bounds=20,646,350x110
+absent  quick        nodes=  0 texts=0 bounds=-
+absent  inbox        nodes=  0 texts=0 bounds=-
+absent  recent       nodes=  0 texts=0 bounds=-
+absent  checks       nodes=  0 texts=0 bounds=-
+comparable=true
+geometry: mismatch=4 unavailable=6
+section      present  visible(html/android)  texts(onlyHtml/onlyAndroid)  fonts(onlyHtml/onlyAndroid)  touchFail(h/a)
+brand        true    true /true    1/  0   0/  0   2/  0
+hero         true    true /true    4/  3   0/  0   0/  0
+metrics      true    true /true    8/  5   0/  0   0/  0
+notification false   false/false   0/  0   0/  0   0/  0
+empty        true    true /true    2/  2   0/  0   2/  2
+running      true    false/true    0/  5   0/  0   0/  2
+quick        false   false/false   0/  0   0/  0   0/  0
+inbox        false   false/false   0/  0   0/  0   0/  0
+recent       false   false/false   0/  0   0/  0   0/  0
+checks       false   false/false   0/  0   0/  0   0/  0
+wrote EVIDENCE\2026-12-04\task-0003\gate-home-empty-runtime\diff-home-empty-vs-empty.json
+
+== result ==
+comparable=True
+missingSections=1
+touchFailures html=4 android=4
+textMismatchSections=5 fontMismatchSections=0
+geometryMismatch=4 geometryUnavailable=6
+WARN text/font mismatch sections: text=5 font=0
+WARN geometry unavailable sections: notification, running, quick, inbox, recent, checks
+FAIL check-ui-contract failed
+FAIL missing sections: running
+FAIL touch failures: html=4 android=4
+FAIL geometry mismatch sections: brand, hero, metrics, empty
+artifacts: EVIDENCE/2026-12-04/task-0003/gate-home-empty-runtime
+EXIT_CODE=1
