@@ -1,0 +1,2212 @@
+[
+  {
+    "path": "HANDOFF.md",
+    "code": "M",
+    "module": "root",
+    "theme": "handoff-state",
+    "safe": true,
+    "reason": "hygiene (private repo acceptable; sanitize before public): LOCAL_ABS_PATH,DEVICE_SERIAL",
+    "staged": false,
+    "bytes": 32286
+  },
+  {
+    "path": "STATE.json",
+    "code": "M",
+    "module": "root",
+    "theme": "handoff-state",
+    "safe": true,
+    "reason": "hygiene (private repo acceptable; sanitize before public): DEVICE_SERIAL; EOL: worktree CRLF vs HEAD LF (whole-file churn)",
+    "staged": false,
+    "bytes": 2777
+  },
+  {
+    "path": "STATUS.md",
+    "code": "M",
+    "module": "root",
+    "theme": "handoff-state",
+    "safe": true,
+    "reason": "clean; EOL: worktree CRLF vs HEAD LF (whole-file churn)",
+    "staged": false,
+    "bytes": 1018
+  },
+  {
+    "path": "app/src/main/java/top/xjunz/tasker/App.kt",
+    "code": "M",
+    "module": "app",
+    "theme": "app-p0-fix",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 2983
+  },
+  {
+    "path": "app/src/main/java/top/xjunz/tasker/ui/base/BaseBottomSheetDialog.kt",
+    "code": "M",
+    "module": "app",
+    "theme": "app-p0-fix",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 3582
+  },
+  {
+    "path": "app/src/main/java/top/xjunz/tasker/ui/home/PlatformWorkbenchSection.kt",
+    "code": "M",
+    "module": "app",
+    "theme": "app-1to1-ui",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 28613
+  },
+  {
+    "path": "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformMainActivity.kt",
+    "code": "M",
+    "module": "app",
+    "theme": "app-1to1-ui",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 9486
+  },
+  {
+    "path": "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformPageFragment.kt",
+    "code": "M",
+    "module": "app",
+    "theme": "app-1to1-ui",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 19621
+  },
+  {
+    "path": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/PlatformFilterRow.kt",
+    "code": "M",
+    "module": "app",
+    "theme": "app-1to1-ui",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 3228
+  },
+  {
+    "path": "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt",
+    "code": "M",
+    "module": "app",
+    "theme": "app-1to1-ui",
+    "safe": true,
+    "reason": "clean; EOL: worktree CRLF vs HEAD LF (whole-file churn)",
+    "staged": false,
+    "bytes": 43945
+  },
+  {
+    "path": "app/src/main/java/top/xjunz/tasker/ui/service/ServiceStarterDialog.kt",
+    "code": "M",
+    "module": "app",
+    "theme": "app-p0-fix",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 5192
+  },
+  {
+    "path": "app/src/main/res/layout/fragment_workbench.xml",
+    "code": "M",
+    "module": "app",
+    "theme": "app-1to1-ui",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 40898
+  },
+  {
+    "path": "app/src/main/res/layout/item_task_row.xml",
+    "code": "M",
+    "module": "app",
+    "theme": "app-1to1-ui",
+    "safe": true,
+    "reason": "clean; EOL: worktree CRLF vs HEAD LF (whole-file churn)",
+    "staged": false,
+    "bytes": 5165
+  },
+  {
+    "path": "app/src/main/res/values/ids.xml",
+    "code": "M",
+    "module": "app",
+    "theme": "app-1to1-ui",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 1007
+  },
+  {
+    "path": "app/src/main/res/values/strings_autotask.xml",
+    "code": "M",
+    "module": "app",
+    "theme": "app-1to1-ui",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 53951
+  },
+  {
+    "path": "design/final/autotask-ui-final-v2.html",
+    "code": "M",
+    "module": "design",
+    "theme": "design-prototype",
+    "safe": true,
+    "reason": "clean; EOL: worktree CRLF vs HEAD LF (whole-file churn)",
+    "staged": false,
+    "bytes": 203720
+  },
+  {
+    "path": "docs/00-canon/INDEX.md",
+    "code": "M",
+    "module": "docs",
+    "theme": "docs-data-snapshot",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 4385
+  },
+  {
+    "path": "docs/00-canon/PROGRESS.md",
+    "code": "M",
+    "module": "docs",
+    "theme": "docs-data-snapshot",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 16740
+  },
+  {
+    "path": "docs/00-canon/TRUTH.md",
+    "code": "M",
+    "module": "docs",
+    "theme": "docs-data-snapshot",
+    "safe": true,
+    "reason": "hygiene (private repo acceptable; sanitize before public): DEVICE_SERIAL; EOL: worktree CRLF vs HEAD LF (whole-file churn)",
+    "staged": false,
+    "bytes": 16630
+  },
+  {
+    "path": "docs/PROJECT_STATUS.html",
+    "code": "M",
+    "module": "docs",
+    "theme": "docs-data-snapshot",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 33130
+  },
+  {
+    "path": "docs/audit/INDEX.md",
+    "code": "M",
+    "module": "docs",
+    "theme": "docs-audit-index",
+    "safe": true,
+    "reason": "clean; EOL: worktree CRLF vs HEAD LF (whole-file churn)",
+    "staged": false,
+    "bytes": 3311
+  },
+  {
+    "path": "docs/exports/AutoTask-progress-2026-12-02.csv",
+    "code": "M",
+    "module": "docs",
+    "theme": "docs-data-snapshot",
+    "safe": true,
+    "reason": "hygiene (private repo acceptable; sanitize before public): DEVICE_SERIAL",
+    "staged": false,
+    "bytes": 3049
+  },
+  {
+    "path": "docs/governance/AI-HANDOFF.md",
+    "code": "M",
+    "module": "docs",
+    "theme": "handoff-state",
+    "safe": true,
+    "reason": "hygiene (private repo acceptable; sanitize before public): DEVICE_SERIAL; EOL: worktree CRLF vs HEAD LF (whole-file churn)",
+    "staged": false,
+    "bytes": 12222
+  },
+  {
+    "path": "docs/governance/GAP-ANALYSIS.md",
+    "code": "M",
+    "module": "docs",
+    "theme": "docs-data-snapshot",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 10990
+  },
+  {
+    "path": "manifests/asset-manifest.json",
+    "code": "M",
+    "module": "manifests",
+    "theme": "registry-manifests-regen",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 34627
+  },
+  {
+    "path": "registry/task-registry.json",
+    "code": "M",
+    "module": "registry",
+    "theme": "registry-manifests-regen",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 15159
+  },
+  {
+    "path": "tools/check_freshness.js",
+    "code": "M",
+    "module": "tools",
+    "theme": "ci-gate-fix",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 7856
+  },
+  {
+    "path": "workflow/README.md",
+    "code": "M",
+    "module": "workflow",
+    "theme": "workflow-graph-docs",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 3349
+  },
+  {
+    "path": "workflow/metrics.json",
+    "code": "M",
+    "module": "workflow",
+    "theme": "workflow-machine-data",
+    "safe": true,
+    "reason": "clean; EOL: worktree CRLF vs HEAD LF (whole-file churn)",
+    "staged": false,
+    "bytes": 8308
+  },
+  {
+    "path": "workflow/progress-state.json",
+    "code": "M",
+    "module": "workflow",
+    "theme": "workflow-machine-data",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 5496
+  },
+  {
+    "path": "workflow/ui-1to1-closeout-state.json",
+    "code": "M",
+    "module": "workflow",
+    "theme": "workflow-machine-data",
+    "safe": true,
+    "reason": "hygiene (private repo acceptable; sanitize before public): DEVICE_SERIAL; EOL: worktree CRLF vs HEAD LF (whole-file churn)",
+    "staged": false,
+    "bytes": 7365
+  },
+  {
+    "path": "workflow/ui-1to1-closeout.yaml",
+    "code": "M",
+    "module": "workflow",
+    "theme": "workflow-graph-docs",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 11030
+  },
+  {
+    "path": "EVIDENCE/2026-12-04/task-0003/REPORT.md",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-04-task0003",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 11281
+  },
+  {
+    "path": "EVIDENCE/2026-12-04/task-0003/gate-home-empty-runtime-p4/android-home-empty-0-tasks-390.json",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-04-task0003",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 10208
+  },
+  {
+    "path": "EVIDENCE/2026-12-04/task-0003/gate-home-empty-runtime-p4/contract.json",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-04-task0003",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 3606
+  },
+  {
+    "path": "EVIDENCE/2026-12-04/task-0003/gate-home-empty-runtime-p4/diff-home-empty-vs-empty.json",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-04-task0003",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 13471
+  },
+  {
+    "path": "EVIDENCE/2026-12-04/task-0003/gate-home-empty-runtime-p4/gate-run.log",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-04-task0003",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 4612
+  },
+  {
+    "path": "EVIDENCE/2026-12-04/task-0003/gate-home-empty-runtime-p4/html-home-empty-390.json",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-04-task0003",
+    "safe": true,
+    "reason": "hygiene (private repo acceptable; sanitize before public): LOCAL_ABS_PATH",
+    "staged": false,
+    "bytes": 8767
+  },
+  {
+    "path": "EVIDENCE/2026-12-04/task-0003/gate-home-empty-runtime-p4b/android-home-empty-0-tasks-390.json",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-04-task0003",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 10237
+  },
+  {
+    "path": "EVIDENCE/2026-12-04/task-0003/gate-home-empty-runtime-p4b/contract.json",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-04-task0003",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 3606
+  },
+  {
+    "path": "EVIDENCE/2026-12-04/task-0003/gate-home-empty-runtime-p4b/diff-home-empty-vs-empty.json",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-04-task0003",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 14694
+  },
+  {
+    "path": "EVIDENCE/2026-12-04/task-0003/gate-home-empty-runtime-p4b/html-home-empty-390.json",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-04-task0003",
+    "safe": true,
+    "reason": "hygiene (private repo acceptable; sanitize before public): LOCAL_ABS_PATH",
+    "staged": false,
+    "bytes": 8664
+  },
+  {
+    "path": "EVIDENCE/2026-12-04/task-0003/gate-home-empty-runtime/android-home-empty-0-tasks-390.json",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-04-task0003",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 10408
+  },
+  {
+    "path": "EVIDENCE/2026-12-04/task-0003/gate-home-empty-runtime/contract.json",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-04-task0003",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 4052
+  },
+  {
+    "path": "EVIDENCE/2026-12-04/task-0003/gate-home-empty-runtime/diff-home-empty-vs-empty.json",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-04-task0003",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 15611
+  },
+  {
+    "path": "EVIDENCE/2026-12-04/task-0003/gate-home-empty-runtime/html-home-empty-390.json",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-04-task0003",
+    "safe": true,
+    "reason": "hygiene (private repo acceptable; sanitize before public): LOCAL_ABS_PATH",
+    "staged": false,
+    "bytes": 8763
+  },
+  {
+    "path": "EVIDENCE/2026-12-04/task-0003/gate-run.log",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-04-task0003",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 4713
+  },
+  {
+    "path": "EVIDENCE/2026-12-04/task-0003/p4-runtime/README.md",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-04-task0003",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 952
+  },
+  {
+    "path": "EVIDENCE/2026-12-04/task-0003/p4-runtime/android-home-empty-0tasks.xml",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-04-task0003",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 30623
+  },
+  {
+    "path": "EVIDENCE/2026-12-04/task-0003/p4-runtime/android-home-empty-390x844.png",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-04-task0003",
+    "safe": true,
+    "reason": "binary asset (58308 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 58308
+  },
+  {
+    "path": "EVIDENCE/2026-12-04/task-0003/p4-runtime/android-home-normal-restored-390x844.png",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-04-task0003",
+    "safe": true,
+    "reason": "binary asset (73779 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 73779
+  },
+  {
+    "path": "EVIDENCE/2026-12-04/task-0003/p4-runtime/html-vs-android-empty-390.png",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-04-task0003",
+    "safe": true,
+    "reason": "binary asset (111530 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 111530
+  },
+  {
+    "path": "EVIDENCE/2026-12-04/task-0003/p4b/android-home-empty-0tasks.xml",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-04-task0003",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 31336
+  },
+  {
+    "path": "EVIDENCE/2026-12-04/task-0003/p4b/android-home-empty-390x844.png",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-04-task0003",
+    "safe": true,
+    "reason": "binary asset (60552 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 60552
+  },
+  {
+    "path": "EVIDENCE/2026-12-04/task-0003/p4b/android-home-normal-restored-390x844.png",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-04-task0003",
+    "safe": true,
+    "reason": "binary asset (74593 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 74593
+  },
+  {
+    "path": "EVIDENCE/2026-12-04/task-0003/p4b/html-home-empty-390.json",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-04-task0003",
+    "safe": true,
+    "reason": "hygiene (private repo acceptable; sanitize before public): LOCAL_ABS_PATH",
+    "staged": false,
+    "bytes": 8762
+  },
+  {
+    "path": "EVIDENCE/2026-12-04/task-0003/p4b/html-home-empty-390x844-dark.png",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-04-task0003",
+    "safe": true,
+    "reason": "binary asset (60848 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 60848
+  },
+  {
+    "path": "EVIDENCE/2026-12-04/task-0003/p4b/html-vs-android-empty-390.png",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-04-task0003",
+    "safe": true,
+    "reason": "binary asset (116943 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 116943
+  },
+  {
+    "path": "EVIDENCE/2026-12-04/ui-ir-research/REPORT.md",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-04-uiir-research",
+    "safe": true,
+    "reason": "hygiene (private repo acceptable; sanitize before public): LOCAL_ABS_PATH",
+    "staged": false,
+    "bytes": 43542
+  },
+  {
+    "path": "EVIDENCE/2026-12-04/ui-ir-research/SELF-CHECK.txt",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-04-uiir-research",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 563
+  },
+  {
+    "path": "EVIDENCE/2026-12-04/ui-ir-research/home-empty.ui-ir.json",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-04-uiir-research",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 12786
+  },
+  {
+    "path": "EVIDENCE/2026-12-04/ui-ir-research/ui-ir.schema.json",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-04-uiir-research",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 14109
+  },
+  {
+    "path": "EVIDENCE/2026-12-05/task-0004/REPORT.md",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-05-task0004",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 11924
+  },
+  {
+    "path": "EVIDENCE/2026-12-05/task-0004/android-tasks-empty-0tasks.xml",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-05-task0004",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 25054
+  },
+  {
+    "path": "EVIDENCE/2026-12-05/task-0004/android-tasks-empty-390x844.png",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-05-task0004",
+    "safe": true,
+    "reason": "binary asset (43478 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 43478
+  },
+  {
+    "path": "EVIDENCE/2026-12-05/task-0004/android-tasks-normal-390x844.png",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-05-task0004",
+    "safe": true,
+    "reason": "binary asset (69744 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 69744
+  },
+  {
+    "path": "EVIDENCE/2026-12-05/task-0004/android-tasks-normal-tasks48.xml",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-05-task0004",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 43556
+  },
+  {
+    "path": "EVIDENCE/2026-12-05/task-0004/android-tasks-restored-390x844.png",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-05-task0004",
+    "safe": true,
+    "reason": "binary asset (43571 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 43571
+  },
+  {
+    "path": "EVIDENCE/2026-12-05/task-0004/android-tasks-restored.xml",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-05-task0004",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 25054
+  },
+  {
+    "path": "EVIDENCE/2026-12-05/task-0004/contract-tasks.json",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-05-task0004",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 3929
+  },
+  {
+    "path": "EVIDENCE/2026-12-05/task-0004/gate-run.log",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-05-task0004",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 4621
+  },
+  {
+    "path": "EVIDENCE/2026-12-05/task-0004/gate-tasks-empty-0tasks/android-tasks-empty-0-tasks-390.json",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-05-task0004",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 11802
+  },
+  {
+    "path": "EVIDENCE/2026-12-05/task-0004/gate-tasks-empty-0tasks/contract.json",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-05-task0004",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 3929
+  },
+  {
+    "path": "EVIDENCE/2026-12-05/task-0004/gate-tasks-empty-0tasks/diff-tasks-empty-vs-empty.json",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-05-task0004",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 13854
+  },
+  {
+    "path": "EVIDENCE/2026-12-05/task-0004/gate-tasks-empty-0tasks/html-tasks-empty-390.json",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-05-task0004",
+    "safe": true,
+    "reason": "hygiene (private repo acceptable; sanitize before public): LOCAL_ABS_PATH",
+    "staged": false,
+    "bytes": 8361
+  },
+  {
+    "path": "EVIDENCE/2026-12-05/task-0004/gate-tasks-normal-tasks48/android-tasks-normal-tasks48-390.json",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-05-task0004",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 22423
+  },
+  {
+    "path": "EVIDENCE/2026-12-05/task-0004/gate-tasks-normal-tasks48/contract.json",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-05-task0004",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 3929
+  },
+  {
+    "path": "EVIDENCE/2026-12-05/task-0004/gate-tasks-normal-tasks48/diff-tasks-normal-vs-normal.json",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-05-task0004",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 15317
+  },
+  {
+    "path": "EVIDENCE/2026-12-05/task-0004/gate-tasks-normal-tasks48/html-tasks-normal-390.json",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-05-task0004",
+    "safe": true,
+    "reason": "hygiene (private repo acceptable; sanitize before public): LOCAL_ABS_PATH",
+    "staged": false,
+    "bytes": 13564
+  },
+  {
+    "path": "EVIDENCE/2026-12-05/task-0004/html-tasks-empty-390x844-dark.png",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-05-task0004",
+    "safe": true,
+    "reason": "binary asset (50199 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 50199
+  },
+  {
+    "path": "EVIDENCE/2026-12-05/task-0004/html-tasks-normal-390x844-dark.png",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-05-task0004",
+    "safe": true,
+    "reason": "binary asset (80785 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 80785
+  },
+  {
+    "path": "EVIDENCE/2026-12-05/task-0004/html-vs-android-tasks-empty-390.png",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-05-task0004",
+    "safe": true,
+    "reason": "binary asset (91295 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 91295
+  },
+  {
+    "path": "EVIDENCE/2026-12-05/task-0004/html-vs-android-tasks-normal-390.png",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-05-task0004",
+    "safe": true,
+    "reason": "binary asset (148681 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 148681
+  },
+  {
+    "path": "EVIDENCE/2026-12-05/task-0004/tasks-contract-check-empty.json",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-05-task0004",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 3929
+  },
+  {
+    "path": "EVIDENCE/2026-12-06/fresh-audit/30-DAY-PLAN.md",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-06-fresh-recheck",
+    "safe": true,
+    "reason": "hygiene (private repo acceptable; sanitize before public): DEVICE_SERIAL",
+    "staged": false,
+    "bytes": 9455
+  },
+  {
+    "path": "EVIDENCE/2026-12-06/fresh-audit/CHECKS.txt",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-06-fresh-recheck",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 5261
+  },
+  {
+    "path": "EVIDENCE/2026-12-06/fresh-audit/REPORT.md",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-06-fresh-recheck",
+    "safe": true,
+    "reason": "hygiene (private repo acceptable; sanitize before public): LOCAL_ABS_PATH,DEVICE_SERIAL",
+    "staged": false,
+    "bytes": 21802
+  },
+  {
+    "path": "EVIDENCE/2026-12-06/recheck/android-tasks-normal.json",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-06-fresh-recheck",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 22438
+  },
+  {
+    "path": "EVIDENCE/2026-12-06/recheck/gate-empty/android-tasks-empty-0-tasks-390.json",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-06-fresh-recheck",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 11799
+  },
+  {
+    "path": "EVIDENCE/2026-12-06/recheck/gate-empty/contract.json",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-06-fresh-recheck",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 3929
+  },
+  {
+    "path": "EVIDENCE/2026-12-06/recheck/gate-empty/diff-tasks-empty-vs-empty.json",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-06-fresh-recheck",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 13824
+  },
+  {
+    "path": "EVIDENCE/2026-12-06/recheck/gate-empty/html-tasks-empty-390.json",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-06-fresh-recheck",
+    "safe": true,
+    "reason": "hygiene (private repo acceptable; sanitize before public): LOCAL_ABS_PATH",
+    "staged": false,
+    "bytes": 8361
+  },
+  {
+    "path": "EVIDENCE/2026-12-06/recheck/gate-home-empty/android-home-empty-0-tasks-390.json",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-06-fresh-recheck",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 10745
+  },
+  {
+    "path": "EVIDENCE/2026-12-06/recheck/gate-home-empty/contract.json",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-06-fresh-recheck",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 3606
+  },
+  {
+    "path": "EVIDENCE/2026-12-06/recheck/gate-home-empty/diff-home-empty-vs-empty.json",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-06-fresh-recheck",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 15616
+  },
+  {
+    "path": "EVIDENCE/2026-12-06/recheck/gate-home-empty/html-home-empty-390.json",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-06-fresh-recheck",
+    "safe": true,
+    "reason": "hygiene (private repo acceptable; sanitize before public): LOCAL_ABS_PATH",
+    "staged": false,
+    "bytes": 9188
+  },
+  {
+    "path": "EVIDENCE/2026-12-06/recheck/gate-normal/android-tasks-normal-tasks48-390.json",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-06-fresh-recheck",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 22438
+  },
+  {
+    "path": "EVIDENCE/2026-12-06/recheck/gate-normal/contract.json",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-06-fresh-recheck",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 3929
+  },
+  {
+    "path": "EVIDENCE/2026-12-06/recheck/gate-normal/diff-tasks-normal-vs-normal.json",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-06-fresh-recheck",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 15284
+  },
+  {
+    "path": "EVIDENCE/2026-12-06/recheck/gate-normal/html-tasks-normal-390.json",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-06-fresh-recheck",
+    "safe": true,
+    "reason": "hygiene (private repo acceptable; sanitize before public): LOCAL_ABS_PATH",
+    "staged": false,
+    "bytes": 13564
+  },
+  {
+    "path": "EVIDENCE/2026-12-06/recheck/html-tasks-empty-390x844-dark.png",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-06-fresh-recheck",
+    "safe": true,
+    "reason": "binary asset (51358 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 51358
+  },
+  {
+    "path": "EVIDENCE/2026-12-06/recheck/html-tasks-normal-390x844-dark.png",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-06-fresh-recheck",
+    "safe": true,
+    "reason": "binary asset (82002 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 82002
+  },
+  {
+    "path": "EVIDENCE/2026-12-06/recheck/html-vs-android-tasks-empty-390.png",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-06-fresh-recheck",
+    "safe": true,
+    "reason": "binary asset (78141 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 78141
+  },
+  {
+    "path": "EVIDENCE/2026-12-06/recheck/html-vs-android-tasks-normal-390.png",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-06-fresh-recheck",
+    "safe": true,
+    "reason": "binary asset (126101 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 126101
+  },
+  {
+    "path": "EVIDENCE/2026-12-07/8h-sprint/SCORECARD.md",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-07-sprint-e2e",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 8958
+  },
+  {
+    "path": "EVIDENCE/2026-12-07/board-alignment/GAP-REPORT.md",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-07-sprint-e2e",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 11631
+  },
+  {
+    "path": "EVIDENCE/2026-12-07/e2e-01/01-p0-fixed-launch.png",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-07-sprint-e2e",
+    "safe": true,
+    "reason": "binary asset (11907 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 11907
+  },
+  {
+    "path": "EVIDENCE/2026-12-07/e2e-01/02-service-enabled.png",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-07-sprint-e2e",
+    "safe": true,
+    "reason": "binary asset (36871 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 36871
+  },
+  {
+    "path": "EVIDENCE/2026-12-07/e2e-01/03-old-shell-service-running.png",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-07-sprint-e2e",
+    "safe": true,
+    "reason": "binary asset (21978 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 21978
+  },
+  {
+    "path": "EVIDENCE/2026-12-07/e2e-01/04-platform-livebar-stale.png",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-07-sprint-e2e",
+    "safe": true,
+    "reason": "binary asset (71753 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 71753
+  },
+  {
+    "path": "EVIDENCE/2026-12-07/e2e-01/05-direct-enable.png",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-07-sprint-e2e",
+    "safe": true,
+    "reason": "binary asset (73832 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 73832
+  },
+  {
+    "path": "EVIDENCE/2026-12-07/e2e-01/10-p0-stop-fixed.png",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-07-sprint-e2e",
+    "safe": true,
+    "reason": "binary asset (43407 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 43407
+  },
+  {
+    "path": "EVIDENCE/2026-12-07/e2e-01/11-worker-livebar.png",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-07-sprint-e2e",
+    "safe": true,
+    "reason": "binary asset (43120 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 43120
+  },
+  {
+    "path": "EVIDENCE/2026-12-07/e2e-01/12-platform-livebar-646.png",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-07-sprint-e2e",
+    "safe": true,
+    "reason": "binary asset (84528 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 84528
+  },
+  {
+    "path": "EVIDENCE/2026-12-07/e2e-01/13-run-page-646.png",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-07-sprint-e2e",
+    "safe": true,
+    "reason": "binary asset (89212 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 89212
+  },
+  {
+    "path": "EVIDENCE/2026-12-07/e2e-01/14-run-detail-failed.png",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-07-sprint-e2e",
+    "safe": true,
+    "reason": "binary asset (63348 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 63348
+  },
+  {
+    "path": "EVIDENCE/2026-12-07/e2e-01/15-real-action-toast.png",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-07-sprint-e2e",
+    "safe": true,
+    "reason": "binary asset (85558 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 85558
+  },
+  {
+    "path": "EVIDENCE/2026-12-07/e2e-01/16-run.mp4",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-07-sprint-e2e",
+    "safe": true,
+    "reason": "binary asset (713754 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 713754
+  },
+  {
+    "path": "EVIDENCE/2026-12-07/e2e-01/CHECKS.txt",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-07-sprint-e2e",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 11722
+  },
+  {
+    "path": "EVIDENCE/2026-12-07/e2e-01/REPORT.md",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-07-sprint-e2e",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 6351
+  },
+  {
+    "path": "EVIDENCE/2026-12-07/e2e-01/after-p0-log.txt",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-07-sprint-e2e",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 264
+  },
+  {
+    "path": "EVIDENCE/2026-12-07/e2e-01/before-p0-crash.txt",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-07-sprint-e2e",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 2833
+  },
+  {
+    "path": "EVIDENCE/2026-12-07/e2e-01/before-theme-fix-crash.txt",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-07-sprint-e2e",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 6367
+  },
+  {
+    "path": "EVIDENCE/2026-12-07/e2e-01/p0-fix.diff",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-07-sprint-e2e",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 3931
+  },
+  {
+    "path": "EVIDENCE/2026-12-07/e2e-01/run.mp4",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-07-sprint-e2e",
+    "safe": true,
+    "reason": "binary asset (713754 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 713754
+  },
+  {
+    "path": "EVIDENCE/2026-12-07/e2e-01/runs-646.jsonl",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-07-sprint-e2e",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 165407
+  },
+  {
+    "path": "EVIDENCE/2026-12-07/e2e-01/success-run.json",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "evidence-2026-12-07-sprint-e2e",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 314
+  },
+  {
+    "path": "EVIDENCE/2026-12-08/g3-bindings/REPORT.md",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "drift-2026-12-08-g3g4",
+    "safe": true,
+    "reason": "DRIFT during recon window (other process, G3/G4 workstream); NOT in 12-04~07 batches; pending owner confirmation. clean",
+    "staged": false,
+    "bytes": 3938
+  },
+  {
+    "path": "EVIDENCE/2026-12-08/g3-bindings/bindings-summary.json",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "drift-2026-12-08-g3g4",
+    "safe": true,
+    "reason": "DRIFT during recon window (other process, G3/G4 workstream); NOT in 12-04~07 batches; pending owner confirmation. clean",
+    "staged": false,
+    "bytes": 8608
+  },
+  {
+    "path": "EVIDENCE/2026-12-08/g4-eval/SUMMARY.md",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "drift-2026-12-08-g3g4",
+    "safe": true,
+    "reason": "DRIFT during recon window (other process, G3/G4 workstream); NOT in 12-04~07 batches; pending owner confirmation. clean",
+    "staged": false,
+    "bytes": 5140
+  },
+  {
+    "path": "EVIDENCE/2026-12-08/g4-eval/g4-state.json",
+    "code": "??",
+    "module": "EVIDENCE",
+    "theme": "drift-2026-12-08-g3g4",
+    "safe": true,
+    "reason": "DRIFT during recon window (other process, G3/G4 workstream); NOT in 12-04~07 batches; pending owner confirmation. clean",
+    "staged": false,
+    "bytes": 52813
+  },
+  {
+    "path": "TASKS/TASK-0003-ui-ir-home-closeout.md",
+    "code": "??",
+    "module": "TASKS",
+    "theme": "tasks-cards",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 5079
+  },
+  {
+    "path": "TASKS/TASK-0004-tasks-ui-ir-closeout.md",
+    "code": "??",
+    "module": "TASKS",
+    "theme": "tasks-cards",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 6125
+  },
+  {
+    "path": "TASKS/TASK-0005-e2e-vertical-slice.md",
+    "code": "??",
+    "module": "TASKS",
+    "theme": "tasks-cards",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 3134
+  },
+  {
+    "path": "design/final/contract/README.md",
+    "code": "??",
+    "module": "design",
+    "theme": "design-uiir-contract",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 2115
+  },
+  {
+    "path": "design/final/contract/RULER.md",
+    "code": "??",
+    "module": "design",
+    "theme": "design-uiir-contract",
+    "safe": true,
+    "reason": "clean; DRIFT-TOUCHED: rewritten during recon window by another process",
+    "staged": false,
+    "bytes": 4320
+  },
+  {
+    "path": "design/final/contract/anchor-binding.schema.json",
+    "code": "??",
+    "module": "design",
+    "theme": "drift-2026-12-08-g3g4",
+    "safe": true,
+    "reason": "DRIFT during recon window (other process, G3/G4 workstream); NOT in 12-04~07 batches; pending owner confirmation. clean",
+    "staged": false,
+    "bytes": 6243
+  },
+  {
+    "path": "design/final/contract/home.bindings.json",
+    "code": "??",
+    "module": "design",
+    "theme": "drift-2026-12-08-g3g4",
+    "safe": true,
+    "reason": "DRIFT during recon window (other process, G3/G4 workstream); NOT in 12-04~07 batches; pending owner confirmation. clean",
+    "staged": false,
+    "bytes": 5369
+  },
+  {
+    "path": "design/final/contract/home.contract.json",
+    "code": "??",
+    "module": "design",
+    "theme": "design-uiir-contract",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 6366
+  },
+  {
+    "path": "design/final/contract/tasks.bindings.json",
+    "code": "??",
+    "module": "design",
+    "theme": "drift-2026-12-08-g3g4",
+    "safe": true,
+    "reason": "DRIFT during recon window (other process, G3/G4 workstream); NOT in 12-04~07 batches; pending owner confirmation. clean",
+    "staged": false,
+    "bytes": 5207
+  },
+  {
+    "path": "design/final/contract/tasks.contract.json",
+    "code": "??",
+    "module": "design",
+    "theme": "design-uiir-contract",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 7452
+  },
+  {
+    "path": "design/final/contract/thresholds.json",
+    "code": "??",
+    "module": "design",
+    "theme": "drift-2026-12-08-g3g4",
+    "safe": true,
+    "reason": "DRIFT during recon window (other process, G3/G4 workstream); NOT in 12-04~07 batches; pending owner confirmation. clean",
+    "staged": false,
+    "bytes": 1903
+  },
+  {
+    "path": "design/final/ir/ui-ir.schema.json",
+    "code": "??",
+    "module": "design",
+    "theme": "design-uiir-contract",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 2858
+  },
+  {
+    "path": "docs/archive/2026-12-06/MANIFEST.md",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-archive",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 1457
+  },
+  {
+    "path": "docs/archive/2026-12-06/transitional/2026-12-04-ui-ir-research-brief.md",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-archive",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 15567
+  },
+  {
+    "path": "docs/archive/2026-12-06/transitional/CLAUDE-CODE-TASKS-UI-IR-PROMPT.md",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-archive",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 8542
+  },
+  {
+    "path": "docs/audit/2026-12-04-home-alignment-audit.md",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-audit-uiir",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 9183
+  },
+  {
+    "path": "docs/audit/2026-12-04-ui-alignment-workflow.md",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-audit-uiir",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 9104
+  },
+  {
+    "path": "docs/audit/2026-12-06-reverse-proof-audit.md",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-audit-uiir",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 4545
+  },
+  {
+    "path": "docs/audit/evidence/1to1/2026-12-04/README.md",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-audit-evidence",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 3807
+  },
+  {
+    "path": "docs/audit/evidence/1to1/2026-12-04/android-home-empty-0tasks.xml",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-audit-evidence",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 35587
+  },
+  {
+    "path": "docs/audit/evidence/1to1/2026-12-04/android-home-empty-runtime-390.png",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-audit-evidence",
+    "safe": true,
+    "reason": "binary asset (74054 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 74054
+  },
+  {
+    "path": "docs/audit/evidence/1to1/2026-12-04/android-home-live.png",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-audit-evidence",
+    "safe": true,
+    "reason": "binary asset (75035 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 75035
+  },
+  {
+    "path": "docs/audit/evidence/1to1/2026-12-04/android-home-live.xml",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-audit-evidence",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 38770
+  },
+  {
+    "path": "docs/audit/evidence/1to1/2026-12-04/gate-home-empty-390/android-home-normal-0-tasks-390.json",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-audit-evidence",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 11860
+  },
+  {
+    "path": "docs/audit/evidence/1to1/2026-12-04/gate-home-empty-390/contract.json",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-audit-evidence",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 4052
+  },
+  {
+    "path": "docs/audit/evidence/1to1/2026-12-04/gate-home-empty-390/diff-home-empty-vs-normal.json",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-audit-evidence",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 13109
+  },
+  {
+    "path": "docs/audit/evidence/1to1/2026-12-04/gate-home-empty-390/html-home-empty-390.json",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-audit-evidence",
+    "safe": true,
+    "reason": "hygiene (private repo acceptable; sanitize before public): LOCAL_ABS_PATH",
+    "staged": false,
+    "bytes": 8763
+  },
+  {
+    "path": "docs/audit/evidence/1to1/2026-12-04/gate-home-empty-runtime/android-home-empty-0-tasks-390.json",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-audit-evidence",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 10408
+  },
+  {
+    "path": "docs/audit/evidence/1to1/2026-12-04/gate-home-empty-runtime/contract.json",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-audit-evidence",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 4052
+  },
+  {
+    "path": "docs/audit/evidence/1to1/2026-12-04/gate-home-empty-runtime/diff-home-empty-vs-empty.json",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-audit-evidence",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 15623
+  },
+  {
+    "path": "docs/audit/evidence/1to1/2026-12-04/gate-home-empty-runtime/html-home-empty-390.json",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-audit-evidence",
+    "safe": true,
+    "reason": "hygiene (private repo acceptable; sanitize before public): LOCAL_ABS_PATH",
+    "staged": false,
+    "bytes": 8763
+  },
+  {
+    "path": "docs/audit/evidence/1to1/2026-12-04/home-contract.json",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-audit-evidence",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 3606
+  },
+  {
+    "path": "docs/audit/evidence/1to1/2026-12-04/home-empty-390-side-by-side.png",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-audit-evidence",
+    "safe": true,
+    "reason": "binary asset (112062 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 112062
+  },
+  {
+    "path": "docs/audit/evidence/1to1/2026-12-04/home-empty-html-vs-android-runtime-390.png",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-audit-evidence",
+    "safe": true,
+    "reason": "binary asset (108181 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 108181
+  },
+  {
+    "path": "docs/audit/evidence/1to1/2026-12-04/html-home-empty-360x800-dark.png",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-audit-evidence",
+    "safe": true,
+    "reason": "binary asset (56340 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 56340
+  },
+  {
+    "path": "docs/audit/evidence/1to1/2026-12-04/html-home-empty-390x844-dark.png",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-audit-evidence",
+    "safe": true,
+    "reason": "binary asset (55508 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 55508
+  },
+  {
+    "path": "docs/audit/evidence/1to1/2026-12-04/html-home-empty-420x900-dark.png",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-audit-evidence",
+    "safe": true,
+    "reason": "binary asset (56775 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 56775
+  },
+  {
+    "path": "docs/audit/evidence/1to1/2026-12-04/html-home-normal-360x800-dark.png",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-audit-evidence",
+    "safe": true,
+    "reason": "binary asset (87432 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 87432
+  },
+  {
+    "path": "docs/audit/evidence/1to1/2026-12-04/html-home-normal-390x844-dark.png",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-audit-evidence",
+    "safe": true,
+    "reason": "binary asset (92861 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 92861
+  },
+  {
+    "path": "docs/audit/evidence/1to1/2026-12-04/html-home-normal-420x900-dark.png",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-audit-evidence",
+    "safe": true,
+    "reason": "binary asset (99131 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 99131
+  },
+  {
+    "path": "docs/audit/evidence/1to1/2026-12-04/index.json",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-audit-evidence",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 8035
+  },
+  {
+    "path": "docs/audit/evidence/1to1/2026-12-04/ir/android-home-0tasks-390.json",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-audit-evidence",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 11860
+  },
+  {
+    "path": "docs/audit/evidence/1to1/2026-12-04/ir/android-home-runtime-1task-390.json",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-audit-evidence",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 10425
+  },
+  {
+    "path": "docs/audit/evidence/1to1/2026-12-04/ir/android-home-runtime-empty-0tasks-390.json",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-audit-evidence",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 10408
+  },
+  {
+    "path": "docs/audit/evidence/1to1/2026-12-04/ir/diff-home-empty-vs-0tasks-390.json",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-audit-evidence",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 13067
+  },
+  {
+    "path": "docs/audit/evidence/1to1/2026-12-04/ir/diff-home-empty-vs-runtime-empty-390.json",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-audit-evidence",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 15655
+  },
+  {
+    "path": "docs/audit/evidence/1to1/2026-12-04/ir/diff-home-normal-vs-0tasks-390.json",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-audit-evidence",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 16520
+  },
+  {
+    "path": "docs/audit/evidence/1to1/2026-12-04/ir/diff-home-normal-vs-runtime-1task-390.json",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-audit-evidence",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 19107
+  },
+  {
+    "path": "docs/audit/evidence/1to1/2026-12-04/ir/html-home-empty-390.json",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-audit-evidence",
+    "safe": true,
+    "reason": "hygiene (private repo acceptable; sanitize before public): LOCAL_ABS_PATH",
+    "staged": false,
+    "bytes": 8763
+  },
+  {
+    "path": "docs/audit/evidence/1to1/2026-12-04/ir/html-home-normal-390.json",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-audit-evidence",
+    "safe": true,
+    "reason": "hygiene (private repo acceptable; sanitize before public): LOCAL_ABS_PATH",
+    "staged": false,
+    "bytes": 12679
+  },
+  {
+    "path": "docs/audit/evidence/1to1/2026-12-05/tasks-contract-check.json",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-audit-evidence",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 3985
+  },
+  {
+    "path": "docs/board/AUTOTASK-BASELINE.html",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-board",
+    "safe": true,
+    "reason": "hygiene (private repo acceptable; sanitize before public): DEVICE_SERIAL",
+    "staged": false,
+    "bytes": 317326
+  },
+  {
+    "path": "docs/board/README.md",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-board",
+    "safe": true,
+    "reason": "hygiene (private repo acceptable; sanitize before public): LOCAL_ABS_PATH",
+    "staged": false,
+    "bytes": 6145
+  },
+  {
+    "path": "docs/board/assets/prototypes/01-home-dark.png",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-board",
+    "safe": true,
+    "reason": "binary asset (218786 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 218786
+  },
+  {
+    "path": "docs/board/assets/prototypes/02-tasks-dark.png",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-board",
+    "safe": true,
+    "reason": "binary asset (207541 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 207541
+  },
+  {
+    "path": "docs/board/assets/prototypes/03-detail-dark.png",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-board",
+    "safe": true,
+    "reason": "binary asset (210593 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 210593
+  },
+  {
+    "path": "docs/board/assets/prototypes/04-editor-dark.png",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-board",
+    "safe": true,
+    "reason": "binary asset (186042 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 186042
+  },
+  {
+    "path": "docs/board/assets/prototypes/05-templates-dark.png",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-board",
+    "safe": true,
+    "reason": "binary asset (209361 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 209361
+  },
+  {
+    "path": "docs/board/assets/prototypes/06-tools-dark.png",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-board",
+    "safe": true,
+    "reason": "binary asset (195126 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 195126
+  },
+  {
+    "path": "docs/board/assets/prototypes/07-inbox-dark.png",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-board",
+    "safe": true,
+    "reason": "binary asset (180484 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 180484
+  },
+  {
+    "path": "docs/board/assets/prototypes/08-logs-dark.png",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-board",
+    "safe": true,
+    "reason": "binary asset (174496 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 174496
+  },
+  {
+    "path": "docs/board/assets/prototypes/09-run-dark.png",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-board",
+    "safe": true,
+    "reason": "binary asset (212287 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 212287
+  },
+  {
+    "path": "docs/board/assets/prototypes/10-settings-dark.png",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-board",
+    "safe": true,
+    "reason": "binary asset (172696 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 172696
+  },
+  {
+    "path": "docs/board/assets/prototypes/11-permissions-dark.png",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-board",
+    "safe": true,
+    "reason": "binary asset (194197 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 194197
+  },
+  {
+    "path": "docs/board/assets/prototypes/12-signal-dark.png",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-board",
+    "safe": true,
+    "reason": "binary asset (178998 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 178998
+  },
+  {
+    "path": "docs/board/assets/prototypes/13-llm-dark.png",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-board",
+    "safe": true,
+    "reason": "binary asset (168951 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 168951
+  },
+  {
+    "path": "docs/board/assets/prototypes/14-system-dark.png",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-board",
+    "safe": true,
+    "reason": "binary asset (197451 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 197451
+  },
+  {
+    "path": "docs/board/collect_git_pulse.py",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-board",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 14560
+  },
+  {
+    "path": "docs/board/data/chain.json",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-board",
+    "safe": true,
+    "reason": "hygiene (private repo acceptable; sanitize before public): DEVICE_SERIAL",
+    "staged": false,
+    "bytes": 13215
+  },
+  {
+    "path": "docs/board/data/contract.json",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-board",
+    "safe": true,
+    "reason": "hygiene (private repo acceptable; sanitize before public): DEVICE_SERIAL; DRIFT-TOUCHED: rewritten during recon window by another process",
+    "staged": false,
+    "bytes": 39462
+  },
+  {
+    "path": "docs/board/data/governance.json",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-board",
+    "safe": true,
+    "reason": "hygiene (private repo acceptable; sanitize before public): DEVICE_SERIAL; DRIFT-TOUCHED: rewritten during recon window by another process",
+    "staged": false,
+    "bytes": 21521
+  },
+  {
+    "path": "docs/board/data/pulse.json",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-board",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 48497
+  },
+  {
+    "path": "docs/board/data/surfaces.json",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-board",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 53823
+  },
+  {
+    "path": "docs/board/generate_baseline.py",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-board",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 70365
+  },
+  {
+    "path": "docs/board/verify/board-360x800.png",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-board",
+    "safe": true,
+    "reason": "binary asset (56187 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 56187
+  },
+  {
+    "path": "docs/board/verify/board-390x844.png",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-board",
+    "safe": true,
+    "reason": "binary asset (66594 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 66594
+  },
+  {
+    "path": "docs/board/verify/contract-390x844.png",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-board",
+    "safe": true,
+    "reason": "binary asset (53819 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 53819
+  },
+  {
+    "path": "docs/board/verify/pulse-390x844.png",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-board",
+    "safe": true,
+    "reason": "binary asset (44563 B); extension/size scan only, <2MB",
+    "staged": false,
+    "bytes": 44563
+  },
+  {
+    "path": "docs/governance/MEASUREMENT-RULES.md",
+    "code": "??",
+    "module": "docs",
+    "theme": "docs-governance-measurement",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 6341
+  },
+  {
+    "path": "tools/audit/capture-html-viewport.js",
+    "code": "??",
+    "module": "tools",
+    "theme": "tools-uiir-gate",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 5124
+  },
+  {
+    "path": "tools/audit/check-ui-contract.js",
+    "code": "??",
+    "module": "tools",
+    "theme": "tools-uiir-gate",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 15593
+  },
+  {
+    "path": "tools/ui-ir/README.md",
+    "code": "??",
+    "module": "tools",
+    "theme": "tools-uiir-gate",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 9027
+  },
+  {
+    "path": "tools/ui-ir/bind_anchors.py",
+    "code": "??",
+    "module": "tools",
+    "theme": "drift-2026-12-08-g3g4",
+    "safe": true,
+    "reason": "DRIFT during recon window (other process, G3/G4 workstream); NOT in 12-04~07 batches; pending owner confirmation. clean",
+    "staged": false,
+    "bytes": 19238
+  },
+  {
+    "path": "tools/ui-ir/diff-ir.js",
+    "code": "??",
+    "module": "tools",
+    "theme": "tools-uiir-gate",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 9279
+  },
+  {
+    "path": "tools/ui-ir/extract-android-runtime.js",
+    "code": "??",
+    "module": "tools",
+    "theme": "tools-uiir-gate",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 10008
+  },
+  {
+    "path": "tools/ui-ir/extract-android.js",
+    "code": "??",
+    "module": "tools",
+    "theme": "tools-uiir-gate",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 10513
+  },
+  {
+    "path": "tools/ui-ir/extract-html.js",
+    "code": "??",
+    "module": "tools",
+    "theme": "tools-uiir-gate",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 11683
+  },
+  {
+    "path": "tools/ui-ir/g4_eval.py",
+    "code": "??",
+    "module": "tools",
+    "theme": "drift-2026-12-08-g3g4",
+    "safe": true,
+    "reason": "DRIFT during recon window (other process, G3/G4 workstream); NOT in 12-04~07 batches; pending owner confirmation. clean",
+    "staged": false,
+    "bytes": 26846
+  },
+  {
+    "path": "workflow/8h-sprint-2026-12-07.md",
+    "code": "??",
+    "module": "workflow",
+    "theme": "workflow-sprint-runbook",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 4365
+  },
+  {
+    "path": "workflow/ui-ir-align.ps1",
+    "code": "??",
+    "module": "workflow",
+    "theme": "workflow-uiir-harness",
+    "safe": true,
+    "reason": "clean",
+    "staged": false,
+    "bytes": 5561
+  }
+]
