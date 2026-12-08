@@ -17,11 +17,11 @@
 
 ## 2. 分母规则（不缩分母）
 
-1. 面分母 = 63 面（`docs/board/data/surfaces.json`），含 `no_prototype` 与 `deprecated`；deprecated 不进分子，但仍在清单里可见。
+1. 面分母 = 63 面（`docs/board-data/surfaces.json`），含 `no_prototype` 与 `deprecated`；deprecated 不进分子，但仍在清单里可见。
 2. 锚点分母 = 契约 `order[]` 全部锚点（当前 18）。
 3. **状态分母 = 契约 `stateModel.screenState` × `dataFixture` 的交叉乘积**（当前每页 25），逐状态独立评测；未跑 = `NOT MEASURED`，不得剔除、不得换小分母。
 4. "可见态覆盖""跑过的状态占比"只能作为**诊断列**，不能替代上式。
-5. 一个数字只有一个来源：页面/报告只能引用 `docs/board/data/*.json` 与 `EVIDENCE/` 下的产物，不得二次手算。
+5. 一个数字只有一个来源：页面/报告只能引用 `docs/board-data/*.json` 与 `EVIDENCE/` 下的产物，不得二次手算。
 
 ## 3. G3 绑定（六分类 + exempt）
 

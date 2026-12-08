@@ -242,16 +242,16 @@
   },
   {
    "path": "docs/governance/MEASUREMENT-RULES.md",
-   "sha256": "fdb2adbe8a2849c4ff335147e0416812b2e1a64abcdc0243e9b13f9334f006ed"
+   "sha256": "bc3167ca953e93cad478fc5b6453a233d751e2c1ce499357ecf51dbf26c8891b"
   }
  ],
  "_refresh": {
-  "generated_at": "2026-12-08T16:11:22+08:00",
-  "source_head": "a35d282",
-  "head": "a35d282",
+  "generated_at": "2026-12-09T00:49:12+08:00",
+  "source_head": "7ecd1f6",
+  "head": "7ecd1f6",
   "branch": "main",
   "dirty": "true",
-  "dirty_count": "27",
+  "dirty_count": "55",
   "tool": "tools/board/refresh.py",
   "note": "head=本次刷新运行时 HEAD（刷新动作位置）；顶层 head 为业务数据测量/合并时 commit，允许落后。"
  }

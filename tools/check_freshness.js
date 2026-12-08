@@ -12,7 +12,7 @@
  *      schema/as_of/head 自洽、31 个必备指标条目内部完整（value/source/evidence_tier）。
  *      它不再是当前指标源，故不再与 progress-state/CSV/PROJECT_STATUS.html/ui-state/task graphs 做等值比对
  *      （那些派生视图由 tools/progress.js、tools/board/validate_data.py、generate_baseline.py 各自门禁负责）。
- *   2. docs/board/data/*.json 的 `_inputs`（输入文件相对路径 + sha256）：逐个重算比对；
+ *   2. docs/board-data/*.json 的 `_inputs`（输入文件相对路径 + sha256）：逐个重算比对；
  *      缺失/不一致 -> FAIL，并提示 `run python tools/board/refresh.py`。
  *   3. 每个 board JSON 的顶层 head（若有）是 HEAD 的 ancestor（含相等）。
  *   4. 当前入口/真值文档不含已废弃的旧数字字面量（历史归档 EVIDENCE/ 不扫）。
@@ -32,7 +32,7 @@ const { execFileSync } = require('child_process');
 const root = path.resolve(__dirname, '..');
 const failures = [];
 const metricsFile = 'workflow/metrics.json';
-const boardDataDir = path.join(root, 'docs', 'board', 'data');
+const boardDataDir = path.join(root, 'docs', 'board-data');
 
 function readText(rel) {
   return fs.readFileSync(path.join(root, rel), 'utf8');
@@ -61,10 +61,10 @@ const metrics = readJson(metricsFile);
 
 if (metrics.schema !== 'autotask.metrics/v1') failures.push(`${metricsFile}: schema must be autotask.metrics/v1`);
 if (metrics.status !== 'historical') {
-  failures.push(`${metricsFile}: status must be "historical"（该文件已降级为历史快照，当前指标源是 docs/board/data/*.json）`);
+  failures.push(`${metricsFile}: status must be "historical"（该文件已降级为历史快照，当前指标源是 docs/board-data/*.json）`);
 }
 if (!metrics.superseded_by) {
-  failures.push(`${metricsFile}: 缺少 superseded_by（应指向 docs/board/data/*.json）`);
+  failures.push(`${metricsFile}: 缺少 superseded_by（应指向 docs/board-data/*.json）`);
 }
 if (!metrics.as_of) failures.push(`${metricsFile}: missing as_of`);
 if (!metrics.head) failures.push(`${metricsFile}: missing head`);
@@ -137,11 +137,11 @@ let boardInputCount = 0;
 const boardHeads = [];
 
 if (!fs.existsSync(boardDataDir)) {
-  failures.push(`missing board data dir: docs/board/data`);
+  failures.push(`missing board data dir: docs/board-data`);
 } else {
   const boardFiles = fs.readdirSync(boardDataDir).filter((f) => f.endsWith('.json')).sort();
   for (const file of boardFiles) {
-    const rel = `docs/board/data/${file}`;
+    const rel = `docs/board-data/${file}`;
     let data;
     try {
       data = readJson(rel);

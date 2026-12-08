@@ -345,8 +345,12 @@ autotask/
     ├── audit/                   当前审计与证据
     ├── archive/                 历史索引，只读
     ├── exports/                 当前生成物快照，只读
-    └── PROJECT_STATUS.html      可视化进度看板
+    └── board-data/              唯一 canonical 看板数据（surfaces/contract/governance/chain/pulse）
 ```
+
+看板唯一 active 入口：`prototype/board/PROJECT-BASELINE.html`
+（生成 `prototype/board/tools/generate_baseline.py`，刷新 `refresh_board.py`，门禁 `board_gate.py`；
+旧 `docs/board/` 与 `docs/PROJECT_STATUS.html` 已归档到 `docs/archive/board-20261208/`）。
 
 ---
 

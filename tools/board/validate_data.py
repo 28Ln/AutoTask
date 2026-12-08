@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""validate_data.py — docs/board/data/*.json 的 _provenance 覆盖率校验器。
+"""validate_data.py — docs/board-data/*.json 的 _provenance 覆盖率校验器。
 
-唯一职责：保证看板显示数据（docs/board/data/*.json）里的每一个数值叶子
+唯一职责：保证看板显示数据（docs/board-data/*.json）里的每一个数值叶子
 （int/float/bool；排除顶层 _provenance 自身）都在顶层 _provenance 中登记来源，
 且每条 provenance 的 status/as_of/source 合法。
 
@@ -25,7 +25,7 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-DATA_DIR = ROOT / "docs" / "board" / "data"
+DATA_DIR = ROOT / "docs" / "board-data"
 
 STATUSES = {"CURRENT", "HISTORICAL", "DIAGNOSTIC", "NOT_MEASURED"}
 ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -99,7 +99,7 @@ def validate_file(path: Path):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(
-        description="校验 docs/board/data/*.json 的 _provenance 数值覆盖率"
+        description="校验 docs/board-data/*.json 的 _provenance 数值覆盖率"
     )
     parser.add_argument(
         "--check",

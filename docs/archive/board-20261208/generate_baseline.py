@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """AutoTask 项目控制室基线生成器（单文件、六视图、可点开证据）。
 
-纯 stdlib。读 data/*.json（上游盘点冻结副本，不重算、不改数），
+纯 stdlib。读 docs/board-data/*.json（canonical 上游盘点冻结副本，不重算、不改数），
 只读 ../.. /STATE.json 的 blockers，从 ../../design/final/previews 复制 14 张暗色页面预览，
 生成 AUTOTASK-BASELINE.html（CSS/JS 内联，无外链资源）。
 
@@ -22,9 +22,12 @@ import sys
 from pathlib import Path
 
 BOARD_DIR = Path(__file__).resolve().parent
-DATA_DIR = BOARD_DIR / "data"
+# ARCHIVED 2026-12-09：本生成器随旧板整体归档到 docs/archive/board-20261208/，
+# 已由 prototype/board/tools/generate_baseline.py 取代；此处保留只读可跑，供追溯。
+# canonical 显示数据在 docs/board-data（2026-12-09 起），只读、不复制数字。
+REPO_ROOT = BOARD_DIR.parents[2]
+DATA_DIR = REPO_ROOT / "docs" / "board-data"
 ASSET_DIR = BOARD_DIR / "assets" / "prototypes"
-REPO_ROOT = BOARD_DIR.parents[1]
 OUT_HTML = BOARD_DIR / "AUTOTASK-BASELINE.html"
 PREVIEW_SRC = REPO_ROOT / "design" / "final" / "previews"
 STATE_PATH = REPO_ROOT / "STATE.json"

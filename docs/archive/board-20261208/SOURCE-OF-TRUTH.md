@@ -1,6 +1,6 @@
 # AutoTask 唯一信源（SOURCE-OF-TRUTH）
 
-> 建立日期：2026-12-08（UTC+8）。本文件只做**来源索引与复核说明**，不复制、不改写任何数值；所有对外数字以 `docs/board/data/*.json` 为准。
+> 建立日期：2026-12-08（UTC+8）。本文件只做**来源索引与复核说明**，不复制、不改写任何数值；所有对外数字以 `docs/board-data/*.json` 为准。
 > 机器校验：`tools/board/validate_data.py` 强制 5 个 data JSON 的全部数值叶子（692 个）在顶层 `_provenance` 登记 `source/as_of/status`，覆盖率 100%。
 > 本文件是看板的"数字户口本"；与本文件冲突的旧口径（`workflow/metrics.json`、`docs/governance/GAP-ANALYSIS.md`、`docs/00-canon/TRUTH.md` 中的历史快照）已在各自文件内标注历史/指针，**不得再当当前值引用**。
 
@@ -17,11 +17,11 @@
         │  盘点 / 评测命令（可复现）
         ▼
 ② 显示数据层（看板唯一显示数据源）
-   docs/board/data/surfaces.json      63 面账本
-   docs/board/data/contract.json      14 面契约矩阵 / G1–G5 / G3 绑定 / G4 状态格
-   docs/board/data/governance.json   治理四子项 / 复合分 / 三标志 / CI / 标准历史
-   docs/board/data/chain.json        7 段价值流 / 全链路分
-   docs/board/data/pulse.json        git 脉搏冻结副本
+   docs/board-data/surfaces.json      63 面账本
+   docs/board-data/contract.json      14 面契约矩阵 / G1–G5 / G3 绑定 / G4 状态格
+   docs/board-data/governance.json   治理四子项 / 复合分 / 三标志 / CI / 标准历史
+   docs/board-data/chain.json        7 段价值流 / 全链路分
+   docs/board-data/pulse.json        git 脉搏冻结副本
    每个数值叶子在顶层 "_provenance" 登记 {source, as_of, status}
         │  generate_baseline.py 只读 data JSON（另只读 STATE.json 的 blockers）
         ▼
@@ -33,7 +33,7 @@
 
 **铁律**：
 
-1. 对外数字只允许从 `docs/board/data/*.json` 改；**不许手改 HTML**，HTML 由 `generate_baseline.py` 重建。
+1. 对外数字只允许从 `docs/board-data/*.json` 改；**不许手改 HTML**，HTML 由 `generate_baseline.py` 重建。
 2. 改 data JSON 必须同步顶层 `_provenance`，并跑 `python tools/board/validate_data.py --check` 到全绿。
 3. 证据只增不删；重复证据保留并在 `docs/governance/COMMIT-PLAN.md` §4 索引到同一 SHA-256。
 4. `status` 语义：`CURRENT`=当前显示值；`HISTORICAL`=历史快照，不得当当前值；`DIAGNOSTIC`=诊断列，不替代账本分母；`NOT_MEASURED`=未测量（null/未测不是 0）。
@@ -48,7 +48,7 @@
 
 | 指标名 | 当前值 | 唯一来源（文件 + 字段路径 / 可复现命令） | as_of | status |
 |---|---:|---|---|---|
-| 面总数（63 面分母） | 63 | `docs/board/data/surfaces.json#/denominator/total`；盘点口径见同文件 `/denominator_source`（原型 14 section + 6 sheet、生产 14 路由 + 旧壳 + 21 dialog + 10 sheet + 3 系统面 + 2 deprecated） | 2026-12-07 | CURRENT |
+| 面总数（63 面分母） | 63 | `docs/board-data/surfaces.json#/denominator/total`；盘点口径见同文件 `/denominator_source`（原型 14 section + 6 sheet、生产 14 路由 + 旧壳 + 21 dialog + 10 sheet + 3 系统面 + 2 deprecated） | 2026-12-07 | CURRENT |
 | 已测量面 measured | 20 | `surfaces.json#/denominator/by_state/measured` | 2026-12-07 | CURRENT |
 | 无原型面 no_prototype | 41 | `surfaces.json#/denominator/by_state/no_prototype` | 2026-12-07 | CURRENT |
 | 废弃面 deprecated | 2 | `surfaces.json#/denominator/by_state/deprecated`（不进覆盖分子，仍在清单可见） | 2026-12-07 | CURRENT |
@@ -177,7 +177,7 @@
 | 指标名 | 历史值 | 来源 | as_of | 处置 |
 |---|---:|---|---|---|
 | GAP 标准判定 | 29 PASS / 22 PARTIAL / 2 FAIL / 1 BLOCKED | `docs/governance/GAP-ANALYSIS.md` 文首 banner；`governance.json#/standard` | 2026-12-03 | 已在 GAP-ANALYSIS.md 文首加 banner；当前显示以 board data 为准 |
-| workflow 机器指标 | 如 real_e2e=0、governance_checks="23/23"、head=8c11463、as_of=2026-12-06 | `workflow/metrics.json` | 2026-12-06 | 已加 `status=historical`、`superseded_by=docs/board/data/*.json` 与指向本文件的 note；数值保留不改 |
+| workflow 机器指标 | 如 real_e2e=0、governance_checks="23/23"、head=8c11463、as_of=2026-12-06 | `workflow/metrics.json` | 2026-12-06 | 已加 `status=historical`、`superseded_by=docs/board-data/*.json` 与指向本文件的 note；数值保留不改 |
 | 脉搏冻结副本 | 77 提交 / 52 未提交 | `pulse.json` | 2026-12-07 | 见 §1.10，重采前仅作历史 |
 | TRUTH.md §0 快照 | 14 页 1:1 均值 51.3%、加权 75.7%、生产状态 13/84 等 | `docs/00-canon/TRUTH.md` §0（2026-12-06 快照） | 2026-12-06 | 已在文首加指针、并标注 metrics 唯一当前指标旧说法与 29/22/2/1 历史口径；canon 事实保留，当前显示以 board data 为准 |
 
@@ -195,7 +195,7 @@
 2. **锚点并集 61.1% 是诊断列**：`11/18=61.1%`（`coverage_ratio_contracted_surfaces`）只反映"有测量锚点并集"，**不能替代** G4 账本分母 `19/450`（锚点×声明状态）；两者分母不同，禁止互换。
 3. **pulse 是冻结副本**：`pulse.json` 采集于 2026-12-07 22:34（清账前，52 未提交）；当前 HEAD=a35d282、任务开始时工作树干净。实时脉搏以 `python docs/board/collect_git_pulse.py` 重采并人工核对后复制回 `data/pulse.json` 为准。
 4. **workflow/metrics.json 是历史机器指标**：其 `note` 旧称"唯一当前指标对象"，与看板显示源冲突；已加 `status:"historical"`、`superseded_by` 与指向本文件的 note。该文件数值保留不改（check_freshness.js 仍读其 schema/head/gates，故不动既有键值）。
-5. **任务执行期间的并发写入**：本任务执行期间，仓库内出现非本任务创建的改动（`.gitignore`、`app/build.gradle`、`EVIDENCE/2026-12-08/g4-states/`、`release-signing/`、`templates-g1g2/`、`design/final/contract/templates.{contract,bindings}.json`）。这些文件**不在本任务范围，未被修改、未被暂存**；本任务只改 `docs/board/data/*.json`（仅加 `_provenance`）、新增 `tools/board/validate_data.py`、新增本文件，以及 `workflow/metrics.json`、`docs/governance/GAP-ANALYSIS.md`、`docs/00-canon/TRUTH.md`、`docs/governance/COMMIT-PLAN.md` 的文本标注。
+5. **任务执行期间的并发写入**：本任务执行期间，仓库内出现非本任务创建的改动（`.gitignore`、`app/build.gradle`、`EVIDENCE/2026-12-08/g4-states/`、`release-signing/`、`templates-g1g2/`、`design/final/contract/templates.{contract,bindings}.json`）。这些文件**不在本任务范围，未被修改、未被暂存**；本任务只改 `docs/board-data/*.json`（仅加 `_provenance`）、新增 `tools/board/validate_data.py`、新增本文件，以及 `workflow/metrics.json`、`docs/governance/GAP-ANALYSIS.md`、`docs/00-canon/TRUTH.md`、`docs/governance/COMMIT-PLAN.md` 的文本标注。
 
 ---
 
@@ -226,7 +226,7 @@ python tools/ui-ir/bind_anchors.py --check
 python tools/ui-ir/g4_eval.py --check
 ```
 
-**刷新 HTML（写盘，谨慎）**：数字只允许先改 `docs/board/data/*.json`（并同步 `_provenance`），再由生成器重建；**禁止手改 `docs/board/AUTOTASK-BASELINE.html`**。
+**刷新 HTML（写盘，谨慎）**：数字只允许先改 `docs/board-data/*.json`（并同步 `_provenance`），再由生成器重建；**禁止手改 `docs/board/AUTOTASK-BASELINE.html`**。
 
 ```powershell
 Set-Location docs\board
@@ -236,12 +236,12 @@ python generate_baseline.py          # 读 data JSON + 只读 STATE.json，复�
 **重采 git 脉搏（仅留档脚本，生成器不调用）**：
 
 ```powershell
-python docs/board/collect_git_pulse.py   # 会重写 pulse.json；须人工核对后复制回 docs/board/data/pulse.json
+python docs/board/collect_git_pulse.py   # 会重写 pulse.json；须人工核对后复制回 docs/board-data/pulse.json
 ```
 
 **改数字的正确顺序**：
 
-1. 改 `docs/board/data/<file>.json` 的数值（或由评测命令重新产出 EVIDENCE 后由盘点更新）；
+1. 改 `docs/board-data/<file>.json` 的数值（或由评测命令重新产出 EVIDENCE 后由盘点更新）；
 2. 同步该文件顶层 `_provenance` 对应路径的 `source/as_of/status`；
 3. `python tools/board/validate_data.py --check` 全绿；
 4. `Set-Location docs\board; python generate_baseline.py --check` 41 PASS；
@@ -252,7 +252,7 @@ python docs/board/collect_git_pulse.py   # 会重写 pulse.json；须人工核�
 
 ## 4. 维护规则
 
-- 新增对外数字：先落 `docs/board/data/*.json` + `_provenance`，过校验器，再进 HTML；HTML 不允许出现 data JSON 之外的手写数字。
+- 新增对外数字：先落 `docs/board-data/*.json` + `_provenance`，过校验器，再进 HTML；HTML 不允许出现 data JSON 之外的手写数字。
 - `_provenance` 路径用 JSON Pointer 风格（如 `/totals/coverage_state_cells`、`/rows/0/gates/G4`）；`source` 写真实文件+字段或可复现命令（如 `tools/ui-ir/g4_eval.py --check → /global/coverage`）；`as_of` 为 `YYYY-MM-DD`；`status` 取 §0 四枚举。
 - 历史快照（GAP 2026-12-03、metrics 2026-12-06、pulse 2026-12-07）只允许标 `HISTORICAL` 或加指针，不得删除证据、不得改数值。
 - 重复证据（如 `16-run.mp4`≡`run.mp4`）保留原件，在 `docs/governance/COMMIT-PLAN.md` §4 索引同一 SHA-256；证据只增不删。

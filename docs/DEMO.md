@@ -67,7 +67,7 @@ adb logcat -d | Select-String 'FATAL EXCEPTION|ANR in top.xjunz.tasker'
 ## 7. 收尾（0.5 分钟）
 
 - 切 `ui_platform_v2=false` → 冷启动回旧 5 tab，功能可用（回滚演示）。
-- 展示 `docs/PROJECT_STATUS.html` 的任务图、Gate 与 1:1 得分；旧 `scorecard.csv` / `cross-matrix.csv` 只作历史，不作当前结论。
+- 展示 `prototype/board/PROJECT-BASELINE.html`（唯一 active 看板）的任务图、Gate 与 1:1 得分；旧 `docs/PROJECT_STATUS.html` 已于 2026-12-09 归档到 `docs/archive/board-20261208/`，只作历史；旧 `scorecard.csv` / `cross-matrix.csv` 只作历史，不作当前结论。
 
 ## 失败兜底
 

@@ -61,7 +61,7 @@
 - **任务图**：`workflow/repo-consolidation-tasks.json`（14 条）与 `workflow/ui-1to1-closeout-tasks.json`（22 条）是仅有的两张活跃图
 - **仓库**：`TRACKED` 以最终提交后 `git ls-files | wc -l` 为准；根目录只保留 Gradle/README/AGENTS/CHANGELOG/CONTRIBUTING/LICENSE 入口
 - **唯一设计**：`design/final/autotask-ui-final-v2.html`；旧 v1、A/B/C 变体、设计 zip、MANIFEST 已移除
-- **可视化看板**：`docs/PROJECT_STATUS.html`；机器快照 `docs/exports/AutoTask-progress-2026-12-02.csv`；`node tools/validate-dashboard.js` 保证两边数字一致
+- **可视化看板**：唯一 active 入口 `prototype/board/PROJECT-BASELINE.html`（数据源 `docs/board-data/*.json`，门禁 `python prototype/board/tools/board_gate.py --check`）；旧 `docs/board/AUTOTASK-BASELINE.html` 与 `docs/PROJECT_STATUS.html` 已于 2026-12-09 归档到 `docs/archive/board-20261208/`；机器快照 `docs/exports/AutoTask-progress-2026-12-02.csv`；`node tools/validate-dashboard.js` 保留 CSV↔metrics↔progress 等值检查
 - **生产对齐**：PlatformSheet / PlatformFilterRow / PlatformChoiceSheet / Motion / 39 图标已接生产；任务行已资源化；14 页 1:1 仍 0/14，生产截图缺设备
 - **治理**：P0 身份/注册/唯一性、P0.5 文档漂移、P1-01–05 数据/接口/证据契约、P2-01 组件登记、P2-02 图标映射已完成；P2 逐页截图/P3 视觉回归/P4 发布/备份仍开放；GAP 条目 29 PASS / 22 PARTIAL / 2 FAIL / 1 BLOCKED；2026-12-06 live `check_governance` 23/23 PASS；标准判定仍 `PARTIAL`。旧的 74% 简单折算不再使用。
 

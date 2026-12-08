@@ -3,8 +3,8 @@
 """refresh.py — AutoTask 看板“一键更新”（离线、幂等、dry-run 友好）。
 
 一条命令跑完：
-  1. 复用 docs/board/collect_git_pulse.py 的函数重采 git 脉搏（离线，不 fetch）；
-  2. 合并/刷新 docs/board/data/*.json 中“由底层事实派生”的字段：
+  1. 复用 tools/board/collect_git_pulse.py 的函数重采 git 脉搏（离线，不 fetch）；
+  2. 合并/刷新 docs/board-data/*.json 中“由底层事实派生”的字段：
        - pulse.json   整段由 collect_git_pulse 重采（保留 _provenance，补登记新叶子、清理失效指针）；
        - contract.json G3 绑定（design/final/contract/*.bindings.json）、G4 状态格
          （EVIDENCE/2026-12-08/g4-eval/g4-state.json）、任务图计数（workflow/ui-1to1-closeout-tasks.json）、
@@ -12,17 +12,18 @@
        - governance.json drift_auto（本地 git 脏树/ahead-behind，离线）；
        - 五个 JSON 统一刷新 _inputs（输入文件 sha256）与 _refresh（generated_at/source_head/dirty 标记）；
      绝不重算人工审计分（surfaces 20/63、governance 56.4、chain 43.7 等），也绝不丢 _provenance。
-  3. 调 generate_baseline.py 写 HTML（只能由生成器写，不手改）；
-  4. 依次跑 validate_data.py --check、generate_baseline.py --check、check_core.py --json、check_governance.js；
+  3. （2026-12-09 起）不生成 HTML：唯一 active 入口 prototype/board/PROJECT-BASELINE.html
+     由 prototype/board/tools/refresh_board.py 重建（generate_baseline.py + board_gate.py）；
+  4. 依次跑 validate_data.py --check、board_gate.py --check、check_core.py --json、check_governance.js；
   5. 打印 diff 摘要（哪些文件/业务数字变了、变了多少）。
 
-head 语义（重要，见 docs/board/REFRESH.md）：
+head 语义（重要，见 docs/board-data/README.md 与归档的 docs/archive/board-20261208/REFRESH.md）：
   data JSON 顶层 `head` = 该文件业务数据“被测量/合并时”的 commit，允许落后于当前 HEAD；
   新鲜度不再看“等于/追上 HEAD”，而是看 `_inputs` 记录的输入文件 sha256 是否与磁盘一致。
   `_refresh.source_head` 仅记录本次刷新运行时的 HEAD（刷新动作发生的位置），不代表业务数据重新测量。
 
 用法（仓库根目录）：
-    python tools/board/refresh.py            # 真写：刷新 data + 重建 HTML + 跑全部门禁
+    python tools/board/refresh.py            # 真写：刷新 data + 跑全部门禁
     python tools/board/refresh.py --check     # dry-run/CI：只算不写；输入 digest/派生漂移或门禁红 -> exit 1
 
 退出码：
@@ -30,7 +31,7 @@ head 语义（重要，见 docs/board/REFRESH.md）：
     1  有漂移/STALE、任一校验红，或发生异常（输出会指明哪一步红、怎么修）。
 
 约束：纯 stdlib；不 git add/commit/push；不删文件；不改 STATE/STATUS/HANDOFF/docs/00-canon；
-      不手改 AUTOTASK-BASELINE.html；每个被改写的 data JSON 保持原 indent（pulse=2，其余=1）与 CRLF。
+      不手改 PROJECT-BASELINE.html；每个被改写的 data JSON 保持原 indent（pulse=2，其余=1）与 CRLF。
 """
 from __future__ import annotations
 
@@ -46,9 +47,8 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-DATA_DIR = ROOT / "docs" / "board" / "data"
-BOARD_DIR = ROOT / "docs" / "board"
-PULSE_COLLECTOR = BOARD_DIR / "collect_git_pulse.py"
+DATA_DIR = ROOT / "docs" / "board-data"
+PULSE_COLLECTOR = Path(__file__).resolve().parent / "collect_git_pulse.py"
 
 # 每个 data JSON 的缩进（现状：pulse=2，其余 4 个=1）。
 FILE_INDENT = {
@@ -88,7 +88,7 @@ INPUT_SPECS = {
         "docs/governance/MEASUREMENT-RULES.md",
     ],
     "pulse.json": [
-        "docs/board/collect_git_pulse.py",
+        "tools/board/collect_git_pulse.py",
     ],
 }
 
@@ -610,13 +610,13 @@ def run_gates() -> bool:
     ok &= run_cmd(
         [sys.executable, "tools/board/validate_data.py", "--check"],
         "validate_data.py --check（692 数值叶子 _provenance 覆盖）",
-        "按输出补/修 docs/board/data/*.json 的顶层 _provenance（source/as_of/status），勿删既有登记；"
+        "按输出补/修 docs/board-data/*.json 的顶层 _provenance（source/as_of/status），勿删既有登记；"
         "新增数值叶子必须登记，陈旧指针必须删除。",
     )
     ok &= run_cmd(
-        [sys.executable, "docs/board/generate_baseline.py", "--check"],
-        "generate_baseline.py --check（41 项自检，不写盘）",
-        "先确认 data JSON 数字与 generate_baseline.py 断言一致；HTML 只能由生成器重建，禁止手改。",
+        [sys.executable, "prototype/board/tools/board_gate.py", "--check"],
+        "board_gate.py --check（12 项：壳 SHA/manifest/契约/data/图/入口/URL/SHA/Not Ready）",
+        "按 board_gate 输出的“怎么修”处理；HTML 只能由 prototype/board/tools/generate_baseline.py 生成，禁止手改。",
     )
     ok &= run_cmd(
         [sys.executable, "scripts/governance/check_core.py", "--json"],
@@ -679,23 +679,18 @@ def main(argv=None) -> int:
     # 真写：先写 5 个 JSON（保持 indent/CRLF）
     for name in DATA_FILES:
         write_json_crlf(DATA_DIR / name, new[name], FILE_INDENT[name])
-        print(f"[write] docs/board/data/{name} (indent={FILE_INDENT[name]}, CRLF)")
+        print(f"[write] docs/board-data/{name} (indent={FILE_INDENT[name]}, CRLF)")
 
-    # 生成器写 HTML（唯一允许写 HTML 的途径）
-    if not run_cmd(
-        [sys.executable, "docs/board/generate_baseline.py"],
-        "generate_baseline.py（重建 AUTOTASK-BASELINE.html）",
-        "生成器写盘失败：检查 data JSON 是否可解析、assets 目录是否可写。",
-    ):
-        print("\n[FAIL] HTML 生成失败；data JSON 已写入，请修复后重跑 refresh（幂等）。")
-        return 1
+    # HTML 生成不在本脚本内：唯一 active 入口 prototype/board/PROJECT-BASELINE.html
+    # 由 prototype/board/tools/refresh_board.py（generate_baseline.py + board_gate.py）负责。
+    print("[skip] 本脚本只刷新 canonical 数据；HTML 由 prototype/board/tools/refresh_board.py 重建。")
 
     # 写后门禁
     if not run_gates():
-        print("\n[FAIL] 写后门禁未全绿；按上面“怎么修”处理。data 已写、HTML 已重建，修复后重跑 refresh 即可。")
+        print("\n[FAIL] 写后门禁未全绿；按上面“怎么修”处理。data 已写，修复后重跑 refresh 即可。")
         return 1
 
-    print("\n[DONE] refresh 完成：data JSON + HTML 已更新，validate/generator/check_core/check_governance 全绿。")
+    print("\n[DONE] refresh 完成：docs/board-data/*.json 已更新，validate/board_gate/check_core/check_governance 全绿。")
     print("       提示：本命令不做 git add/commit/push；提交前请人工复核 git diff。")
     return 0
 

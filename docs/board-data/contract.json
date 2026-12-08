@@ -2085,12 +2085,12 @@
   }
  ],
  "_refresh": {
-  "generated_at": "2026-12-08T16:11:22+08:00",
-  "source_head": "a35d282",
-  "head": "a35d282",
+  "generated_at": "2026-12-09T00:49:12+08:00",
+  "source_head": "7ecd1f6",
+  "head": "7ecd1f6",
   "branch": "main",
   "dirty": "true",
-  "dirty_count": "27",
+  "dirty_count": "55",
   "tool": "tools/board/refresh.py",
   "note": "head=本次刷新运行时 HEAD（刷新动作位置）；顶层 head 为业务数据测量/合并时 commit，允许落后。"
  },

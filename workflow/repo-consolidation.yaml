@@ -19,7 +19,9 @@ source_of_truth:
   design: design/final/autotask-ui-final-v2.html
   composition: design/final/ANDROID_1TO1_COMPOSITION.md
   ui_tasks: workflow/ui-1to1-closeout-tasks.json
-  dashboard: docs/PROJECT_STATUS.html
+  dashboard: prototype/board/PROJECT-BASELINE.html
+  dashboard_data: docs/board-data
+  dashboard_archived: docs/archive/board-20261208
   agent_contract: AGENTS.md
 
 scope:

@@ -4,8 +4,8 @@
   "head": "8c11463",
   "note": "唯一当前指标对象。每项带 value / unit / source / evidence_tier；看板、CSV、progress-state 只做派生视图，不得各写一套当前值。E0=本地命令/构建输出，E1=入库证据，E2=本地未入库证据，E3=合成数据。",
   "status": "historical",
-  "superseded_by": "docs/board/data/*.json",
-  "source_of_truth_note": "本文件为 workflow 机器指标历史快照（as_of=2026-12-06，head=8c11463）；对外显示数字以 docs/board/data/*.json 为唯一显示数据源，来源/状态/复核命令见 docs/board/SOURCE-OF-TRUTH.md。本文件既有数值保留不改；check_freshness.js 仍读取 schema/head/gates，故不改动既有键值。",
+  "superseded_by": "docs/board-data/*.json",
+  "source_of_truth_note": "本文件为 workflow 机器指标历史快照（as_of=2026-12-06，head=8c11463）；对外显示数字以 docs/board-data/*.json 为唯一显示数据源，来源/状态/复核命令见 docs/board/SOURCE-OF-TRUTH.md。本文件既有数值保留不改；check_freshness.js 仍读取 schema/head/gates，故不改动既有键值。",
   "metrics": {
     "weighted_delivery": {
       "value": 75.7,

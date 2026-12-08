@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-08T16:11:22+08:00",
+  "generated_at": "2026-12-09T00:49:12+08:00",
   "repo": "autotask",
   "window": {
     "days": 7,
     "since_arg": "7 days ago",
-    "generated_at": "2026-12-08T16:11:22+08:00",
+    "generated_at": "2026-12-09T00:49:12+08:00",
     "timezone": "UTC+8"
   },
   "window_days": 7,
@@ -12,9 +12,9 @@
   "branches": [
     {
       "name": "main",
-      "sha": "a35d282",
+      "sha": "7ecd1f6",
       "date": "2026-12-08",
-      "subject": "docs(governance): record CI run 36 success and close the red-gate drift",
+      "subject": "fix(tools): keep refresh --check out of live snapshots so the drift gate does not chase HEAD",
       "ahead": 0,
       "behind": 0,
       "upstream": "origin/main",
@@ -24,6 +24,118 @@
     }
   ],
   "commits": [
+    {
+      "sha": "7ecd1f6",
+      "date": "2026-12-08",
+      "author": "Ln28",
+      "subject": "fix(tools): keep refresh --check out of live snapshots so the drift gate does not chase HEAD",
+      "type": "fix",
+      "direction": "修复",
+      "scope": "tools",
+      "modules": [
+        "工具",
+        "文档"
+      ],
+      "files": 2
+    },
+    {
+      "sha": "6e856cf",
+      "date": "2026-12-08",
+      "author": "Ln28",
+      "subject": "chore(state): checkpoint V1.1 closeout, handoff and session report",
+      "type": "chore",
+      "direction": "维护",
+      "scope": "state",
+      "modules": [
+        "工作流",
+        "根目录",
+        "证据",
+        "项目真值"
+      ],
+      "files": 6
+    },
+    {
+      "sha": "8dbc08e",
+      "date": "2026-12-08",
+      "author": "Ln28",
+      "subject": "ci(build): sign release with local test keystore, add board drift gate, ignore secrets dir",
+      "type": "ci",
+      "direction": "其他",
+      "scope": "build",
+      "modules": [
+        "CI",
+        "应用",
+        "根目录"
+      ],
+      "files": 3
+    },
+    {
+      "sha": "a118d89",
+      "date": "2026-12-08",
+      "author": "Ln28",
+      "subject": "docs(governance): settle commit-plan decisions, mark parallel ledgers historical",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "governance",
+      "modules": [
+        "工作流",
+        "治理文档",
+        "项目真值"
+      ],
+      "files": 5
+    },
+    {
+      "sha": "9c4894c",
+      "date": "2026-12-08",
+      "author": "Ln28",
+      "subject": "docs(board): add source of truth, refresh and publish guides, refresh six-view snapshot",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "board",
+      "modules": [
+        "文档"
+      ],
+      "files": 10
+    },
+    {
+      "sha": "7c536f0",
+      "date": "2026-12-08",
+      "author": "Ln28",
+      "subject": "feat(tools): add board refresh and data provenance validator, judge freshness by inputs",
+      "type": "feat",
+      "direction": "功能",
+      "scope": "tools",
+      "modules": [
+        "工具"
+      ],
+      "files": 3
+    },
+    {
+      "sha": "0ed5822",
+      "date": "2026-12-08",
+      "author": "Ln28",
+      "subject": "feat(design): lock templates contract and G3 bindings, record pixel calibration attempt",
+      "type": "feat",
+      "direction": "功能",
+      "scope": "design",
+      "modules": [
+        "设计"
+      ],
+      "files": 4
+    },
+    {
+      "sha": "bdbe7a6",
+      "date": "2026-12-08",
+      "author": "Ln28",
+      "subject": "docs(evidence): record G4 AVD state measurements, pixel calibration and release signing",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "evidence",
+      "modules": [
+        "证据"
+      ],
+      "files": 70
+    },
     {
       "sha": "a35d282",
       "date": "2026-12-08",
@@ -1164,140 +1276,6 @@
         "应用"
       ],
       "files": 6
-    },
-    {
-      "sha": "eef6580",
-      "date": "2026-12-01",
-      "author": "Ln28",
-      "subject": "fix(ui): remove subpage skeleton after load",
-      "type": "fix",
-      "direction": "修复",
-      "scope": "ui",
-      "modules": [
-        "审计文档",
-        "工作流",
-        "应用",
-        "项目真值"
-      ],
-      "files": 7
-    },
-    {
-      "sha": "0b0d7ce",
-      "date": "2026-12-01",
-      "author": "Ln28",
-      "subject": "docs: record device verification and correct completion claim",
-      "type": "docs",
-      "direction": "文档",
-      "scope": "",
-      "modules": [
-        "审计文档",
-        "项目真值"
-      ],
-      "files": 2
-    },
-    {
-      "sha": "9473334",
-      "date": "2026-12-01",
-      "author": "Ln28",
-      "subject": "docs(progress): 回填推送实测Permission denied",
-      "type": "docs",
-      "direction": "文档",
-      "scope": "progress",
-      "modules": [
-        "项目真值"
-      ],
-      "files": 1
-    },
-    {
-      "sha": "e5a29e3",
-      "date": "2026-12-01",
-      "author": "Ln28",
-      "subject": "docs(truth): 回填1223跟踪文件与33任务校验",
-      "type": "docs",
-      "direction": "文档",
-      "scope": "truth",
-      "modules": [
-        "项目真值"
-      ],
-      "files": 1
-    },
-    {
-      "sha": "d19c7fb",
-      "date": "2026-12-01",
-      "author": "Ln28",
-      "subject": "docs(agents): 更新当前阶段为条件可交付与三契约口径",
-      "type": "docs",
-      "direction": "文档",
-      "scope": "agents",
-      "modules": [
-        "根目录"
-      ],
-      "files": 1
-    },
-    {
-      "sha": "acac4ec",
-      "date": "2026-12-01",
-      "author": "Ln28",
-      "subject": "docs(ledger): 登记ADR-007三契约与当前开放清单",
-      "type": "docs",
-      "direction": "文档",
-      "scope": "ledger",
-      "modules": [
-        "项目真值"
-      ],
-      "files": 1
-    },
-    {
-      "sha": "e01a53d",
-      "date": "2026-12-01",
-      "author": "Ln28",
-      "subject": "docs(index): 更新当前阶段为交付收口与9/31债务",
-      "type": "docs",
-      "direction": "文档",
-      "scope": "index",
-      "modules": [
-        "项目真值"
-      ],
-      "files": 1
-    },
-    {
-      "sha": "0c31fd5",
-      "date": "2026-12-01",
-      "author": "Ln28",
-      "subject": "docs(progress): 收口最终交付状态并清理G4/64用例陈旧口径",
-      "type": "docs",
-      "direction": "文档",
-      "scope": "progress",
-      "modules": [
-        "项目真值"
-      ],
-      "files": 1
-    },
-    {
-      "sha": "35943cc",
-      "date": "2026-12-01",
-      "author": "Ln28",
-      "subject": "docs(truth): 回填2026-12-01交付tag/APK/测试/设计包事实",
-      "type": "docs",
-      "direction": "文档",
-      "scope": "truth",
-      "modules": [
-        "项目真值"
-      ],
-      "files": 1
-    },
-    {
-      "sha": "cb92e99",
-      "date": "2026-12-01",
-      "author": "Ln28",
-      "subject": "docs(blueprint): 补任务包/执行/证据三契约与Build-Run-Platform目标",
-      "type": "docs",
-      "direction": "文档",
-      "scope": "blueprint",
-      "modules": [
-        "项目真值"
-      ],
-      "files": 1
     }
   ],
   "uncommitted": [
@@ -1312,36 +1290,15 @@
       "status": "M",
       "xy": " M",
       "staged": false,
-      "path": ".gitignore",
+      "path": "README.md",
       "module": "根目录"
     },
     {
       "status": "M",
       "xy": " M",
       "staged": false,
-      "path": "STATE.json",
-      "module": "根目录"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "app/build.gradle",
-      "module": "应用"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "design/final/contract/RULER.md",
-      "module": "设计"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "design/final/contract/thresholds.json",
-      "module": "设计"
+      "path": "docs/00-canon/PROGRESS.md",
+      "module": "项目真值"
     },
     {
       "status": "M",
@@ -1354,64 +1311,302 @@
       "status": "M",
       "xy": " M",
       "staged": false,
-      "path": "docs/board/AUTOTASK-BASELINE.html",
+      "path": "docs/DEMO.md",
+      "module": "文档"
+    },
+    {
+      "status": "RM",
+      "xy": "RM",
+      "staged": true,
+      "path": "docs/archive/board-20261208/AUTOTASK-BASELINE.html",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/PROJECT_STATUS.html",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/PUBLISH.md",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/README.md",
+      "module": "文档归档"
+    },
+    {
+      "status": "RM",
+      "xy": "RM",
+      "staged": true,
+      "path": "docs/archive/board-20261208/REFRESH.md",
+      "module": "文档归档"
+    },
+    {
+      "status": "RM",
+      "xy": "RM",
+      "staged": true,
+      "path": "docs/archive/board-20261208/SOURCE-OF-TRUTH.md",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/assets/prototypes/01-home-dark.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/assets/prototypes/02-tasks-dark.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/assets/prototypes/03-detail-dark.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/assets/prototypes/04-editor-dark.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/assets/prototypes/05-templates-dark.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/assets/prototypes/06-tools-dark.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/assets/prototypes/07-inbox-dark.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/assets/prototypes/08-logs-dark.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/assets/prototypes/09-run-dark.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/assets/prototypes/10-settings-dark.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/assets/prototypes/11-permissions-dark.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/assets/prototypes/12-signal-dark.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/assets/prototypes/13-llm-dark.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/assets/prototypes/14-system-dark.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "RM",
+      "xy": "RM",
+      "staged": true,
+      "path": "docs/archive/board-20261208/generate_baseline.py",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/verify/board-360x800.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/verify/board-390x844.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/verify/contract-390x844.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/verify/p0-board-1440.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/verify/p0-board-390.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/verify/p0-board-stageband-1440.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/verify/p0-contract-1440.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/verify/p0-contract-390.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/verify/p0-contract-g3panel-1440.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/verify/p0-governance-1440.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/verify/p0-governance-390.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/verify/pulse-390x844.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "RM",
+      "xy": "RM",
+      "staged": true,
+      "path": "docs/board-data/chain.json",
+      "module": "文档"
+    },
+    {
+      "status": "RM",
+      "xy": "RM",
+      "staged": true,
+      "path": "docs/board-data/contract.json",
+      "module": "文档"
+    },
+    {
+      "status": "RM",
+      "xy": "RM",
+      "staged": true,
+      "path": "docs/board-data/governance.json",
+      "module": "文档"
+    },
+    {
+      "status": "RM",
+      "xy": "RM",
+      "staged": true,
+      "path": "docs/board-data/pulse.json",
+      "module": "文档"
+    },
+    {
+      "status": "RM",
+      "xy": "RM",
+      "staged": true,
+      "path": "docs/board-data/surfaces.json",
       "module": "文档"
     },
     {
       "status": "M",
       "xy": " M",
       "staged": false,
-      "path": "docs/board/data/chain.json",
-      "module": "文档"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "docs/board/data/contract.json",
-      "module": "文档"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "docs/board/data/governance.json",
-      "module": "文档"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "docs/board/data/pulse.json",
-      "module": "文档"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "docs/board/data/surfaces.json",
-      "module": "文档"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "docs/board/generate_baseline.py",
-      "module": "文档"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "docs/governance/COMMIT-PLAN.md",
+      "path": "docs/governance/MEASUREMENT-RULES.md",
       "module": "治理文档"
     },
     {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "tools/board/collect_git_pulse.py",
+      "module": "工具"
+    },
+    {
       "status": "M",
       "xy": " M",
       "staged": false,
-      "path": "docs/governance/GAP-ANALYSIS.md",
-      "module": "治理文档"
+      "path": "tools/board/refresh.py",
+      "module": "工具"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "tools/board/validate_data.py",
+      "module": "工具"
     },
     {
       "status": "M",
@@ -1424,71 +1619,50 @@
       "status": "M",
       "xy": " M",
       "staged": false,
+      "path": "tools/validate-dashboard.js",
+      "module": "工具"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
       "path": "workflow/metrics.json",
+      "module": "工作流"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "workflow/repo-consolidation.yaml",
       "module": "工作流"
     },
     {
       "status": "??",
       "xy": "??",
       "staged": false,
-      "path": "EVIDENCE/2026-12-08/g4-states/",
+      "path": "EVIDENCE/2026-12-09/",
       "module": "证据"
     },
     {
       "status": "??",
       "xy": "??",
       "staged": false,
-      "path": "EVIDENCE/2026-12-08/pixel-calibration/",
-      "module": "证据"
-    },
-    {
-      "status": "??",
-      "xy": "??",
-      "staged": false,
-      "path": "EVIDENCE/2026-12-08/release-signing/",
-      "module": "证据"
-    },
-    {
-      "status": "??",
-      "xy": "??",
-      "staged": false,
-      "path": "EVIDENCE/2026-12-08/templates-g1g2/",
-      "module": "证据"
-    },
-    {
-      "status": "??",
-      "xy": "??",
-      "staged": false,
-      "path": "design/final/contract/templates.bindings.json",
-      "module": "设计"
-    },
-    {
-      "status": "??",
-      "xy": "??",
-      "staged": false,
-      "path": "design/final/contract/templates.contract.json",
-      "module": "设计"
-    },
-    {
-      "status": "??",
-      "xy": "??",
-      "staged": false,
-      "path": "docs/board/REFRESH.md",
+      "path": "docs/board-data/README.md",
       "module": "文档"
     },
     {
       "status": "??",
       "xy": "??",
       "staged": false,
-      "path": "docs/board/SOURCE-OF-TRUTH.md",
+      "path": "docs/board/",
       "module": "文档"
     },
     {
       "status": "??",
       "xy": "??",
       "staged": false,
-      "path": "tools/board/",
-      "module": "工具"
+      "path": "prototype/",
+      "module": "其他"
     }
   ],
   "dirty": [
@@ -1503,36 +1677,15 @@
       "status": "M",
       "xy": " M",
       "staged": false,
-      "path": ".gitignore",
+      "path": "README.md",
       "module": "根目录"
     },
     {
       "status": "M",
       "xy": " M",
       "staged": false,
-      "path": "STATE.json",
-      "module": "根目录"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "app/build.gradle",
-      "module": "应用"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "design/final/contract/RULER.md",
-      "module": "设计"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "design/final/contract/thresholds.json",
-      "module": "设计"
+      "path": "docs/00-canon/PROGRESS.md",
+      "module": "项目真值"
     },
     {
       "status": "M",
@@ -1545,64 +1698,302 @@
       "status": "M",
       "xy": " M",
       "staged": false,
-      "path": "docs/board/AUTOTASK-BASELINE.html",
+      "path": "docs/DEMO.md",
+      "module": "文档"
+    },
+    {
+      "status": "RM",
+      "xy": "RM",
+      "staged": true,
+      "path": "docs/archive/board-20261208/AUTOTASK-BASELINE.html",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/PROJECT_STATUS.html",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/PUBLISH.md",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/README.md",
+      "module": "文档归档"
+    },
+    {
+      "status": "RM",
+      "xy": "RM",
+      "staged": true,
+      "path": "docs/archive/board-20261208/REFRESH.md",
+      "module": "文档归档"
+    },
+    {
+      "status": "RM",
+      "xy": "RM",
+      "staged": true,
+      "path": "docs/archive/board-20261208/SOURCE-OF-TRUTH.md",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/assets/prototypes/01-home-dark.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/assets/prototypes/02-tasks-dark.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/assets/prototypes/03-detail-dark.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/assets/prototypes/04-editor-dark.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/assets/prototypes/05-templates-dark.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/assets/prototypes/06-tools-dark.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/assets/prototypes/07-inbox-dark.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/assets/prototypes/08-logs-dark.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/assets/prototypes/09-run-dark.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/assets/prototypes/10-settings-dark.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/assets/prototypes/11-permissions-dark.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/assets/prototypes/12-signal-dark.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/assets/prototypes/13-llm-dark.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/assets/prototypes/14-system-dark.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "RM",
+      "xy": "RM",
+      "staged": true,
+      "path": "docs/archive/board-20261208/generate_baseline.py",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/verify/board-360x800.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/verify/board-390x844.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/verify/contract-390x844.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/verify/p0-board-1440.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/verify/p0-board-390.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/verify/p0-board-stageband-1440.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/verify/p0-contract-1440.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/verify/p0-contract-390.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/verify/p0-contract-g3panel-1440.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/verify/p0-governance-1440.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/verify/p0-governance-390.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "docs/archive/board-20261208/verify/pulse-390x844.png",
+      "module": "文档归档"
+    },
+    {
+      "status": "RM",
+      "xy": "RM",
+      "staged": true,
+      "path": "docs/board-data/chain.json",
+      "module": "文档"
+    },
+    {
+      "status": "RM",
+      "xy": "RM",
+      "staged": true,
+      "path": "docs/board-data/contract.json",
+      "module": "文档"
+    },
+    {
+      "status": "RM",
+      "xy": "RM",
+      "staged": true,
+      "path": "docs/board-data/governance.json",
+      "module": "文档"
+    },
+    {
+      "status": "RM",
+      "xy": "RM",
+      "staged": true,
+      "path": "docs/board-data/pulse.json",
+      "module": "文档"
+    },
+    {
+      "status": "RM",
+      "xy": "RM",
+      "staged": true,
+      "path": "docs/board-data/surfaces.json",
       "module": "文档"
     },
     {
       "status": "M",
       "xy": " M",
       "staged": false,
-      "path": "docs/board/data/chain.json",
-      "module": "文档"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "docs/board/data/contract.json",
-      "module": "文档"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "docs/board/data/governance.json",
-      "module": "文档"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "docs/board/data/pulse.json",
-      "module": "文档"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "docs/board/data/surfaces.json",
-      "module": "文档"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "docs/board/generate_baseline.py",
-      "module": "文档"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "docs/governance/COMMIT-PLAN.md",
+      "path": "docs/governance/MEASUREMENT-RULES.md",
       "module": "治理文档"
     },
     {
+      "status": "R",
+      "xy": "R ",
+      "staged": true,
+      "path": "tools/board/collect_git_pulse.py",
+      "module": "工具"
+    },
+    {
       "status": "M",
       "xy": " M",
       "staged": false,
-      "path": "docs/governance/GAP-ANALYSIS.md",
-      "module": "治理文档"
+      "path": "tools/board/refresh.py",
+      "module": "工具"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "tools/board/validate_data.py",
+      "module": "工具"
     },
     {
       "status": "M",
@@ -1615,71 +2006,50 @@
       "status": "M",
       "xy": " M",
       "staged": false,
+      "path": "tools/validate-dashboard.js",
+      "module": "工具"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
       "path": "workflow/metrics.json",
+      "module": "工作流"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "workflow/repo-consolidation.yaml",
       "module": "工作流"
     },
     {
       "status": "??",
       "xy": "??",
       "staged": false,
-      "path": "EVIDENCE/2026-12-08/g4-states/",
+      "path": "EVIDENCE/2026-12-09/",
       "module": "证据"
     },
     {
       "status": "??",
       "xy": "??",
       "staged": false,
-      "path": "EVIDENCE/2026-12-08/pixel-calibration/",
-      "module": "证据"
-    },
-    {
-      "status": "??",
-      "xy": "??",
-      "staged": false,
-      "path": "EVIDENCE/2026-12-08/release-signing/",
-      "module": "证据"
-    },
-    {
-      "status": "??",
-      "xy": "??",
-      "staged": false,
-      "path": "EVIDENCE/2026-12-08/templates-g1g2/",
-      "module": "证据"
-    },
-    {
-      "status": "??",
-      "xy": "??",
-      "staged": false,
-      "path": "design/final/contract/templates.bindings.json",
-      "module": "设计"
-    },
-    {
-      "status": "??",
-      "xy": "??",
-      "staged": false,
-      "path": "design/final/contract/templates.contract.json",
-      "module": "设计"
-    },
-    {
-      "status": "??",
-      "xy": "??",
-      "staged": false,
-      "path": "docs/board/REFRESH.md",
+      "path": "docs/board-data/README.md",
       "module": "文档"
     },
     {
       "status": "??",
       "xy": "??",
       "staged": false,
-      "path": "docs/board/SOURCE-OF-TRUTH.md",
+      "path": "docs/board/",
       "module": "文档"
     },
     {
       "status": "??",
       "xy": "??",
       "staged": false,
-      "path": "tools/board/",
-      "module": "工具"
+      "path": "prototype/",
+      "module": "其他"
     }
   ],
   "origin": {
@@ -1695,48 +2065,48 @@
     "note": "未执行 git fetch；ahead/behind 仅基于本地 remote-tracking 引用，不代表远端实时状态。若 origin/main 本地引用缺失则对应字段为 null。"
   },
   "summary": {
-    "commits": 84,
+    "commits": 82,
     "branches": 1,
-    "uncommitted": 27,
-    "dirty": 27,
+    "uncommitted": 55,
+    "dirty": 55,
     "directions": {
-      "功能": 7,
+      "功能": 9,
       "修复": 9,
-      "文档": 44,
+      "文档": 38,
       "测试": 3,
-      "维护": 14,
-      "其他": 7
+      "维护": 15,
+      "其他": 8
     },
     "raw_prefixes": {
-      "docs": 44,
-      "chore": 14,
+      "docs": 38,
+      "chore": 15,
+      "feat": 9,
       "fix": 9,
-      "feat": 7,
-      "ci": 3,
+      "ci": 4,
       "test": 3,
       "workflow": 3,
       "ui": 1
     },
     "other_prefixes": {
-      "ci": 3,
+      "ci": 4,
       "workflow": 3,
       "ui": 1
     },
     "modules": {
-      "项目真值": 47,
-      "工作流": 37,
-      "根目录": 25,
-      "审计文档": 22,
-      "证据": 18,
-      "文档": 16,
+      "项目真值": 40,
+      "工作流": 38,
+      "根目录": 26,
+      "审计文档": 20,
+      "证据": 20,
+      "文档": 18,
+      "治理文档": 14,
       "文档导出": 13,
-      "治理文档": 13,
-      "设计": 11,
+      "设计": 12,
+      "工具": 11,
       "应用": 10,
-      "工具": 9,
+      "CI": 8,
       "注册清单": 8,
       "清单": 8,
-      "CI": 7,
       "任务卡": 5,
       "文档归档": 5,
       "治理工具": 3,
@@ -1750,29 +2120,30 @@
       "辅助套件": 1
     },
     "daily": {
-      "2026-12-01": 10,
       "2026-12-02": 22,
       "2026-12-03": 20,
       "2026-12-04": 7,
-      "2026-12-08": 25
+      "2026-12-08": 33
     },
     "uncommitted_status": {
-      "M": 18,
-      "??": 9
+      "R": 30,
+      "M": 12,
+      "RM": 9,
+      "??": 4
     },
-    "uncommitted_staged": 1,
-    "uncommitted_not_staged": 26,
+    "uncommitted_staged": 40,
+    "uncommitted_not_staged": 15,
     "uncommitted_modules": {
-      "文档": 9,
-      "设计": 4,
-      "证据": 4,
-      "工具": 2,
-      "根目录": 2,
-      "治理文档": 2,
+      "文档归档": 33,
+      "文档": 8,
+      "工具": 5,
+      "工作流": 2,
+      "项目真值": 2,
       "CI": 1,
-      "工作流": 1,
-      "应用": 1,
-      "项目真值": 1
+      "其他": 1,
+      "根目录": 1,
+      "治理文档": 1,
+      "证据": 1
     },
     "current_branch_vs_main": {
       "branch": "main",
@@ -1780,7 +2151,7 @@
       "behind": 0
     }
   },
-  "head": "a35d282",
+  "head": "7ecd1f6",
   "_provenance": {
     "/window/days": {
       "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
@@ -2277,41 +2648,6 @@
       "as_of": "2026-12-07",
       "status": "HISTORICAL"
     },
-    "/uncommitted/15/staged": {
-      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
-      "as_of": "2026-12-07",
-      "status": "HISTORICAL"
-    },
-    "/uncommitted/16/staged": {
-      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
-      "as_of": "2026-12-07",
-      "status": "HISTORICAL"
-    },
-    "/uncommitted/17/staged": {
-      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
-      "as_of": "2026-12-07",
-      "status": "HISTORICAL"
-    },
-    "/uncommitted/18/staged": {
-      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
-      "as_of": "2026-12-07",
-      "status": "HISTORICAL"
-    },
-    "/uncommitted/19/staged": {
-      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
-      "as_of": "2026-12-07",
-      "status": "HISTORICAL"
-    },
-    "/uncommitted/20/staged": {
-      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
-      "as_of": "2026-12-07",
-      "status": "HISTORICAL"
-    },
-    "/uncommitted/21/staged": {
-      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
-      "as_of": "2026-12-07",
-      "status": "HISTORICAL"
-    },
     "/dirty/0/staged": {
       "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
       "as_of": "2026-12-07",
@@ -2383,41 +2719,6 @@
       "status": "HISTORICAL"
     },
     "/dirty/14/staged": {
-      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
-      "as_of": "2026-12-07",
-      "status": "HISTORICAL"
-    },
-    "/dirty/15/staged": {
-      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
-      "as_of": "2026-12-07",
-      "status": "HISTORICAL"
-    },
-    "/dirty/16/staged": {
-      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
-      "as_of": "2026-12-07",
-      "status": "HISTORICAL"
-    },
-    "/dirty/17/staged": {
-      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
-      "as_of": "2026-12-07",
-      "status": "HISTORICAL"
-    },
-    "/dirty/18/staged": {
-      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
-      "as_of": "2026-12-07",
-      "status": "HISTORICAL"
-    },
-    "/dirty/19/staged": {
-      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
-      "as_of": "2026-12-07",
-      "status": "HISTORICAL"
-    },
-    "/dirty/20/staged": {
-      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
-      "as_of": "2026-12-07",
-      "status": "HISTORICAL"
-    },
-    "/dirty/21/staged": {
       "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
       "as_of": "2026-12-07",
       "status": "HISTORICAL"
@@ -2667,11 +2968,6 @@
       "as_of": "2026-12-07",
       "status": "HISTORICAL"
     },
-    "/summary/daily/2026-12-01": {
-      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
-      "as_of": "2026-12-07",
-      "status": "HISTORICAL"
-    },
     "/summary/daily/2026-12-02": {
       "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
       "as_of": "2026-12-07",
@@ -2707,27 +3003,12 @@
       "as_of": "2026-12-07",
       "status": "HISTORICAL"
     },
-    "/summary/uncommitted_modules/应用": {
-      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
-      "as_of": "2026-12-07",
-      "status": "HISTORICAL"
-    },
     "/summary/uncommitted_modules/工作流": {
       "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
       "as_of": "2026-12-07",
       "status": "HISTORICAL"
     },
     "/summary/uncommitted_modules/证据": {
-      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
-      "as_of": "2026-12-07",
-      "status": "HISTORICAL"
-    },
-    "/summary/uncommitted_modules/根目录": {
-      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
-      "as_of": "2026-12-07",
-      "status": "HISTORICAL"
-    },
-    "/summary/uncommitted_modules/设计": {
       "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
       "as_of": "2026-12-07",
       "status": "HISTORICAL"
@@ -2787,16 +3068,6 @@
       "as_of": "2026-12-08",
       "status": "HISTORICAL"
     },
-    "/commits/82/files": {
-      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
-      "as_of": "2026-12-08",
-      "status": "HISTORICAL"
-    },
-    "/commits/83/files": {
-      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
-      "as_of": "2026-12-08",
-      "status": "HISTORICAL"
-    },
     "/summary/modules/UI工具": {
       "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
       "as_of": "2026-12-08",
@@ -2812,77 +3083,452 @@
       "as_of": "2026-12-08",
       "status": "HISTORICAL"
     },
+    "/summary/uncommitted_status/R": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/15/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/16/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/17/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/18/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/19/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/20/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/21/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
     "/uncommitted/22/staged": {
       "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
-      "as_of": "2026-12-08",
+      "as_of": "2026-12-09",
       "status": "HISTORICAL"
     },
     "/uncommitted/23/staged": {
       "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
-      "as_of": "2026-12-08",
-      "status": "HISTORICAL"
-    },
-    "/dirty/22/staged": {
-      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
-      "as_of": "2026-12-08",
-      "status": "HISTORICAL"
-    },
-    "/dirty/23/staged": {
-      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
-      "as_of": "2026-12-08",
-      "status": "HISTORICAL"
-    },
-    "/summary/uncommitted_modules/CI": {
-      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
-      "as_of": "2026-12-08",
+      "as_of": "2026-12-09",
       "status": "HISTORICAL"
     },
     "/uncommitted/24/staged": {
       "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
-      "as_of": "2026-12-08",
-      "status": "HISTORICAL"
-    },
-    "/dirty/24/staged": {
-      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
-      "as_of": "2026-12-08",
+      "as_of": "2026-12-09",
       "status": "HISTORICAL"
     },
     "/uncommitted/25/staged": {
       "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
-      "as_of": "2026-12-08",
+      "as_of": "2026-12-09",
       "status": "HISTORICAL"
     },
     "/uncommitted/26/staged": {
       "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
-      "as_of": "2026-12-08",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/27/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/28/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/29/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/30/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/31/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/32/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/33/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/34/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/35/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/36/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/37/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/38/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/39/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/40/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/41/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/42/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/43/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/44/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/45/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/46/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/47/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/48/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/49/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/50/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/51/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/52/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/53/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/54/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/dirty/15/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/dirty/16/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/dirty/17/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/dirty/18/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/dirty/19/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/dirty/20/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/dirty/21/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/dirty/22/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/dirty/23/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/dirty/24/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
       "status": "HISTORICAL"
     },
     "/dirty/25/staged": {
       "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
-      "as_of": "2026-12-08",
+      "as_of": "2026-12-09",
       "status": "HISTORICAL"
     },
     "/dirty/26/staged": {
       "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
-      "as_of": "2026-12-08",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/dirty/27/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/dirty/28/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/dirty/29/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/dirty/30/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/dirty/31/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/dirty/32/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/dirty/33/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/dirty/34/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/dirty/35/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/dirty/36/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/dirty/37/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/dirty/38/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/dirty/39/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/dirty/40/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/dirty/41/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/dirty/42/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/dirty/43/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/dirty/44/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/dirty/45/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/dirty/46/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/dirty/47/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/dirty/48/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/dirty/49/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/dirty/50/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/dirty/51/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/dirty/52/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/dirty/53/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/dirty/54/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/summary/uncommitted_status/RM": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/summary/uncommitted_modules/文档归档": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/summary/uncommitted_modules/CI": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/summary/uncommitted_modules/其他": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
+      "status": "HISTORICAL"
+    },
+    "/summary/uncommitted_modules/根目录": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-09",
       "status": "HISTORICAL"
     }
   },
   "_inputs": [
     {
-      "path": "docs/board/collect_git_pulse.py",
+      "path": "tools/board/collect_git_pulse.py",
       "sha256": "517627dc8ce667388fe2ec7ecbdf8c6c20c18a260c3b1eec1e3de6b364095759"
     }
   ],
   "_refresh": {
-    "generated_at": "2026-12-08T16:11:22+08:00",
-    "source_head": "a35d282",
-    "head": "a35d282",
+    "generated_at": "2026-12-09T00:49:12+08:00",
+    "source_head": "7ecd1f6",
+    "head": "7ecd1f6",
     "branch": "main",
     "dirty": "true",
-    "dirty_count": "27",
+    "dirty_count": "55",
     "tool": "tools/board/refresh.py",
     "note": "head=本次刷新运行时 HEAD（刷新动作位置）；顶层 head 为业务数据测量/合并时 commit，允许落后。"
   },
-  "as_of": "2026-12-08"
+  "as_of": "2026-12-09"
 }

@@ -21,7 +21,7 @@ python tools/board/refresh.py --check
 真写模式依次做这些事（任何一步红都会非 0 退出，并打印“哪一步红、怎么修”）：
 
 1. 复用 `docs/board/collect_git_pulse.py` 的函数重采 git 脉搏（**离线，不 fetch、不联网**）。
-2. 合并/刷新 `docs/board/data/*.json` 中“由底层事实派生”的字段（见 §4），**保留每个 JSON 的顶层 `_provenance`**，新数值叶子自动补登记。
+2. 合并/刷新 `docs/board-data/*.json` 中“由底层事实派生”的字段（见 §4），**保留每个 JSON 的顶层 `_provenance`**，新数值叶子自动补登记。
 3. 调 `docs/board/generate_baseline.py` 重建 `docs/board/AUTOTASK-BASELINE.html`（HTML 只能由生成器写，**不手改**）。
 4. 依次跑：
    - `python tools/board/validate_data.py --check`（数值叶子 `_provenance` 100% 覆盖）
@@ -47,7 +47,7 @@ python tools/board/refresh.py --check
 ### 文件格式保持
 
 - `pulse.json` 保持 `indent=2`，其余 4 个 JSON 保持 `indent=1`；全部写回 **CRLF**、UTF-8 无 BOM、末尾换行。
-- 只改写 `docs/board/data/*.json` 与生成器产出的 `AUTOTASK-BASELINE.html`；不碰 `STATE.json` / `STATUS.md` / `HANDOFF.md` / `docs/00-canon/*` / `design/final/**` / `EVIDENCE/**`。
+- 只改写 `docs/board-data/*.json` 与生成器产出的 `AUTOTASK-BASELINE.html`；不碰 `STATE.json` / `STATUS.md` / `HANDOFF.md` / `docs/00-canon/*` / `design/final/**` / `EVIDENCE/**`。
 - 不执行 `git add/commit/push`，不删文件。
 
 ---
@@ -56,7 +56,7 @@ python tools/board/refresh.py --check
 
 **核心约定（已写进代码与 `tools/check_freshness.js`）：**
 
-- 每个 `docs/board/data/*.json` 的顶层 `head` = **该文件业务数据被测量/合并时所在的 commit**。
+- 每个 `docs/board-data/*.json` 的顶层 `head` = **该文件业务数据被测量/合并时所在的 commit**。
 - 它**允许落后于当前 HEAD**（例如 `surfaces.json` 的人工审计停在 `f7012c3`，而当前 HEAD 已是 `a35d282`，这是正常的）。
 - 判断新鲜度**不再看“head 是否等于/追上 HEAD”**；`head` 只做“是 HEAD 的 ancestor（含相等）”校验。
 - 真正的新鲜度由 `_inputs` 的 sha256 决定（见 §3）。
@@ -95,13 +95,13 @@ HTML 顶栏对应显示：
 - `refresh.py` 真写时重算所有 `_inputs` 的 sha256 并回写；`--check` 时比对“磁盘当前 digest / 文件集合”与记录值。
 - `node tools/check_freshness.js` 会逐个重算 `_inputs`：**文件缺失或 sha256 不一致 → FAIL**，并打印：
   ```
-  docs/board/data/contract.json: 输入 digest 不一致：EVIDENCE/.../g4-state.json
+  docs/board-data/contract.json: 输入 digest 不一致：EVIDENCE/.../g4-state.json
         recorded=6e645214… actual=659c9d05…
         输入已变化但看板数据未刷新；请运行 python tools/board/refresh.py
   ```
 - `_inputs` 缺失（旧数据）同样 FAIL，提示先跑 refresh。
 
-`workflow/metrics.json` 已降级为 `status="historical"` + `superseded_by="docs/board/data/*.json"`：`check_freshness.js` 对它只校验“存在、可解析、schema/as_of/head 自洽、31 个必备指标条目内部完整”，**不再**与 progress-state / CSV / PROJECT_STATUS.html / ui-state / task graphs 做等值比对（那些派生视图由各自门禁负责）。
+`workflow/metrics.json` 已降级为 `status="historical"` + `superseded_by="docs/board-data/*.json"`：`check_freshness.js` 对它只校验“存在、可解析、schema/as_of/head 自洽、31 个必备指标条目内部完整”，**不再**与 progress-state / CSV / PROJECT_STATUS.html / ui-state / task graphs 做等值比对（那些派生视图由各自门禁负责）。
 
 ---
 
