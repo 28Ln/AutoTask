@@ -53,7 +53,7 @@
     {
       "id": "M-V2.4",
       "title": "QT 模板壳封板：唯一 active 看板 + 唯一数据源 + 唯一 URL",
-      "status": "in_progress",
+      "status": "done",
       "as_of": "2026-12-09",
       "acceptance": "prototype/board/PROJECT-BASELINE.html 为唯一 active 入口（旧板归档）；board_gate.py --check 全绿（12 项）；canonical docs/board-data 733/733 provenance；fresh clone 可跑 gate；6 路由 x 桌面/移动 0 console/0 裂图/0 溢出；复用 app_17kk1xmnbmb 且 online SHA=local SHA；0 accepted -> Not Ready；总分 NOT MEASURED",
       "done": [
@@ -70,7 +70,8 @@
         "profile.gate.p0_failed 字段名口径不符（实为 governance.blockers=6）；P0 任务口径 17 个 done 3 / 未完成 14，P0<=3 未达成",
         "总分/原型分仍 NOT MEASURED；accepted 仍 0 -> Not Ready"
       ],
-      "evidence": "EVIDENCE/2026-12-09/"
+      "evidence": "EVIDENCE/2026-12-09/",
+      "note": "scope = 看板封板（唯一入口/唯一数据源/唯一 URL/门禁/测试）。产品交付仍 Not Ready：accepted=0、总分 NOT MEASURED、formal_release_ready=false，由 flags 与 Not Ready 横幅表达，不以本 milestone 状态代表可交付。"
     }
   ],
   "tasks": [
@@ -96,9 +97,9 @@
     "decisions": "docs/00-canon/"
   },
   "last_verified": {
-    "commit": "f354709",
-    "at": "2026-12-09T03:00:00+08:00",
-    "by": "QT 模板壳封板：唯一 active 入口 prototype/board（gate 11/0/1/0）、唯一数据源 docs/board-data（733/733）、旧板归档、发布复用 app_17kk1xmnbmb（online sha=local sha 43496E31…）。P0<=3 未达成（blockers 6 / P0 未完成 14），accepted=0，页面 Not Ready，总分 NOT MEASURED。"
+    "commit": "e50ea7c",
+    "at": "2026-12-09T02:15:00+08:00",
+    "by": "QT 模板壳封板收口：prototype/board 为唯一 active 入口（gate 12/0/0/0）、docs/board-data 为唯一数据源（733/733）、旧板归档、发布复用 app_17kk1xmnbmb（release 7716991912502840322，online sha=local sha=43496E31…）；CI #40/#41/#42 success；独立只读审计两轮（C-AUDIT-01/02），第二轮 A–E 硬项全 PASS。P0<=3 未达成（blockers 6 / P0 未完成 14），accepted=0，页面 Not Ready，总分 NOT MEASURED。"
   },
   "next_actions": [
     "推送本轮提交并盯 CI（board 防漂移 step 已改为 refresh/validate_data/新板 generate/board_gate）",
@@ -108,11 +109,11 @@
     "正式发布前置：上架密钥、release notes、回滚路径、干净设备安装验证"
   ],
   "ci": {
-    "latest_run": 41,
-    "head": "1cfea0e",
+    "latest_run": 42,
+    "head": "e50ea7c",
     "conclusion": "success",
-    "url": "https://github.com/28Ln/AutoTask/actions/runs/48124618974",
-    "verified_at": "2026-12-09T02:10:00+08:00",
-    "note": "Board anti-drift step 已在 CI 实跑（refresh/validate_data/新板 generate/board_gate）全绿；Lint 唯一 annotation 为 continue-on-error 的 legacy lint。记录 CI 的提交会再触发 #42。"
+    "url": "https://github.com/28Ln/AutoTask/actions/runs/48126036900",
+    "verified_at": "2026-12-09T02:14:00+08:00",
+    "note": "#40 c6d9ddb 4m15s / #41 1cfea0e 5m05s / #42 e50ea7c 5m00s 全 success；Board anti-drift step（refresh/validate_data/新板 generate/board_gate）在 CI 实跑通过；唯一 annotation 是 continue-on-error 的 legacy Lint。"
   }
 }

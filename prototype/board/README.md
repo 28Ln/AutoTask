@@ -120,7 +120,7 @@ python prototype/board/tools/refresh_board.py --check   # 只算不写
 
 ## 7. 门禁 12 项与当前结果
 
-最近一次收尾运行（2026-12-09，HTML sha `B874A620…5A32`）：**PASS=11 / WARN=0 / INFO=1 / FAIL=0，exit 0**。
+最近一次收尾运行（2026-12-09 封板，HTML sha `43496E31…5A29`，157,112 B）：**PASS=12 / WARN=0 / INFO=0 / FAIL=0，exit 0**。
 
 1. 壳结构 SHA：模板 vs 产出归一化 SHA，3 条 ALLOWED-DIFF 全部匹配（≤3）。
 2. manifest=磁盘：63 面 prototype_ref/screenshot 与磁盘对账。
@@ -131,11 +131,11 @@ python prototype/board/tools/refresh_board.py --check   # 只算不写
 7. 无死链：6 个 hash 路由齐全，本地引用可解析。
 8. 唯一 active 入口（三态）：`prototype/board/PROJECT-BASELINE.html` 唯一 active；`docs/archive/board-20261208/*.html` 归档（不计 active 但必须存在可追溯）；此外无第三份看板 HTML；`docs/board/README.md` redirect 正常。
 9. 唯一 URL：app_id=`app_17kk1xmnbmb`，与归档 `docs/archive/board-20261208/PUBLISH.md` 一致。
-10. online SHA=local SHA：**INFO**，NOT_PUBLISHED（online=PENDING），发布后由 Organizer 回填。
+10. online SHA=local SHA：**PASS**（已发布）。PUBLISH.md 登记的 local sha256 与磁盘一致、online sha256 与本地一致（`43496E31…5A29`，release `7716991912502840322`）；另加"PUBLISH.md local sha 必须等于磁盘"的登记一致性校验（错值/缺失即 FAIL）。
 11. 0 accepted → Not Ready：页面含 Not Ready，无 Ready/shippable:true。
 12. 总分 NOT MEASURED：`profile.scores.total=null`，页面显示 NOT MEASURED，无编造总分。
 
-> check10 是 INFO 不是 FAIL：未发布前 online sha 为 PENDING 属预期。check11/check12 是**刻意的诚实状态**——契约 accepted=0、总分未测，看板不得显示「就绪」或编造分数。
+> check10 在**未发布**时会是 INFO（online=PENDING，不判红）；**已发布后必须是 PASS**（local=online=磁盘 sha），登记值过期或缺失即 FAIL。check11/check12 是**刻意的诚实状态**——契约 accepted=0、总分未测，看板不得显示「就绪」或编造分数。
 
 ---
 
@@ -175,13 +175,14 @@ python prototype/board/tools/refresh_board.py --check   # 只算不写
 
 ## 10. 发布与边界
 
-- 唯一发布 app_id：`app_17kk1xmnbmb`（线上 `https://tcnn6hxs2924.doubao.link/app/app_17kk1xmnbmb`），**禁止新建第二个 app**；发布命令、online sha 与新 release_id 回填见 `PUBLISH.md`。
-- `release_id 7716842910589603002` 是 **2026-12-08 旧板 release（历史）**，对应已归档的 `docs/archive/board-20261208/`；新板 release_id 由 Organizer 发布后回填。
+- 唯一发布 app_id：`app_17kk1xmnbmb`（线上 `https://tcnn6hxs2924.doubao.link/app/app_17kk1xmnbmb`），**禁止新建第二个 app**；发布命令、online sha 与 release_id 见 `PUBLISH.md`。
+- **当前线上 release**：`7716991912502840322`（2026-12-09 01:51:57 finished，`file_count=20`、zip 4,456,844 B 来自 deploy 返回；`+export` 侧为 19 文件 / 4,456,990 B，两者口径不同、内容 sha 逐张一致）。
+- `release_id 7716842910589603002` 是 **2026-12-08 旧板 release（历史）**；`7716989149773695942` 是 **2026-12-09 缺陷 release（历史）**：`file_count=2`、漏打包 18 张资产、线上裂图，已被当前 release 取代。
 - 本任务边界：不 commit/push、不发布、不改 `docs/board-data/` 数值、不写 `data/source-registry.json`、不删文件、不动 `docs/archive/` 与 `docs/board/README.md`（Organizer 所有）、不新建第二个 app；`EVIDENCE/` 只增不改。
 
 ## 11. 已知缺口 / 后续
 
 1. 4 张补拍 sheet 的 canonical `surfaces.json` screenshot 字段待维护者回填（见 8.1）。
-2. online sha256 / 新 release_id 待 Organizer 发布后回填 `PUBLISH.md`（gate check10 当前 INFO）。
-3. `prototype/board/` 尚未 commit；提交后 fresh clone 才能在干净检出上直接跑 gate（本 session 的本地临时副本验证见交付摘要）。
+2. 已发布：online sha256 与 release_id 已回填 `PUBLISH.md`（gate check10 = PASS）。后续重发布必须重新回填 local/online 两个 sha，否则 check10 FAIL。
+3. `prototype/board/` 已入库（提交 `d363226` + 修复 `1097fee`）；提交后 fresh clone 直接可跑 gate（`EVIDENCE/2026-12-09/fresh-clone-after-commit.md`：12/0/0/0）。
 4. 看板是只读快照：`accepted=0`、总分 NOT MEASURED、`formal_release_ready=false` 是当前真实状态，不是缺陷。

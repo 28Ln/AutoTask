@@ -18,6 +18,8 @@
 > **local sha 同步说明**：上表 local sha256 必须等于磁盘 `prototype/board/PROJECT-BASELINE.html` 的实际 SHA256。
 > HTML 每次由生成器重建后必须同步此值（`Get-FileHash` 取新值回填本表）；**gate check10 目前只校 online 与 local，不校本文件登记的 local sha 与磁盘是否一致**，因此回填责任在发布前人工/Organizer，过期 sha 不会被门禁判红，但会误导发布核对。
 
+> **口径说明（`file_count` / `zip_size_bytes`）**：上表 `file_count=20`、`zip_size_bytes=4456844` 取自 `+deploy` 返回（发布侧口径）；`+export` 侧实测为 **19 个文件 / 21 个 zip 条目（含 2 个目录） / 4,456,990 B**，两者统计方式不同，但解包后 `index.html` 与 18 张 PNG 的 sha256 与本地**逐张一致**。可复核的硬证据是 sha 与文件数 19（`EVIDENCE/2026-12-09/publish/online-manifest.json`、`EVIDENCE/2026-12-09/audit/C-AUDIT-02.md` §A）。
+
 > **2026-12-09 发布裂图修复（静态资产索引）**：首次新板发布 release `7716989149773695942`（返回 `file_count=2`、`zip_size_bytes=41499`）只打包了 index.html 与字体 link，18 张 PNG 因路径仅存在于 `window.BOARD_DATA` JS 字符串中、发布爬虫扫不到而漏打包，线上全裂图。已由 `generate_baseline.py` 在 `</body>` 前注入隐藏静态资产索引 `#asset-index`（18 条 `<img src="assets/prototypes/*.png">`，按 sample 实际引用生成）修复；`board_gate.py` check6 新增发布可打包性断言（剔除 BOARD_DATA 后逐路径查静态 `src`/`url()`，旧 B874 实测 FAIL=18、新 HTML PASS=0）。重新发布后请核对 `file_count ≥ 19`、zip ≥ 2 MB，并比对线上 HTML/资源 sha，再回填 online sha256 与新 release_id；`7716989149773695942` 为已知缺陷 release（历史，勿再用）。
 
 ## 发布命令（Organizer 收口时在 prototype/board 目录执行）
