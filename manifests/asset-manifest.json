@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "project_id": "PRJ-AUTOTASK-001",
   "generated_by": "tools/governance/build_registry.js",
-  "generated_at": "2026-12-03T06:04:43.871Z",
+  "generated_at": "2026-12-08T03:34:50.403Z",
   "source_root": "design/final",
   "assets": [
     {
@@ -10,8 +10,8 @@
       "asset_type": "prototype",
       "filename": "autotask-ui-final-v2.html",
       "source_path": "design/final/autotask-ui-final-v2.html",
-      "file_hash": "b8d21fb2b66ac32e73fb9c581648f890a140bd0bffa5ee91751680a9cc86dc38",
-      "bytes": 191999,
+      "file_hash": "92bce4bcaae98b64c0f909bee057dd7970bf8dd731e411874526082b28c0eb01",
+      "bytes": 203720,
       "format": "html",
       "dimensions": null,
       "version": "1.0.0",

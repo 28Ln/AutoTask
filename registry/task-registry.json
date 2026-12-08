@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "project_id": "PRJ-AUTOTASK-001",
   "generated_by": "tools/governance/build_registry.js",
-  "generated_at": "2026-12-03T06:04:43.880Z",
+  "generated_at": "2026-12-08T03:34:50.411Z",
   "source_head": null,
   "source_head_policy": "volatile; read `git log -1`; registry content is generated from the two active task graphs",
   "source_graphs": [
@@ -11,8 +11,8 @@
   ],
   "summary": {
     "total": 36,
-    "done": 21,
-    "doing": 6,
+    "done": 17,
+    "doing": 10,
     "todo": 9,
     "blocked": 0
   },
@@ -48,8 +48,8 @@
         "totalTasks": 22
       },
       "total": 22,
-      "done": 7,
-      "doing": 6,
+      "done": 3,
+      "doing": 10,
       "todo": 9,
       "blocked": 0
     }
@@ -295,7 +295,7 @@
       "graph": "workflow/ui-1to1-closeout-tasks.json",
       "phase": "G1",
       "gate": "G1",
-      "status": "done",
+      "status": "doing",
       "owner": "foundation",
       "title": "AutoTask Sheet/Dialog 组件替换默认 Material 弹窗",
       "priority": "P0",
@@ -303,14 +303,14 @@
         "AT-1TO1-002",
         "AT-1TO1-003"
       ],
-      "evidence_count": 1
+      "evidence_count": 2
     },
     {
       "task_id": "AT-1TO1-005",
       "graph": "workflow/ui-1to1-closeout-tasks.json",
       "phase": "G1",
       "gate": "G1",
-      "status": "done",
+      "status": "doing",
       "owner": "foundation",
       "title": "统一筛选 chips 与下拉选择组件",
       "priority": "P1",
@@ -318,14 +318,14 @@
         "AT-1TO1-002",
         "AT-1TO1-003"
       ],
-      "evidence_count": 1
+      "evidence_count": 2
     },
     {
       "task_id": "AT-1TO1-006",
       "graph": "workflow/ui-1to1-closeout-tasks.json",
       "phase": "G1",
       "gate": "G1",
-      "status": "done",
+      "status": "doing",
       "owner": "foundation",
       "title": "8 个 keyframes 与 Motion API 接线",
       "priority": "P0",
@@ -340,7 +340,7 @@
       "graph": "workflow/ui-1to1-closeout-tasks.json",
       "phase": "G1",
       "gate": "G1",
-      "status": "done",
+      "status": "doing",
       "owner": "foundation",
       "title": "39 个原型图标使用点映射",
       "priority": "P1",
@@ -348,7 +348,7 @@
         "AT-1TO1-002",
         "AT-1TO1-003"
       ],
-      "evidence_count": 2
+      "evidence_count": 1
     },
     {
       "task_id": "AT-1TO1-008",
