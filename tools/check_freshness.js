@@ -205,7 +205,7 @@ const stalePatterns = [
   ['old weighted 69%', /\b69\s*%/],
   ['old page function 86%', /\b86\s*%/],
   ['old production evidence 22/84', /\b22\/84\b/],
-  ['old G1 DOING', /\bG1\s+DOING\b/i],
+  ['old G1 PASS', /\bG1\s+PASS\b/i],
   ['old tracked 1282', /\b1282\b/],
   ['old first task R1', /第一件事[^\n]*R1/],
   ['old R4 freeze', /R4\s*前/],
