@@ -1,6 +1,6 @@
 {
  "as_of": "2026-12-08",
- "head": "f7012c3",
+ "head": "a35d282",
  "head_date": "2026-12-04T02:55:24+08:00",
  "repo": "C:\\Users\\Administrator\\Desktop\\automation\\repos\\autotask",
  "method": "只读盘点：本轮实跑 node/python 门禁、git 只读命令、GitHub Actions 公开 API/网页；未修改仓库、未提交。分数为盘点员按显式公式的审计打分，非项目自报。",
@@ -88,8 +88,11 @@
  "flags": {
   "formal_release_ready": false,
   "controlled_handoff_ready": false,
-  "installer_signed": false,
-  "apk_sha256": "F9C6B40C190441025C85166C8B79304D45D521BD3209EDD02B52DD8DCA48F60D（app-debug.apk，118,661,491 字节，metrics.json build_pass 记录 2026-12-04 E0 本地构建；debug 签名，非 release 证书指纹）"
+  "installer_signed": true,
+  "apk_sha256": "debug: F9C6B40C190441025C85166C8B79304D45D521BD3209EDD02B52DD8DCA48F60D（app-debug.apk，2026-12-04 E0）；release-test: 3C6BACDFF172C78F4D52D5BF0379BE034E5380714A58CCEE742971BC161A2406（app-release.apk 39,625,702 B，2026-12-08 本地测试 keystore 签名）",
+  "signing_cert_sha256": "E7B8BA0CF635718703CC0D1F59540BB7DBA516A8CC2515AA94E45EBBB6F72AC6",
+  "signing_evidence": "EVIDENCE/2026-12-08/release-signing/",
+  "installer_signed_scope": "local_test_keystore_not_store_key"
  },
  "external_evidence": [
   {
@@ -131,6 +134,27 @@
   "note": "另：UI 1:1 验收门 G0-G5（workflow/ui-1to1-closeout.yaml）当前 G0/G2.5 PASS、G1/G2 DOING、G3/G4/G5 TODO（workflow/metrics.json gates，as_of 2026-12-06），第一个未完成门为 G3（状态/视口/证据 harness），无 BLOCKED 标记；RELEASE.md §3 发布前冷启动冒烟（install/force-stop/monkey/logcat FATAL）当前 APK 无本轮记录，仅 docs/audit/evidence/chain/10-release-rollback/result.txt 2026-12-01 历史证据。"
  },
  "drift": [
+  {
+   "item": "installer_signed 标志",
+   "from": "false（只有 debug 签名 APK）",
+   "to": "true（本地测试 keystore 签 release 测试包，apksigner verify 通过 v2，证书 SHA-256 入账）",
+   "status": "证据齐；正式上架密钥与正式发布证据仍缺，故 formal_release_ready 仍 false",
+   "source": "EVIDENCE/2026-12-08/release-signing/{certificate.json,apksigner-verify.txt,REPORT.md}"
+  },
+  {
+   "item": "像素门槛校准",
+   "from": "SSIM 0.97 从未校准，纯 provisional",
+   "to": "3 对同态同视口实测 0.629 / 0.581 / 0.732，全部低于 0.97",
+   "status": "校准已做但未通过 → 阈值保持 provisional_uncalibrated，不产生 accepted；差异主因已定位（chrome、纵向偏移、字体族、fixture 数据）",
+   "source": "EVIDENCE/2026-12-08/pixel-calibration/{calibration.json,REPORT.md}"
+  },
+  {
+   "item": "G4 状态格覆盖（AVD 补测）",
+   "from": "16/450 = 3.6%（3/50 状态，2026-12-08 早先 g4-eval）",
+   "to": "19/450 = 4.2%（5/50 状态，2026-12-08 AVD 补测 g4-states；home 5/250、tasks 14/200）",
+   "status": "已更新；新增 2 格同态证据（home error/0、tasks error/0），另 45 格因两侧 fixture 能力不对称标 NOT MEASURED（不可渲染 35 / 无运行时 10）",
+   "source": "EVIDENCE/2026-12-08/g4-states/{g4-state.json,REPORT.md,state-manifest.json}"
+  },
   {
    "item": "远端 CI 红绿（Repository gates）",
    "from": "#35@8c11463 failed（Repository gates 失败，其后 check_core/证据/数据链全部 skipped）",
@@ -212,26 +236,22 @@
  },
  "flag_missing": {
   "formal_release_ready": [
-   "无已签名 release 产物（现有 APK 为 debug 签名）",
-   "无 release manifest / release notes / 回滚路径",
+   "已签名 release 测试包存在，但用的是本地测试 keystore，不是上架密钥",
+   "无 release notes / 回滚路径",
    "P0 验收未关闭",
-   "docs/RELEASE.md §6 正式签名缺失（D22）"
+   "无干净设备安装验证记录"
   ],
   "controlled_handoff_ready": [
-   "工作树未提交，HEAD 不能复现当前树（提交后需复评）",
-   "证据 EVIDENCE/12-05~07 入库前，链接在干净 clone 上不解析",
-   "无第二操作者独立验收记录"
+   "无第二操作者独立验收记录（干净 clone 复现 + 独立跑完验收）",
+   "docs/REFRESH.md 与 SOURCE-OF-TRUTH.md 已补，但干净 clone 复现仍待第二人复核"
   ],
-  "installer_signed": [
-   "无 release keystore（本地 signingConfig 回退 debug）",
-   "无 apksigner verify 输出",
-   "无证书 SHA-256 入账"
-  ]
+  "installer_signed": []
  },
  "flag_prev_notes": {
   "formal_release_note": "无正式发布闭环：docs/RELEASE.md §12 自述‘条件可交付’、§6 正式签名缺失(D22)；app/build/outputs/apk 仅 debug 产物；docs/exports/release/ 空目录；无绑定设计/素材版本的 release manifest（GAP H5 PARTIAL，2026-12-03 历史）；8 个 git tag 为历史标签（consolidation-2026-12-02→593220e、delivery-2026-12-01→ece5f52、fusion-v2.1.0→d7e5211、v2.2.1-delivery→cfe7ac1 等），不构成当前 release 签收。",
   "controlled_handoff_note": "流程层受控交接标志=存在且机器强制：AGENTS.md §5 要求收尾必写 HANDOFF.md（含做了什么/证据/未做/下一步/先跑命令），check_core.py 本轮 20/20 PASS 含 HANDOFF 章节检查；HANDOFF.md 最新节为 2026-12-07，另有 docs/governance/AI-HANDOFF.md 账户迁移交接单。边界：最新 HANDOFF/STATE 等 31 个已跟踪文件未提交（git status M），无人工签字/审批 artifact；‘受控’仅到仓库流程层，未到发布签收层。",
-  "installer_signed_note": "无 release 正式签名：app/build.gradle:26-39 release signingConfig 仅在 local.properties 四键齐全时用 xjunz，否则回退 signingConfigs.debug（app/build.gradle:63-65）；无入库 keystore/jks（check_governance tracked-secrets PASS，git ls-files 无 *.keystore/*.jks）；D22 正式签名仍开。现有 APK 为 debug 签名，不能作为正式安装器签名证据。"
+  "installer_signed_note": "无 release 正式签名：app/build.gradle:26-39 release signingConfig 仅在 local.properties 四键齐全时用 xjunz，否则回退 signingConfigs.debug（app/build.gradle:63-65）；无入库 keystore/jks（check_governance tracked-secrets PASS，git ls-files 无 *.keystore/*.jks）；D22 正式签名仍开。现有 APK 为 debug 签名，不能作为正式安装器签名证据。",
+  "installer_signed": "旧口径按 debug 签名判 false；2026-12-08 用本地测试 keystore(.secrets/，不入库) 签 release 测试包，apksigner verify 通过（v2=true），证书 SHA-256 入账，故转 true。注意：这是测试密钥，不是上架密钥，formal_release_ready 仍 false。"
  },
  "flag_rule_source": "docs/governance/MEASUREMENT-RULES.md §6（2026-12-08 定尺）",
  "measurement_rules": {
@@ -277,5 +297,261 @@
   },
   "note": "本地门禁与远端门禁现已一致；lint 仍为 continue-on-error（非阻断），不影响结论",
   "as_of": "2026-12-08"
+ },
+ "_provenance": {
+  "/subitems/0/weight": {
+   "source": "docs/board/data/governance.json#/subitems/0（key=traceability；盘点员显式公式见同对象 formula/source，E0 命令实跑 2026-12-07）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/subitems/0/score": {
+   "source": "docs/board/data/governance.json#/subitems/0（key=traceability；盘点员显式公式见同对象 formula/source，E0 命令实跑 2026-12-07）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/subitems/0/historical": {
+   "source": "docs/board/data/governance.json#/subitems/0（key=traceability；盘点员显式公式见同对象 formula/source，E0 命令实跑 2026-12-07）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/subitems/1/weight": {
+   "source": "docs/board/data/governance.json#/subitems/1（key=consistency；盘点员显式公式见同对象 formula/source，E0 命令实跑 2026-12-07）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/subitems/1/score": {
+   "source": "docs/board/data/governance.json#/subitems/1（key=consistency；盘点员显式公式见同对象 formula/source，E0 命令实跑 2026-12-07）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/subitems/1/historical": {
+   "source": "docs/board/data/governance.json#/subitems/1（key=consistency；盘点员显式公式见同对象 formula/source，E0 命令实跑 2026-12-07）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/subitems/2/weight": {
+   "source": "docs/board/data/governance.json#/subitems/2（key=gate_effectiveness；盘点员显式公式见同对象 formula/source，E0 命令实跑 2026-12-07）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/subitems/2/score": {
+   "source": "docs/board/data/governance.json#/subitems/2（key=gate_effectiveness；盘点员显式公式见同对象 formula/source，E0 命令实跑 2026-12-07）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/subitems/2/historical": {
+   "source": "docs/board/data/governance.json#/subitems/2（key=gate_effectiveness；盘点员显式公式见同对象 formula/source，E0 命令实跑 2026-12-07）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/subitems/3/weight": {
+   "source": "docs/board/data/governance.json#/subitems/3（key=ci_coverage；盘点员显式公式见同对象 formula/source，E0 命令实跑 2026-12-07）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/subitems/3/score": {
+   "source": "docs/board/data/governance.json#/subitems/3（key=ci_coverage；盘点员显式公式见同对象 formula/source，E0 命令实跑 2026-12-07）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/subitems/3/historical": {
+   "source": "docs/board/data/governance.json#/subitems/3（key=ci_coverage；盘点员显式公式见同对象 formula/source，E0 命令实跑 2026-12-07）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/composite/score": {
+   "source": "docs/board/data/governance.json#/composite/score（=0.25×四子项，公式见 composite.formula）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/flags/formal_release_ready": {
+   "source": "docs/governance/MEASUREMENT-RULES.md §6（三交付标志定义）；docs/board/data/governance.json#/flags（证据未闭环，默认 false）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/flags/controlled_handoff_ready": {
+   "source": "docs/governance/MEASUREMENT-RULES.md §6（三交付标志定义）；docs/board/data/governance.json#/flags（证据未闭环，默认 false）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/flags/installer_signed": {
+   "source": "docs/governance/MEASUREMENT-RULES.md §6（三交付标志定义）；docs/board/data/governance.json#/flags（证据未闭环，默认 false）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/external_evidence/0/have": {
+   "source": "docs/board/data/governance.json#/external_evidence/0（逐项 note 给出来源；CI 项见 /ci）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/external_evidence/1/have": {
+   "source": "docs/board/data/governance.json#/external_evidence/1（逐项 note 给出来源；CI 项见 /ci）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/external_evidence/2/have": {
+   "source": "docs/board/data/governance.json#/external_evidence/2（逐项 note 给出来源；CI 项见 /ci）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/external_evidence/3/have": {
+   "source": "docs/board/data/governance.json#/external_evidence/3（逐项 note 给出来源；CI 项见 /ci）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/external_evidence/4/have": {
+   "source": "docs/board/data/governance.json#/external_evidence/4（逐项 note 给出来源；CI 项见 /ci）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/external_evidence/5/have": {
+   "source": "docs/board/data/governance.json#/external_evidence/5（逐项 note 给出来源；CI 项见 /ci）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/cold_start/total_phases": {
+   "source": "docs/audit/2026-12-03-root-integrity-audit.md §3.7/§4（R1-R4 冷启动审计）；docs/00-canon/PROGRESS.md 2026-12-03 R4 行",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/cold_start/passed": {
+   "source": "docs/audit/2026-12-03-root-integrity-audit.md §3.7/§4（R1-R4 冷启动审计）；docs/00-canon/PROGRESS.md 2026-12-03 R4 行",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/standard/pass": {
+   "source": "docs/governance/GAP-ANALYSIS.md（2026-12-03 标准判定快照 29/22/2/1；54 项未按 12-06/12-07 重算）；docs/board/data/governance.json#/standard",
+   "as_of": "2026-12-03",
+   "status": "HISTORICAL"
+  },
+  "/standard/partial": {
+   "source": "docs/governance/GAP-ANALYSIS.md（2026-12-03 标准判定快照 29/22/2/1；54 项未按 12-06/12-07 重算）；docs/board/data/governance.json#/standard",
+   "as_of": "2026-12-03",
+   "status": "HISTORICAL"
+  },
+  "/standard/fail": {
+   "source": "docs/governance/GAP-ANALYSIS.md（2026-12-03 标准判定快照 29/22/2/1；54 项未按 12-06/12-07 重算）；docs/board/data/governance.json#/standard",
+   "as_of": "2026-12-03",
+   "status": "HISTORICAL"
+  },
+  "/standard/blocked": {
+   "source": "docs/governance/GAP-ANALYSIS.md（2026-12-03 标准判定快照 29/22/2/1；54 项未按 12-06/12-07 重算）；docs/board/data/governance.json#/standard",
+   "as_of": "2026-12-03",
+   "status": "HISTORICAL"
+  },
+  "/measurement_rules/g4/coverage_min": {
+   "source": "docs/governance/MEASUREMENT-RULES.md（2026-12-08 定尺）；design/final/contract/thresholds.json",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/measurement_rules/g4/delta_dp": {
+   "source": "docs/governance/MEASUREMENT-RULES.md（2026-12-08 定尺）；design/final/contract/thresholds.json",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/measurement_rules/g4/tool_delta_dp": {
+   "source": "docs/governance/MEASUREMENT-RULES.md（2026-12-08 定尺）；design/final/contract/thresholds.json",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/measurement_rules/g3/exempt_excluded_from_bound": {
+   "source": "docs/governance/MEASUREMENT-RULES.md（2026-12-08 定尺）；design/final/contract/thresholds.json",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/measurement_rules/pixel/threshold": {
+   "source": "docs/governance/MEASUREMENT-RULES.md（2026-12-08 定尺）；design/final/contract/thresholds.json",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/measurement_rules/pixel/can_produce_accepted": {
+   "source": "docs/governance/MEASUREMENT-RULES.md（2026-12-08 定尺）；design/final/contract/thresholds.json",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/ci/latest_run": {
+   "source": "GitHub Actions 公开记录 https://github.com/28Ln/AutoTask/actions/runs/47983791674（#36@3b55449 success）；git rev-parse HEAD；docs/board/data/governance.json#/ci",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/ci/previous/run": {
+   "source": "GitHub Actions 公开记录 https://github.com/28Ln/AutoTask/actions/runs/47983791674（#36@3b55449 success）；git rev-parse HEAD；docs/board/data/governance.json#/ci",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/drift_auto/dirty_count": {
+   "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/drift_auto/ahead_of_origin": {
+   "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/drift_auto/behind_origin": {
+   "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  }
+ },
+ "drift_auto": {
+  "generated_at": "2026-12-08T16:11:35+08:00",
+  "head": "a35d282",
+  "branch": "main",
+  "dirty": "true",
+  "dirty_count": 27,
+  "ahead_of_origin": 0,
+  "behind_origin": 0,
+  "dirty_paths": [
+   "github/workflows/android.yml",
+   ".gitignore",
+   "STATE.json",
+   "app/build.gradle",
+   "design/final/contract/RULER.md",
+   "design/final/contract/thresholds.json",
+   "docs/00-canon/TRUTH.md",
+   "docs/board/AUTOTASK-BASELINE.html",
+   "docs/board/data/chain.json",
+   "docs/board/data/contract.json",
+   "docs/board/data/governance.json",
+   "docs/board/data/pulse.json",
+   "docs/board/data/surfaces.json",
+   "docs/board/generate_baseline.py",
+   "docs/governance/COMMIT-PLAN.md",
+   "docs/governance/GAP-ANALYSIS.md",
+   "tools/check_freshness.js",
+   "workflow/metrics.json",
+   "EVIDENCE/2026-12-08/g4-states/",
+   "EVIDENCE/2026-12-08/pixel-calibration/",
+   "EVIDENCE/2026-12-08/release-signing/",
+   "EVIDENCE/2026-12-08/templates-g1g2/",
+   "design/final/contract/templates.bindings.json",
+   "design/final/contract/templates.contract.json",
+   "docs/board/REFRESH.md",
+   "docs/board/SOURCE-OF-TRUTH.md",
+   "tools/board/"
+  ],
+  "note": "refresh.py 离线从本地 git 派生（不 fetch、不联网）；人工 drift 叙述与 ci 远端块保留不改。"
+ },
+ "_inputs": [
+  {
+   "path": "docs/governance/MEASUREMENT-RULES.md",
+   "sha256": "fdb2adbe8a2849c4ff335147e0416812b2e1a64abcdc0243e9b13f9334f006ed"
+  },
+  {
+   "path": "workflow/metrics.json",
+   "sha256": "b439eee9aa4699adce1891c90d1a447052baca54d5b4c5b56c6aed22f3562a4c"
+  }
+ ],
+ "_refresh": {
+  "generated_at": "2026-12-08T16:11:22+08:00",
+  "source_head": "a35d282",
+  "head": "a35d282",
+  "branch": "main",
+  "dirty": "true",
+  "dirty_count": "27",
+  "tool": "tools/board/refresh.py",
+  "note": "head=本次刷新运行时 HEAD（刷新动作位置）；顶层 head 为业务数据测量/合并时 commit，允许落后。"
  }
 }

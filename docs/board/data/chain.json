@@ -148,5 +148,111 @@
   "cross_check": "与 EVIDENCE/2026-12-07/8h-sprint/SCORECARD.md 九段口径 40.6/100 接近（分段与权重不同，且本轮纳入 2026-12-07 模拟器 runs 证据）；冲刺卡整体 56.7/100=0.30*治理87.0+0.25*流程49.8+0.45*链路40.3（2026-12-07 E2 未入库），口径不同不可直接等同。"
  },
  "deliverable": "总分不等于可交付：43.7/100 只证明模拟器上的局部链路与 debug 包，发布与外部证据未闭环。正式可发至少还缺：①TASK-0005 目标 7 步任务一次干净单次成功 run（real_e2e 转 1 的验收 4/6-8，含 runId/traceId/signalId 四元组）；②独立日志正文页与收件箱真实确认样本；③arm64 真机 + 币安测试账号外部证据（I1 BLOCKED）；④release 正式签名与绑定设计/素材版本的 release manifest；⑤v2 manifest App 读取与导入→导出→回灌往返；⑥远端主分支 CI 干净提交转绿（#35 现红于 Repository gates）与分支保护/必需检查。",
- "head_note": "数据盘点发生在 8c11463 的脏工作树上；清账后该工作树等价提交为 f7012c3"
+ "head_note": "数据盘点发生在 8c11463 的脏工作树上；清账后该工作树等价提交为 f7012c3",
+ "_provenance": {
+  "/segments/0/weight": {
+   "source": "docs/board/data/chain.json#/segments/0（id=define；审计打分公式见同对象 formula，证据见 evidence[]/source）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/segments/0/score": {
+   "source": "docs/board/data/chain.json#/segments/0（id=define；审计打分公式见同对象 formula，证据见 evidence[]/source）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/segments/1/weight": {
+   "source": "docs/board/data/chain.json#/segments/1（id=trigger；审计打分公式见同对象 formula，证据见 evidence[]/source）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/segments/1/score": {
+   "source": "docs/board/data/chain.json#/segments/1（id=trigger；审计打分公式见同对象 formula，证据见 evidence[]/source）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/segments/2/weight": {
+   "source": "docs/board/data/chain.json#/segments/2（id=execute；审计打分公式见同对象 formula，证据见 evidence[]/source）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/segments/2/score": {
+   "source": "docs/board/data/chain.json#/segments/2（id=execute；审计打分公式见同对象 formula，证据见 evidence[]/source）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/segments/3/weight": {
+   "source": "docs/board/data/chain.json#/segments/3（id=record；审计打分公式见同对象 formula，证据见 evidence[]/source）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/segments/3/score": {
+   "source": "docs/board/data/chain.json#/segments/3（id=record；审计打分公式见同对象 formula，证据见 evidence[]/source）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/segments/4/weight": {
+   "source": "docs/board/data/chain.json#/segments/4（id=review；审计打分公式见同对象 formula，证据见 evidence[]/source）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/segments/4/score": {
+   "source": "docs/board/data/chain.json#/segments/4（id=review；审计打分公式见同对象 formula，证据见 evidence[]/source）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/segments/5/weight": {
+   "source": "docs/board/data/chain.json#/segments/5（id=import_export；审计打分公式见同对象 formula，证据见 evidence[]/source）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/segments/5/score": {
+   "source": "docs/board/data/chain.json#/segments/5（id=import_export；审计打分公式见同对象 formula，证据见 evidence[]/source）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/segments/6/weight": {
+   "source": "docs/board/data/chain.json#/segments/6（id=release；审计打分公式见同对象 formula，证据见 evidence[]/source）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/segments/6/score": {
+   "source": "docs/board/data/chain.json#/segments/6（id=release；审计打分公式见同对象 formula，证据见 evidence[]/source）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/total/score": {
+   "source": "docs/board/data/chain.json#/total（Σweight×score=43.65≈43.7，公式见 total.formula；审计打分非项目自报）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/total/historical": {
+   "source": "docs/board/data/chain.json#/total（Σweight×score=43.65≈43.7，公式见 total.formula；审计打分非项目自报）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  }
+ },
+ "_inputs": [
+  {
+   "path": "EVIDENCE/2026-12-07/8h-sprint/SCORECARD.md",
+   "sha256": "4e91565775c42b36e10b8a66cdc2478888114e3715d44f8d1b7cfd8e55a9c372"
+  },
+  {
+   "path": "EVIDENCE/2026-12-07/e2e-01/REPORT.md",
+   "sha256": "5cecaf9175c402072bbf7f7240ff6e53ab0c1a453ba26cf4836b6abe0b5c52b0"
+  },
+  {
+   "path": "docs/governance/MEASUREMENT-RULES.md",
+   "sha256": "fdb2adbe8a2849c4ff335147e0416812b2e1a64abcdc0243e9b13f9334f006ed"
+  }
+ ],
+ "_refresh": {
+  "generated_at": "2026-12-08T16:11:22+08:00",
+  "source_head": "a35d282",
+  "head": "a35d282",
+  "branch": "main",
+  "dirty": "true",
+  "dirty_count": "27",
+  "tool": "tools/board/refresh.py",
+  "note": "head=本次刷新运行时 HEAD（刷新动作位置）；顶层 head 为业务数据测量/合并时 commit，允许落后。"
+ }
 }

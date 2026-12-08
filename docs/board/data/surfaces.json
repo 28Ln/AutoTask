@@ -1416,5 +1416,1022 @@
    "deprecated-proto-abc"
   ]
  },
- "head_note": "数据盘点发生在 8c11463 的脏工作树上；清账后该工作树等价提交为 f7012c3"
+ "head_note": "数据盘点发生在 8c11463 的脏工作树上；清账后该工作树等价提交为 f7012c3",
+ "_provenance": {
+  "/denominator/total": {
+   "source": "docs/board/data/surfaces.json#/denominator（盘点口径见同文件 /denominator_source；上游：design/final/autotask-ui-final-v2.html、manifests/prototype-manifest.json、app/src/main/java/top/xjunz/tasker/ui/ 生产入口、docs/audit/2026-12-02-full-inventory.md）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/denominator/by_kind/page": {
+   "source": "docs/board/data/surfaces.json#/denominator（盘点口径见同文件 /denominator_source；上游：design/final/autotask-ui-final-v2.html、manifests/prototype-manifest.json、app/src/main/java/top/xjunz/tasker/ui/ 生产入口、docs/audit/2026-12-02-full-inventory.md）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/denominator/by_kind/dialog": {
+   "source": "docs/board/data/surfaces.json#/denominator（盘点口径见同文件 /denominator_source；上游：design/final/autotask-ui-final-v2.html、manifests/prototype-manifest.json、app/src/main/java/top/xjunz/tasker/ui/ 生产入口、docs/audit/2026-12-02-full-inventory.md）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/denominator/by_kind/login": {
+   "source": "docs/board/data/surfaces.json#/denominator（盘点口径见同文件 /denominator_source；上游：design/final/autotask-ui-final-v2.html、manifests/prototype-manifest.json、app/src/main/java/top/xjunz/tasker/ui/ 生产入口、docs/audit/2026-12-02-full-inventory.md）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/denominator/by_kind/sheet": {
+   "source": "docs/board/data/surfaces.json#/denominator（盘点口径见同文件 /denominator_source；上游：design/final/autotask-ui-final-v2.html、manifests/prototype-manifest.json、app/src/main/java/top/xjunz/tasker/ui/ 生产入口、docs/audit/2026-12-02-full-inventory.md）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/denominator/by_kind/system": {
+   "source": "docs/board/data/surfaces.json#/denominator（盘点口径见同文件 /denominator_source；上游：design/final/autotask-ui-final-v2.html、manifests/prototype-manifest.json、app/src/main/java/top/xjunz/tasker/ui/ 生产入口、docs/audit/2026-12-02-full-inventory.md）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/denominator/by_state/measured": {
+   "source": "docs/board/data/surfaces.json#/denominator（盘点口径见同文件 /denominator_source；上游：design/final/autotask-ui-final-v2.html、manifests/prototype-manifest.json、app/src/main/java/top/xjunz/tasker/ui/ 生产入口、docs/audit/2026-12-02-full-inventory.md）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/denominator/by_state/uncovered": {
+   "source": "docs/board/data/surfaces.json#/denominator（盘点口径见同文件 /denominator_source；上游：design/final/autotask-ui-final-v2.html、manifests/prototype-manifest.json、app/src/main/java/top/xjunz/tasker/ui/ 生产入口、docs/audit/2026-12-02-full-inventory.md）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/denominator/by_state/no_prototype": {
+   "source": "docs/board/data/surfaces.json#/denominator（盘点口径见同文件 /denominator_source；上游：design/final/autotask-ui-final-v2.html、manifests/prototype-manifest.json、app/src/main/java/top/xjunz/tasker/ui/ 生产入口、docs/audit/2026-12-02-full-inventory.md）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/denominator/by_state/deprecated": {
+   "source": "docs/board/data/surfaces.json#/denominator（盘点口径见同文件 /denominator_source；上游：design/final/autotask-ui-final-v2.html、manifests/prototype-manifest.json、app/src/main/java/top/xjunz/tasker/ui/ 生产入口、docs/audit/2026-12-02-full-inventory.md）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/0/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/0（面 id=home；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#home，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/0/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/0（面 id=home；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#home，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/0/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/0（面 id=home；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#home，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/1/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/1（面 id=tasks；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#tasks，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/1/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/1（面 id=tasks；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#tasks，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/1/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/1（面 id=tasks；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#tasks，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/2/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/2（面 id=templates；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#templates，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/2/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/2（面 id=templates；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#templates，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/2/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/2（面 id=templates；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#templates，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/3/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/3（面 id=tools；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#tools，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/3/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/3（面 id=tools；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#tools，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/3/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/3（面 id=tools；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#tools，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/4/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/4（面 id=detail；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#detail，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/4/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/4（面 id=detail；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#detail，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/4/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/4（面 id=detail；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#detail，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/5/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/5（面 id=editor；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#editor，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/5/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/5（面 id=editor；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#editor，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/5/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/5（面 id=editor；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#editor，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/6/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/6（面 id=inbox；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#inbox，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/6/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/6（面 id=inbox；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#inbox，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/6/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/6（面 id=inbox；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#inbox，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/7/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/7（面 id=logs；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#logs，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/7/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/7（面 id=logs；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#logs，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/7/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/7（面 id=logs；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#logs，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/8/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/8（面 id=run；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#run，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/8/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/8（面 id=run；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#run，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/8/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/8（面 id=run；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#run，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/9/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/9（面 id=settings；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#settings，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/9/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/9（面 id=settings；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#settings，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/9/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/9（面 id=settings；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#settings，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/10/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/10（面 id=permissions；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#permissions，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/10/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/10（面 id=permissions；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#permissions，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/10/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/10（面 id=permissions；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#permissions，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/11/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/11（面 id=signal；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#signal，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/11/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/11（面 id=signal；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#signal，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/11/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/11（面 id=signal；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#signal，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/12/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/12（面 id=llm；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#llm，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/12/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/12（面 id=llm；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#llm，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/12/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/12（面 id=llm；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#llm，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/13/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/13（面 id=system；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#system，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/13/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/13（面 id=system；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#system，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/13/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/13（面 id=system；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#system，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/14/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/14（面 id=sheet-create；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-create，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/14/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/14（面 id=sheet-create；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-create，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/14/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/14（面 id=sheet-create；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-create，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/15/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/15（面 id=sheet-pack-detail；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-pack-detail，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/15/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/15（面 id=sheet-pack-detail；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-pack-detail，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/15/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/15（面 id=sheet-pack-detail；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-pack-detail，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/16/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/16（面 id=sheet-task-more；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-task-more，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/16/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/16（面 id=sheet-task-more；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-task-more，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/16/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/16（面 id=sheet-task-more；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-task-more，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/17/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/17（面 id=sheet-delete-confirm；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-delete-confirm，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/17/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/17（面 id=sheet-delete-confirm；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-delete-confirm，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/17/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/17（面 id=sheet-delete-confirm；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-delete-confirm，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/18/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/18（面 id=sheet-retention；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-retention，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/18/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/18（面 id=sheet-retention；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-retention，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/18/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/18（面 id=sheet-retention；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-retention，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/19/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/19（面 id=sheet-signal-test；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-signal-test，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/19/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/19（面 id=sheet-signal-test；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-signal-test，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/19/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/19（面 id=sheet-signal-test；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-signal-test，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/20/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/20（面 id=old-shell-enabled-tasks；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#old-shell-enabled-tasks，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/20/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/20（面 id=old-shell-enabled-tasks；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#old-shell-enabled-tasks，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/20/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/20（面 id=old-shell-enabled-tasks；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#old-shell-enabled-tasks，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/21/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/21（面 id=old-shell-resident-tasks；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#old-shell-resident-tasks，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/21/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/21（面 id=old-shell-resident-tasks；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#old-shell-resident-tasks，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/21/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/21（面 id=old-shell-resident-tasks；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#old-shell-resident-tasks，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/22/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/22（面 id=old-shell-oneshot-tasks；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#old-shell-oneshot-tasks，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/22/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/22（面 id=old-shell-oneshot-tasks；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#old-shell-oneshot-tasks，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/22/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/22（面 id=old-shell-oneshot-tasks；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#old-shell-oneshot-tasks，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/23/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/23（面 id=old-shell-hub；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#old-shell-hub，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/23/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/23（面 id=old-shell-hub；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#old-shell-hub，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/23/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/23（面 id=old-shell-hub；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#old-shell-hub，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/24/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/24（面 id=old-shell-about；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#old-shell-about，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/24/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/24（面 id=old-shell-about；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#old-shell-about，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/24/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/24（面 id=old-shell-about；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#old-shell-about，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/25/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/25（面 id=old-shell-llm-panel；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#old-shell-llm-panel，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/25/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/25（面 id=old-shell-llm-panel；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#old-shell-llm-panel，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/25/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/25（面 id=old-shell-llm-panel；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#old-shell-llm-panel，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/26/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/26（面 id=old-shell-trading-panel；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#old-shell-trading-panel，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/26/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/26（面 id=old-shell-trading-panel；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#old-shell-trading-panel，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/26/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/26（面 id=old-shell-trading-panel；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#old-shell-trading-panel，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/27/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/27（面 id=sheet-prod-run-confirm；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-prod-run-confirm，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/27/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/27（面 id=sheet-prod-run-confirm；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-prod-run-confirm，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/27/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/27（面 id=sheet-prod-run-confirm；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-prod-run-confirm，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/28/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/28（面 id=sheet-prod-group-toggle-confirm；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-prod-group-toggle-confirm，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/28/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/28（面 id=sheet-prod-group-toggle-confirm；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-prod-group-toggle-confirm，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/28/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/28（面 id=sheet-prod-group-toggle-confirm；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-prod-group-toggle-confirm，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/29/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/29（面 id=sheet-prod-run-retry-confirm；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-prod-run-retry-confirm，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/29/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/29（面 id=sheet-prod-run-retry-confirm；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-prod-run-retry-confirm，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/29/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/29（面 id=sheet-prod-run-retry-confirm；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-prod-run-retry-confirm，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/30/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/30（面 id=sheet-prod-token-copy-confirm；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-prod-token-copy-confirm，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/30/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/30（面 id=sheet-prod-token-copy-confirm；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-prod-token-copy-confirm，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/30/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/30（面 id=sheet-prod-token-copy-confirm；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-prod-token-copy-confirm，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/31/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/31（面 id=sheet-prod-service-restart；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-prod-service-restart，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/31/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/31（面 id=sheet-prod-service-restart；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-prod-service-restart，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/31/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/31（面 id=sheet-prod-service-restart；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-prod-service-restart，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/32/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/32（面 id=sheet-legacy-service-starter；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-legacy-service-starter，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/32/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/32（面 id=sheet-legacy-service-starter；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-legacy-service-starter，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/32/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/32（面 id=sheet-legacy-service-starter；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-legacy-service-starter，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/33/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/33（面 id=sheet-legacy-floating-inspector；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-legacy-floating-inspector，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/33/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/33（面 id=sheet-legacy-floating-inspector；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-legacy-floating-inspector，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/33/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/33（面 id=sheet-legacy-floating-inspector；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-legacy-floating-inspector，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/34/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/34（面 id=sheet-legacy-task-list；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-legacy-task-list，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/34/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/34（面 id=sheet-legacy-task-list；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-legacy-task-list，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/34/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/34（面 id=sheet-legacy-task-list；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-legacy-task-list，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/35/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/35（面 id=sheet-legacy-task-collection-selector；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-legacy-task-collection-selector，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/35/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/35（面 id=sheet-legacy-task-collection-selector；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-legacy-task-collection-selector，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/35/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/35（面 id=sheet-legacy-task-collection-selector；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-legacy-task-collection-selector，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/36/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/36（面 id=sheet-legacy-task-snapshot-selector；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-legacy-task-snapshot-selector，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/36/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/36（面 id=sheet-legacy-task-snapshot-selector；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-legacy-task-snapshot-selector，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/36/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/36（面 id=sheet-legacy-task-snapshot-selector；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sheet-legacy-task-snapshot-selector，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/37/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/37（面 id=dialog-privacy-policy；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-privacy-policy，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/37/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/37（面 id=dialog-privacy-policy；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-privacy-policy，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/37/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/37（面 id=dialog-privacy-policy；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-privacy-policy，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/38/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/38（面 id=dialog-flow-editor；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-flow-editor，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/38/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/38（面 id=dialog-flow-editor；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-flow-editor，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/38/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/38（面 id=dialog-flow-editor；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-flow-editor，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/39/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/39（面 id=dialog-applet-selector；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-applet-selector，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/39/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/39（面 id=dialog-applet-selector；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-applet-selector，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/39/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/39（面 id=dialog-applet-selector；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-applet-selector，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/40/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/40（面 id=dialog-arguments-editor；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-arguments-editor，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/40/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/40（面 id=dialog-arguments-editor；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-arguments-editor，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/40/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/40（面 id=dialog-arguments-editor；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-arguments-editor，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/41/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/41（面 id=dialog-component-selector；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-component-selector，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/41/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/41（面 id=dialog-component-selector；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-component-selector，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/41/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/41（面 id=dialog-component-selector；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-component-selector，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/42/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/42（面 id=dialog-text-editor；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-text-editor，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/42/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/42（面 id=dialog-text-editor；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-text-editor，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/42/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/42（面 id=dialog-text-editor；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-text-editor，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/43/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/43（面 id=dialog-preference-help；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-preference-help，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/43/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/43（面 id=dialog-preference-help；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-preference-help，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/43/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/43（面 id=dialog-preference-help；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-preference-help，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/44/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/44（面 id=dialog-version-info；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-version-info，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/44/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/44（面 id=dialog-version-info；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-version-info，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/44/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/44（面 id=dialog-version-info；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-version-info，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/45/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/45（面 id=dialog-group-panel；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-group-panel，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/45/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/45（面 id=dialog-group-panel；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-group-panel，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/45/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/45（面 id=dialog-group-panel；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-group-panel，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/46/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/46（面 id=dialog-snapshot-log；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-snapshot-log，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/46/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/46（面 id=dialog-snapshot-log；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-snapshot-log，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/46/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/46（面 id=dialog-snapshot-log；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-snapshot-log，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/47/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/47（面 id=dialog-vararg-text-editor；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-vararg-text-editor，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/47/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/47（面 id=dialog-vararg-text-editor；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-vararg-text-editor，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/47/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/47（面 id=dialog-vararg-text-editor；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-vararg-text-editor，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/48/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/48（面 id=dialog-vibration-pattern-editor；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-vibration-pattern-editor，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/48/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/48（面 id=dialog-vibration-pattern-editor；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-vibration-pattern-editor，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/48/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/48（面 id=dialog-vibration-pattern-editor；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-vibration-pattern-editor，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/49/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/49（面 id=dialog-bits-value-editor；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-bits-value-editor，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/49/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/49（面 id=dialog-bits-value-editor；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-bits-value-editor，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/49/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/49（面 id=dialog-bits-value-editor；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-bits-value-editor，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/50/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/50（面 id=dialog-datetime-range-editor；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-datetime-range-editor，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/50/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/50（面 id=dialog-datetime-range-editor；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-datetime-range-editor，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/50/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/50（面 id=dialog-datetime-range-editor；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-datetime-range-editor，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/51/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/51（面 id=dialog-distance-editor；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-distance-editor，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/51/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/51（面 id=dialog-distance-editor；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-distance-editor，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/51/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/51（面 id=dialog-distance-editor；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-distance-editor，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/52/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/52（面 id=dialog-enum-selector；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-enum-selector，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/52/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/52（面 id=dialog-enum-selector；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-enum-selector，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/52/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/52（面 id=dialog-enum-selector；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-enum-selector，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/53/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/53（面 id=dialog-range-editor；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-range-editor，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/53/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/53（面 id=dialog-range-editor；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-range-editor，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/53/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/53（面 id=dialog-range-editor；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-range-editor，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/54/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/54（面 id=dialog-time-interval-editor；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-time-interval-editor，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/54/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/54（面 id=dialog-time-interval-editor；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-time-interval-editor，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/54/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/54（面 id=dialog-time-interval-editor；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-time-interval-editor，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/55/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/55（面 id=dialog-time-range-editor；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-time-range-editor，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/55/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/55（面 id=dialog-time-range-editor；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-time-range-editor，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/55/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/55（面 id=dialog-time-range-editor；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-time-range-editor，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/56/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/56（面 id=dialog-xy-editor；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-xy-editor，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/56/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/56（面 id=dialog-xy-editor；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-xy-editor，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/56/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/56（面 id=dialog-xy-editor；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-xy-editor，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/57/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/57（面 id=dialog-prod-import-result；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-prod-import-result，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/57/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/57（面 id=dialog-prod-import-result；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-prod-import-result，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/57/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/57（面 id=dialog-prod-import-result；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#dialog-prod-import-result，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/58/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/58（面 id=sys-crash-report；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sys-crash-report，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/58/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/58（面 id=sys-crash-report；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sys-crash-report，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/58/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/58（面 id=sys-crash-report；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sys-crash-report，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/59/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/59（面 id=sys-android-permission-prompts；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sys-android-permission-prompts，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/59/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/59（面 id=sys-android-permission-prompts；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sys-android-permission-prompts，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/59/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/59（面 id=sys-android-permission-prompts；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sys-android-permission-prompts，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/60/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/60（面 id=sys-saf-file-picker；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sys-saf-file-picker，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/60/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/60（面 id=sys-saf-file-picker；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sys-saf-file-picker，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/60/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/60（面 id=sys-saf-file-picker；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#sys-saf-file-picker，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/61/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/61（面 id=deprecated-proto-v1；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#deprecated-proto-v1，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/61/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/61（面 id=deprecated-proto-v1；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#deprecated-proto-v1，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/61/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/61（面 id=deprecated-proto-v1；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#deprecated-proto-v1，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/62/prototype_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/62（面 id=deprecated-proto-abc；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#deprecated-proto-abc，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/62/production_exists": {
+   "source": "docs/board/data/surfaces.json#/surfaces/62（面 id=deprecated-proto-abc；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#deprecated-proto-abc，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  },
+  "/surfaces/62/accepted": {
+   "source": "docs/board/data/surfaces.json#/surfaces/62（面 id=deprecated-proto-abc；逐面证据见同对象 evidence[]，原型 design/final/autotask-ui-final-v2.html#deprecated-proto-abc，生产入口见 production_entry）",
+   "as_of": "2026-12-07",
+   "status": "CURRENT"
+  }
+ },
+ "_inputs": [
+  {
+   "path": "design/final/autotask-ui-final-v2.html",
+   "sha256": "92bce4bcaae98b64c0f909bee057dd7970bf8dd731e411874526082b28c0eb01"
+  },
+  {
+   "path": "manifests/prototype-manifest.json",
+   "sha256": "f3583d9e06bde4b470559384930285fe3c0be9601d174b3a1bfd35031ee5c9d1"
+  }
+ ],
+ "_refresh": {
+  "generated_at": "2026-12-08T16:11:22+08:00",
+  "source_head": "a35d282",
+  "head": "a35d282",
+  "branch": "main",
+  "dirty": "true",
+  "dirty_count": "27",
+  "tool": "tools/board/refresh.py",
+  "note": "head=本次刷新运行时 HEAD（刷新动作位置）；顶层 head 为业务数据测量/合并时 commit，允许落后。"
+ }
 }

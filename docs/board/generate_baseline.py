@@ -184,11 +184,11 @@ def build_inspect(surfaces, contract, governance, chain, pulse, state_blockers, 
         ("contract-cover", "契约覆盖 14/63（有账面）", "contract.json · totals",
          [["surfaces", _t["surfaces"]], ["accepted", _t["accepted"]]],
          "14 面有契约行；accepted=0，有账面 ≠ 已验收。"),
-        ("state-cell-cover", "状态格覆盖 16/450", "contract.json · totals.coverage_state_cells",
+        ("state-cell-cover", f"状态格覆盖 {_t.get('coverage_state_cells')}", "contract.json · totals.coverage_state_cells",
          [["cells", _t.get("coverage_state_cells")], ["ratio", _t.get("coverage_state_cells_ratio")],
           ["basis", _t.get("coverage_basis")],
           ["诊断列·锚点并集", f"{_t['coverage_ratio_contracted_surfaces'] * 100:.1f}%（11/18，仅 home/tasks）"]],
-         "账本分母＝锚点×声明状态（18 锚点×25 态=450）；未跑状态计入分母、标 NOT MEASURED，不缩分母。锚点并集 61.1% 仅诊断列，不替代账本。"),
+         f"账本分母＝锚点×声明状态（home/tasks 各 10/8 锚点×25 态=450，{_t.get('coverage_state_cells')}）；未跑状态计入分母、标 NOT MEASURED，不缩分母。锚点并集 61.1% 仅诊断列，不替代账本。"),
         ("gov", "治理复合 56.4", "governance.json · composite",
          [["score", governance["composite"]["score"]], ["formula", governance["composite"].get("formula")]],
          governance["composite"].get("note", "")),
@@ -196,9 +196,9 @@ def build_inspect(surfaces, contract, governance, chain, pulse, state_blockers, 
          [["score", chain["total"]["score"]], ["formula", chain["total"].get("formula")]],
          chain.get("deliverable", "")),
         ("ruler", "原型保真 RULER 总分 NOT MEASURED", "design/final/contract/RULER.md §4",
-         [["structure", "100（18/18 锚点绑定；仅 2/63 面有账）"],
+         [["structure", f"{round(_t['bound'] / _t['anchors'] * 100) if _t.get('anchors') else 'NOT MEASURED'}（{_t.get('bound')}/{_t.get('anchors')} 锚点绑定；仅 {_t.get('machine_contracts', 2)}/{_den['total']} 面有机器契约）"],
           ["pixel", "NOT MEASURED（provisional SSIM 0.97 未校准）"],
-          ["coverage", "3.6%（16/450 状态格）"],
+          ["coverage", f"{_t.get('coverage_state_cells_ratio', 0) * 100:.1f}%（{_t.get('coverage_state_cells')} 状态格）"],
           ["assets", "PARTIAL（2/4 子项）"],
           ["总分", "NOT MEASURED（闸门未过，不合成）"]],
          "四因子权重 structure 0.30 / pixel 0.30 / coverage 0.20 / assets 0.20；pixel 未转正、面级覆盖不足 90%，总分固定 NOT MEASURED。公式来源 design/final/contract/RULER.md。"),
@@ -675,14 +675,14 @@ def view_board(d, state_blockers):
         ("chain", str(ch["total"]["score"]), "全链路加权分",
          "7 段权重和 1.00；总分不等于可交付，见 #chain 底部判词。"),
         ("ruler", "NOT MEASURED", "原型保真 RULER（四因子，总分不合成）",
-         f"structure {struct_pct}（{t['bound']}/{t['anchors']} 锚点绑定，仅 2/{den['total']} 面有账）· "
+         f"structure {struct_pct}（{t['bound']}/{t['anchors']} 锚点绑定，仅 {t.get('machine_contracts', 2)}/{den['total']} 面有机器契约）· "
          f"pixel NOT MEASURED（provisional SSIM {pix_thr} 未校准）· coverage {state_ratio * 100:.1f}%（{state_cells}）· "
          "assets PARTIAL（2/4 子项）；闸门未过，总分 NOT MEASURED。来源 design/final/contract/RULER.md。"),
     ]
     ruler_extra = (
         '<div class="ruler-factors">'
         f'<div class="rf-row"><span class="rf-k">structure</span><span class="rf-v">{struct_pct}</span>'
-        f'<span class="rf-n">{t["bound"]}/{t["anchors"]} 锚点已绑定；仅 2/{den["total"]} 面有账，面级覆盖不足，不进总分</span></div>'
+        f'<span class="rf-n">{t["bound"]}/{t["anchors"]} 锚点已绑定；仅 {t.get("machine_contracts", 2)}/{den["total"]} 面有机器契约，面级覆盖不足，不进总分</span></div>'
         '<div class="rf-row"><span class="rf-k">pixel</span><span class="rf-v">NOT MEASURED</span>'
         f'<span class="rf-n">provisional SSIM {pix_thr} 未校准；校准前不写分数、不产生 accepted</span></div>'
         f'<div class="rf-row"><span class="rf-k">coverage</span><span class="rf-v">{state_ratio * 100:.1f}%</span>'
@@ -715,6 +715,39 @@ def view_board(d, state_blockers):
         )
     band.append("</div>")
     band_html = "".join(band)
+
+    # G3 已绑定路由摘要（数据驱动，不硬编码 home/tasks）
+    g3_bound_routes = "、".join(
+        f"{r['id']} {r.get('bound')}/{r.get('anchors')}"
+        for r in c["rows"] if (r.get("g3") or {}).get("status") == "BOUND"
+    )
+    g3_n = t.get("G3", 0)
+
+    # TASK 卡进度面板（refresh.py 从 TASKS/*.md 派生；用于一键刷新与模拟改动验证）
+    tc = c.get("task_cards") or {}
+    if tc:
+        tc_rows = "".join(
+            f'<tr data-task-card="{e(card["id"])}">'
+            f'<td data-label="卡"><span class="mono">{e(card["id"])}</span></td>'
+            f'<td data-label="状态"><span class="tag {"ok" if card["status"] == "done" else "warn" if card["status"] == "doing" else "ghost"}">{e(card["status"])}</span></td>'
+            f'<td data-label="checkbox">{card["checked"]}/{card["checked"] + card["unchecked"]}</td>'
+            f'<td data-label="文件" class="mono">{e(card["path"])}</td></tr>'
+            for card in tc.get("cards", [])
+        )
+        task_cards_html = (
+            f'<div class="panel" id="task-cards-panel" data-task-cards="{tc.get("total", 0)}" '
+            f'data-task-done="{tc.get("done", 0)}" data-task-doing="{tc.get("doing", 0)}" '
+            f'data-task-todo="{tc.get("todo", 0)}" data-task-blocked="{tc.get("blocked", 0)}" '
+            f'data-task-checked="{tc.get("checked", 0)}" data-task-unchecked="{tc.get("unchecked", 0)}">'
+            f'<h3>TASK 卡进度 · refresh.py 从 TASKS/*.md 派生（{tc.get("total", 0)} 张）</h3>'
+            f'<p class="muted" style="font-size:11.5px;margin:0 0 8px">done {tc.get("done", 0)} / doing {tc.get("doing", 0)} / '
+            f'todo {tc.get("todo", 0)} / blocked {tc.get("blocked", 0)}；checkbox 已勾 {tc.get("checked", 0)} / 未勾 {tc.get("unchecked", 0)}。'
+            f'改 TASK 卡状态行或 checkbox 后跑 <span class="mono">python tools/board/refresh.py</span> 即刷新本面板。</p>'
+            f'<div style="overflow-x:auto"><table><thead><tr><th>卡</th><th>状态</th><th>checkbox</th><th>文件</th></tr></thead>'
+            f'<tbody>{tc_rows}</tbody></table></div></div>'
+        )
+    else:
+        task_cards_html = ""
 
     # 下一批
     nb = ['<div class="clean">']
@@ -790,7 +823,8 @@ def view_board(d, state_blockers):
       <div class="section-head"><h2>① 进度看板</h2><span class="hint">静态快照 · 数字全部来自 data/*.json，生成器不重算</span></div>
       <div class="panel">{kpi_html}</div>
       <div class="panel"><h3>G1–G5 契约阶段带（63 面总账 · 14 面契约账；G 门只在 14 面内计数）</h3>{band_html}
-        <p class="muted" style="font-size:11.5px;margin:8px 0 0">G1 测量 / G2 契约 / G3 绑定 / G4 几何 / G5 验收；G 门是契约矩阵口径，与任务图 G0–G5 同名不同义。G3=2（home/tasks 已绑定），G4/G5=0。</p></div>
+        <p class="muted" style="font-size:11.5px;margin:8px 0 0">G1 测量 / G2 契约 / G3 绑定 / G4 几何 / G5 验收；G 门是契约矩阵口径，与任务图 G0–G5 同名不同义。G3={g3_n}（{g3_bound_routes} 已绑定），G4/G5=0。</p></div>
+      {task_cards_html}
       <div class="panel"><h3>下一批 5 面 · contract.next_batch</h3>{next_html}</div>
       <div class="panel"><h3>卡点清单（契约 + 治理 + STATE）</h3>{blockers_html}</div>
       <div class="panel"><h3>最近提交（pulse 最新 8 条；全量 77 条在 data/pulse.json）</h3>{commits_html}</div>
@@ -846,6 +880,13 @@ def view_prototypes(d, amap):
         <div class="wall">{"".join(tiles)}</div>
       </div>
     </section>"""
+
+
+def _g4_summary(g4):
+    """契约行 G4 单元格摘要；未测量时返回 NOT MEASURED，避免渲染 None/None。"""
+    if not g4 or g4.get("numerator") is None or g4.get("states_total") is None:
+        return "NOT MEASURED"
+    return f'{g4.get("states_measured")}/{g4.get("states_total")} 态 · {g4.get("numerator")}/{g4.get("denominator")} 格'
 
 
 def view_contract(d):
@@ -931,8 +972,7 @@ def view_contract(d):
             f'<div class="subcard" data-inspect="contract:{e(r["id"])}">'
             f'<div class="sc-head"><b>{e(r["id"])}</b><span class="tag warn">到 G3 · G4 未过</span></div>'
             f'<div class="sc-formula">{e(r["name"])}；G3 {e((r.get("g3") or {}).get("status"))}；'
-            f'G4 {e(g4.get("status"))}：{g4.get("states_measured")}/{g4.get("states_total")} 态 · '
-            f'{g4.get("numerator")}/{g4.get("denominator")} 格</div>'
+            f'G4 {e(g4.get("status"))}：{_g4_summary(g4)}</div>'
             f'<ul class="clean" style="margin:4px 0">{reasons}</ul>'
             f'{verdict_html}'
             f'<div class="src">证据：{e(ev0)}</div></div>')
@@ -945,6 +985,8 @@ def view_contract(d):
         if not rr:
             return ""
         g4 = rr.get("g4") or {}
+        if g4.get("states_total") is None:
+            return ""  # 该面 G4 尚未测量（如 templates），不注入 None/None 文案
         return f'{rid} {g4.get("states_measured")}/{g4.get("states_total")} 态·{g4.get("numerator")}/{g4.get("denominator")} 格'
 
     verdict_line = (
@@ -953,13 +995,17 @@ def view_contract(d):
         "tasks normal 对 row y=-4dp 判为滚动轴 CLIPPED（两侧 clippedBottom=true、无 scroll offset 一致证明），"
         "只排除 y/h 轴、节点仍计入覆盖，不放宽到 4dp。"
     )
+    bound_routes = "、".join(
+        f"{r['id']} {r.get('bound')}/{r.get('anchors')}"
+        for r in c["rows"] if (r.get("g3") or {}).get("status") == "BOUND"
+    )
     return f"""
     <section class="view" id="view-contract" data-accepted-count="{t['accepted']}">
       <div class="section-head"><h2>③ 契约矩阵 · 14 面 × G1–G5</h2>
         <span class="hint">accepted={t['accepted']}；结构 PASS ≠ 几何 PASS ≠ 到 G4 ≠ accepted</span></div>
       <div class="panel">
         <div class="filterbar">{gate_fb}</div>
-        <p class="muted" style="font-size:11.5px;margin:0 0 10px">bound/coverage 为 null 时显示 NOT MEASURED：G3 分类来自 *.bindings.json（exempt/unknown 不计 bound、分母不缩）；G4 分母＝锚点×声明状态（每页 25 态），未跑状态计入分母；pixel 校准前只显示 PROVISIONAL/NOT MEASURED，不写分数。null 不是 0。合计 bound {t.get('bound')}/{t.get('anchors')} 锚点（home 10/10、tasks 8/8）；G3 分类合计：{g3_agg}（共 {t.get('bound')}，exempt/unknown 不计）。</p>
+        <p class="muted" style="font-size:11.5px;margin:0 0 10px">bound/coverage 为 null 时显示 NOT MEASURED：G3 分类来自 *.bindings.json（exempt/unknown 不计 bound、分母不缩）；G4 分母＝锚点×声明状态（每页 25 态），未跑状态计入分母；pixel 校准前只显示 PROVISIONAL/NOT MEASURED，不写分数。null 不是 0。合计 bound {t.get('bound')}/{t.get('anchors')} 锚点（{bound_routes}）；G3 分类合计：{g3_agg}（共 {t.get('bound')}，exempt/unknown 不计）。</p>
         <div style="overflow-x:auto"><table><thead><tr>
           <th>面</th><th>任务</th><th>G1-G5</th><th>anchors</th><th>bound</th><th>G3 绑定分类</th><th>coverage</th><th>G4 状态格</th><th>geometry</th><th>pixel</th><th>accepted</th>
         </tr></thead><tbody id="contract-body">{"".join(rows)}</tbody></table></div>
@@ -1169,12 +1215,22 @@ def build_html(d, state_blockers, amap, gen_time):
     nav.append('<div class="navfoot">数据源：data/*.json（5 份只读副本）<br>STATE.json 只读 blockers<br>生成器：generate_baseline.py<br>重跑即重写，不手改 HTML 数字</div></nav>')
     nav_html = "".join(nav)
 
+    # head 语义：顶层 head=业务数据测量时 commit（允许落后 HEAD）；_refresh.source_head=本次刷新运行时 HEAD。
+    refresh_meta = d["surfaces"].get("_refresh") or {}
+    measure_head = d["surfaces"].get("head") or "—"
+    source_head = refresh_meta.get("source_head") or measure_head
+    refresh_at = refresh_meta.get("generated_at") or gen_time
+    dirty_flag = refresh_meta.get("dirty")
+    dirty_label = "脏树（有未提交改动）" if dirty_flag == "true" else ("干净" if dirty_flag == "false" else "未知")
+
     topbar = f"""
     <header class="topbar">
       <div class="tb-title">AutoTask 项目控制室</div>
       <div class="tb-meta">
-        <span>生成时间 <b>{e(gen_time)}</b></span>
-        <span>基线提交 <b>{e(d['surfaces'].get('head'))}</b></span>
+        <span>HTML 生成时间 <b>{e(gen_time)}</b></span>
+        <span>数据测量提交 <b data-source-head="{e(source_head)}" title="顶层 head=该数据被测量时的 commit，允许落后当前 HEAD；新鲜度按 _inputs digest 判定">{e(measure_head)}</b></span>
+        <span>刷新运行 <b data-generated-at="{e(refresh_at)}">{e(refresh_at)}</b></span>
+        <span>工作树 <b data-dirty="{e(dirty_flag or "unknown")}">{e(dirty_label)}</b></span>
         <span>数据源 <b>data/surfaces.json · contract.json · governance.json · chain.json · pulse.json</b> + ../../STATE.json（只读）</span>
         <span>规则/证据引用（只引用不复制）<b>docs/governance/MEASUREMENT-RULES.md · design/final/contract/RULER.md · thresholds.json · *.bindings.json · EVIDENCE/2026-12-08/g4-eval/g4-state.json</b></span>
         <span>快照性质 <b>静态文件 · 非实时</b>；重跑 generate_baseline.py 刷新</span>
@@ -1269,20 +1325,24 @@ def run_checks(html_text, d, amap):
     #    needle 用拼接构造，避免生成器源码自身命中该字面量。
     forbidden = "12" + "%"
     check("页面不含旧废弃百分比字面量（拼接检测，含 JSON 岛）", forbidden not in html_text)
-    # 9. G3 计数 = 2（home/tasks），看板阶段带同步
-    check("contract.totals.G3 = 2", t.get("G3") == 2, f"实际 {t.get('G3')}")
+    # 9. G3 计数与 contract.rows 中 gates.G3=true 一致，看板阶段带同步（不硬编码 2；templates 合并后为 3）
+    g3_n = sum(1 for r in d["contract"]["rows"] if (r.get("gates") or {}).get("G3"))
+    check("contract.totals.G3 与 rows.gates.G3 一致", t.get("G3") == g3_n, f"totals={t.get('G3')} rows={g3_n}")
     g3_chip = re.search(r'<div class="s-g">G3</div>\s*<div class="s-n">(\d+)', html_text)
-    check("看板 G3 阶段带显示 2", bool(g3_chip) and g3_chip.group(1) == "2",
+    check("看板 G3 阶段带与 totals.G3 一致", bool(g3_chip) and g3_chip.group(1) == str(g3_n),
           g3_chip.group(1) if g3_chip else "缺失")
-    # 10. 状态格覆盖 16/450
-    check("状态格覆盖文本含 16/450",
-          t.get("coverage_state_cells") == "16/450" and "16/450" in html_text)
-    # 11. 三个新标志键都在且值为 false
+    # 10. 状态格覆盖与 totals 一致（数据驱动，不硬编码具体分子）
+    cells = str(t.get("coverage_state_cells") or "")
+    check(f"状态格覆盖文本含 {cells}",
+          bool(re.fullmatch(r"\d+/\d+", cells)) and cells in html_text)
+    # 11. 三个标志键都在、值与数据一致、面板可点；且 accepted=0 时不允许 formal_release_ready=true
     for fk in ("formal_release_ready", "controlled_handoff_ready", "installer_signed"):
         flag_val = d["governance"].get("flags", {}).get(fk)
-        check(f"标志 {fk} 存在且值为 false",
-              flag_val is False and f'data-inspect="flag:{fk}"' in html_text,
+        check(f"标志 {fk} 存在且值为 {str(flag_val).lower()}",
+              isinstance(flag_val, bool) and f'data-inspect="flag:{fk}"' in html_text,
               f"flags={flag_val}")
+    check("accepted=0 时 formal_release_ready 不得为 true",
+          not (t.get("accepted") == 0 and d["governance"].get("flags", {}).get("formal_release_ready") is True))
     # 12. contract pixel 列只显示 PROVISIONAL/NOT MEASURED，不出现数值分数
     pix_cells = re.findall(r'<td data-label="pixel" class="pixel-cell"[^>]*>(.*?)</td>', html_text, re.S)
     pix_bad = []

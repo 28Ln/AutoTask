@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-07T22:34:09+08:00",
+  "generated_at": "2026-12-08T16:11:22+08:00",
   "repo": "autotask",
   "window": {
     "days": 7,
     "since_arg": "7 days ago",
-    "generated_at": "2026-12-07T22:34:09+08:00",
-    "timezone": "UTC+08:00"
+    "generated_at": "2026-12-08T16:11:22+08:00",
+    "timezone": "UTC+8"
   },
   "window_days": 7,
   "branch_current": "main",
   "branches": [
     {
       "name": "main",
-      "sha": "8c11463",
-      "date": "2026-12-04",
-      "subject": "docs(evidence): record 129 unique JVM tests",
+      "sha": "a35d282",
+      "date": "2026-12-08",
+      "subject": "docs(governance): record CI run 36 success and close the red-gate drift",
       "ahead": 0,
       "behind": 0,
       "upstream": "origin/main",
@@ -24,6 +24,349 @@
     }
   ],
   "commits": [
+    {
+      "sha": "a35d282",
+      "date": "2026-12-08",
+      "author": "Ln28",
+      "subject": "docs(governance): record CI run 36 success and close the red-gate drift",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "governance",
+      "modules": [
+        "工作流",
+        "文档",
+        "根目录",
+        "证据",
+        "项目真值"
+      ],
+      "files": 8
+    },
+    {
+      "sha": "3b55449",
+      "date": "2026-12-08",
+      "author": "Ln28",
+      "subject": "chore(progress): refresh generated progress state to HEAD",
+      "type": "chore",
+      "direction": "维护",
+      "scope": "progress",
+      "modules": [
+        "工作流",
+        "项目真值"
+      ],
+      "files": 2
+    },
+    {
+      "sha": "c487773",
+      "date": "2026-12-08",
+      "author": "Ln28",
+      "subject": "chore(state): record 2026-12-08 session report and refreshed progress",
+      "type": "chore",
+      "direction": "维护",
+      "scope": "state",
+      "modules": [
+        "工作流",
+        "根目录",
+        "证据",
+        "项目真值"
+      ],
+      "files": 5
+    },
+    {
+      "sha": "7749a52",
+      "date": "2026-12-08",
+      "author": "Ln28",
+      "subject": "chore(state): checkpoint P0 rulers, 19-batch clearing and next steps",
+      "type": "chore",
+      "direction": "维护",
+      "scope": "state",
+      "modules": [
+        "根目录",
+        "治理文档"
+      ],
+      "files": 4
+    },
+    {
+      "sha": "b9bfe68",
+      "date": "2026-12-08",
+      "author": "Ln28",
+      "subject": "docs(board): pin baseline head to the clearing commit",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "board",
+      "modules": [
+        "文档"
+      ],
+      "files": 5
+    },
+    {
+      "sha": "0863e47",
+      "date": "2026-12-08",
+      "author": "Ln28",
+      "subject": "docs(design): add DRAFT section inventories for the next five surfaces",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "design",
+      "modules": [
+        "设计",
+        "证据"
+      ],
+      "files": 7
+    },
+    {
+      "sha": "f7012c3",
+      "date": "2026-12-08",
+      "author": "Ln28",
+      "subject": "fix(board): make --check side-effect free and refresh snapshot html",
+      "type": "fix",
+      "direction": "修复",
+      "scope": "board",
+      "modules": [
+        "文档"
+      ],
+      "files": 2
+    },
+    {
+      "sha": "5814316",
+      "date": "2026-12-08",
+      "author": "Ln28",
+      "subject": "docs(evidence): record P0 rulers, G3 binding and G4 state evaluation",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "evidence",
+      "modules": [
+        "证据"
+      ],
+      "files": 6
+    },
+    {
+      "sha": "b6ce96e",
+      "date": "2026-12-08",
+      "author": "Ln28",
+      "subject": "docs(board): add six-view baseline control room and generator",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "board",
+      "modules": [
+        "文档"
+      ],
+      "files": 35
+    },
+    {
+      "sha": "e018068",
+      "date": "2026-12-08",
+      "author": "Ln28",
+      "subject": "docs(progress): sync G2.5 metrics, canon, dashboard and workflow state",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "progress",
+      "modules": [
+        "工作流",
+        "文档",
+        "文档导出",
+        "治理文档",
+        "项目真值"
+      ],
+      "files": 9
+    },
+    {
+      "sha": "1ad3a4d",
+      "date": "2026-12-08",
+      "author": "Ln28",
+      "subject": "docs(workflow): add 8h e2e sprint runbook",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "workflow",
+      "modules": [
+        "工作流"
+      ],
+      "files": 1
+    },
+    {
+      "sha": "b3a3cf9",
+      "date": "2026-12-08",
+      "author": "Ln28",
+      "subject": "docs(audit): record UI IR alignment audits, evidence and archived briefs",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "audit",
+      "modules": [
+        "审计文档",
+        "文档归档"
+      ],
+      "files": 40
+    },
+    {
+      "sha": "78e7f99",
+      "date": "2026-12-08",
+      "author": "Ln28",
+      "subject": "docs(tasks): add TASK-0003/0004/0005 closeout cards",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "tasks",
+      "modules": [
+        "任务卡"
+      ],
+      "files": 3
+    },
+    {
+      "sha": "10e7fe5",
+      "date": "2026-12-08",
+      "author": "Ln28",
+      "subject": "feat(app): align home/tasks surfaces and livebar to G2.5 contract",
+      "type": "feat",
+      "direction": "功能",
+      "scope": "app",
+      "modules": [
+        "应用"
+      ],
+      "files": 9
+    },
+    {
+      "sha": "3045697",
+      "date": "2026-12-08",
+      "author": "Ln28",
+      "subject": "fix(app): harden theme reference and async dialog dismiss",
+      "type": "fix",
+      "direction": "修复",
+      "scope": "app",
+      "modules": [
+        "应用"
+      ],
+      "files": 3
+    },
+    {
+      "sha": "fc75b0e",
+      "date": "2026-12-08",
+      "author": "Ln28",
+      "subject": "docs(governance): add G1-G5 measurement rules and commit plan",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "governance",
+      "modules": [
+        "治理文档"
+      ],
+      "files": 2
+    },
+    {
+      "sha": "6933328",
+      "date": "2026-12-08",
+      "author": "Ln28",
+      "subject": "feat(ui-ir): add anchor binding checker and G4 state evaluator",
+      "type": "feat",
+      "direction": "功能",
+      "scope": "ui-ir",
+      "modules": [
+        "UI工具",
+        "审计工具",
+        "工作流"
+      ],
+      "files": 12
+    },
+    {
+      "sha": "36f53a6",
+      "date": "2026-12-08",
+      "author": "Ln28",
+      "subject": "feat(design): add home/tasks contracts, G3 binding ledgers and measurement thresholds",
+      "type": "feat",
+      "direction": "功能",
+      "scope": "design",
+      "modules": [
+        "设计"
+      ],
+      "files": 9
+    },
+    {
+      "sha": "79288f5",
+      "date": "2026-12-08",
+      "author": "Ln28",
+      "subject": "fix(gate): refresh stale G1 PASS pattern in freshness check",
+      "type": "fix",
+      "direction": "修复",
+      "scope": "gate",
+      "modules": [
+        "工具"
+      ],
+      "files": 1
+    },
+    {
+      "sha": "4635fb9",
+      "date": "2026-12-08",
+      "author": "Ln28",
+      "subject": "chore(registry): regenerate task registry and asset manifest for G2.5",
+      "type": "chore",
+      "direction": "维护",
+      "scope": "registry",
+      "modules": [
+        "注册清单",
+        "清单"
+      ],
+      "files": 2
+    },
+    {
+      "sha": "a8f1841",
+      "date": "2026-12-08",
+      "author": "Ln28",
+      "subject": "feat(design): align prototype home/tasks to G2.5 production scale",
+      "type": "feat",
+      "direction": "功能",
+      "scope": "design",
+      "modules": [
+        "设计"
+      ],
+      "files": 1
+    },
+    {
+      "sha": "0497e02",
+      "date": "2026-12-08",
+      "author": "Ln28",
+      "subject": "docs(evidence): record 8h e2e sprint and TASK-0005 evidence",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "evidence",
+      "modules": [
+        "证据"
+      ],
+      "files": 23
+    },
+    {
+      "sha": "541d90c",
+      "date": "2026-12-08",
+      "author": "Ln28",
+      "subject": "docs(evidence): record fresh audit and 1:1 recheck evidence",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "evidence",
+      "modules": [
+        "证据"
+      ],
+      "files": 20
+    },
+    {
+      "sha": "af5d489",
+      "date": "2026-12-08",
+      "author": "Ln28",
+      "subject": "docs(evidence): record TASK-0004 tasks IR gate evidence",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "evidence",
+      "modules": [
+        "证据"
+      ],
+      "files": 22
+    },
+    {
+      "sha": "eb3e028",
+      "date": "2026-12-08",
+      "author": "Ln28",
+      "subject": "docs(evidence): record UI IR research and TASK-0003 gate evidence",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "evidence",
+      "modules": [
+        "证据"
+      ],
+      "files": 30
+    },
     {
       "sha": "8c11463",
       "date": "2026-12-04",
@@ -955,253 +1298,6 @@
         "项目真值"
       ],
       "files": 1
-    },
-    {
-      "sha": "ece5f52",
-      "date": "2026-12-01",
-      "author": "Ln28",
-      "subject": "docs(ledger): 同步D27矩阵计数为48/42",
-      "type": "docs",
-      "direction": "文档",
-      "scope": "ledger",
-      "modules": [
-        "项目真值"
-      ],
-      "files": 1
-    },
-    {
-      "sha": "0db165f",
-      "date": "2026-12-01",
-      "author": "Ln28",
-      "subject": "docs(audit): 修正未完成清单，D21已关闭",
-      "type": "docs",
-      "direction": "文档",
-      "scope": "audit",
-      "modules": [
-        "审计文档"
-      ],
-      "files": 1
-    },
-    {
-      "sha": "10909dd",
-      "date": "2026-12-01",
-      "author": "Ln28",
-      "subject": "chore: 忽略bundle校验旁车文件",
-      "type": "chore",
-      "direction": "维护",
-      "scope": "",
-      "modules": [
-        "根目录"
-      ],
-      "files": 1
-    },
-    {
-      "sha": "c2035d4",
-      "date": "2026-12-01",
-      "author": "Ln28",
-      "subject": "docs(release): 修正bundle哈希记录方式",
-      "type": "docs",
-      "direction": "文档",
-      "scope": "release",
-      "modules": [
-        "文档"
-      ],
-      "files": 1
-    },
-    {
-      "sha": "4f75882",
-      "date": "2026-12-01",
-      "author": "Ln28",
-      "subject": "docs(release): 登记交付tag、APK与bundle哈希",
-      "type": "docs",
-      "direction": "文档",
-      "scope": "release",
-      "modules": [
-        "文档"
-      ],
-      "files": 1
-    },
-    {
-      "sha": "5379a7f",
-      "date": "2026-12-01",
-      "author": "Ln28",
-      "subject": "docs(audit): 收口17+1债务、11段链路、评分4.03与发布文档 (D21/D27)",
-      "type": "docs",
-      "direction": "文档",
-      "scope": "audit",
-      "modules": [
-        "审计文档",
-        "工作流",
-        "应用",
-        "文档",
-        "根目录",
-        "项目真值"
-      ],
-      "files": 58
-    },
-    {
-      "sha": "a497ca0",
-      "date": "2026-12-01",
-      "author": "Ln28",
-      "subject": "test(audit): 90条交叉矩阵、Debug启动入口与CI门禁 (D20/D22/D27)",
-      "type": "test",
-      "direction": "测试",
-      "scope": "audit",
-      "modules": [
-        "CI",
-        "审计文档",
-        "工作流"
-      ],
-      "files": 14
-    },
-    {
-      "sha": "3b2ed06",
-      "date": "2026-12-01",
-      "author": "Ln28",
-      "subject": "refactor(app): 收口日志TAG、LLM配置、调试入口与Gradle兼容 (D15/D16/D20/D23)",
-      "type": "refactor",
-      "direction": "维护",
-      "scope": "app",
-      "modules": [
-        "共享库",
-        "应用",
-        "根目录"
-      ],
-      "files": 8
-    },
-    {
-      "sha": "801a77b",
-      "date": "2026-12-01",
-      "author": "Ln28",
-      "subject": "test(risk): 覆盖 admit 允许/拒绝/待确认三态 (D08)",
-      "type": "test",
-      "direction": "测试",
-      "scope": "risk",
-      "modules": [
-        "应用"
-      ],
-      "files": 3
-    },
-    {
-      "sha": "70cea64",
-      "date": "2026-12-01",
-      "author": "Ln28",
-      "subject": "fix(presets): 金额写入后回读校验一致再提交 (D02)",
-      "type": "fix",
-      "direction": "修复",
-      "scope": "presets",
-      "modules": [
-        "工具",
-        "应用"
-      ],
-      "files": 2
-    },
-    {
-      "sha": "119c872",
-      "date": "2026-12-01",
-      "author": "Ln28",
-      "subject": "fix(state): 持久化最近信号与待确认队列恢复 (D24/D25)",
-      "type": "fix",
-      "direction": "修复",
-      "scope": "state",
-      "modules": [
-        "应用"
-      ],
-      "files": 5
-    },
-    {
-      "sha": "5a5a36a",
-      "date": "2026-12-01",
-      "author": "Ln28",
-      "subject": "fix(signal): 暴露运行计数并在执行器断开时 503 (D12/D13/D14)",
-      "type": "fix",
-      "direction": "修复",
-      "scope": "signal",
-      "modules": [
-        "应用"
-      ],
-      "files": 5
-    },
-    {
-      "sha": "9c4490e",
-      "date": "2026-12-01",
-      "author": "Ln28",
-      "subject": "fix(llm): 扩展敏感包判定与不可信控件树动作闸门 (D10/D11)",
-      "type": "fix",
-      "direction": "修复",
-      "scope": "llm",
-      "modules": [
-        "应用"
-      ],
-      "files": 6
-    },
-    {
-      "sha": "dfdc637",
-      "date": "2026-12-01",
-      "author": "Ln28",
-      "subject": "fix(security): signal token 加密存储并仅绑定回环 (D07)",
-      "type": "fix",
-      "direction": "修复",
-      "scope": "security",
-      "modules": [
-        "应用"
-      ],
-      "files": 4
-    },
-    {
-      "sha": "235aaf3",
-      "date": "2026-12-01",
-      "author": "Ln28",
-      "subject": "fix(signal): 限制请求体并加同组信号幂等 (D05/D06)",
-      "type": "fix",
-      "direction": "修复",
-      "scope": "signal",
-      "modules": [
-        "应用"
-      ],
-      "files": 4
-    },
-    {
-      "sha": "f3c814e",
-      "date": "2026-12-01",
-      "author": "Ln28",
-      "subject": "fix(risk): 确认逐条独立通知与收件箱真实放行 (D04)",
-      "type": "fix",
-      "direction": "修复",
-      "scope": "risk",
-      "modules": [
-        "应用"
-      ],
-      "files": 6
-    },
-    {
-      "sha": "0c41e07",
-      "date": "2026-12-01",
-      "author": "Ln28",
-      "subject": "docs(workflow): 更新全量交付 Claude Code Prompt",
-      "type": "docs",
-      "direction": "文档",
-      "scope": "workflow",
-      "modules": [
-        "工作流"
-      ],
-      "files": 2
-    },
-    {
-      "sha": "69831db",
-      "date": "2026-12-01",
-      "author": "Ln28",
-      "subject": "design(ui): 二次审计补全 v2 交互与可访问性",
-      "type": "design",
-      "direction": "其他",
-      "scope": "ui",
-      "modules": [
-        "审计文档",
-        "工作流",
-        "工具",
-        "设计"
-      ],
-      "files": 13
     }
   ],
   "uncommitted": [
@@ -1209,7 +1305,14 @@
       "status": "M",
       "xy": "M ",
       "staged": true,
-      "path": "HANDOFF.md",
+      "path": ".github/workflows/android.yml",
+      "module": "CI"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": ".gitignore",
       "module": "根目录"
     },
     {
@@ -1223,106 +1326,22 @@
       "status": "M",
       "xy": " M",
       "staged": false,
-      "path": "STATUS.md",
-      "module": "根目录"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "app/src/main/java/top/xjunz/tasker/App.kt",
+      "path": "app/build.gradle",
       "module": "应用"
     },
     {
       "status": "M",
       "xy": " M",
       "staged": false,
-      "path": "app/src/main/java/top/xjunz/tasker/ui/base/BaseBottomSheetDialog.kt",
-      "module": "应用"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "app/src/main/java/top/xjunz/tasker/ui/home/PlatformWorkbenchSection.kt",
-      "module": "应用"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformMainActivity.kt",
-      "module": "应用"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformPageFragment.kt",
-      "module": "应用"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/PlatformFilterRow.kt",
-      "module": "应用"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt",
-      "module": "应用"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "app/src/main/java/top/xjunz/tasker/ui/service/ServiceStarterDialog.kt",
-      "module": "应用"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "app/src/main/res/layout/fragment_workbench.xml",
-      "module": "应用"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "app/src/main/res/layout/item_task_row.xml",
-      "module": "应用"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "app/src/main/res/values/ids.xml",
-      "module": "应用"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "app/src/main/res/values/strings_autotask.xml",
-      "module": "应用"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "design/final/autotask-ui-final-v2.html",
+      "path": "design/final/contract/RULER.md",
       "module": "设计"
     },
     {
       "status": "M",
       "xy": " M",
       "staged": false,
-      "path": "docs/00-canon/PROGRESS.md",
-      "module": "项目真值"
+      "path": "design/final/contract/thresholds.json",
+      "module": "设计"
     },
     {
       "status": "M",
@@ -1335,28 +1354,56 @@
       "status": "M",
       "xy": " M",
       "staged": false,
-      "path": "docs/PROJECT_STATUS.html",
+      "path": "docs/board/AUTOTASK-BASELINE.html",
       "module": "文档"
     },
     {
       "status": "M",
       "xy": " M",
       "staged": false,
-      "path": "docs/audit/INDEX.md",
-      "module": "审计文档"
+      "path": "docs/board/data/chain.json",
+      "module": "文档"
     },
     {
       "status": "M",
       "xy": " M",
       "staged": false,
-      "path": "docs/exports/AutoTask-progress-2026-12-02.csv",
-      "module": "文档导出"
+      "path": "docs/board/data/contract.json",
+      "module": "文档"
     },
     {
       "status": "M",
       "xy": " M",
       "staged": false,
-      "path": "docs/governance/AI-HANDOFF.md",
+      "path": "docs/board/data/governance.json",
+      "module": "文档"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "docs/board/data/pulse.json",
+      "module": "文档"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "docs/board/data/surfaces.json",
+      "module": "文档"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "docs/board/generate_baseline.py",
+      "module": "文档"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "docs/governance/COMMIT-PLAN.md",
       "module": "治理文档"
     },
     {
@@ -1370,29 +1417,8 @@
       "status": "M",
       "xy": " M",
       "staged": false,
-      "path": "manifests/asset-manifest.json",
-      "module": "清单"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "registry/task-registry.json",
-      "module": "注册清单"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
       "path": "tools/check_freshness.js",
       "module": "工具"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "workflow/README.md",
-      "module": "工作流"
     },
     {
       "status": "M",
@@ -1402,172 +1428,67 @@
       "module": "工作流"
     },
     {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "workflow/progress-state.json",
-      "module": "工作流"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "workflow/ui-1to1-closeout-state.json",
-      "module": "工作流"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "workflow/ui-1to1-closeout.yaml",
-      "module": "工作流"
-    },
-    {
       "status": "??",
       "xy": "??",
       "staged": false,
-      "path": "EVIDENCE/2026-12-04/task-0003/",
+      "path": "EVIDENCE/2026-12-08/g4-states/",
       "module": "证据"
     },
     {
       "status": "??",
       "xy": "??",
       "staged": false,
-      "path": "EVIDENCE/2026-12-04/ui-ir-research/",
+      "path": "EVIDENCE/2026-12-08/pixel-calibration/",
       "module": "证据"
     },
     {
       "status": "??",
       "xy": "??",
       "staged": false,
-      "path": "EVIDENCE/2026-12-05/",
+      "path": "EVIDENCE/2026-12-08/release-signing/",
       "module": "证据"
     },
     {
       "status": "??",
       "xy": "??",
       "staged": false,
-      "path": "EVIDENCE/2026-12-06/",
+      "path": "EVIDENCE/2026-12-08/templates-g1g2/",
       "module": "证据"
     },
     {
       "status": "??",
       "xy": "??",
       "staged": false,
-      "path": "EVIDENCE/2026-12-07/",
-      "module": "证据"
-    },
-    {
-      "status": "??",
-      "xy": "??",
-      "staged": false,
-      "path": "TASKS/TASK-0003-ui-ir-home-closeout.md",
-      "module": "任务卡"
-    },
-    {
-      "status": "??",
-      "xy": "??",
-      "staged": false,
-      "path": "TASKS/TASK-0004-tasks-ui-ir-closeout.md",
-      "module": "任务卡"
-    },
-    {
-      "status": "??",
-      "xy": "??",
-      "staged": false,
-      "path": "TASKS/TASK-0005-e2e-vertical-slice.md",
-      "module": "任务卡"
-    },
-    {
-      "status": "??",
-      "xy": "??",
-      "staged": false,
-      "path": "design/final/contract/",
+      "path": "design/final/contract/templates.bindings.json",
       "module": "设计"
     },
     {
       "status": "??",
       "xy": "??",
       "staged": false,
-      "path": "design/final/ir/",
+      "path": "design/final/contract/templates.contract.json",
       "module": "设计"
     },
     {
       "status": "??",
       "xy": "??",
       "staged": false,
-      "path": "docs/archive/2026-12-06/",
-      "module": "文档归档"
+      "path": "docs/board/REFRESH.md",
+      "module": "文档"
     },
     {
       "status": "??",
       "xy": "??",
       "staged": false,
-      "path": "docs/audit/2026-12-04-home-alignment-audit.md",
-      "module": "审计文档"
+      "path": "docs/board/SOURCE-OF-TRUTH.md",
+      "module": "文档"
     },
     {
       "status": "??",
       "xy": "??",
       "staged": false,
-      "path": "docs/audit/2026-12-04-ui-alignment-workflow.md",
-      "module": "审计文档"
-    },
-    {
-      "status": "??",
-      "xy": "??",
-      "staged": false,
-      "path": "docs/audit/2026-12-06-reverse-proof-audit.md",
-      "module": "审计文档"
-    },
-    {
-      "status": "??",
-      "xy": "??",
-      "staged": false,
-      "path": "docs/audit/evidence/1to1/2026-12-04/",
-      "module": "审计文档"
-    },
-    {
-      "status": "??",
-      "xy": "??",
-      "staged": false,
-      "path": "docs/audit/evidence/1to1/2026-12-05/",
-      "module": "审计文档"
-    },
-    {
-      "status": "??",
-      "xy": "??",
-      "staged": false,
-      "path": "tools/audit/capture-html-viewport.js",
-      "module": "审计工具"
-    },
-    {
-      "status": "??",
-      "xy": "??",
-      "staged": false,
-      "path": "tools/audit/check-ui-contract.js",
-      "module": "审计工具"
-    },
-    {
-      "status": "??",
-      "xy": "??",
-      "staged": false,
-      "path": "tools/ui-ir/",
-      "module": "UI工具"
-    },
-    {
-      "status": "??",
-      "xy": "??",
-      "staged": false,
-      "path": "workflow/8h-sprint-2026-12-07.md",
-      "module": "工作流"
-    },
-    {
-      "status": "??",
-      "xy": "??",
-      "staged": false,
-      "path": "workflow/ui-ir-align.ps1",
-      "module": "工作流"
+      "path": "tools/board/",
+      "module": "工具"
     }
   ],
   "dirty": [
@@ -1575,7 +1496,14 @@
       "status": "M",
       "xy": "M ",
       "staged": true,
-      "path": "HANDOFF.md",
+      "path": ".github/workflows/android.yml",
+      "module": "CI"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": ".gitignore",
       "module": "根目录"
     },
     {
@@ -1589,106 +1517,22 @@
       "status": "M",
       "xy": " M",
       "staged": false,
-      "path": "STATUS.md",
-      "module": "根目录"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "app/src/main/java/top/xjunz/tasker/App.kt",
+      "path": "app/build.gradle",
       "module": "应用"
     },
     {
       "status": "M",
       "xy": " M",
       "staged": false,
-      "path": "app/src/main/java/top/xjunz/tasker/ui/base/BaseBottomSheetDialog.kt",
-      "module": "应用"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "app/src/main/java/top/xjunz/tasker/ui/home/PlatformWorkbenchSection.kt",
-      "module": "应用"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformMainActivity.kt",
-      "module": "应用"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformPageFragment.kt",
-      "module": "应用"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/PlatformFilterRow.kt",
-      "module": "应用"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt",
-      "module": "应用"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "app/src/main/java/top/xjunz/tasker/ui/service/ServiceStarterDialog.kt",
-      "module": "应用"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "app/src/main/res/layout/fragment_workbench.xml",
-      "module": "应用"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "app/src/main/res/layout/item_task_row.xml",
-      "module": "应用"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "app/src/main/res/values/ids.xml",
-      "module": "应用"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "app/src/main/res/values/strings_autotask.xml",
-      "module": "应用"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "design/final/autotask-ui-final-v2.html",
+      "path": "design/final/contract/RULER.md",
       "module": "设计"
     },
     {
       "status": "M",
       "xy": " M",
       "staged": false,
-      "path": "docs/00-canon/PROGRESS.md",
-      "module": "项目真值"
+      "path": "design/final/contract/thresholds.json",
+      "module": "设计"
     },
     {
       "status": "M",
@@ -1701,28 +1545,56 @@
       "status": "M",
       "xy": " M",
       "staged": false,
-      "path": "docs/PROJECT_STATUS.html",
+      "path": "docs/board/AUTOTASK-BASELINE.html",
       "module": "文档"
     },
     {
       "status": "M",
       "xy": " M",
       "staged": false,
-      "path": "docs/audit/INDEX.md",
-      "module": "审计文档"
+      "path": "docs/board/data/chain.json",
+      "module": "文档"
     },
     {
       "status": "M",
       "xy": " M",
       "staged": false,
-      "path": "docs/exports/AutoTask-progress-2026-12-02.csv",
-      "module": "文档导出"
+      "path": "docs/board/data/contract.json",
+      "module": "文档"
     },
     {
       "status": "M",
       "xy": " M",
       "staged": false,
-      "path": "docs/governance/AI-HANDOFF.md",
+      "path": "docs/board/data/governance.json",
+      "module": "文档"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "docs/board/data/pulse.json",
+      "module": "文档"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "docs/board/data/surfaces.json",
+      "module": "文档"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "docs/board/generate_baseline.py",
+      "module": "文档"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "docs/governance/COMMIT-PLAN.md",
       "module": "治理文档"
     },
     {
@@ -1736,29 +1608,8 @@
       "status": "M",
       "xy": " M",
       "staged": false,
-      "path": "manifests/asset-manifest.json",
-      "module": "清单"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "registry/task-registry.json",
-      "module": "注册清单"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
       "path": "tools/check_freshness.js",
       "module": "工具"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "workflow/README.md",
-      "module": "工作流"
     },
     {
       "status": "M",
@@ -1768,172 +1619,67 @@
       "module": "工作流"
     },
     {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "workflow/progress-state.json",
-      "module": "工作流"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "workflow/ui-1to1-closeout-state.json",
-      "module": "工作流"
-    },
-    {
-      "status": "M",
-      "xy": " M",
-      "staged": false,
-      "path": "workflow/ui-1to1-closeout.yaml",
-      "module": "工作流"
-    },
-    {
       "status": "??",
       "xy": "??",
       "staged": false,
-      "path": "EVIDENCE/2026-12-04/task-0003/",
+      "path": "EVIDENCE/2026-12-08/g4-states/",
       "module": "证据"
     },
     {
       "status": "??",
       "xy": "??",
       "staged": false,
-      "path": "EVIDENCE/2026-12-04/ui-ir-research/",
+      "path": "EVIDENCE/2026-12-08/pixel-calibration/",
       "module": "证据"
     },
     {
       "status": "??",
       "xy": "??",
       "staged": false,
-      "path": "EVIDENCE/2026-12-05/",
+      "path": "EVIDENCE/2026-12-08/release-signing/",
       "module": "证据"
     },
     {
       "status": "??",
       "xy": "??",
       "staged": false,
-      "path": "EVIDENCE/2026-12-06/",
+      "path": "EVIDENCE/2026-12-08/templates-g1g2/",
       "module": "证据"
     },
     {
       "status": "??",
       "xy": "??",
       "staged": false,
-      "path": "EVIDENCE/2026-12-07/",
-      "module": "证据"
-    },
-    {
-      "status": "??",
-      "xy": "??",
-      "staged": false,
-      "path": "TASKS/TASK-0003-ui-ir-home-closeout.md",
-      "module": "任务卡"
-    },
-    {
-      "status": "??",
-      "xy": "??",
-      "staged": false,
-      "path": "TASKS/TASK-0004-tasks-ui-ir-closeout.md",
-      "module": "任务卡"
-    },
-    {
-      "status": "??",
-      "xy": "??",
-      "staged": false,
-      "path": "TASKS/TASK-0005-e2e-vertical-slice.md",
-      "module": "任务卡"
-    },
-    {
-      "status": "??",
-      "xy": "??",
-      "staged": false,
-      "path": "design/final/contract/",
+      "path": "design/final/contract/templates.bindings.json",
       "module": "设计"
     },
     {
       "status": "??",
       "xy": "??",
       "staged": false,
-      "path": "design/final/ir/",
+      "path": "design/final/contract/templates.contract.json",
       "module": "设计"
     },
     {
       "status": "??",
       "xy": "??",
       "staged": false,
-      "path": "docs/archive/2026-12-06/",
-      "module": "文档归档"
+      "path": "docs/board/REFRESH.md",
+      "module": "文档"
     },
     {
       "status": "??",
       "xy": "??",
       "staged": false,
-      "path": "docs/audit/2026-12-04-home-alignment-audit.md",
-      "module": "审计文档"
+      "path": "docs/board/SOURCE-OF-TRUTH.md",
+      "module": "文档"
     },
     {
       "status": "??",
       "xy": "??",
       "staged": false,
-      "path": "docs/audit/2026-12-04-ui-alignment-workflow.md",
-      "module": "审计文档"
-    },
-    {
-      "status": "??",
-      "xy": "??",
-      "staged": false,
-      "path": "docs/audit/2026-12-06-reverse-proof-audit.md",
-      "module": "审计文档"
-    },
-    {
-      "status": "??",
-      "xy": "??",
-      "staged": false,
-      "path": "docs/audit/evidence/1to1/2026-12-04/",
-      "module": "审计文档"
-    },
-    {
-      "status": "??",
-      "xy": "??",
-      "staged": false,
-      "path": "docs/audit/evidence/1to1/2026-12-05/",
-      "module": "审计文档"
-    },
-    {
-      "status": "??",
-      "xy": "??",
-      "staged": false,
-      "path": "tools/audit/capture-html-viewport.js",
-      "module": "审计工具"
-    },
-    {
-      "status": "??",
-      "xy": "??",
-      "staged": false,
-      "path": "tools/audit/check-ui-contract.js",
-      "module": "审计工具"
-    },
-    {
-      "status": "??",
-      "xy": "??",
-      "staged": false,
-      "path": "tools/ui-ir/",
-      "module": "UI工具"
-    },
-    {
-      "status": "??",
-      "xy": "??",
-      "staged": false,
-      "path": "workflow/8h-sprint-2026-12-07.md",
-      "module": "工作流"
-    },
-    {
-      "status": "??",
-      "xy": "??",
-      "staged": false,
-      "path": "workflow/ui-ir-align.ps1",
-      "module": "工作流"
+      "path": "tools/board/",
+      "module": "工具"
     }
   ],
   "origin": {
@@ -1949,96 +1695,1194 @@
     "note": "未执行 git fetch；ahead/behind 仅基于本地 remote-tracking 引用，不代表远端实时状态。若 origin/main 本地引用缺失则对应字段为 null。"
   },
   "summary": {
-    "commits": 77,
+    "commits": 84,
     "branches": 1,
-    "uncommitted": 52,
-    "dirty": 52,
+    "uncommitted": 27,
+    "dirty": 27,
     "directions": {
-      "功能": 3,
-      "修复": 13,
-      "文档": 36,
-      "测试": 5,
-      "维护": 12,
-      "其他": 8
+      "功能": 7,
+      "修复": 9,
+      "文档": 44,
+      "测试": 3,
+      "维护": 14,
+      "其他": 7
     },
     "raw_prefixes": {
-      "docs": 36,
-      "fix": 13,
-      "chore": 11,
-      "test": 5,
+      "docs": 44,
+      "chore": 14,
+      "fix": 9,
+      "feat": 7,
       "ci": 3,
-      "feat": 3,
+      "test": 3,
       "workflow": 3,
-      "design": 1,
-      "refactor": 1,
       "ui": 1
     },
     "other_prefixes": {
       "ci": 3,
       "workflow": 3,
-      "design": 1,
       "ui": 1
     },
     "modules": {
-      "项目真值": 45,
-      "工作流": 35,
-      "审计文档": 25,
+      "项目真值": 47,
+      "工作流": 37,
       "根目录": 25,
-      "应用": 18,
-      "文档": 14,
-      "文档导出": 12,
-      "工具": 10,
-      "治理文档": 10,
-      "证据": 10,
-      "设计": 9,
-      "CI": 8,
-      "注册清单": 7,
-      "清单": 7,
-      "任务卡": 4,
-      "文档归档": 4,
+      "审计文档": 22,
+      "证据": 18,
+      "文档": 16,
+      "文档导出": 13,
+      "治理文档": 13,
+      "设计": 11,
+      "应用": 10,
+      "工具": 9,
+      "注册清单": 8,
+      "清单": 8,
+      "CI": 7,
+      "任务卡": 5,
+      "文档归档": 5,
       "治理工具": 3,
       "任务引擎": 2,
-      "共享库": 2,
       "治理脚本": 2,
+      "UI工具": 1,
       "UI自动化": 1,
+      "共享库": 1,
+      "审计工具": 1,
       "脚本": 1,
       "辅助套件": 1
     },
     "daily": {
-      "2026-12-01": 28,
+      "2026-12-01": 10,
       "2026-12-02": 22,
       "2026-12-03": 20,
-      "2026-12-04": 7
+      "2026-12-04": 7,
+      "2026-12-08": 25
     },
     "uncommitted_status": {
-      "M": 31,
-      "??": 21
+      "M": 18,
+      "??": 9
     },
     "uncommitted_staged": 1,
-    "uncommitted_not_staged": 51,
+    "uncommitted_not_staged": 26,
     "uncommitted_modules": {
-      "应用": 12,
-      "工作流": 7,
-      "审计文档": 6,
-      "证据": 5,
-      "任务卡": 3,
-      "根目录": 3,
-      "设计": 3,
-      "审计工具": 2,
+      "文档": 9,
+      "设计": 4,
+      "证据": 4,
+      "工具": 2,
+      "根目录": 2,
       "治理文档": 2,
-      "项目真值": 2,
-      "UI工具": 1,
-      "工具": 1,
-      "文档": 1,
-      "文档导出": 1,
-      "文档归档": 1,
-      "注册清单": 1,
-      "清单": 1
+      "CI": 1,
+      "工作流": 1,
+      "应用": 1,
+      "项目真值": 1
     },
     "current_branch_vs_main": {
       "branch": "main",
       "ahead": 0,
       "behind": 0
     }
-  }
+  },
+  "head": "a35d282",
+  "_provenance": {
+    "/window/days": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/window_days": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/branches/0/ahead": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/branches/0/behind": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/branches/0/upstream_ahead": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/branches/0/upstream_behind": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/branches/0/current": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/0/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/1/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/2/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/3/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/4/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/5/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/6/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/7/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/8/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/9/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/10/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/11/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/12/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/13/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/14/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/15/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/16/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/17/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/18/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/19/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/20/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/21/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/22/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/23/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/24/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/25/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/26/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/27/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/28/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/29/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/30/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/31/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/32/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/33/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/34/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/35/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/36/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/37/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/38/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/39/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/40/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/41/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/42/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/43/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/44/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/45/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/46/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/47/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/48/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/49/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/50/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/51/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/52/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/53/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/54/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/55/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/56/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/57/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/58/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/59/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/60/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/61/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/62/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/63/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/64/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/65/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/66/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/67/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/68/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/69/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/70/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/71/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/72/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/73/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/74/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/75/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/76/files": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/0/staged": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/1/staged": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/2/staged": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/3/staged": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/4/staged": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/5/staged": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/6/staged": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/7/staged": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/8/staged": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/9/staged": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/10/staged": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/11/staged": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/12/staged": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/13/staged": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/14/staged": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/15/staged": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/16/staged": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/17/staged": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/18/staged": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/19/staged": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/20/staged": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/21/staged": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/dirty/0/staged": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/dirty/1/staged": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/dirty/2/staged": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/dirty/3/staged": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/dirty/4/staged": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/dirty/5/staged": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/dirty/6/staged": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/dirty/7/staged": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/dirty/8/staged": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/dirty/9/staged": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/dirty/10/staged": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/dirty/11/staged": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/dirty/12/staged": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/dirty/13/staged": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/dirty/14/staged": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/dirty/15/staged": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/dirty/16/staged": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/dirty/17/staged": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/dirty/18/staged": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/dirty/19/staged": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/dirty/20/staged": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/dirty/21/staged": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/origin/ref_present_locally": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/origin/main_behind_origin_main": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/origin/main_ahead_of_origin_main": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/origin/current_upstream_ahead": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/origin/current_upstream_behind": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/commits": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/branches": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/uncommitted": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/dirty": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/directions/功能": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/directions/修复": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/directions/文档": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/directions/测试": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/directions/维护": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/directions/其他": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/raw_prefixes/docs": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/raw_prefixes/fix": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/raw_prefixes/chore": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/raw_prefixes/test": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/raw_prefixes/ci": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/raw_prefixes/feat": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/raw_prefixes/workflow": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/raw_prefixes/ui": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/other_prefixes/ci": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/other_prefixes/workflow": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/other_prefixes/ui": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/modules/项目真值": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/modules/工作流": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/modules/审计文档": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/modules/根目录": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/modules/应用": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/modules/文档": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/modules/文档导出": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/modules/工具": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/modules/治理文档": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/modules/证据": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/modules/设计": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/modules/CI": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/modules/注册清单": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/modules/清单": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/modules/任务卡": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/modules/文档归档": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/modules/治理工具": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/modules/任务引擎": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/modules/共享库": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/modules/治理脚本": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/modules/UI自动化": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/modules/脚本": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/modules/辅助套件": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/daily/2026-12-01": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/daily/2026-12-02": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/daily/2026-12-03": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/daily/2026-12-04": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/uncommitted_status/M": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/uncommitted_status/??": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/uncommitted_staged": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/uncommitted_not_staged": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/uncommitted_modules/应用": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/uncommitted_modules/工作流": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/uncommitted_modules/证据": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/uncommitted_modules/根目录": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/uncommitted_modules/设计": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/uncommitted_modules/治理文档": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/uncommitted_modules/项目真值": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/uncommitted_modules/工具": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/uncommitted_modules/文档": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/current_branch_vs_main/ahead": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/summary/current_branch_vs_main/behind": {
+      "source": "docs/board/data/pulse.json（collect_git_pulse.py 冻结副本，generated_at=2026-12-07T22:34:09+08:00；重采命令 python docs/board/collect_git_pulse.py，生成器不调用；当前 HEAD 以 git rev-parse 为准）",
+      "as_of": "2026-12-07",
+      "status": "HISTORICAL"
+    },
+    "/commits/77/files": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-08",
+      "status": "HISTORICAL"
+    },
+    "/commits/78/files": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-08",
+      "status": "HISTORICAL"
+    },
+    "/commits/79/files": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-08",
+      "status": "HISTORICAL"
+    },
+    "/commits/80/files": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-08",
+      "status": "HISTORICAL"
+    },
+    "/commits/81/files": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-08",
+      "status": "HISTORICAL"
+    },
+    "/commits/82/files": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-08",
+      "status": "HISTORICAL"
+    },
+    "/commits/83/files": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-08",
+      "status": "HISTORICAL"
+    },
+    "/summary/modules/UI工具": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-08",
+      "status": "HISTORICAL"
+    },
+    "/summary/modules/审计工具": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-08",
+      "status": "HISTORICAL"
+    },
+    "/summary/daily/2026-12-08": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-08",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/22/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-08",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/23/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-08",
+      "status": "HISTORICAL"
+    },
+    "/dirty/22/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-08",
+      "status": "HISTORICAL"
+    },
+    "/dirty/23/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-08",
+      "status": "HISTORICAL"
+    },
+    "/summary/uncommitted_modules/CI": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-08",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/24/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-08",
+      "status": "HISTORICAL"
+    },
+    "/dirty/24/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-08",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/25/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-08",
+      "status": "HISTORICAL"
+    },
+    "/uncommitted/26/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-08",
+      "status": "HISTORICAL"
+    },
+    "/dirty/25/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-08",
+      "status": "HISTORICAL"
+    },
+    "/dirty/26/staged": {
+      "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+      "as_of": "2026-12-08",
+      "status": "HISTORICAL"
+    }
+  },
+  "_inputs": [
+    {
+      "path": "docs/board/collect_git_pulse.py",
+      "sha256": "517627dc8ce667388fe2ec7ecbdf8c6c20c18a260c3b1eec1e3de6b364095759"
+    }
+  ],
+  "_refresh": {
+    "generated_at": "2026-12-08T16:11:22+08:00",
+    "source_head": "a35d282",
+    "head": "a35d282",
+    "branch": "main",
+    "dirty": "true",
+    "dirty_count": "27",
+    "tool": "tools/board/refresh.py",
+    "note": "head=本次刷新运行时 HEAD（刷新动作位置）；顶层 head 为业务数据测量/合并时 commit，允许落后。"
+  },
+  "as_of": "2026-12-08"
 }

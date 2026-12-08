@@ -1,6 +1,6 @@
 {
  "as_of": "2026-12-08",
- "head": "f7012c3",
+ "head": "a35d282",
  "ledger": "third-book-contract-matrix",
  "gate_definition": {
   "G1": "测量：真实视口下提取参数快照，路径/尺寸/样式可复现",
@@ -13,18 +13,21 @@
   "surfaces": 14,
   "G1": 2,
   "G2": 2,
-  "G3": 2,
+  "G3": 3,
   "G4": 0,
   "G5": 0,
   "accepted": 0,
-  "anchors": 18,
-  "bound": 18,
+  "anchors": 30,
+  "bound": 28,
   "coverage_ratio": null,
   "coverage_ratio_contracted_surfaces": 0.6111,
-  "coverage_basis": "两套分母必须分开读：锚点并集 11/18=0.6111 是诊断列；账本覆盖 = 有测量锚点×状态格 / 锚点×声明状态 = 16/450；未跑状态计入分母、标 NOT MEASURED，不缩分母",
-  "coverage_state_cells": "16/450",
-  "coverage_state_cells_ratio": 0.0356,
-  "g4_pass_routes": []
+  "coverage_basis": "两套分母必须分开读：账本覆盖 = 有测量锚点×状态格 / 锚点×声明状态 = 19/450（home 5/250、tasks 14/200）；templates 尚未做运行时测量，其 G4 标 NOT_MEASURED 且不计入分母扩大（分母规则只覆盖已声明 5×5 的 home/tasks）；未跑状态计入分母、标 NOT MEASURED，不缩分母。",
+  "coverage_state_cells": "19/450",
+  "coverage_state_cells_ratio": 0.0422,
+  "g4_pass_routes": [],
+  "exempt": 2,
+  "unknown": 0,
+  "machine_contracts": 3
  },
  "rows": [
   {
@@ -82,10 +85,10 @@
    },
    "g4": {
     "status": "FAIL",
-    "states_measured": 1,
+    "states_measured": 2,
     "states_total": 25,
-    "coverage": 0.016,
-    "numerator": 4,
+    "coverage": 0.02,
+    "numerator": 5,
     "denominator": 250,
     "measured_anchor_union_coverage": 0.4,
     "max_delta_non_scroll_dp": 2.0,
@@ -154,10 +157,10 @@
    },
    "g4": {
     "status": "FAIL",
-    "states_measured": 2,
+    "states_measured": 3,
     "states_total": 25,
-    "coverage": 0.06,
-    "numerator": 12,
+    "coverage": 0.07,
+    "numerator": 14,
     "denominator": 200,
     "measured_anchor_union_coverage": 0.875,
     "max_delta_non_scroll_dp": 1.0,
@@ -270,13 +273,13 @@
    "gates": {
     "G1": false,
     "G2": false,
-    "G3": false,
+    "G3": true,
     "G4": false,
     "G5": false
    },
-   "stage": "none",
-   "anchors": null,
-   "bound": null,
+   "stage": "G3",
+   "anchors": 12,
+   "bound": 10,
    "coverage": null,
    "geometry": {
     "coverage": null,
@@ -295,14 +298,29 @@
     "docs/audit/2026-12-03-g2-device-verification.md",
     "workflow/ui-1to1-closeout-tasks.json#AT-1TO1-010"
    ],
-   "note": "NOT_MEASURED（G2 契约）：design/final/contract/ 下无 templates.contract.json；仅有原型/UI_SPEC 散文与截图，无机器可读 roles/components/states/tolerances。 NOT_MEASURED（G1 测量）：无 HTML/Android UI IR 快照；2026-12-03/04 截图是 PNG，不含可复现路径/尺寸/样式参数。 NOT_MEASURED（G3 绑定）：仓库无 direct/component/layout/series/dynamic/exempt 归属字段或脚本；contract 的 htmlSelector/androidIds 只是桥接键，不等于 G3 合法归属。 NOT_MEASURED（G4 几何）：无 IR bounds diff，coverage/max_delta_dp 取不到。 NOT_MEASURED（G5 像素）：diff-ir.js 明确不做像素 diff；全仓无 12% 阈值，唯一提案为 EVIDENCE/2026-12-04/ui-ir-research/REPORT.md 附录B 的 SSIM0.97/全局2% 起始值（未校准、非 gate）；compare-1to1.js 缺失。 accepted=false：无 G5 证据，且 1:1 仍 0/14（workflow/metrics.json 2026-12-06）。",
+   "note": "NOT_MEASURED（G2 契约）：design/final/contract/ 下无 templates.contract.json；仅有原型/UI_SPEC 散文与截图，无机器可读 roles/components/states/tolerances。 NOT_MEASURED（G1 测量）：无 HTML/Android UI IR 快照；2026-12-03/04 截图是 PNG，不含可复现路径/尺寸/样式参数。 NOT_MEASURED（G3 绑定）：仓库无 direct/component/layout/series/dynamic/exempt 归属字段或脚本；contract 的 htmlSelector/androidIds 只是桥接键，不等于 G3 合法归属。 NOT_MEASURED（G4 几何）：无 IR bounds diff，coverage/max_delta_dp 取不到。 NOT_MEASURED（G5 像素）：diff-ir.js 明确不做像素 diff；全仓无 12% 阈值，唯一提案为 EVIDENCE/2026-12-04/ui-ir-research/REPORT.md 附录B 的 SSIM0.97/全局2% 起始值（未校准、非 gate）；compare-1to1.js 缺失。 accepted=false：无 G5 证据，且 1:1 仍 0/14（workflow/metrics.json 2026-12-06）。\n【refresh-merge】 2026-12-08 G3 已由 design/final/contract/templates.bindings.json 机器绑定：12 锚点 = 10 bound + 2 exempt（unknown 0）；G1/G2 HTML 侧证据见 EVIDENCE/2026-12-08/templates-g1g2/（G1 四态 IR、G2 正式契约），G4/G5 未测、accepted 仍为 false；本 note 旧文为合并前历史描述，保留不改写。",
    "g3": {
-    "status": "NO_BINDINGS",
-    "note": "该面无契约/绑定账，不计 bound"
+    "status": "BOUND",
+    "anchors": 12,
+    "bound": 10,
+    "exempt": 2,
+    "unknown": 0,
+    "classes": {
+     "dynamic": 7,
+     "component": 1,
+     "layout": 1,
+     "series": 1,
+     "exempt": 2
+    },
+    "source": "design/final/contract/templates.bindings.json",
+    "checker": "python tools/ui-ir/bind_anchors.py --check",
+    "note": "exempt 与 unknown 均不计 bound；分母不缩；由 tools/board/refresh.py 从 *.bindings.json 派生"
    },
    "g4": {
     "status": "NOT_MEASURED",
-    "note": "无契约，无声明状态，无测量"
+    "note": "NOT MEASURED：无 Android 运行时 IR；两侧 fixture 能力不对称，需设备/模拟器补测",
+    "states_measured": 0,
+    "g4_pass": false
    },
    "stage_note": "阶段 = 该面已通过的最后一关；G4 未过则不因 G3 通过而升级为 accepted"
   },
@@ -917,7 +935,1164 @@
   },
   "ruler": "design/final/contract/RULER.md"
  },
- "g4_source": "EVIDENCE/2026-12-08/g4-eval/g4-state.json",
+ "g4_source": "EVIDENCE/2026-12-08/g4-states/g4-state.json",
  "bindings_source": "design/final/contract/*.bindings.json",
- "head_note": "数据盘点发生在 8c11463 的脏工作树上；清账后该工作树等价提交为 f7012c3"
+ "head_note": "数据盘点发生在 8c11463 的脏工作树上；清账后该工作树等价提交为 f7012c3",
+ "_provenance": {
+  "/totals/surfaces": {
+   "source": "docs/board/data/contract.json#/totals/surfaces（14 面契约矩阵行；机器契约仅 design/final/contract/home.contract.json 与 tasks.contract.json，其余 12 面无契约，见 rows[].g3.status=NO_BINDINGS）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/totals/G1": {
+   "source": "docs/board/data/contract.json#/totals/G1；EVIDENCE/2026-12-04/task-0003/REPORT.md §9、EVIDENCE/2026-12-05/task-0004/REPORT.md（check-ui-contract PASS）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/totals/G2": {
+   "source": "docs/board/data/contract.json#/totals/G2；EVIDENCE/2026-12-04/task-0003/REPORT.md §9、EVIDENCE/2026-12-05/task-0004/REPORT.md（check-ui-contract PASS）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/totals/G3": {
+   "source": "python tools/ui-ir/bind_anchors.py --check → EVIDENCE/2026-12-08/g3-bindings/bindings-summary.json#/totals（G3 绑定账）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/totals/G4": {
+   "source": "python tools/ui-ir/g4_eval.py --check → EVIDENCE/2026-12-08/g4-eval/g4-state.json#/global/g4_pass（false，G4 未过）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/totals/G5": {
+   "source": "docs/board/data/contract.json#/totals/G5；无 G5 证据，accepted 全 false（docs/governance/MEASUREMENT-RULES.md §1）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/totals/accepted": {
+   "source": "docs/board/data/contract.json#/totals/accepted；G5 未产生，accepted 全 false（docs/governance/MEASUREMENT-RULES.md §1）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/totals/anchors": {
+   "source": "python tools/ui-ir/bind_anchors.py --check → EVIDENCE/2026-12-08/g3-bindings/bindings-summary.json#/totals/anchors（18）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/totals/bound": {
+   "source": "python tools/ui-ir/bind_anchors.py --check → EVIDENCE/2026-12-08/g3-bindings/bindings-summary.json#/totals/bound（18/18）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/totals/coverage_ratio_contracted_surfaces": {
+   "source": "EVIDENCE/2026-12-08/g4-eval/g4-state.json#/global/measured_anchor_union_coverage（11/18 锚点并集=0.611；诊断列，不替代 16/450 状态格分母）",
+   "as_of": "2026-12-08",
+   "status": "DIAGNOSTIC"
+  },
+  "/totals/coverage_state_cells_ratio": {
+   "source": "python tools/ui-ir/g4_eval.py --check → EVIDENCE/2026-12-08/g4-eval/g4-state.json#/global/coverage（16/450=0.0356，账本分母=锚点×声明状态）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/0/gates/G1": {
+   "source": "docs/board/data/contract.json#/rows/0/gates/G1（面=home；G1/G2 证据见 rows[0].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/0/gates/G2": {
+   "source": "docs/board/data/contract.json#/rows/0/gates/G2（面=home；G1/G2 证据见 rows[0].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/0/gates/G3": {
+   "source": "docs/board/data/contract.json#/rows/0/gates/G3（面=home；G1/G2 证据见 rows[0].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/0/gates/G4": {
+   "source": "docs/board/data/contract.json#/rows/0/gates/G4（面=home；G1/G2 证据见 rows[0].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/0/gates/G5": {
+   "source": "docs/board/data/contract.json#/rows/0/gates/G5（面=home；G1/G2 证据见 rows[0].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/0/anchors": {
+   "source": "python tools/ui-ir/bind_anchors.py --check → EVIDENCE/2026-12-08/g3-bindings/bindings-summary.json#/routes（route=home）；docs/board/data/contract.json#/rows/0/anchors",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/0/bound": {
+   "source": "python tools/ui-ir/bind_anchors.py --check → EVIDENCE/2026-12-08/g3-bindings/bindings-summary.json#/routes（route=home）；docs/board/data/contract.json#/rows/0/bound",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/0/coverage": {
+   "source": "python tools/ui-ir/g4_eval.py --check → EVIDENCE/2026-12-08/g4-eval/g4-state.json#/routes（route=home）；几何工具口径另见 rows[0].note",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/0/geometry/coverage": {
+   "source": "python tools/ui-ir/g4_eval.py --check → EVIDENCE/2026-12-08/g4-eval/g4-state.json#/routes（route=home）；几何工具口径另见 rows[0].note",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/0/geometry/max_delta_dp": {
+   "source": "python tools/ui-ir/g4_eval.py --check → EVIDENCE/2026-12-08/g4-eval/g4-state.json#/routes（route=home）；几何工具口径另见 rows[0].note",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/0/pixel/threshold": {
+   "source": "docs/governance/MEASUREMENT-RULES.md §5（provisional SSIM 0.97，未校准）；design/final/contract/thresholds.json",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/0/pixel/can_produce_accepted": {
+   "source": "docs/governance/MEASUREMENT-RULES.md §5（pixel 校准前不产生 accepted）；docs/board/data/contract.json#/rows/0/pixel",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/0/accepted": {
+   "source": "docs/board/data/contract.json#/rows/0/accepted（G5 未过，全 false）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/0/g3/anchors": {
+   "source": "python tools/ui-ir/bind_anchors.py --check → EVIDENCE/2026-12-08/g3-bindings/bindings-summary.json#/routes（route=home）；绑定账 design/final/contract/home.bindings.json",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/0/g3/bound": {
+   "source": "python tools/ui-ir/bind_anchors.py --check → EVIDENCE/2026-12-08/g3-bindings/bindings-summary.json#/routes（route=home）；绑定账 design/final/contract/home.bindings.json",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/0/g3/exempt": {
+   "source": "python tools/ui-ir/bind_anchors.py --check → EVIDENCE/2026-12-08/g3-bindings/bindings-summary.json#/routes（route=home）；绑定账 design/final/contract/home.bindings.json",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/0/g3/unknown": {
+   "source": "python tools/ui-ir/bind_anchors.py --check → EVIDENCE/2026-12-08/g3-bindings/bindings-summary.json#/routes（route=home）；绑定账 design/final/contract/home.bindings.json",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/0/g3/classes/layout": {
+   "source": "python tools/ui-ir/bind_anchors.py --check → EVIDENCE/2026-12-08/g3-bindings/bindings-summary.json#/routes（route=home）；绑定账 design/final/contract/home.bindings.json",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/0/g3/classes/direct": {
+   "source": "python tools/ui-ir/bind_anchors.py --check → EVIDENCE/2026-12-08/g3-bindings/bindings-summary.json#/routes（route=home）；绑定账 design/final/contract/home.bindings.json",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/0/g3/classes/series": {
+   "source": "python tools/ui-ir/bind_anchors.py --check → EVIDENCE/2026-12-08/g3-bindings/bindings-summary.json#/routes（route=home）；绑定账 design/final/contract/home.bindings.json",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/0/g4/states_measured": {
+   "source": "python tools/ui-ir/g4_eval.py --check → EVIDENCE/2026-12-08/g4-eval/g4-state.json#/routes（route=home）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/0/g4/states_total": {
+   "source": "python tools/ui-ir/g4_eval.py --check → EVIDENCE/2026-12-08/g4-eval/g4-state.json#/routes（route=home）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/0/g4/coverage": {
+   "source": "python tools/ui-ir/g4_eval.py --check → EVIDENCE/2026-12-08/g4-eval/g4-state.json#/routes（route=home）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/0/g4/numerator": {
+   "source": "python tools/ui-ir/g4_eval.py --check → EVIDENCE/2026-12-08/g4-eval/g4-state.json#/routes（route=home）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/0/g4/denominator": {
+   "source": "python tools/ui-ir/g4_eval.py --check → EVIDENCE/2026-12-08/g4-eval/g4-state.json#/routes（route=home）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/0/g4/measured_anchor_union_coverage": {
+   "source": "EVIDENCE/2026-12-08/g4-eval/g4-state.json#/routes（route=home）锚点并集诊断列",
+   "as_of": "2026-12-08",
+   "status": "DIAGNOSTIC"
+  },
+  "/rows/0/g4/max_delta_non_scroll_dp": {
+   "source": "python tools/ui-ir/g4_eval.py --check → EVIDENCE/2026-12-08/g4-eval/g4-state.json#/routes（route=home）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/0/g4/geometry_pass": {
+   "source": "python tools/ui-ir/g4_eval.py --check → EVIDENCE/2026-12-08/g4-eval/g4-state.json#/routes（route=home）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/0/g4/g4_pass": {
+   "source": "python tools/ui-ir/g4_eval.py --check → EVIDENCE/2026-12-08/g4-eval/g4-state.json#/routes（route=home）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/1/gates/G1": {
+   "source": "docs/board/data/contract.json#/rows/1/gates/G1（面=tasks；G1/G2 证据见 rows[1].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/1/gates/G2": {
+   "source": "docs/board/data/contract.json#/rows/1/gates/G2（面=tasks；G1/G2 证据见 rows[1].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/1/gates/G3": {
+   "source": "docs/board/data/contract.json#/rows/1/gates/G3（面=tasks；G1/G2 证据见 rows[1].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/1/gates/G4": {
+   "source": "docs/board/data/contract.json#/rows/1/gates/G4（面=tasks；G1/G2 证据见 rows[1].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/1/gates/G5": {
+   "source": "docs/board/data/contract.json#/rows/1/gates/G5（面=tasks；G1/G2 证据见 rows[1].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/1/anchors": {
+   "source": "python tools/ui-ir/bind_anchors.py --check → EVIDENCE/2026-12-08/g3-bindings/bindings-summary.json#/routes（route=tasks）；docs/board/data/contract.json#/rows/1/anchors",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/1/bound": {
+   "source": "python tools/ui-ir/bind_anchors.py --check → EVIDENCE/2026-12-08/g3-bindings/bindings-summary.json#/routes（route=tasks）；docs/board/data/contract.json#/rows/1/bound",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/1/coverage": {
+   "source": "python tools/ui-ir/g4_eval.py --check → EVIDENCE/2026-12-08/g4-eval/g4-state.json#/routes（route=tasks）；几何工具口径另见 rows[1].note",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/1/geometry/coverage": {
+   "source": "python tools/ui-ir/g4_eval.py --check → EVIDENCE/2026-12-08/g4-eval/g4-state.json#/routes（route=tasks）；几何工具口径另见 rows[1].note",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/1/geometry/max_delta_dp": {
+   "source": "python tools/ui-ir/g4_eval.py --check → EVIDENCE/2026-12-08/g4-eval/g4-state.json#/routes（route=tasks）；几何工具口径另见 rows[1].note",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/1/pixel/threshold": {
+   "source": "docs/governance/MEASUREMENT-RULES.md §5（provisional SSIM 0.97，未校准）；design/final/contract/thresholds.json",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/1/pixel/can_produce_accepted": {
+   "source": "docs/governance/MEASUREMENT-RULES.md §5（pixel 校准前不产生 accepted）；docs/board/data/contract.json#/rows/1/pixel",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/1/accepted": {
+   "source": "docs/board/data/contract.json#/rows/1/accepted（G5 未过，全 false）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/1/g3/anchors": {
+   "source": "python tools/ui-ir/bind_anchors.py --check → EVIDENCE/2026-12-08/g3-bindings/bindings-summary.json#/routes（route=tasks）；绑定账 design/final/contract/tasks.bindings.json",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/1/g3/bound": {
+   "source": "python tools/ui-ir/bind_anchors.py --check → EVIDENCE/2026-12-08/g3-bindings/bindings-summary.json#/routes（route=tasks）；绑定账 design/final/contract/tasks.bindings.json",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/1/g3/exempt": {
+   "source": "python tools/ui-ir/bind_anchors.py --check → EVIDENCE/2026-12-08/g3-bindings/bindings-summary.json#/routes（route=tasks）；绑定账 design/final/contract/tasks.bindings.json",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/1/g3/unknown": {
+   "source": "python tools/ui-ir/bind_anchors.py --check → EVIDENCE/2026-12-08/g3-bindings/bindings-summary.json#/routes（route=tasks）；绑定账 design/final/contract/tasks.bindings.json",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/1/g3/classes/dynamic": {
+   "source": "python tools/ui-ir/bind_anchors.py --check → EVIDENCE/2026-12-08/g3-bindings/bindings-summary.json#/routes（route=tasks）；绑定账 design/final/contract/tasks.bindings.json",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/1/g3/classes/component": {
+   "source": "python tools/ui-ir/bind_anchors.py --check → EVIDENCE/2026-12-08/g3-bindings/bindings-summary.json#/routes（route=tasks）；绑定账 design/final/contract/tasks.bindings.json",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/1/g3/classes/series": {
+   "source": "python tools/ui-ir/bind_anchors.py --check → EVIDENCE/2026-12-08/g3-bindings/bindings-summary.json#/routes（route=tasks）；绑定账 design/final/contract/tasks.bindings.json",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/1/g4/states_measured": {
+   "source": "python tools/ui-ir/g4_eval.py --check → EVIDENCE/2026-12-08/g4-eval/g4-state.json#/routes（route=tasks）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/1/g4/states_total": {
+   "source": "python tools/ui-ir/g4_eval.py --check → EVIDENCE/2026-12-08/g4-eval/g4-state.json#/routes（route=tasks）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/1/g4/coverage": {
+   "source": "python tools/ui-ir/g4_eval.py --check → EVIDENCE/2026-12-08/g4-eval/g4-state.json#/routes（route=tasks）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/1/g4/numerator": {
+   "source": "python tools/ui-ir/g4_eval.py --check → EVIDENCE/2026-12-08/g4-eval/g4-state.json#/routes（route=tasks）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/1/g4/denominator": {
+   "source": "python tools/ui-ir/g4_eval.py --check → EVIDENCE/2026-12-08/g4-eval/g4-state.json#/routes（route=tasks）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/1/g4/measured_anchor_union_coverage": {
+   "source": "EVIDENCE/2026-12-08/g4-eval/g4-state.json#/routes（route=tasks）锚点并集诊断列",
+   "as_of": "2026-12-08",
+   "status": "DIAGNOSTIC"
+  },
+  "/rows/1/g4/max_delta_non_scroll_dp": {
+   "source": "python tools/ui-ir/g4_eval.py --check → EVIDENCE/2026-12-08/g4-eval/g4-state.json#/routes（route=tasks）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/1/g4/geometry_pass": {
+   "source": "python tools/ui-ir/g4_eval.py --check → EVIDENCE/2026-12-08/g4-eval/g4-state.json#/routes（route=tasks）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/1/g4/g4_pass": {
+   "source": "python tools/ui-ir/g4_eval.py --check → EVIDENCE/2026-12-08/g4-eval/g4-state.json#/routes（route=tasks）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/2/gates/G1": {
+   "source": "docs/board/data/contract.json#/rows/2/gates/G1（面=detail；G1/G2 证据见 rows[2].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/2/gates/G2": {
+   "source": "docs/board/data/contract.json#/rows/2/gates/G2（面=detail；G1/G2 证据见 rows[2].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/2/gates/G3": {
+   "source": "docs/board/data/contract.json#/rows/2/gates/G3（面=detail；G1/G2 证据见 rows[2].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/2/gates/G4": {
+   "source": "docs/board/data/contract.json#/rows/2/gates/G4（面=detail；G1/G2 证据见 rows[2].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/2/gates/G5": {
+   "source": "docs/board/data/contract.json#/rows/2/gates/G5（面=detail；G1/G2 证据见 rows[2].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/2/geometry/tool_threshold_dp": {
+   "source": "python tools/ui-ir/g4_eval.py --check → EVIDENCE/2026-12-08/g4-eval/g4-state.json#/routes（route=detail）；几何工具口径另见 rows[2].note",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/2/accepted": {
+   "source": "docs/board/data/contract.json#/rows/2/accepted（G5 未过，全 false）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/3/gates/G1": {
+   "source": "docs/board/data/contract.json#/rows/3/gates/G1（面=editor；G1/G2 证据见 rows[3].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/3/gates/G2": {
+   "source": "docs/board/data/contract.json#/rows/3/gates/G2（面=editor；G1/G2 证据见 rows[3].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/3/gates/G3": {
+   "source": "docs/board/data/contract.json#/rows/3/gates/G3（面=editor；G1/G2 证据见 rows[3].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/3/gates/G4": {
+   "source": "docs/board/data/contract.json#/rows/3/gates/G4（面=editor；G1/G2 证据见 rows[3].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/3/gates/G5": {
+   "source": "docs/board/data/contract.json#/rows/3/gates/G5（面=editor；G1/G2 证据见 rows[3].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/3/geometry/tool_threshold_dp": {
+   "source": "python tools/ui-ir/g4_eval.py --check → EVIDENCE/2026-12-08/g4-eval/g4-state.json#/routes（route=editor）；几何工具口径另见 rows[3].note",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/3/accepted": {
+   "source": "docs/board/data/contract.json#/rows/3/accepted（G5 未过，全 false）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/4/gates/G1": {
+   "source": "docs/board/data/contract.json#/rows/4/gates/G1（面=templates；G1/G2 证据见 rows[4].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/4/gates/G2": {
+   "source": "docs/board/data/contract.json#/rows/4/gates/G2（面=templates；G1/G2 证据见 rows[4].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/4/gates/G3": {
+   "source": "docs/board/data/contract.json#/rows/4/gates/G3（面=templates；G1/G2 证据见 rows[4].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/4/gates/G4": {
+   "source": "docs/board/data/contract.json#/rows/4/gates/G4（面=templates；G1/G2 证据见 rows[4].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/4/gates/G5": {
+   "source": "docs/board/data/contract.json#/rows/4/gates/G5（面=templates；G1/G2 证据见 rows[4].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/4/geometry/tool_threshold_dp": {
+   "source": "python tools/ui-ir/g4_eval.py --check → EVIDENCE/2026-12-08/g4-eval/g4-state.json#/routes（route=templates）；几何工具口径另见 rows[4].note",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/4/accepted": {
+   "source": "docs/board/data/contract.json#/rows/4/accepted（G5 未过，全 false）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/5/gates/G1": {
+   "source": "docs/board/data/contract.json#/rows/5/gates/G1（面=tools；G1/G2 证据见 rows[5].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/5/gates/G2": {
+   "source": "docs/board/data/contract.json#/rows/5/gates/G2（面=tools；G1/G2 证据见 rows[5].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/5/gates/G3": {
+   "source": "docs/board/data/contract.json#/rows/5/gates/G3（面=tools；G1/G2 证据见 rows[5].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/5/gates/G4": {
+   "source": "docs/board/data/contract.json#/rows/5/gates/G4（面=tools；G1/G2 证据见 rows[5].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/5/gates/G5": {
+   "source": "docs/board/data/contract.json#/rows/5/gates/G5（面=tools；G1/G2 证据见 rows[5].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/5/geometry/tool_threshold_dp": {
+   "source": "python tools/ui-ir/g4_eval.py --check → EVIDENCE/2026-12-08/g4-eval/g4-state.json#/routes（route=tools）；几何工具口径另见 rows[5].note",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/5/accepted": {
+   "source": "docs/board/data/contract.json#/rows/5/accepted（G5 未过，全 false）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/6/gates/G1": {
+   "source": "docs/board/data/contract.json#/rows/6/gates/G1（面=inbox；G1/G2 证据见 rows[6].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/6/gates/G2": {
+   "source": "docs/board/data/contract.json#/rows/6/gates/G2（面=inbox；G1/G2 证据见 rows[6].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/6/gates/G3": {
+   "source": "docs/board/data/contract.json#/rows/6/gates/G3（面=inbox；G1/G2 证据见 rows[6].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/6/gates/G4": {
+   "source": "docs/board/data/contract.json#/rows/6/gates/G4（面=inbox；G1/G2 证据见 rows[6].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/6/gates/G5": {
+   "source": "docs/board/data/contract.json#/rows/6/gates/G5（面=inbox；G1/G2 证据见 rows[6].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/6/geometry/tool_threshold_dp": {
+   "source": "python tools/ui-ir/g4_eval.py --check → EVIDENCE/2026-12-08/g4-eval/g4-state.json#/routes（route=inbox）；几何工具口径另见 rows[6].note",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/6/accepted": {
+   "source": "docs/board/data/contract.json#/rows/6/accepted（G5 未过，全 false）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/7/gates/G1": {
+   "source": "docs/board/data/contract.json#/rows/7/gates/G1（面=logs；G1/G2 证据见 rows[7].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/7/gates/G2": {
+   "source": "docs/board/data/contract.json#/rows/7/gates/G2（面=logs；G1/G2 证据见 rows[7].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/7/gates/G3": {
+   "source": "docs/board/data/contract.json#/rows/7/gates/G3（面=logs；G1/G2 证据见 rows[7].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/7/gates/G4": {
+   "source": "docs/board/data/contract.json#/rows/7/gates/G4（面=logs；G1/G2 证据见 rows[7].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/7/gates/G5": {
+   "source": "docs/board/data/contract.json#/rows/7/gates/G5（面=logs；G1/G2 证据见 rows[7].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/7/geometry/tool_threshold_dp": {
+   "source": "python tools/ui-ir/g4_eval.py --check → EVIDENCE/2026-12-08/g4-eval/g4-state.json#/routes（route=logs）；几何工具口径另见 rows[7].note",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/7/accepted": {
+   "source": "docs/board/data/contract.json#/rows/7/accepted（G5 未过，全 false）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/8/gates/G1": {
+   "source": "docs/board/data/contract.json#/rows/8/gates/G1（面=run；G1/G2 证据见 rows[8].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/8/gates/G2": {
+   "source": "docs/board/data/contract.json#/rows/8/gates/G2（面=run；G1/G2 证据见 rows[8].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/8/gates/G3": {
+   "source": "docs/board/data/contract.json#/rows/8/gates/G3（面=run；G1/G2 证据见 rows[8].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/8/gates/G4": {
+   "source": "docs/board/data/contract.json#/rows/8/gates/G4（面=run；G1/G2 证据见 rows[8].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/8/gates/G5": {
+   "source": "docs/board/data/contract.json#/rows/8/gates/G5（面=run；G1/G2 证据见 rows[8].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/8/geometry/tool_threshold_dp": {
+   "source": "python tools/ui-ir/g4_eval.py --check → EVIDENCE/2026-12-08/g4-eval/g4-state.json#/routes（route=run）；几何工具口径另见 rows[8].note",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/8/accepted": {
+   "source": "docs/board/data/contract.json#/rows/8/accepted（G5 未过，全 false）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/9/gates/G1": {
+   "source": "docs/board/data/contract.json#/rows/9/gates/G1（面=settings；G1/G2 证据见 rows[9].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/9/gates/G2": {
+   "source": "docs/board/data/contract.json#/rows/9/gates/G2（面=settings；G1/G2 证据见 rows[9].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/9/gates/G3": {
+   "source": "docs/board/data/contract.json#/rows/9/gates/G3（面=settings；G1/G2 证据见 rows[9].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/9/gates/G4": {
+   "source": "docs/board/data/contract.json#/rows/9/gates/G4（面=settings；G1/G2 证据见 rows[9].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/9/gates/G5": {
+   "source": "docs/board/data/contract.json#/rows/9/gates/G5（面=settings；G1/G2 证据见 rows[9].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/9/geometry/tool_threshold_dp": {
+   "source": "python tools/ui-ir/g4_eval.py --check → EVIDENCE/2026-12-08/g4-eval/g4-state.json#/routes（route=settings）；几何工具口径另见 rows[9].note",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/9/accepted": {
+   "source": "docs/board/data/contract.json#/rows/9/accepted（G5 未过，全 false）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/10/gates/G1": {
+   "source": "docs/board/data/contract.json#/rows/10/gates/G1（面=permissions；G1/G2 证据见 rows[10].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/10/gates/G2": {
+   "source": "docs/board/data/contract.json#/rows/10/gates/G2（面=permissions；G1/G2 证据见 rows[10].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/10/gates/G3": {
+   "source": "docs/board/data/contract.json#/rows/10/gates/G3（面=permissions；G1/G2 证据见 rows[10].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/10/gates/G4": {
+   "source": "docs/board/data/contract.json#/rows/10/gates/G4（面=permissions；G1/G2 证据见 rows[10].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/10/gates/G5": {
+   "source": "docs/board/data/contract.json#/rows/10/gates/G5（面=permissions；G1/G2 证据见 rows[10].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/10/geometry/tool_threshold_dp": {
+   "source": "python tools/ui-ir/g4_eval.py --check → EVIDENCE/2026-12-08/g4-eval/g4-state.json#/routes（route=permissions）；几何工具口径另见 rows[10].note",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/10/accepted": {
+   "source": "docs/board/data/contract.json#/rows/10/accepted（G5 未过，全 false）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/11/gates/G1": {
+   "source": "docs/board/data/contract.json#/rows/11/gates/G1（面=signal；G1/G2 证据见 rows[11].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/11/gates/G2": {
+   "source": "docs/board/data/contract.json#/rows/11/gates/G2（面=signal；G1/G2 证据见 rows[11].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/11/gates/G3": {
+   "source": "docs/board/data/contract.json#/rows/11/gates/G3（面=signal；G1/G2 证据见 rows[11].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/11/gates/G4": {
+   "source": "docs/board/data/contract.json#/rows/11/gates/G4（面=signal；G1/G2 证据见 rows[11].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/11/gates/G5": {
+   "source": "docs/board/data/contract.json#/rows/11/gates/G5（面=signal；G1/G2 证据见 rows[11].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/11/geometry/tool_threshold_dp": {
+   "source": "python tools/ui-ir/g4_eval.py --check → EVIDENCE/2026-12-08/g4-eval/g4-state.json#/routes（route=signal）；几何工具口径另见 rows[11].note",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/11/accepted": {
+   "source": "docs/board/data/contract.json#/rows/11/accepted（G5 未过，全 false）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/12/gates/G1": {
+   "source": "docs/board/data/contract.json#/rows/12/gates/G1（面=llm；G1/G2 证据见 rows[12].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/12/gates/G2": {
+   "source": "docs/board/data/contract.json#/rows/12/gates/G2（面=llm；G1/G2 证据见 rows[12].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/12/gates/G3": {
+   "source": "docs/board/data/contract.json#/rows/12/gates/G3（面=llm；G1/G2 证据见 rows[12].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/12/gates/G4": {
+   "source": "docs/board/data/contract.json#/rows/12/gates/G4（面=llm；G1/G2 证据见 rows[12].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/12/gates/G5": {
+   "source": "docs/board/data/contract.json#/rows/12/gates/G5（面=llm；G1/G2 证据见 rows[12].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/12/geometry/tool_threshold_dp": {
+   "source": "python tools/ui-ir/g4_eval.py --check → EVIDENCE/2026-12-08/g4-eval/g4-state.json#/routes（route=llm）；几何工具口径另见 rows[12].note",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/12/accepted": {
+   "source": "docs/board/data/contract.json#/rows/12/accepted（G5 未过，全 false）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/13/gates/G1": {
+   "source": "docs/board/data/contract.json#/rows/13/gates/G1（面=system；G1/G2 证据见 rows[13].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/13/gates/G2": {
+   "source": "docs/board/data/contract.json#/rows/13/gates/G2（面=system；G1/G2 证据见 rows[13].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/13/gates/G3": {
+   "source": "docs/board/data/contract.json#/rows/13/gates/G3（面=system；G1/G2 证据见 rows[13].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/13/gates/G4": {
+   "source": "docs/board/data/contract.json#/rows/13/gates/G4（面=system；G1/G2 证据见 rows[13].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/13/gates/G5": {
+   "source": "docs/board/data/contract.json#/rows/13/gates/G5（面=system；G1/G2 证据见 rows[13].evidence，G3 见 g3.source，G4 见 g4.source）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/13/geometry/tool_threshold_dp": {
+   "source": "python tools/ui-ir/g4_eval.py --check → EVIDENCE/2026-12-08/g4-eval/g4-state.json#/routes（route=system）；几何工具口径另见 rows[13].note",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/13/accepted": {
+   "source": "docs/board/data/contract.json#/rows/13/accepted（G5 未过，全 false）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/task_graph/total": {
+   "source": "workflow/ui-1to1-closeout-tasks.json（任务图 G0-G5 工作流阶段，与契约 G1-G5 同名不同义；见 contract.json#/task_graph/note）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/task_graph/done": {
+   "source": "workflow/ui-1to1-closeout-tasks.json（任务图 G0-G5 工作流阶段，与契约 G1-G5 同名不同义；见 contract.json#/task_graph/note）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/task_graph/doing": {
+   "source": "workflow/ui-1to1-closeout-tasks.json（任务图 G0-G5 工作流阶段，与契约 G1-G5 同名不同义；见 contract.json#/task_graph/note）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/task_graph/todo": {
+   "source": "workflow/ui-1to1-closeout-tasks.json（任务图 G0-G5 工作流阶段，与契约 G1-G5 同名不同义；见 contract.json#/task_graph/note）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/task_graph/blocked": {
+   "source": "workflow/ui-1to1-closeout-tasks.json（任务图 G0-G5 工作流阶段，与契约 G1-G5 同名不同义；见 contract.json#/task_graph/note）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/task_graph/by_gate/G0/done": {
+   "source": "workflow/ui-1to1-closeout-tasks.json（任务图 G0-G5 工作流阶段，与契约 G1-G5 同名不同义；见 contract.json#/task_graph/note）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/task_graph/by_gate/G1/doing": {
+   "source": "workflow/ui-1to1-closeout-tasks.json（任务图 G0-G5 工作流阶段，与契约 G1-G5 同名不同义；见 contract.json#/task_graph/note）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/task_graph/by_gate/G2/doing": {
+   "source": "workflow/ui-1to1-closeout-tasks.json（任务图 G0-G5 工作流阶段，与契约 G1-G5 同名不同义；见 contract.json#/task_graph/note）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/task_graph/by_gate/G2/todo": {
+   "source": "workflow/ui-1to1-closeout-tasks.json（任务图 G0-G5 工作流阶段，与契约 G1-G5 同名不同义；见 contract.json#/task_graph/note）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/task_graph/by_gate/G3/todo": {
+   "source": "workflow/ui-1to1-closeout-tasks.json（任务图 G0-G5 工作流阶段，与契约 G1-G5 同名不同义；见 contract.json#/task_graph/note）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/task_graph/by_gate/G4/todo": {
+   "source": "workflow/ui-1to1-closeout-tasks.json（任务图 G0-G5 工作流阶段，与契约 G1-G5 同名不同义；见 contract.json#/task_graph/note）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/task_graph/by_gate/G5/todo": {
+   "source": "workflow/ui-1to1-closeout-tasks.json（任务图 G0-G5 工作流阶段，与契约 G1-G5 同名不同义；见 contract.json#/task_graph/note）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rules/g3/exempt_excluded_from_bound": {
+   "source": "docs/governance/MEASUREMENT-RULES.md §3（G3 六分类+exempt）；design/final/contract/thresholds.json",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rules/g4/coverage_min": {
+   "source": "docs/governance/MEASUREMENT-RULES.md §4（G4 分母/2dp/CLIPPED/4dp 仅工具容差）；design/final/contract/thresholds.json",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rules/g4/delta_dp": {
+   "source": "docs/governance/MEASUREMENT-RULES.md §4（G4 分母/2dp/CLIPPED/4dp 仅工具容差）；design/final/contract/thresholds.json",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rules/g4/tool_delta_dp": {
+   "source": "docs/governance/MEASUREMENT-RULES.md §4（G4 分母/2dp/CLIPPED/4dp 仅工具容差）；design/final/contract/thresholds.json",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rules/pixel/threshold": {
+   "source": "docs/governance/MEASUREMENT-RULES.md §5（像素 provisional SSIM 0.97，can_produce_accepted=false）；design/final/contract/thresholds.json",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rules/pixel/can_produce_accepted": {
+   "source": "docs/governance/MEASUREMENT-RULES.md §5（像素 provisional SSIM 0.97，can_produce_accepted=false）；design/final/contract/thresholds.json",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rules/pixel/calibration_required/surfaces_min": {
+   "source": "docs/governance/MEASUREMENT-RULES.md §5（像素 provisional SSIM 0.97，can_produce_accepted=false）；design/final/contract/thresholds.json",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rules/pixel/calibration_required/same_state": {
+   "source": "docs/governance/MEASUREMENT-RULES.md §5（像素 provisional SSIM 0.97，can_produce_accepted=false）；design/final/contract/thresholds.json",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rules/pixel/calibration_required/same_viewport": {
+   "source": "docs/governance/MEASUREMENT-RULES.md §5（像素 provisional SSIM 0.97，can_produce_accepted=false）；design/final/contract/thresholds.json",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/totals/exempt": {
+   "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/totals/unknown": {
+   "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/totals/machine_contracts": {
+   "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/4/anchors": {
+   "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/4/bound": {
+   "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/4/g3/anchors": {
+   "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/4/g3/bound": {
+   "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/4/g3/exempt": {
+   "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/4/g3/unknown": {
+   "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/4/g3/classes/dynamic": {
+   "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/4/g3/classes/component": {
+   "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/4/g3/classes/layout": {
+   "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/4/g3/classes/series": {
+   "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/4/g3/classes/exempt": {
+   "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/task_cards/total": {
+   "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/task_cards/done": {
+   "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/task_cards/doing": {
+   "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/task_cards/todo": {
+   "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/task_cards/blocked": {
+   "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/task_cards/checked": {
+   "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/task_cards/unchecked": {
+   "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/task_cards/cards/0/checked": {
+   "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/task_cards/cards/0/unchecked": {
+   "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/task_cards/cards/1/checked": {
+   "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/task_cards/cards/1/unchecked": {
+   "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/task_cards/cards/2/checked": {
+   "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/task_cards/cards/2/unchecked": {
+   "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/task_cards/cards/3/checked": {
+   "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/task_cards/cards/3/unchecked": {
+   "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/task_cards/cards/4/checked": {
+   "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/task_cards/cards/4/unchecked": {
+   "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/4/g4/states_measured": {
+   "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  },
+  "/rows/4/g4/g4_pass": {
+   "source": "tools/board/refresh.py 从底层事实自动派生（口径见 docs/board/REFRESH.md）",
+   "as_of": "2026-12-08",
+   "status": "CURRENT"
+  }
+ },
+ "task_cards": {
+  "total": 5,
+  "done": 3,
+  "doing": 0,
+  "todo": 0,
+  "blocked": 0,
+  "checked": 56,
+  "unchecked": 5,
+  "cards": [
+   {
+    "id": "TASK-0001",
+    "status": "done",
+    "checked": 6,
+    "unchecked": 0,
+    "path": "TASKS/TASK-0001-v2-core.md"
+   },
+   {
+    "id": "TASK-0002",
+    "status": "unknown",
+    "checked": 15,
+    "unchecked": 4,
+    "path": "TASKS/TASK-0002-delivery-hardening.md"
+   },
+   {
+    "id": "TASK-0003",
+    "status": "done",
+    "checked": 17,
+    "unchecked": 1,
+    "path": "TASKS/TASK-0003-ui-ir-home-closeout.md"
+   },
+   {
+    "id": "TASK-0004",
+    "status": "done",
+    "checked": 18,
+    "unchecked": 0,
+    "path": "TASKS/TASK-0004-tasks-ui-ir-closeout.md"
+   },
+   {
+    "id": "TASK-0005",
+    "status": "unknown",
+    "checked": 0,
+    "unchecked": 0,
+    "path": "TASKS/TASK-0005-e2e-vertical-slice.md"
+   }
+  ],
+  "source": "TASKS/TASK-*.md（tools/board/refresh.py 解析状态行与 checkbox）"
+ },
+ "_inputs": [
+  {
+   "path": "EVIDENCE/2026-12-08/g3-bindings/bindings-summary.json",
+   "sha256": "f7189e5f83493135685d1c0732de8caaed8c24d1ef058a3f58065c8668679953"
+  },
+  {
+   "path": "EVIDENCE/2026-12-08/g4-states/g4-state.json",
+   "sha256": "0c52b4d7e8707788cab083d35c541553ed94df5dcec9fc64f81bc6a5aac60cbd"
+  },
+  {
+   "path": "TASKS/TASK-0001-v2-core.md",
+   "sha256": "f8847d10b64a2580aef828c789e4a3d7219f2766b6e65523e6103c6060f73cd1"
+  },
+  {
+   "path": "TASKS/TASK-0002-delivery-hardening.md",
+   "sha256": "c9647a97e0dc949a90b56d0d567ff757dc768ee102e964a91845bf64b1ca1119"
+  },
+  {
+   "path": "TASKS/TASK-0003-ui-ir-home-closeout.md",
+   "sha256": "562b501eca8ebd6f071dcdc7330ba758170ef641b70ab62b23dddd148d766820"
+  },
+  {
+   "path": "TASKS/TASK-0004-tasks-ui-ir-closeout.md",
+   "sha256": "9a96a858322f7b5602ae1dbb1fb168f0151418e0673fca07e8d3a2d68996bcf2"
+  },
+  {
+   "path": "TASKS/TASK-0005-e2e-vertical-slice.md",
+   "sha256": "53cae113b5e67b91ccf0994ec9f8ae7467116080513e32add67efb01cf593141"
+  },
+  {
+   "path": "design/final/contract/home.bindings.json",
+   "sha256": "476ea5cc1ab7e0c8c01b4df5864b0472ef077f0b3937048c4aab8b546dfe5a20"
+  },
+  {
+   "path": "design/final/contract/home.contract.json",
+   "sha256": "4d9b2d796ad61c1bd136ea33f402ebf6910e7500248aa53b0b69e37429b7e29a"
+  },
+  {
+   "path": "design/final/contract/tasks.bindings.json",
+   "sha256": "8584be503d9caaa8cb43e5e4e67411c142fbed460d78f941be5978cdbad3d2e2"
+  },
+  {
+   "path": "design/final/contract/tasks.contract.json",
+   "sha256": "5d3e253a358d6a065c31ba0dbf32dbb17f3f0bca0bdd5fb551aacef305f3b1f1"
+  },
+  {
+   "path": "design/final/contract/templates.bindings.json",
+   "sha256": "30ea4a3e1bc6bd47eb0bbd43c9c37e660ef465768fe37c3fa8c6e766a10c2bde"
+  },
+  {
+   "path": "design/final/contract/templates.contract.json",
+   "sha256": "bc22b9066ee4860d1c6d5c404dbda1b33adf3428ed508c5ea254709f3687572d"
+  },
+  {
+   "path": "design/final/contract/thresholds.json",
+   "sha256": "d323b6ea48c6c3df31ff846e2441f0e22c5a8598b7841640e9226e3219d08ef2"
+  },
+  {
+   "path": "workflow/ui-1to1-closeout-tasks.json",
+   "sha256": "bd45c580bd06cae9f882cf7cb3231f8346870b652f554167188b8de141c16cef"
+  }
+ ],
+ "_refresh": {
+  "generated_at": "2026-12-08T16:11:22+08:00",
+  "source_head": "a35d282",
+  "head": "a35d282",
+  "branch": "main",
+  "dirty": "true",
+  "dirty_count": "27",
+  "tool": "tools/board/refresh.py",
+  "note": "head=本次刷新运行时 HEAD（刷新动作位置）；顶层 head 为业务数据测量/合并时 commit，允许落后。"
+ },
+ "g4_source_note": "g4-eval/g4-state.json（16/450）为同日更早快照，标历史；当前源为 g4-states（19/450，5/50 状态）。两者分母同为 450，口径未变。"
 }
