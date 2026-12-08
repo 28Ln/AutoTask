@@ -1,0 +1,258 @@
+{
+ "as_of": "2026-12-07",
+ "head": "8c11463",
+ "head_date": "2026-12-04T02:55:24+08:00",
+ "repo": "C:\\Users\\Administrator\\Desktop\\automation\\repos\\autotask",
+ "method": "只读盘点：本轮实跑 node/python 门禁、git 只读命令、GitHub Actions 公开 API/网页；未修改仓库、未提交。分数为盘点员按显式公式的审计打分，非项目自报。",
+ "subitems": [
+  {
+   "key": "traceability",
+   "name": "可回溯/远端备份",
+   "weight": 0.25,
+   "score": 66.3,
+   "formula": "score=0.35*本地版本与证据可追溯(88)+0.25*契约/哈希/调用日志(90)+0.20*远端备份同步(55)+0.20*备份恢复演练(10)；子权重为盘点员自定义，分项分由本轮 E0 命令与 E1 入库证据评定",
+   "source": "git rev-parse/ls-remote/tag; EVIDENCE/ 目录树; scripts/governance/check_evidence.py; tools/governance/check_governance.js; docs/governance/GAP-ANALYSIS.md §H6; docs/governance/EVIDENCE-CONTRACT.md",
+   "as_of": "2026-12-07 本轮 E0；H6 备份/恢复 FAIL 为 2026-12-03 历史判断未复评",
+   "tier": "E0+E1",
+   "historical": false,
+   "evidence": [
+    "E0 2026-12-07 git ls-remote origin refs/heads/main = 8c11463，与本地 HEAD 一致：已提交状态已推远端（ssh://git@ssh.github.com:443/28Ln/AutoTask.git）",
+    "E0 2026-12-07 git status：52 项未提交（31 M + 21 ??），含 docs/00-canon/TRUTH.md、PROGRESS.md、STATE.json、HANDOFF.md、workflow/metrics.json 及 EVIDENCE/2026-12-05|06|07、TASKS/TASK-0003|0004|0005；最新冲刺证据未入库未推送",
+    "E0 git ls-files EVIDENCE/2026-12-07 = 0：e2e-01 与 8h-sprint 全部为本地未跟踪（E2）；EVIDENCE/2026-12-05、2026-12-06 同样未跟踪",
+    "E0 2026-12-07 check_evidence.py --json：checked_all=53、checked_done=29、fail=0、warn=25、milestone_fail=0（done 任务证据缺失会硬失败，本轮 0 FAIL）",
+    "E0 2026-12-07 check_governance.js：23/23 PASS，含 asset SHA-256、design token 哈希、manifest 引用、invocation-log、evidence 契约样例",
+    "E1 2026-12-03 GAP-ANALYSIS §H6：备份/恢复策略 FAIL（无备份/恢复/清理策略文档、无恢复演练）；docs/RELEASE.md §1 明确回滚 bundle 不预置、现场生成",
+    "E1 registry/invocation-log.jsonl 3 条 Agent 调用记录；EVIDENCE/README.md 规定证据四元组与只增不改"
+   ]
+  },
+  {
+   "key": "consistency",
+   "name": "文档与现场一致",
+   "weight": 0.25,
+   "score": 67.1,
+   "formula": "score=0.40*机器一致性门禁(95)+0.30*当前值新鲜度(62)+0.30*标准判定复评时效(35)；机器项取本轮实跑，新鲜度取时间戳与工作区状态，复评时效取 GAP 标准判定日期",
+   "source": "tools/governance/check_governance.js; scripts/governance/check_core.py; tools/check_freshness.js; tools/validate_dashboard.js; workflow/metrics.json; STATE.json; HANDOFF.md; docs/governance/GAP-ANALYSIS.md; docs/00-canon/TRUTH.md",
+   "as_of": "2026-12-07 本轮 E0；metrics.json as_of=2026-12-06，GAP 标准判定 as_of=2026-12-03",
+   "tier": "E0+E1",
+   "historical": false,
+   "evidence": [
+    "E0 2026-12-07 check_governance.js 23/23 PASS（canon 唯一、原型唯一、任务图唯一、注册表/清单/哈希/漂移扫描）；漂移扫描 live 输出 no known drift",
+    "E0 2026-12-07 check_core.py --json：20/20 PASS、0 warn/0 fail；check_freshness.js PASS（metrics as_of 2026-12-06、head 8c11463、31 docs/4 metrics）；validate_dashboard.js PASS（12 metrics/32 csv/14 page）",
+    "E0 工作区 31 个已跟踪文件 modified 未提交，文档声称的 HEAD 8c11463 与当前工作树内容不一致；TRUTH.md 头部‘最后验证 2026-12-05’、§0 快照 2026-12-06、STATE.json last_verified=2026-12-07T05:52 三个时间口径并存",
+    "E1 metrics.json as_of=2026-12-06，未并入 2026-12-07 8h 冲刺（sprint 90/100、整体 56.7/100、runs-646.jsonl 646 条）；real_e2e 维持 0 是纪律性结论（STATE.json 2026-12-07），但指标对象滞后一个冲刺",
+    "E1 GAP-ANALYSIS 29 PASS/22 PARTIAL/2 FAIL/1 BLOCKED 为 2026-12-03 快照；HANDOFF.md 2026-12-06 节明示‘标准 GAP 的 54 项未按 12-06 重算’，2026-12-07 本轮也未重算标准项，仅复跑机器门禁"
+   ]
+  },
+  {
+   "key": "gate_effectiveness",
+   "name": "门禁有效",
+   "weight": 0.25,
+   "score": 61.9,
+   "formula": "score=0.40*本地门禁实跑覆盖(82)+0.30*拦截有效性(72)+0.30*远端CI实跑与强制(25)；覆盖看本轮可跑命令数，有效性看是否真能拦截缺失/哈希/证据，远端看 CI 运行与必需检查",
+   "source": "本轮实跑输出; .github/workflows/android.yml; scripts/governance/check_core.py; scripts/governance/check_evidence.py; tools/governance/check_governance.js; GitHub Actions run #35/#34; docs/governance/GAP-ANALYSIS.md §G/H",
+   "as_of": "2026-12-07 本轮 E0（CI 状态经 GitHub API/网页 E0）；历史注入验证为 2026-12-03 E1",
+   "tier": "E0+E1",
+   "historical": false,
+   "evidence": [
+    "E0 本轮真跑：check_governance 23/23、check_core 20/20、check_evidence 0 FAIL/25 WARN、check_freshness、validate_dashboard 均退出 0；check_governance 内部实跑 validate_xtsk 自测（11 tasks/0 warnings）",
+    "E0 拦截能力实证：check_governance 对重复 ID、缺失文件、asset/token 哈希不符、tracked 密钥会抛错退出 1；check_evidence 对 strict(ui) 图 done 任务缺证据硬失败（本轮 0 FAIL 因 done 证据齐备）",
+    "E0 局限：check_governance 漂移扫描仅 6 条硬编码模式且为 WARNING 不阻断；check_core 只查文件/章节/根目录整洁等结构，不验证业务证据内容；check_evidence 对 repo 图 legacy 证据缺失仅 WARN（本轮 25 WARN）",
+    "E0 GitHub Actions：#35@8c11463（2026-12-06）failure，卡在 Repository gates（step 9），其后 V2.0 Core/Evidence/Data chain 门禁 skipped；#34@f09348e（2026-12-03）全步骤 success；#33@2c035da success。本地脏树全绿与远端干净提交 #35 红不一致，HANDOFF 2026-12-06 记载的 asset-manifest/task-registry 重生成修复尚未提交",
+    "E1 2026-12-03 R2 对抗审计曾做故障注入（6/6 被门禁拦住，历史判断未复评）；视觉回归 G3 FAIL、备份恢复 H6 FAIL、release 签名 D22 未闭环，均无自动门禁；CI 无 assembleDebug、无 androidTest、无 artifact 上传"
+   ]
+  },
+  {
+   "key": "ci_coverage",
+   "name": "CI 覆盖",
+   "weight": 0.25,
+   "score": 30.25,
+   "formula": "score=0.35*CI声明步骤覆盖发布门禁(60)+0.30*远端实跑证据(10)+0.20*缺失关键门禁(20)+0.15*分支保护/必需检查(15)；声明覆盖按 android.yml 实际 step 对 RELEASE.md §2 门禁清单的比例，远端实跑按最新主分支是否绿，缺失项按视觉/备份/签名/E2E/构建",
+   "source": ".github/workflows/android.yml; GitHub API runs/47614833587(jobs); docs/RELEASE.md §2/§6; docs/governance/GAP-ANALYSIS.md §G/I; docs/audit/2026-12-03-root-integrity-audit.md §2.5",
+   "as_of": "2026-12-07 本轮 E0（GitHub API/网页）；分支保护为 2026-12-03 历史未验证",
+   "tier": "E0+E1",
+   "historical": false,
+   "evidence": [
+    "E0 android.yml 单 workflow（push/PR main）：Unit tests、Lint(continue-on-error 非阻断)、Preset gate、Repository gates(check_repo/check_repo_hygiene/check_governance)、V2.0 Core(check_core)、Evidence(check_evidence)、Data chain(4 个 node 脚本)",
+    "E0 远端实跑存在但最新主分支红：#35@8c11463 failed（2026-12-06 05:48 UTC，4m27s，Repository gates 失败，后续 step skipped）；#34@f09348e success（2026-12-03）；#33@2c035da success；历史 #15-#32 多为 failed",
+    "E0 覆盖缺口：CI 不跑 assembleDebug（无 APK 构建/哈希）、不跑 validate-workflow.ps1×2、不跑 androidTest、无视觉回归、无备份恢复、无 release 签名校验、无 E2E/模拟器步骤、无 artifact 上传（#35 Artifacts –）",
+    "E1 2026-12-03 根审计 §2.5：主干是否禁止直推、是否要求必需检查未验证（历史判断，本轮未取得分支保护设置）；GAP §G 远端 CI 实跑记录在 2026-12-03 时未取到，本轮已取到但最新为红",
+    "E0 本地等价命令本轮多数可跑（见 gate_effectiveness），但‘本地绿’不能替代远端干净提交绿：#35 证明 8c11463 干净检出在 Repository gates 失败"
+   ]
+  }
+ ],
+ "composite": {
+  "score": 56.4,
+  "formula": "治理复合分=0.25*traceability+0.25*consistency+0.25*gate_effectiveness+0.25*ci_coverage=(66.3+67.1+61.9+30.25)/4=56.39≈56.4；四本子项等权，权重为本轮盘点口径（任务硬性要求四子项各 0.25）",
+  "note": "本轮实测+显式公式的审计复合分（2026-12-07）。注意不可与 EVIDENCE/2026-12-07/8h-sprint/SCORECARD.md 的治理 87.0 直接比较：87.0 是冲刺卡口径（check_core25+check_gov25+evidence10+GAP25+taskgraph15），只算本地门禁/证据/GAP/任务图，不含远端备份、CI 实跑红绿、release 签名与备份恢复；GAP 标准 29/22/2/1 是 2026-12-03 历史判断，未按 12-06/12-07 复评。"
+ },
+ "flags": {
+  "formal_release_ready": false,
+  "controlled_handoff_ready": false,
+  "installer_signed": false,
+  "apk_sha256": "F9C6B40C190441025C85166C8B79304D45D521BD3209EDD02B52DD8DCA48F60D（app-debug.apk，118,661,491 字节，metrics.json build_pass 记录 2026-12-04 E0 本地构建；debug 签名，非 release 证书指纹）"
+ },
+ "external_evidence": [
+  {
+   "item": "干净单次真实 E2E 运行样本（符合 EVIDENCE-CONTRACT 四元组 runId/traceId/signalId/evidence）",
+   "have": false,
+   "note": "2026-12-07 e2e-01 有 runs-646.jsonl 646 条（43 success/603 fail）但为模拟器常驻触发循环、非独立干净样本，且缺 traceId/signalId；metrics.real_e2e 仍为 0（as_of 2026-12-06，STATE 2026-12-07 维持，待 TASK-0005 验收 4/6-8）。"
+  },
+  {
+   "item": "arm64 真机样本（RPT0220428003767 等）",
+   "have": false,
+   "note": "STATE.json blockers：真机 adb offline/USB 不稳；2026-12-07 仅 emulator-5554 x86_64，模拟器不能替代 arm64 真机（GAP I1 BLOCKED，2026-12-03 历史未解除）。"
+  },
+  {
+   "item": "币安测试账号 / 真实下单与余额证据",
+   "have": false,
+   "note": "GAP-ANALYSIS §I：币安测试账号缺失，D01/D02/D03 与事件合约真机 E2E 被 BLOCKED；仓库无订单号/余额/成交回执。"
+  },
+  {
+   "item": "人工验收签字 / 发布审批",
+   "have": false,
+   "note": "AI-HANDOFF.md §1 写明用户为最终签字方；仓库内无签字/审批/验收单 artifact；TASK-0005 仍 in_progress，无 done 任务卡签收。"
+  },
+  {
+   "item": "正式发布证书 / release keystore",
+   "have": false,
+   "note": "无入库签名证书（设计上不入库），clean clone 回退 debug 签名；无证书指纹/有效期/别名的外部登记，D22 部分关闭。"
+  },
+  {
+   "item": "远端 CI 运行记录（GitHub Actions，外部平台证据）",
+   "have": true,
+   "note": "E0 2026-12-07 经 GitHub API/网页取得：Android CI #35@8c11463 failed（2026-12-06，Repository gates 失败、后续 skipped）；#34@f09348e success、#33@2c035da success（2026-12-03）；无 artifact。记录存在但最新主分支为红，不能作为发布绿灯证据。"
+  }
+ ],
+ "cold_start": {
+  "total_phases": 4,
+  "passed": 4,
+  "first_blocked": "R1-R4 冷启动阶段本身无 BLOCKED（R2 初判 FAIL 为 2026-12-03 历史判断，已由 R3 修复/R4 冷启动复审计关闭）；当前第一个外部 BLOCKED 是 I1：arm64 真机 offline + 币安测试账号缺失，阻塞真机 E2E 与正式发布（GAP-ANALYSIS §I）",
+  "source": "docs/audit/2026-12-03-root-integrity-audit.md §3.7/§4（R1 冻结/R2 对抗/R3 修复/R4 复审计）; docs/00-canon/PROGRESS.md 2026-12-03 R4 行; docs/00-canon/TRUTH.md §0; docs/governance/GAP-ANALYSIS.md §I",
+  "note": "另：UI 1:1 验收门 G0-G5（workflow/ui-1to1-closeout.yaml）当前 G0/G2.5 PASS、G1/G2 DOING、G3/G4/G5 TODO（workflow/metrics.json gates，as_of 2026-12-06），第一个未完成门为 G3（状态/视口/证据 harness），无 BLOCKED 标记；RELEASE.md §3 发布前冷启动冒烟（install/force-stop/monkey/logcat FATAL）当前 APK 无本轮记录，仅 docs/audit/evidence/chain/10-release-rollback/result.txt 2026-12-01 历史证据。"
+ },
+ "drift": [
+  {
+   "item": "远端 CI 是否实际触发",
+   "from": "TRUTH.md §6、docs/governance/AI-HANDOFF.md §9、GAP-ANALYSIS §G（2026-12-03）：远端尚未实际触发/未取到 CI 运行记录",
+   "to": "2026-12-07 本轮 GitHub API/网页实测：Android CI 至少 #15-#35 次运行；#35@8c11463 failed、#33/#34 success",
+   "status": "文档过期（反向漂移：文档说没有、实际有），且最新主分支 CI 为红",
+   "source": "https://github.com/28Ln/AutoTask/actions/runs/47614833587 ; https://api.github.com/repos/28Ln/AutoTask/actions/runs/47614833587/jobs"
+  },
+  {
+   "item": "GAP 标准判定 29/22/2/1",
+   "from": "docs/governance/GAP-ANALYSIS.md 2026-12-03 快照（29 PASS/22 PARTIAL/2 FAIL/1 BLOCKED）",
+   "to": "2026-12-06 仅复跑 check_governance 23/23；2026-12-07 本轮复跑机器门禁仍 23/23，但 54 项标准判定未重算",
+   "status": "历史判断，未复评 + 2026-12-03；不得写成当前值",
+   "source": "docs/governance/GAP-ANALYSIS.md; HANDOFF.md 2026-12-06 节"
+  },
+  {
+   "item": "metrics.json 与 8h 冲刺时间差",
+   "from": "workflow/metrics.json as_of=2026-12-06（real_e2e=0、governance_checks=23/23、head=8c11463）",
+   "to": "workflow/8h-sprint-2026-12-07.md 与 EVIDENCE/2026-12-07/8h-sprint/SCORECARD.md：sprint 90/100、整体 56.7/100、runs-646.jsonl 646 条",
+   "status": "指标对象滞后一个冲刺；646 条未并入 metrics，real_e2e=0 为纪律性维持（非漏记）",
+   "source": "workflow/metrics.json; workflow/8h-sprint-2026-12-07.md; STATE.json"
+  },
+  {
+   "item": "工作区与 HEAD/远端一致性",
+   "from": "文档与 metrics 锚定 HEAD 8c11463（2026-12-04），远端 main 同为 8c11463",
+   "to": "2026-12-07 git status：31 M + 21 ?? 未提交，含 TRUTH/PROGRESS/STATE/HANDOFF/metrics 与 EVIDENCE/2026-12-05|06|07、TASK-0003/4/5；远端 #35 在干净 8c11463 上 Repository gates 失败，本地脏树门禁全绿",
+   "status": "未提交改动与远端红 CI 并存；本地绿依赖未提交修复（HANDOFF 2026-12-06：重生成 asset-manifest/task-registry）",
+   "source": "git status; git ls-remote; GitHub run #35; HANDOFF.md 2026-12-06/07 节"
+  },
+  {
+   "item": "TRUTH/STATE 验证时间口径",
+   "from": "TRUTH.md 头部‘最后验证 2026-12-05’",
+   "to": "TRUTH.md §0 快照 2026-12-06；STATE.json last_verified=2026-12-07T05:52+08:00；HANDOFF 2026-12-07",
+   "status": "同一 canon 内三个时间口径，需以 STATE.json/最新 HANDOFF 为准并回写 TRUTH 头部",
+   "source": "docs/00-canon/TRUTH.md; STATE.json; HANDOFF.md"
+  },
+  {
+   "item": "TASK-0005 证据清单文件名 vs 实际归档",
+   "from": "TASKS/TASK-0005-e2e-vertical-slice.md 证据清单列 service-fixed.png、tasks-4.png、detail-7-steps.png、service-connected.png、run-confirm.png、run-after.png、runs.jsonl、run-page.png、logs-page.png、failed-run.png、run.mp4",
+   "to": "EVIDENCE/2026-12-07/e2e-01/ 实际为 01-05/11-16 编号截图、runs-646.jsonl、success-run.json、run.mp4、REPORT.md、CHECKS.txt；logs-page.png/detail-7-steps.png/tasks-4.png 等缺失",
+   "status": "任务卡证据名与归档名不一致，且缺失项对应未达验收（独立日志页、7 步详情、任务列表 4 条）",
+   "source": "TASKS/TASK-0005-e2e-vertical-slice.md; EVIDENCE/2026-12-07/e2e-01/"
+  },
+  {
+   "item": "发布 bundle 口径",
+   "from": "GAP-ANALYSIS H5（2026-12-03 历史）：docs/exports/autotask-delivery-2026-12-01.bundle 缺失、RELEASE.md 有记录",
+   "to": "docs/RELEASE.md §1 现行口径‘回滚 bundle 不预置、现场生成’；该 bundle 文件仍不存在；docs/exports/release/ 空目录",
+   "status": "历史 GAP 措辞与现行 RELEASE 口径需对齐；正式 release manifest 仍缺",
+   "source": "docs/governance/GAP-ANALYSIS.md §H5; docs/RELEASE.md §1; Test-Path docs/exports/autotask-delivery-2026-12-01.bundle=False"
+  }
+ ],
+ "standard": {
+  "status": "PARTIAL",
+  "pass": 29,
+  "partial": 22,
+  "fail": 2,
+  "blocked": 1,
+  "source": "docs/governance/GAP-ANALYSIS.md（标准判定 2026-12-03 快照；2026-12-06 仅复跑 check_governance 23/23，54 项未重算）",
+  "as_of": "2026-12-03（历史判断，未复评）"
+ },
+ "blockers": [
+  "I1（GAP-ANALYSIS §I，BLOCKED）：arm64 真机 RPT0220428003767 adb offline/USB 不稳 + 币安测试账号缺失，阻塞 D01/D02/D03、事件合约真机 E2E 与外部证据闭环（2026-12-07 STATE.json 仍列）。",
+  "TASK-0005 未完成：目标 7 步手势任务未真正 run（模拟器仅跑通‘进入退出应用提示’3 步示例，43/646 成功且为常驻触发循环）；导入弹窗报已导入但列表仍仅 2 个示例；独立日志正文页缺失（G8 5/10）；验收 4/6-8 未满足，real_e2e 维持 0。",
+  "远端主分支 CI #35@8c11463 failed（Repository gates，2026-12-06），其后 check_core/check_evidence/数据链 skipped；本地脏树全绿依赖未提交修复，需按主题提交并让远端干净提交转绿。",
+  "52 项工作区改动未提交（31 M + 21 ??），EVIDENCE/2026-12-05|06|07 与 TASK-0003/0004/0005 未入库，最新冲刺证据仅 E2 本地，远端备份不完整。",
+  "正式发布未闭环：release 无正式签名（clean clone 回退 debug）、无 release manifest 绑定设计/素材版本、无 release APK、docs/exports/release 为空、CI 无 assemble/签名校验。",
+  "治理缺口（2026-12-03 历史，未复评）：视觉回归 G3 FAIL、备份/恢复 H6 FAIL、1:1 0/14、远端分支保护/必需检查未验证。"
+ ],
+ "flag_definitions": {
+  "formal_release_ready": "干净 tag 构建的已签名 release 产物；版本/构建号明确；干净设备可安装；P0 验收关闭；有 release notes 与回滚路径。",
+  "controlled_handoff_ready": "干净 clone + 文档可复现构建/测试/看板；无本地专属依赖；证据链接可解析；第二操作者可独立跑完验收。",
+  "installer_signed": "release APK/AAB 用非 debug keystore 签名；apksigner verify 通过；证书 SHA-256 入账；debug.keystore 不算。"
+ },
+ "flag_missing": {
+  "formal_release_ready": [
+   "无已签名 release 产物（现有 APK 为 debug 签名）",
+   "无 release manifest / release notes / 回滚路径",
+   "P0 验收未关闭",
+   "docs/RELEASE.md §6 正式签名缺失（D22）"
+  ],
+  "controlled_handoff_ready": [
+   "工作树未提交，HEAD 不能复现当前树（提交后需复评）",
+   "证据 EVIDENCE/12-05~07 入库前，链接在干净 clone 上不解析",
+   "无第二操作者独立验收记录"
+  ],
+  "installer_signed": [
+   "无 release keystore（本地 signingConfig 回退 debug）",
+   "无 apksigner verify 输出",
+   "无证书 SHA-256 入账"
+  ]
+ },
+ "flag_prev_notes": {
+  "formal_release_note": "无正式发布闭环：docs/RELEASE.md §12 自述‘条件可交付’、§6 正式签名缺失(D22)；app/build/outputs/apk 仅 debug 产物；docs/exports/release/ 空目录；无绑定设计/素材版本的 release manifest（GAP H5 PARTIAL，2026-12-03 历史）；8 个 git tag 为历史标签（consolidation-2026-12-02→593220e、delivery-2026-12-01→ece5f52、fusion-v2.1.0→d7e5211、v2.2.1-delivery→cfe7ac1 等），不构成当前 release 签收。",
+  "controlled_handoff_note": "流程层受控交接标志=存在且机器强制：AGENTS.md §5 要求收尾必写 HANDOFF.md（含做了什么/证据/未做/下一步/先跑命令），check_core.py 本轮 20/20 PASS 含 HANDOFF 章节检查；HANDOFF.md 最新节为 2026-12-07，另有 docs/governance/AI-HANDOFF.md 账户迁移交接单。边界：最新 HANDOFF/STATE 等 31 个已跟踪文件未提交（git status M），无人工签字/审批 artifact；‘受控’仅到仓库流程层，未到发布签收层。",
+  "installer_signed_note": "无 release 正式签名：app/build.gradle:26-39 release signingConfig 仅在 local.properties 四键齐全时用 xjunz，否则回退 signingConfigs.debug（app/build.gradle:63-65）；无入库 keystore/jks（check_governance tracked-secrets PASS，git ls-files 无 *.keystore/*.jks）；D22 正式签名仍开。现有 APK 为 debug 签名，不能作为正式安装器签名证据。"
+ },
+ "flag_rule_source": "docs/governance/MEASUREMENT-RULES.md §6（2026-12-08 定尺）",
+ "measurement_rules": {
+  "source": "docs/governance/MEASUREMENT-RULES.md",
+  "g4": {
+   "coverage_min": 0.95,
+   "delta_dp": 2,
+   "tool_delta_dp": 4,
+   "denominator": "contract_anchors_x_declared_states",
+   "clipped": "axis_only_excluded_with_reason_and_screenshot"
+  },
+  "g3": {
+   "classes": [
+    "direct",
+    "component",
+    "layout",
+    "series",
+    "dynamic",
+    "exempt"
+   ],
+   "exempt_excluded_from_bound": true
+  },
+  "pixel": {
+   "metric": "ssim",
+   "threshold": 0.97,
+   "status": "provisional_uncalibrated",
+   "can_produce_accepted": false
+  },
+  "ruler": "design/final/contract/RULER.md"
+ }
+}

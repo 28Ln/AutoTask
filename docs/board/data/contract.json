@@ -1,0 +1,922 @@
+{
+ "as_of": "2026-12-08",
+ "head": "8c11463",
+ "ledger": "third-book-contract-matrix",
+ "gate_definition": {
+  "G1": "测量：真实视口下提取参数快照，路径/尺寸/样式可复现",
+  "G2": "契约：roles/components/states/tolerances 写清，有人裁决",
+  "G3": "绑定：每个锚点有合法归属 direct/component/layout/series/dynamic/exempt",
+  "G4": "几何：几何覆盖率 >=95%，关键偏差 <=2dp（像素可以先不过）",
+  "G5": "验收：状态/行为/可访问性 + 同数据态像素 <= 门槛，才可 accepted=true"
+ },
+ "totals": {
+  "surfaces": 14,
+  "G1": 2,
+  "G2": 2,
+  "G3": 2,
+  "G4": 0,
+  "G5": 0,
+  "accepted": 0,
+  "anchors": 18,
+  "bound": 18,
+  "coverage_ratio": null,
+  "coverage_ratio_contracted_surfaces": 0.6111,
+  "coverage_basis": "两套分母必须分开读：锚点并集 11/18=0.6111 是诊断列；账本覆盖 = 有测量锚点×状态格 / 锚点×声明状态 = 16/450；未跑状态计入分母、标 NOT MEASURED，不缩分母",
+  "coverage_state_cells": "16/450",
+  "coverage_state_cells_ratio": 0.0356,
+  "g4_pass_routes": []
+ },
+ "rows": [
+  {
+   "id": "home",
+   "name": "首页/工作台",
+   "task_ids": [
+    "AT-1TO1-008"
+   ],
+   "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": false,
+    "G5": false
+   },
+   "stage": "G3",
+   "anchors": 10,
+   "bound": 10,
+   "coverage": 0.016,
+   "geometry": {
+    "coverage": 0.016,
+    "max_delta_dp": 2.0
+   },
+   "pixel": {
+    "status": "PROVISIONAL",
+    "metric": "ssim",
+    "threshold": 0.97,
+    "score": null,
+    "can_produce_accepted": false,
+    "note": "provisional_uncalibrated；校准前不写分数、不产生 accepted"
+   },
+   "accepted": false,
+   "evidence": [
+    "design/final/contract/home.contract.json",
+    "docs/audit/evidence/1to1/2026-12-04/home-contract.json",
+    "EVIDENCE/2026-12-06/recheck/gate-home-empty/diff-home-empty-vs-empty.json",
+    "EVIDENCE/2026-12-04/task-0003/REPORT.md",
+    "docs/audit/2026-12-04-ui-alignment-workflow.md"
+   ],
+   "note": "契约 design/final/contract/home.contract.json：10 个 order 节（锚点），状态 5 个；checker docs/audit/evidence/1to1/2026-12-04/home-contract.json ok=True {'pass': 19, 'warn': 2, 'fail': 0} G1 测量有真实视口 IR 对（latest 2026-12-05T16:28:20.072Z，EVIDENCE/2026-12-06/recheck/gate-home-empty/diff-home-empty-vs-empty.json）；Android 侧为 debug fixture SIMULATED 证据。 NOT_MEASURED（G3 绑定）：仓库无 direct/component/layout/series/dynamic/exempt 归属字段或脚本；contract 的 htmlSelector/androidIds 只是桥接键，不等于 G3 合法归属。 几何（工具口径）：并集覆盖 4/10=0.4，实测轴 max|Δ|=2dp（diff-ir 工具阈值 4dp，G4 账本口径 <=2dp）；覆盖率分母为全部契约节，双隐藏/视口外节计入未覆盖；单态 390 dark，不代表整面。 NOT_MEASURED（G5 像素）：diff-ir.js 明确不做像素 diff；全仓无 12% 阈值，唯一提案为 EVIDENCE/2026-12-04/ui-ir-research/REPORT.md 附录B 的 SSIM0.97/全局2% 起始值（未校准、非 gate）；compare-1to1.js 缺失。 accepted=false：无 G5 证据，且 1:1 仍 0/14（workflow/metrics.json 2026-12-06）。",
+   "g3": {
+    "status": "BOUND",
+    "anchors": 10,
+    "bound": 10,
+    "exempt": 0,
+    "unknown": 0,
+    "classes": {
+     "layout": 8,
+     "direct": 1,
+     "series": 1
+    },
+    "source": "design/final/contract/home.bindings.json",
+    "checker": "python tools/ui-ir/bind_anchors.py --check",
+    "note": "exempt 与 unknown 均不计 bound；分母不缩"
+   },
+   "g4": {
+    "status": "FAIL",
+    "states_measured": 1,
+    "states_total": 25,
+    "coverage": 0.016,
+    "numerator": 4,
+    "denominator": 250,
+    "measured_anchor_union_coverage": 0.4,
+    "max_delta_non_scroll_dp": 2.0,
+    "geometry_pass": true,
+    "g4_pass": false,
+    "fail_reasons": [
+     "仅 1/25 个声明状态有测量，缺 24 个；不得用小分母或可见态覆盖替代。",
+     "G4 覆盖 0.0160（4/250）< 0.95。"
+    ],
+    "source": "EVIDENCE/2026-12-08/g4-eval/g4-state.json"
+   },
+   "stage_note": "阶段 = 该面已通过的最后一关；G4 未过则不因 G3 通过而升级为 accepted"
+  },
+  {
+   "id": "tasks",
+   "name": "任务库",
+   "task_ids": [
+    "AT-1TO1-009"
+   ],
+   "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": false,
+    "G5": false
+   },
+   "stage": "G3",
+   "anchors": 8,
+   "bound": 8,
+   "coverage": 0.06,
+   "geometry": {
+    "coverage": 0.06,
+    "max_delta_dp": 1.0
+   },
+   "pixel": {
+    "status": "PROVISIONAL",
+    "metric": "ssim",
+    "threshold": 0.97,
+    "score": null,
+    "can_produce_accepted": false,
+    "note": "provisional_uncalibrated；校准前不写分数、不产生 accepted"
+   },
+   "accepted": false,
+   "evidence": [
+    "design/final/contract/tasks.contract.json",
+    "EVIDENCE/2026-12-05/task-0004/tasks-contract-check-empty.json",
+    "EVIDENCE/2026-12-06/recheck/gate-normal/diff-tasks-normal-vs-normal.json",
+    "EVIDENCE/2026-12-06/recheck/gate-empty/diff-tasks-empty-vs-empty.json",
+    "EVIDENCE/2026-12-05/task-0004/REPORT.md"
+   ],
+   "note": "契约 design/final/contract/tasks.contract.json：8 个 order 节（锚点），状态 5 个；checker EVIDENCE/2026-12-05/task-0004/tasks-contract-check-empty.json ok=True {'pass': 21, 'warn': 2, 'fail': 0}；docs/audit/evidence/1to1/2026-12-05/tasks-contract-check.json ok=False {'pass': 20, 'warn': 2, 'fail': 1} G1 测量有真实视口 IR 对（latest 2026-12-05T16:24:30.573Z，EVIDENCE/2026-12-06/recheck/gate-empty/diff-tasks-empty-vs-empty.json）；Android 侧为 debug fixture SIMULATED 证据。 NOT_MEASURED（G3 绑定）：仓库无 direct/component/layout/series/dynamic/exempt 归属字段或脚本；contract 的 htmlSelector/androidIds 只是桥接键，不等于 G3 合法归属。 几何（工具口径）：并集覆盖 7/8=0.875，实测轴 max|Δ|=4dp（diff-ir 工具阈值 4dp，G4 账本口径 <=2dp）；覆盖率分母为全部契约节，双隐藏/视口外节计入未覆盖；单态 390 dark，不代表整面。 NOT_MEASURED（G5 像素）：diff-ir.js 明确不做像素 diff；全仓无 12% 阈值，唯一提案为 EVIDENCE/2026-12-04/ui-ir-research/REPORT.md 附录B 的 SSIM0.97/全局2% 起始值（未校准、非 gate）；compare-1to1.js 缺失。 accepted=false：无 G5 证据，且 1:1 仍 0/14（workflow/metrics.json 2026-12-06）。 ｜ 2026-12-08 裁定：normal 对 row y=-4dp 为滚动轴 CLIPPED（两侧 clippedBottom=true 且无 scroll offset 一致证明），只排除 y/h 轴、节点仍计入覆盖，不放宽到 4dp。",
+   "g3": {
+    "status": "BOUND",
+    "anchors": 8,
+    "bound": 8,
+    "exempt": 0,
+    "unknown": 0,
+    "classes": {
+     "dynamic": 6,
+     "component": 1,
+     "series": 1
+    },
+    "source": "design/final/contract/tasks.bindings.json",
+    "checker": "python tools/ui-ir/bind_anchors.py --check",
+    "note": "exempt 与 unknown 均不计 bound；分母不缩"
+   },
+   "g4": {
+    "status": "FAIL",
+    "states_measured": 2,
+    "states_total": 25,
+    "coverage": 0.06,
+    "numerator": 12,
+    "denominator": 200,
+    "measured_anchor_union_coverage": 0.875,
+    "max_delta_non_scroll_dp": 1.0,
+    "geometry_pass": true,
+    "g4_pass": false,
+    "fail_reasons": [
+     "仅 2/25 个声明状态有测量，缺 23 个；不得用小分母或可见态覆盖替代。",
+     "G4 覆盖 0.0600（12/200）< 0.95。"
+    ],
+    "source": "EVIDENCE/2026-12-08/g4-eval/g4-state.json"
+   },
+   "stage_note": "阶段 = 该面已通过的最后一关；G4 未过则不因 G3 通过而升级为 accepted"
+  },
+  {
+   "id": "detail",
+   "name": "任务详情",
+   "task_ids": [
+    "AT-1TO1-011"
+   ],
+   "gates": {
+    "G1": false,
+    "G2": false,
+    "G3": false,
+    "G4": false,
+    "G5": false
+   },
+   "stage": "none",
+   "anchors": null,
+   "bound": null,
+   "coverage": null,
+   "geometry": {
+    "coverage": null,
+    "max_delta_dp": null,
+    "tool_threshold_dp": 4,
+    "pair_coverage": [],
+    "latest_evidence": null
+   },
+   "pixel": {
+    "status": "NOT_MEASURED",
+    "score": null
+   },
+   "accepted": false,
+   "evidence": [
+    "EVIDENCE/2026-12-04/task-0002/P4-screens/screens/detail-normal-390x844-dark.png",
+    "EVIDENCE/2026-12-04/task-0002/P4-screens/screens/detail-normal-390x844-dark.json",
+    "docs/audit/2026-12-03-g2-device-verification.md"
+   ],
+   "note": "NOT_MEASURED（G2 契约）：design/final/contract/ 下无 detail.contract.json；仅有原型/UI_SPEC 散文与截图，无机器可读 roles/components/states/tolerances。 NOT_MEASURED（G1 测量）：无 HTML/Android UI IR 快照；2026-12-03/04 截图是 PNG，不含可复现路径/尺寸/样式参数。 NOT_MEASURED（G3 绑定）：仓库无 direct/component/layout/series/dynamic/exempt 归属字段或脚本；contract 的 htmlSelector/androidIds 只是桥接键，不等于 G3 合法归属。 NOT_MEASURED（G4 几何）：无 IR bounds diff，coverage/max_delta_dp 取不到。 NOT_MEASURED（G5 像素）：diff-ir.js 明确不做像素 diff；全仓无 12% 阈值，唯一提案为 EVIDENCE/2026-12-04/ui-ir-research/REPORT.md 附录B 的 SSIM0.97/全局2% 起始值（未校准、非 gate）；compare-1to1.js 缺失。 accepted=false：无 G5 证据，且 1:1 仍 0/14（workflow/metrics.json 2026-12-06）。",
+   "g3": {
+    "status": "NO_BINDINGS",
+    "note": "该面无契约/绑定账，不计 bound"
+   },
+   "g4": {
+    "status": "NOT_MEASURED",
+    "note": "无契约，无声明状态，无测量"
+   },
+   "stage_note": "阶段 = 该面已通过的最后一关；G4 未过则不因 G3 通过而升级为 accepted"
+  },
+  {
+   "id": "editor",
+   "name": "流程编辑器",
+   "task_ids": [
+    "AT-1TO1-012"
+   ],
+   "gates": {
+    "G1": false,
+    "G2": false,
+    "G3": false,
+    "G4": false,
+    "G5": false
+   },
+   "stage": "none",
+   "anchors": null,
+   "bound": null,
+   "coverage": null,
+   "geometry": {
+    "coverage": null,
+    "max_delta_dp": null,
+    "tool_threshold_dp": 4,
+    "pair_coverage": [],
+    "latest_evidence": null
+   },
+   "pixel": {
+    "status": "NOT_MEASURED",
+    "score": null
+   },
+   "accepted": false,
+   "evidence": [
+    "EVIDENCE/2026-12-04/task-0002/P4-screens/screens/editor-normal-390x844-dark.png",
+    "EVIDENCE/2026-12-04/task-0002/P4-screens/screens/editor-normal-390x844-dark.json",
+    "workflow/ui-1to1-closeout-tasks.json#AT-1TO1-012"
+   ],
+   "note": "NOT_MEASURED（G2 契约）：design/final/contract/ 下无 editor.contract.json；仅有原型/UI_SPEC 散文与截图，无机器可读 roles/components/states/tolerances。 NOT_MEASURED（G1 测量）：无 HTML/Android UI IR 快照；2026-12-03/04 截图是 PNG，不含可复现路径/尺寸/样式参数。 NOT_MEASURED（G3 绑定）：仓库无 direct/component/layout/series/dynamic/exempt 归属字段或脚本；contract 的 htmlSelector/androidIds 只是桥接键，不等于 G3 合法归属。 NOT_MEASURED（G4 几何）：无 IR bounds diff，coverage/max_delta_dp 取不到。 NOT_MEASURED（G5 像素）：diff-ir.js 明确不做像素 diff；全仓无 12% 阈值，唯一提案为 EVIDENCE/2026-12-04/ui-ir-research/REPORT.md 附录B 的 SSIM0.97/全局2% 起始值（未校准、非 gate）；compare-1to1.js 缺失。 accepted=false：无 G5 证据，且 1:1 仍 0/14（workflow/metrics.json 2026-12-06）。",
+   "g3": {
+    "status": "NO_BINDINGS",
+    "note": "该面无契约/绑定账，不计 bound"
+   },
+   "g4": {
+    "status": "NOT_MEASURED",
+    "note": "无契约，无声明状态，无测量"
+   },
+   "stage_note": "阶段 = 该面已通过的最后一关；G4 未过则不因 G3 通过而升级为 accepted"
+  },
+  {
+   "id": "templates",
+   "name": "模板库",
+   "task_ids": [
+    "AT-1TO1-010"
+   ],
+   "gates": {
+    "G1": false,
+    "G2": false,
+    "G3": false,
+    "G4": false,
+    "G5": false
+   },
+   "stage": "none",
+   "anchors": null,
+   "bound": null,
+   "coverage": null,
+   "geometry": {
+    "coverage": null,
+    "max_delta_dp": null,
+    "tool_threshold_dp": 4,
+    "pair_coverage": [],
+    "latest_evidence": null
+   },
+   "pixel": {
+    "status": "NOT_MEASURED",
+    "score": null
+   },
+   "accepted": false,
+   "evidence": [
+    "docs/audit/evidence/1to1/g2-2026-12-03/390/02-templates-390.png",
+    "docs/audit/2026-12-03-g2-device-verification.md",
+    "workflow/ui-1to1-closeout-tasks.json#AT-1TO1-010"
+   ],
+   "note": "NOT_MEASURED（G2 契约）：design/final/contract/ 下无 templates.contract.json；仅有原型/UI_SPEC 散文与截图，无机器可读 roles/components/states/tolerances。 NOT_MEASURED（G1 测量）：无 HTML/Android UI IR 快照；2026-12-03/04 截图是 PNG，不含可复现路径/尺寸/样式参数。 NOT_MEASURED（G3 绑定）：仓库无 direct/component/layout/series/dynamic/exempt 归属字段或脚本；contract 的 htmlSelector/androidIds 只是桥接键，不等于 G3 合法归属。 NOT_MEASURED（G4 几何）：无 IR bounds diff，coverage/max_delta_dp 取不到。 NOT_MEASURED（G5 像素）：diff-ir.js 明确不做像素 diff；全仓无 12% 阈值，唯一提案为 EVIDENCE/2026-12-04/ui-ir-research/REPORT.md 附录B 的 SSIM0.97/全局2% 起始值（未校准、非 gate）；compare-1to1.js 缺失。 accepted=false：无 G5 证据，且 1:1 仍 0/14（workflow/metrics.json 2026-12-06）。",
+   "g3": {
+    "status": "NO_BINDINGS",
+    "note": "该面无契约/绑定账，不计 bound"
+   },
+   "g4": {
+    "status": "NOT_MEASURED",
+    "note": "无契约，无声明状态，无测量"
+   },
+   "stage_note": "阶段 = 该面已通过的最后一关；G4 未过则不因 G3 通过而升级为 accepted"
+  },
+  {
+   "id": "tools",
+   "name": "工具",
+   "task_ids": [
+    "AT-1TO1-010"
+   ],
+   "gates": {
+    "G1": false,
+    "G2": false,
+    "G3": false,
+    "G4": false,
+    "G5": false
+   },
+   "stage": "none",
+   "anchors": null,
+   "bound": null,
+   "coverage": null,
+   "geometry": {
+    "coverage": null,
+    "max_delta_dp": null,
+    "tool_threshold_dp": 4,
+    "pair_coverage": [],
+    "latest_evidence": null
+   },
+   "pixel": {
+    "status": "NOT_MEASURED",
+    "score": null
+   },
+   "accepted": false,
+   "evidence": [
+    "docs/audit/evidence/1to1/g2-2026-12-03/390/04-tools-390.png",
+    "docs/audit/2026-12-03-g2-device-verification.md",
+    "workflow/ui-1to1-closeout-tasks.json#AT-1TO1-010"
+   ],
+   "note": "NOT_MEASURED（G2 契约）：design/final/contract/ 下无 tools.contract.json；仅有原型/UI_SPEC 散文与截图，无机器可读 roles/components/states/tolerances。 NOT_MEASURED（G1 测量）：无 HTML/Android UI IR 快照；2026-12-03/04 截图是 PNG，不含可复现路径/尺寸/样式参数。 NOT_MEASURED（G3 绑定）：仓库无 direct/component/layout/series/dynamic/exempt 归属字段或脚本；contract 的 htmlSelector/androidIds 只是桥接键，不等于 G3 合法归属。 NOT_MEASURED（G4 几何）：无 IR bounds diff，coverage/max_delta_dp 取不到。 NOT_MEASURED（G5 像素）：diff-ir.js 明确不做像素 diff；全仓无 12% 阈值，唯一提案为 EVIDENCE/2026-12-04/ui-ir-research/REPORT.md 附录B 的 SSIM0.97/全局2% 起始值（未校准、非 gate）；compare-1to1.js 缺失。 accepted=false：无 G5 证据，且 1:1 仍 0/14（workflow/metrics.json 2026-12-06）。",
+   "g3": {
+    "status": "NO_BINDINGS",
+    "note": "该面无契约/绑定账，不计 bound"
+   },
+   "g4": {
+    "status": "NOT_MEASURED",
+    "note": "无契约，无声明状态，无测量"
+   },
+   "stage_note": "阶段 = 该面已通过的最后一关；G4 未过则不因 G3 通过而升级为 accepted"
+  },
+  {
+   "id": "inbox",
+   "name": "收件箱",
+   "task_ids": [
+    "AT-1TO1-013"
+   ],
+   "gates": {
+    "G1": false,
+    "G2": false,
+    "G3": false,
+    "G4": false,
+    "G5": false
+   },
+   "stage": "none",
+   "anchors": null,
+   "bound": null,
+   "coverage": null,
+   "geometry": {
+    "coverage": null,
+    "max_delta_dp": null,
+    "tool_threshold_dp": 4,
+    "pair_coverage": [],
+    "latest_evidence": null
+   },
+   "pixel": {
+    "status": "NOT_MEASURED",
+    "score": null
+   },
+   "accepted": false,
+   "evidence": [
+    "docs/audit/evidence/1to1/g2-2026-12-03/390/05-inbox-390.png",
+    "docs/audit/2026-12-03-g2-device-verification.md",
+    "workflow/ui-1to1-closeout-tasks.json#AT-1TO1-013"
+   ],
+   "note": "NOT_MEASURED（G2 契约）：design/final/contract/ 下无 inbox.contract.json；仅有原型/UI_SPEC 散文与截图，无机器可读 roles/components/states/tolerances。 NOT_MEASURED（G1 测量）：无 HTML/Android UI IR 快照；2026-12-03/04 截图是 PNG，不含可复现路径/尺寸/样式参数。 NOT_MEASURED（G3 绑定）：仓库无 direct/component/layout/series/dynamic/exempt 归属字段或脚本；contract 的 htmlSelector/androidIds 只是桥接键，不等于 G3 合法归属。 NOT_MEASURED（G4 几何）：无 IR bounds diff，coverage/max_delta_dp 取不到。 NOT_MEASURED（G5 像素）：diff-ir.js 明确不做像素 diff；全仓无 12% 阈值，唯一提案为 EVIDENCE/2026-12-04/ui-ir-research/REPORT.md 附录B 的 SSIM0.97/全局2% 起始值（未校准、非 gate）；compare-1to1.js 缺失。 accepted=false：无 G5 证据，且 1:1 仍 0/14（workflow/metrics.json 2026-12-06）。",
+   "g3": {
+    "status": "NO_BINDINGS",
+    "note": "该面无契约/绑定账，不计 bound"
+   },
+   "g4": {
+    "status": "NOT_MEASURED",
+    "note": "无契约，无声明状态，无测量"
+   },
+   "stage_note": "阶段 = 该面已通过的最后一关；G4 未过则不因 G3 通过而升级为 accepted"
+  },
+  {
+   "id": "logs",
+   "name": "运行日志",
+   "task_ids": [
+    "AT-1TO1-013"
+   ],
+   "gates": {
+    "G1": false,
+    "G2": false,
+    "G3": false,
+    "G4": false,
+    "G5": false
+   },
+   "stage": "none",
+   "anchors": null,
+   "bound": null,
+   "coverage": null,
+   "geometry": {
+    "coverage": null,
+    "max_delta_dp": null,
+    "tool_threshold_dp": 4,
+    "pair_coverage": [],
+    "latest_evidence": null
+   },
+   "pixel": {
+    "status": "NOT_MEASURED",
+    "score": null
+   },
+   "accepted": false,
+   "evidence": [
+    "docs/audit/evidence/1to1/g2-2026-12-03/390/06-logs-390.png",
+    "docs/audit/2026-12-03-g2-device-verification.md",
+    "workflow/ui-1to1-closeout-tasks.json#AT-1TO1-013"
+   ],
+   "note": "NOT_MEASURED（G2 契约）：design/final/contract/ 下无 logs.contract.json；仅有原型/UI_SPEC 散文与截图，无机器可读 roles/components/states/tolerances。 NOT_MEASURED（G1 测量）：无 HTML/Android UI IR 快照；2026-12-03/04 截图是 PNG，不含可复现路径/尺寸/样式参数。 NOT_MEASURED（G3 绑定）：仓库无 direct/component/layout/series/dynamic/exempt 归属字段或脚本；contract 的 htmlSelector/androidIds 只是桥接键，不等于 G3 合法归属。 NOT_MEASURED（G4 几何）：无 IR bounds diff，coverage/max_delta_dp 取不到。 NOT_MEASURED（G5 像素）：diff-ir.js 明确不做像素 diff；全仓无 12% 阈值，唯一提案为 EVIDENCE/2026-12-04/ui-ir-research/REPORT.md 附录B 的 SSIM0.97/全局2% 起始值（未校准、非 gate）；compare-1to1.js 缺失。 accepted=false：无 G5 证据，且 1:1 仍 0/14（workflow/metrics.json 2026-12-06）。",
+   "g3": {
+    "status": "NO_BINDINGS",
+    "note": "该面无契约/绑定账，不计 bound"
+   },
+   "g4": {
+    "status": "NOT_MEASURED",
+    "note": "无契约，无声明状态，无测量"
+   },
+   "stage_note": "阶段 = 该面已通过的最后一关；G4 未过则不因 G3 通过而升级为 accepted"
+  },
+  {
+   "id": "run",
+   "name": "运行详情",
+   "task_ids": [
+    "AT-1TO1-013"
+   ],
+   "gates": {
+    "G1": false,
+    "G2": false,
+    "G3": false,
+    "G4": false,
+    "G5": false
+   },
+   "stage": "none",
+   "anchors": null,
+   "bound": null,
+   "coverage": null,
+   "geometry": {
+    "coverage": null,
+    "max_delta_dp": null,
+    "tool_threshold_dp": 4,
+    "pair_coverage": [],
+    "latest_evidence": null
+   },
+   "pixel": {
+    "status": "NOT_MEASURED",
+    "score": null
+   },
+   "accepted": false,
+   "evidence": [
+    "EVIDENCE/2026-12-04/task-0002/P4-screens/screens/run-sim-running-390x844-dark.png",
+    "EVIDENCE/2026-12-04/task-0002/P4-screens/screens/run-sim-running-390x844-dark.json",
+    "docs/audit/2026-12-03-g2-device-verification.md"
+   ],
+   "note": "NOT_MEASURED（G2 契约）：design/final/contract/ 下无 run.contract.json；仅有原型/UI_SPEC 散文与截图，无机器可读 roles/components/states/tolerances。 NOT_MEASURED（G1 测量）：无 HTML/Android UI IR 快照；2026-12-03/04 截图是 PNG，不含可复现路径/尺寸/样式参数。 NOT_MEASURED（G3 绑定）：仓库无 direct/component/layout/series/dynamic/exempt 归属字段或脚本；contract 的 htmlSelector/androidIds 只是桥接键，不等于 G3 合法归属。 NOT_MEASURED（G4 几何）：无 IR bounds diff，coverage/max_delta_dp 取不到。 NOT_MEASURED（G5 像素）：diff-ir.js 明确不做像素 diff；全仓无 12% 阈值，唯一提案为 EVIDENCE/2026-12-04/ui-ir-research/REPORT.md 附录B 的 SSIM0.97/全局2% 起始值（未校准、非 gate）；compare-1to1.js 缺失。 accepted=false：无 G5 证据，且 1:1 仍 0/14（workflow/metrics.json 2026-12-06）。",
+   "g3": {
+    "status": "NO_BINDINGS",
+    "note": "该面无契约/绑定账，不计 bound"
+   },
+   "g4": {
+    "status": "NOT_MEASURED",
+    "note": "无契约，无声明状态，无测量"
+   },
+   "stage_note": "阶段 = 该面已通过的最后一关；G4 未过则不因 G3 通过而升级为 accepted"
+  },
+  {
+   "id": "settings",
+   "name": "设置",
+   "task_ids": [
+    "AT-1TO1-014"
+   ],
+   "gates": {
+    "G1": false,
+    "G2": false,
+    "G3": false,
+    "G4": false,
+    "G5": false
+   },
+   "stage": "none",
+   "anchors": null,
+   "bound": null,
+   "coverage": null,
+   "geometry": {
+    "coverage": null,
+    "max_delta_dp": null,
+    "tool_threshold_dp": 4,
+    "pair_coverage": [],
+    "latest_evidence": null
+   },
+   "pixel": {
+    "status": "NOT_MEASURED",
+    "score": null
+   },
+   "accepted": false,
+   "evidence": [
+    "EVIDENCE/2026-12-04/task-0002/P4-screens/screens/settings-normal-390x844-dark.png",
+    "EVIDENCE/2026-12-04/task-0002/P4-screens/screens/settings-normal-390x844-dark.json"
+   ],
+   "note": "NOT_MEASURED（G2 契约）：design/final/contract/ 下无 settings.contract.json；仅有原型/UI_SPEC 散文与截图，无机器可读 roles/components/states/tolerances。 NOT_MEASURED（G1 测量）：无 HTML/Android UI IR 快照；2026-12-03/04 截图是 PNG，不含可复现路径/尺寸/样式参数。 NOT_MEASURED（G3 绑定）：仓库无 direct/component/layout/series/dynamic/exempt 归属字段或脚本；contract 的 htmlSelector/androidIds 只是桥接键，不等于 G3 合法归属。 NOT_MEASURED（G4 几何）：无 IR bounds diff，coverage/max_delta_dp 取不到。 NOT_MEASURED（G5 像素）：diff-ir.js 明确不做像素 diff；全仓无 12% 阈值，唯一提案为 EVIDENCE/2026-12-04/ui-ir-research/REPORT.md 附录B 的 SSIM0.97/全局2% 起始值（未校准、非 gate）；compare-1to1.js 缺失。 accepted=false：无 G5 证据，且 1:1 仍 0/14（workflow/metrics.json 2026-12-06）。",
+   "g3": {
+    "status": "NO_BINDINGS",
+    "note": "该面无契约/绑定账，不计 bound"
+   },
+   "g4": {
+    "status": "NOT_MEASURED",
+    "note": "无契约，无声明状态，无测量"
+   },
+   "stage_note": "阶段 = 该面已通过的最后一关；G4 未过则不因 G3 通过而升级为 accepted"
+  },
+  {
+   "id": "permissions",
+   "name": "权限",
+   "task_ids": [
+    "AT-1TO1-014"
+   ],
+   "gates": {
+    "G1": false,
+    "G2": false,
+    "G3": false,
+    "G4": false,
+    "G5": false
+   },
+   "stage": "none",
+   "anchors": null,
+   "bound": null,
+   "coverage": null,
+   "geometry": {
+    "coverage": null,
+    "max_delta_dp": null,
+    "tool_threshold_dp": 4,
+    "pair_coverage": [],
+    "latest_evidence": null
+   },
+   "pixel": {
+    "status": "NOT_MEASURED",
+    "score": null
+   },
+   "accepted": false,
+   "evidence": [
+    "EVIDENCE/2026-12-04/task-0002/P4-screens/screens/permissions-normal-390x844-dark.png",
+    "EVIDENCE/2026-12-04/task-0002/P4-screens/screens/permissions-normal-390x844-dark.json"
+   ],
+   "note": "NOT_MEASURED（G2 契约）：design/final/contract/ 下无 permissions.contract.json；仅有原型/UI_SPEC 散文与截图，无机器可读 roles/components/states/tolerances。 NOT_MEASURED（G1 测量）：无 HTML/Android UI IR 快照；2026-12-03/04 截图是 PNG，不含可复现路径/尺寸/样式参数。 NOT_MEASURED（G3 绑定）：仓库无 direct/component/layout/series/dynamic/exempt 归属字段或脚本；contract 的 htmlSelector/androidIds 只是桥接键，不等于 G3 合法归属。 NOT_MEASURED（G4 几何）：无 IR bounds diff，coverage/max_delta_dp 取不到。 NOT_MEASURED（G5 像素）：diff-ir.js 明确不做像素 diff；全仓无 12% 阈值，唯一提案为 EVIDENCE/2026-12-04/ui-ir-research/REPORT.md 附录B 的 SSIM0.97/全局2% 起始值（未校准、非 gate）；compare-1to1.js 缺失。 accepted=false：无 G5 证据，且 1:1 仍 0/14（workflow/metrics.json 2026-12-06）。",
+   "g3": {
+    "status": "NO_BINDINGS",
+    "note": "该面无契约/绑定账，不计 bound"
+   },
+   "g4": {
+    "status": "NOT_MEASURED",
+    "note": "无契约，无声明状态，无测量"
+   },
+   "stage_note": "阶段 = 该面已通过的最后一关；G4 未过则不因 G3 通过而升级为 accepted"
+  },
+  {
+   "id": "signal",
+   "name": "SignalHub 信号",
+   "task_ids": [
+    "AT-1TO1-014"
+   ],
+   "gates": {
+    "G1": false,
+    "G2": false,
+    "G3": false,
+    "G4": false,
+    "G5": false
+   },
+   "stage": "none",
+   "anchors": null,
+   "bound": null,
+   "coverage": null,
+   "geometry": {
+    "coverage": null,
+    "max_delta_dp": null,
+    "tool_threshold_dp": 4,
+    "pair_coverage": [],
+    "latest_evidence": null
+   },
+   "pixel": {
+    "status": "NOT_MEASURED",
+    "score": null
+   },
+   "accepted": false,
+   "evidence": [
+    "EVIDENCE/2026-12-04/task-0002/P4-screens/screens/signal-normal-390x844-dark.png",
+    "EVIDENCE/2026-12-04/task-0002/P4-screens/screens/signal-normal-390x844-dark.json"
+   ],
+   "note": "NOT_MEASURED（G2 契约）：design/final/contract/ 下无 signal.contract.json；仅有原型/UI_SPEC 散文与截图，无机器可读 roles/components/states/tolerances。 NOT_MEASURED（G1 测量）：无 HTML/Android UI IR 快照；2026-12-03/04 截图是 PNG，不含可复现路径/尺寸/样式参数。 NOT_MEASURED（G3 绑定）：仓库无 direct/component/layout/series/dynamic/exempt 归属字段或脚本；contract 的 htmlSelector/androidIds 只是桥接键，不等于 G3 合法归属。 NOT_MEASURED（G4 几何）：无 IR bounds diff，coverage/max_delta_dp 取不到。 NOT_MEASURED（G5 像素）：diff-ir.js 明确不做像素 diff；全仓无 12% 阈值，唯一提案为 EVIDENCE/2026-12-04/ui-ir-research/REPORT.md 附录B 的 SSIM0.97/全局2% 起始值（未校准、非 gate）；compare-1to1.js 缺失。 accepted=false：无 G5 证据，且 1:1 仍 0/14（workflow/metrics.json 2026-12-06）。",
+   "g3": {
+    "status": "NO_BINDINGS",
+    "note": "该面无契约/绑定账，不计 bound"
+   },
+   "g4": {
+    "status": "NOT_MEASURED",
+    "note": "无契约，无声明状态，无测量"
+   },
+   "stage_note": "阶段 = 该面已通过的最后一关；G4 未过则不因 G3 通过而升级为 accepted"
+  },
+  {
+   "id": "llm",
+   "name": "LLM 配置",
+   "task_ids": [
+    "AT-1TO1-014"
+   ],
+   "gates": {
+    "G1": false,
+    "G2": false,
+    "G3": false,
+    "G4": false,
+    "G5": false
+   },
+   "stage": "none",
+   "anchors": null,
+   "bound": null,
+   "coverage": null,
+   "geometry": {
+    "coverage": null,
+    "max_delta_dp": null,
+    "tool_threshold_dp": 4,
+    "pair_coverage": [],
+    "latest_evidence": null
+   },
+   "pixel": {
+    "status": "NOT_MEASURED",
+    "score": null
+   },
+   "accepted": false,
+   "evidence": [
+    "EVIDENCE/2026-12-04/task-0002/P4-screens/screens/llm-normal-390x844-dark.png",
+    "EVIDENCE/2026-12-04/task-0002/P4-screens/screens/llm-normal-390x844-dark.json"
+   ],
+   "note": "NOT_MEASURED（G2 契约）：design/final/contract/ 下无 llm.contract.json；仅有原型/UI_SPEC 散文与截图，无机器可读 roles/components/states/tolerances。 NOT_MEASURED（G1 测量）：无 HTML/Android UI IR 快照；2026-12-03/04 截图是 PNG，不含可复现路径/尺寸/样式参数。 NOT_MEASURED（G3 绑定）：仓库无 direct/component/layout/series/dynamic/exempt 归属字段或脚本；contract 的 htmlSelector/androidIds 只是桥接键，不等于 G3 合法归属。 NOT_MEASURED（G4 几何）：无 IR bounds diff，coverage/max_delta_dp 取不到。 NOT_MEASURED（G5 像素）：diff-ir.js 明确不做像素 diff；全仓无 12% 阈值，唯一提案为 EVIDENCE/2026-12-04/ui-ir-research/REPORT.md 附录B 的 SSIM0.97/全局2% 起始值（未校准、非 gate）；compare-1to1.js 缺失。 accepted=false：无 G5 证据，且 1:1 仍 0/14（workflow/metrics.json 2026-12-06）。",
+   "g3": {
+    "status": "NO_BINDINGS",
+    "note": "该面无契约/绑定账，不计 bound"
+   },
+   "g4": {
+    "status": "NOT_MEASURED",
+    "note": "无契约，无声明状态，无测量"
+   },
+   "stage_note": "阶段 = 该面已通过的最后一关；G4 未过则不因 G3 通过而升级为 accepted"
+  },
+  {
+   "id": "system",
+   "name": "系统",
+   "task_ids": [
+    "AT-1TO1-014"
+   ],
+   "gates": {
+    "G1": false,
+    "G2": false,
+    "G3": false,
+    "G4": false,
+    "G5": false
+   },
+   "stage": "none",
+   "anchors": null,
+   "bound": null,
+   "coverage": null,
+   "geometry": {
+    "coverage": null,
+    "max_delta_dp": null,
+    "tool_threshold_dp": 4,
+    "pair_coverage": [],
+    "latest_evidence": null
+   },
+   "pixel": {
+    "status": "NOT_MEASURED",
+    "score": null
+   },
+   "accepted": false,
+   "evidence": [
+    "EVIDENCE/2026-12-04/task-0002/P4-screens/screens/system-normal-390x844-dark.png",
+    "EVIDENCE/2026-12-04/task-0002/P4-screens/screens/system-normal-390x844-dark.json"
+   ],
+   "note": "NOT_MEASURED（G2 契约）：design/final/contract/ 下无 system.contract.json；仅有原型/UI_SPEC 散文与截图，无机器可读 roles/components/states/tolerances。 NOT_MEASURED（G1 测量）：无 HTML/Android UI IR 快照；2026-12-03/04 截图是 PNG，不含可复现路径/尺寸/样式参数。 NOT_MEASURED（G3 绑定）：仓库无 direct/component/layout/series/dynamic/exempt 归属字段或脚本；contract 的 htmlSelector/androidIds 只是桥接键，不等于 G3 合法归属。 NOT_MEASURED（G4 几何）：无 IR bounds diff，coverage/max_delta_dp 取不到。 NOT_MEASURED（G5 像素）：diff-ir.js 明确不做像素 diff；全仓无 12% 阈值，唯一提案为 EVIDENCE/2026-12-04/ui-ir-research/REPORT.md 附录B 的 SSIM0.97/全局2% 起始值（未校准、非 gate）；compare-1to1.js 缺失。 accepted=false：无 G5 证据，且 1:1 仍 0/14（workflow/metrics.json 2026-12-06）。",
+   "g3": {
+    "status": "NO_BINDINGS",
+    "note": "该面无契约/绑定账，不计 bound"
+   },
+   "g4": {
+    "status": "NOT_MEASURED",
+    "note": "无契约，无声明状态，无测量"
+   },
+   "stage_note": "阶段 = 该面已通过的最后一关；G4 未过则不因 G3 通过而升级为 accepted"
+  }
+ ],
+ "g4_not_accepted": [],
+ "near_g4_not_accepted": [
+  {
+   "id": "home",
+   "pixel_diff_pct": null,
+   "threshold_pct": null,
+   "evidence": "EVIDENCE/2026-12-06/recheck/gate-home-empty/diff-home-empty-vs-empty.json",
+   "reason": "未达严格 G4：coverage=0.4（>=0.95 不满足），max_delta_dp=2（<=2 不满足/部分满足）；仅有 390 dark 单/双态 IR，像素层未测，accepted=false。"
+  },
+  {
+   "id": "tasks",
+   "pixel_diff_pct": null,
+   "threshold_pct": null,
+   "evidence": "EVIDENCE/2026-12-06/recheck/gate-empty/diff-tasks-empty-vs-empty.json",
+   "reason": "未达严格 G4：coverage=0.875（>=0.95 不满足），max_delta_dp=4（<=2 不满足/部分满足）；仅有 390 dark 单/双态 IR，像素层未测，accepted=false。"
+  }
+ ],
+ "next_batch": [
+  {
+   "id": "tasks",
+   "why": "已有契约 + 2 对 comparable IR gate（2026-12-06 recheck 复跑 PASS），补 loading/error/denied/long 与 360/420/light 即可向 G3/G4 推进；注意 normal 对 row y=-4dp 超 G4 的 2dp 口径（工具 4dp 阈值未拦）。"
+  },
+  {
+   "id": "home",
+   "why": "已有契约 + home empty 1 对 IR gate；补 normal/running/loading/error/denied 与 360/420/light/fontScale 证据，复制 tasks 的双态路径。"
+  },
+  {
+   "id": "templates",
+   "why": "2026-12-03 已有 390 dark 设备截图 + 共享 PlatformSheet/FilterRow 已接；缺 contract，先写契约再跑 IR，是 12 个无契约面中成本最低的之一。"
+  },
+  {
+   "id": "logs",
+   "why": "2026-12-03 截图 + ui-states/logs-filter-fail 证据 + 共享筛选 chips；缺 contract，筛选/空态结构清晰，适合第三个切片。"
+  },
+  {
+   "id": "inbox",
+   "why": "2026-12-03 截图（空队列/最近 CLOSED）；缺 contract，与 logs 同属 AT-1TO1-013，可共用 service-flow 归属。"
+  }
+ ],
+ "blockers": [
+  {
+   "id": "G3-TAXONOMY-MISSING",
+   "detail": "G3 要求每个锚点有 direct/component/layout/series/dynamic/exempt 合法归属；现有 contract/IR/checker 均无该字段或枚举。EVIDENCE/2026-12-04/ui-ir-research/REPORT.md §7.3 仅提案 bound/manual/missing+reason，未被 tools/ui-ir 实现。",
+   "needs": "必须由人裁决：先定六分类枚举、落库位置（contract 扩展或独立绑定账）与 exempt 条件；AI 可起草 schema/脚本，但口径需 design/qa 确认。"
+  },
+  {
+   "id": "PIXEL-GATE-ABSENT",
+   "detail": "无像素 diff 工具与输出；workflow/ui-1to1-closeout.yaml G3/G5 引用 node tools/audit/compare-1to1.js --fail-under 10，但该文件不存在（tools/audit 仅 4 个脚本）。全仓检索无 12% 阈值；唯一像素阈值提案是 ui-ir-research REPORT 附录B 的 SSIM0.97/全局2% 起始值，明确未校准、非 gate。",
+   "needs": "必须由人裁决像素门槛（是否采用 2%/SSIM0.97 或另定）与同数据态配对/裁剪规则；QA 实现 compare 工具。"
+  },
+  {
+   "id": "G4-DENOMINATOR-AND-2DP",
+   "detail": "G4 覆盖率分母（全部契约节 vs 该态可见节）与 <=2dp 是否排除滚动裁剪轴（clippedBottom）未定义。tasks normal 的 row y=-4dp 在工具 4dp 阈值下 mismatch=false，但按账本 <=2dp 口径不过；home 实测轴 max=2dp。",
+   "needs": "必须由人裁决口径；之后 AI 可在 aggregate.py/diff-ir.js 落地统一计算。"
+  },
+  {
+   "id": "DEVICE-BLOCKED",
+   "detail": "emulator-5554 间歇可用且 cn.ln28.* 测试台抢前台/禁用包；真机 RPT0220428003767 adb offline（workflow/ui-1to1-closeout-state.json blockers，2026-12-05）；12 面无运行时 IR，360/420/light/RTL/横屏/TalkBack 缺证据。",
+   "needs": "必须由人：解锁真机 USB 调试或提供干净 AVD；AI 无法自行解决设备占用/授权。"
+  },
+  {
+   "id": "G5-ACCEPTANCE-EMPTY",
+   "detail": "无任何 G5 证据（状态/行为/可访问性 + 同数据态像素）；1:1 仍 0/14（workflow/metrics.json as_of 2026-12-06）；AT-1TO1-021/022 仍 todo。",
+   "needs": "必须由人：design/qa/release 独立复核并裁决 accepted；AI 不能自签 accepted=true。"
+  },
+  {
+   "id": "UNCOMMITTED-WORKTREE",
+   "detail": "EVIDENCE/2026-12-06/fresh-audit/REPORT.md §2 记录 45 个未提交文件，HEAD 8c11463 不能完整复现当前 UI 证据与脚本；本任务只读仓库、不提交。",
+   "needs": "必须由人决定 checkpoint 提交范围与时机。"
+  }
+ ],
+ "task_graph": {
+  "file": "workflow/ui-1to1-closeout-tasks.json",
+  "total": 22,
+  "done": 3,
+  "doing": 10,
+  "todo": 9,
+  "blocked": 0,
+  "by_gate": {
+   "G0": {
+    "done": 3
+   },
+   "G1": {
+    "doing": 4
+   },
+   "G2": {
+    "doing": 6,
+    "todo": 1
+   },
+   "G3": {
+    "todo": 3
+   },
+   "G4": {
+    "todo": 3
+   },
+   "G5": {
+    "todo": 2
+   }
+  },
+  "surface_task_map": {
+   "home": [
+    "AT-1TO1-008"
+   ],
+   "tasks": [
+    "AT-1TO1-009"
+   ],
+   "templates": [
+    "AT-1TO1-010"
+   ],
+   "tools": [
+    "AT-1TO1-010"
+   ],
+   "detail": [
+    "AT-1TO1-011"
+   ],
+   "editor": [
+    "AT-1TO1-012"
+   ],
+   "inbox": [
+    "AT-1TO1-013"
+   ],
+   "logs": [
+    "AT-1TO1-013"
+   ],
+   "run": [
+    "AT-1TO1-013"
+   ],
+   "settings": [
+    "AT-1TO1-014"
+   ],
+   "permissions": [
+    "AT-1TO1-014"
+   ],
+   "signal": [
+    "AT-1TO1-014"
+   ],
+   "llm": [
+    "AT-1TO1-014"
+   ],
+   "system": [
+    "AT-1TO1-014"
+   ]
+  },
+  "cross_cutting_tasks": [
+   "AT-1TO1-001",
+   "AT-1TO1-002",
+   "AT-1TO1-003",
+   "AT-1TO1-004",
+   "AT-1TO1-005",
+   "AT-1TO1-006",
+   "AT-1TO1-007",
+   "AT-1TO1-015",
+   "AT-1TO1-016",
+   "AT-1TO1-017",
+   "AT-1TO1-018",
+   "AT-1TO1-019",
+   "AT-1TO1-020",
+   "AT-1TO1-021",
+   "AT-1TO1-022"
+  ],
+  "note": "任务图 gate（G0-G5 工作流阶段）与本账 G1-G5 契约阶段是两套口径，勿混用。"
+ },
+ "caliber_notes": [
+  "结构 PASS（check-ui-contract 静态检查）≠ 几何 PASS（diff-ir 4dp 工具阈值）≠ 到 G4（账本 >=95% 覆盖 + <=2dp）≠ accepted（G5 证据）。",
+  "workflow/ui-1to1-closeout.yaml 的 G0-G5 是任务图阶段（G0 构图冻结/G1 共享组件/G2 页面 parity/G2.5 IR 桥/G3 状态视口/G4 真实 E2E/G5 验收交付）；本账 G1-G5 是契约矩阵阶段，同名不同义。",
+  "accepted 全 false：无 G5 证据；1:1 0/14（workflow/metrics.json 2026-12-06）。",
+  "像素差全部 null：diff-ir 不做像素 diff，仓库无强制像素门槛；12% 阈值在仓库中不存在。"
+ ],
+ "rules": {
+  "source": "docs/governance/MEASUREMENT-RULES.md",
+  "as_of": "2026-12-08",
+  "g3": {
+   "classes": [
+    "direct",
+    "component",
+    "layout",
+    "series",
+    "dynamic",
+    "exempt"
+   ],
+   "exempt_excluded_from_bound": true,
+   "checker": "python tools/ui-ir/bind_anchors.py --check"
+  },
+  "g4": {
+   "coverage_min": 0.95,
+   "delta_dp": 2,
+   "tool_delta_dp": 4,
+   "denominator": "contract_anchors_x_declared_states",
+   "denominator_rule": "每页分母 = 契约全部锚点数 × stateModel.screenState(5) × dataFixture(5) = 锚点 × 25 个声明状态（交叉乘积）。没跑的状态标 NOT_MEASURED，不得剔除、不得换小分母；可见态覆盖只能作为诊断列，不能替代分母。",
+   "coverage_rule": "按状态：anchors_measured / anchors_total（有有效几何证据的锚点才算测量）；页面级诊断并集 = 有测量锚点并集 / 18（home 10 + tasks 8）。",
+   "clipped": "axis_only_excluded_with_reason_and_screenshot",
+   "clipped_rule": "滚动容器内节点：交叉轴按 2dp；滚动轴只有在‘节点完全可见且 offset 与原型快照一致’时才比较，否则标 CLIPPED，记录原因 + 截图证据路径，只排除该轴、不排除节点、不放宽到 4dp。",
+   "tool_tolerance_note": "tools/ui-ir/diff-ir.js 的 4dp 阈值是工具容差（tool_delta_dp），不得修改；AutoTask 账本判定一律 delta_dp=2。",
+   "pass_rule": "该页所有声明状态都有测量 + 总覆盖 ≥ coverage_min(0.95) + 非裁剪轴关键偏差 ≤ delta_dp(2dp)。"
+  },
+  "pixel": {
+   "metric": "ssim",
+   "threshold": 0.97,
+   "status": "provisional_uncalibrated",
+   "use": "candidate_ranking_only",
+   "can_produce_accepted": false,
+   "calibration_required": {
+    "surfaces_min": 3,
+    "same_state": true,
+    "same_viewport": true
+   },
+   "note": "provisional SSIM 0.97 仅用于候选排序；校准前像素列只能写 NOT_MEASURED / PROVISIONAL，不写分数，永远不能产生 accepted=true。外部项目 Sleepware 的百分比阈值属于其他项目，不进入 AutoTask 账本或任何配置/页面。"
+  },
+  "ruler": "design/final/contract/RULER.md"
+ },
+ "g4_source": "EVIDENCE/2026-12-08/g4-eval/g4-state.json",
+ "bindings_source": "design/final/contract/*.bindings.json"
+}

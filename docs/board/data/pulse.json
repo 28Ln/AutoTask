@@ -1,0 +1,2044 @@
+{
+  "generated_at": "2026-12-07T22:34:09+08:00",
+  "repo": "autotask",
+  "window": {
+    "days": 7,
+    "since_arg": "7 days ago",
+    "generated_at": "2026-12-07T22:34:09+08:00",
+    "timezone": "UTC+08:00"
+  },
+  "window_days": 7,
+  "branch_current": "main",
+  "branches": [
+    {
+      "name": "main",
+      "sha": "8c11463",
+      "date": "2026-12-04",
+      "subject": "docs(evidence): record 129 unique JVM tests",
+      "ahead": 0,
+      "behind": 0,
+      "upstream": "origin/main",
+      "upstream_ahead": 0,
+      "upstream_behind": 0,
+      "current": true
+    }
+  ],
+  "commits": [
+    {
+      "sha": "8c11463",
+      "date": "2026-12-04",
+      "author": "AutoTask AI",
+      "subject": "docs(evidence): record 129 unique JVM tests",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "evidence",
+      "modules": [
+        "证据"
+      ],
+      "files": 2
+    },
+    {
+      "sha": "353cdcc",
+      "date": "2026-12-04",
+      "author": "AutoTask AI",
+      "subject": "docs(governance): record P4/P5 verification and residual P4 gap",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "governance",
+      "modules": [
+        "任务卡",
+        "工作流",
+        "根目录",
+        "证据",
+        "项目真值"
+      ],
+      "files": 9
+    },
+    {
+      "sha": "427ac78",
+      "date": "2026-12-04",
+      "author": "AutoTask AI",
+      "subject": "test(cleanup): archive Example templates and capture P4 evidence",
+      "type": "test",
+      "direction": "测试",
+      "scope": "cleanup",
+      "modules": [
+        "UI自动化",
+        "任务引擎",
+        "共享库",
+        "审计文档",
+        "工作流",
+        "文档",
+        "文档导出",
+        "文档归档",
+        "证据",
+        "辅助套件",
+        "项目真值"
+      ],
+      "files": 68
+    },
+    {
+      "sha": "866ba8a",
+      "date": "2026-12-04",
+      "author": "AutoTask AI",
+      "subject": "docs(governance): close M-V2.1 audit trail",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "governance",
+      "modules": [
+        "任务卡",
+        "工作流",
+        "根目录",
+        "证据",
+        "项目真值"
+      ],
+      "files": 10
+    },
+    {
+      "sha": "960eaea",
+      "date": "2026-12-04",
+      "author": "AutoTask AI",
+      "subject": "feat(observability): persist runs and logs, gate evidence",
+      "type": "feat",
+      "direction": "功能",
+      "scope": "observability",
+      "modules": [
+        "CI",
+        "任务引擎",
+        "审计文档",
+        "工作流",
+        "应用",
+        "文档",
+        "文档导出",
+        "根目录",
+        "治理脚本",
+        "脚本",
+        "证据",
+        "项目真值"
+      ],
+      "files": 68
+    },
+    {
+      "sha": "dcde891",
+      "date": "2026-12-04",
+      "author": "Ln28",
+      "subject": "chore(night): freeze M-V2.1 baseline",
+      "type": "chore",
+      "direction": "维护",
+      "scope": "night",
+      "modules": [
+        "工作流",
+        "证据",
+        "项目真值"
+      ],
+      "files": 18
+    },
+    {
+      "sha": "f0189e7",
+      "date": "2026-12-04",
+      "author": "Ln28",
+      "subject": "docs(plan): add M-V2.1 delivery hardening audit and night prompt",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "plan",
+      "modules": [
+        "任务卡",
+        "根目录",
+        "证据"
+      ],
+      "files": 7
+    },
+    {
+      "sha": "f09348e",
+      "date": "2026-12-03",
+      "author": "Ln28",
+      "subject": "docs(governance): record CI verification in closure report",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "governance",
+      "modules": [
+        "根目录",
+        "证据"
+      ],
+      "files": 4
+    },
+    {
+      "sha": "2c035da",
+      "date": "2026-12-03",
+      "author": "Ln28",
+      "subject": "ci: fetch full history for freshness gate",
+      "type": "ci",
+      "direction": "其他",
+      "scope": "",
+      "modules": [
+        "CI"
+      ],
+      "files": 1
+    },
+    {
+      "sha": "bf4a886",
+      "date": "2026-12-03",
+      "author": "Ln28",
+      "subject": "ci: keep legacy lint non-blocking while V2 gate runs",
+      "type": "ci",
+      "direction": "其他",
+      "scope": "",
+      "modules": [
+        "CI"
+      ],
+      "files": 1
+    },
+    {
+      "sha": "dc33569",
+      "date": "2026-12-03",
+      "author": "Ln28",
+      "subject": "ci: make Gradle wrapper executable on runner",
+      "type": "ci",
+      "direction": "其他",
+      "scope": "",
+      "modules": [
+        "CI"
+      ],
+      "files": 1
+    },
+    {
+      "sha": "3759502",
+      "date": "2026-12-03",
+      "author": "Ln28",
+      "subject": "chore(governance): record V2.0-Core closure",
+      "type": "chore",
+      "direction": "维护",
+      "scope": "governance",
+      "modules": [
+        "工作流",
+        "根目录",
+        "证据",
+        "项目真值"
+      ],
+      "files": 6
+    },
+    {
+      "sha": "8c4e74f",
+      "date": "2026-12-03",
+      "author": "Ln28",
+      "subject": "chore(governance): finalize V2.0-Core acceptance",
+      "type": "chore",
+      "direction": "维护",
+      "scope": "governance",
+      "modules": [
+        "CI",
+        "任务卡",
+        "工作流",
+        "根目录",
+        "治理文档",
+        "治理脚本",
+        "证据",
+        "项目真值"
+      ],
+      "files": 28
+    },
+    {
+      "sha": "bf4d0c3",
+      "date": "2026-12-03",
+      "author": "Ln28",
+      "subject": "chore: catch stale R4 freeze wording",
+      "type": "chore",
+      "direction": "维护",
+      "scope": "",
+      "modules": [
+        "工具",
+        "治理文档",
+        "项目真值"
+      ],
+      "files": 3
+    },
+    {
+      "sha": "1d1bc3c",
+      "date": "2026-12-03",
+      "author": "Ln28",
+      "subject": "docs: record R4 cold-start audit passed",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "",
+      "modules": [
+        "工作流",
+        "根目录",
+        "治理文档",
+        "项目真值"
+      ],
+      "files": 6
+    },
+    {
+      "sha": "19770f6",
+      "date": "2026-12-03",
+      "author": "Ln28",
+      "subject": "docs: mark R3 complete in truth",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "",
+      "modules": [
+        "项目真值"
+      ],
+      "files": 1
+    },
+    {
+      "sha": "a7cde76",
+      "date": "2026-12-03",
+      "author": "Ln28",
+      "subject": "fix: keep machine-local evidence out of progress state",
+      "type": "fix",
+      "direction": "修复",
+      "scope": "",
+      "modules": [
+        "工作流",
+        "工具",
+        "项目真值"
+      ],
+      "files": 3
+    },
+    {
+      "sha": "594add7",
+      "date": "2026-12-03",
+      "author": "Ln28",
+      "subject": "fix: align root data chain (R3)",
+      "type": "fix",
+      "direction": "修复",
+      "scope": "R3",
+      "modules": [
+        "CI",
+        "审计文档",
+        "工作流",
+        "工具",
+        "文档",
+        "文档导出",
+        "文档归档",
+        "根目录",
+        "治理文档",
+        "项目真值"
+      ],
+      "files": 20
+    },
+    {
+      "sha": "d54d615",
+      "date": "2026-12-03",
+      "author": "Ln28",
+      "subject": "docs: add R2 adversarial audit",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "",
+      "modules": [
+        "审计文档",
+        "工作流",
+        "项目真值"
+      ],
+      "files": 3
+    },
+    {
+      "sha": "7f948a6",
+      "date": "2026-12-03",
+      "author": "Ln28",
+      "subject": "docs: add R1 freeze inventory",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "",
+      "modules": [
+        "审计文档",
+        "工作流",
+        "项目真值"
+      ],
+      "files": 3
+    },
+    {
+      "sha": "0540203",
+      "date": "2026-12-03",
+      "author": "Ln28",
+      "subject": "docs: add AI handoff and sync design starter resources",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "",
+      "modules": [
+        "工作流",
+        "根目录",
+        "治理文档",
+        "注册清单",
+        "清单",
+        "设计",
+        "项目真值"
+      ],
+      "files": 17
+    },
+    {
+      "sha": "ec7450c",
+      "date": "2026-12-03",
+      "author": "Ln28",
+      "subject": "docs(audit): record root integrity findings and stop line",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "audit",
+      "modules": [
+        "审计文档"
+      ],
+      "files": 1
+    },
+    {
+      "sha": "9387fc5",
+      "date": "2026-12-03",
+      "author": "Ln28",
+      "subject": "docs: refresh progress generation anchor",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "",
+      "modules": [
+        "工作流",
+        "项目真值"
+      ],
+      "files": 2
+    },
+    {
+      "sha": "d561df8",
+      "date": "2026-12-03",
+      "author": "Ln28",
+      "subject": "docs: sync tracked count after governance calibration",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "",
+      "modules": [
+        "工作流",
+        "根目录",
+        "项目真值"
+      ],
+      "files": 4
+    },
+    {
+      "sha": "1e7a5ce",
+      "date": "2026-12-03",
+      "author": "Ln28",
+      "subject": "docs(governance): calibrate current metrics and design changelog",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "governance",
+      "modules": [
+        "工作流",
+        "根目录",
+        "治理工具",
+        "治理文档",
+        "注册清单",
+        "清单",
+        "设计",
+        "项目真值"
+      ],
+      "files": 14
+    },
+    {
+      "sha": "b35c606",
+      "date": "2026-12-03",
+      "author": "Ln28",
+      "subject": "test(ui): capture 390 dark evidence and record G2 device limits",
+      "type": "test",
+      "direction": "测试",
+      "scope": "ui",
+      "modules": [
+        "审计文档",
+        "工作流",
+        "注册清单",
+        "清单",
+        "设计",
+        "项目真值"
+      ],
+      "files": 15
+    },
+    {
+      "sha": "59d176f",
+      "date": "2026-12-03",
+      "author": "Ln28",
+      "subject": "feat(ui): close G1 shared components and advance G2 production slice",
+      "type": "feat",
+      "direction": "功能",
+      "scope": "ui",
+      "modules": [
+        "工作流",
+        "工具",
+        "应用",
+        "文档",
+        "文档导出",
+        "治理文档",
+        "注册清单",
+        "清单",
+        "设计",
+        "项目真值"
+      ],
+      "files": 112
+    },
+    {
+      "sha": "80c6bbe",
+      "date": "2026-12-02",
+      "author": "Ln28",
+      "subject": "docs(progress): mark historical test counts and old G1",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "progress",
+      "modules": [
+        "项目真值"
+      ],
+      "files": 1
+    },
+    {
+      "sha": "292f075",
+      "date": "2026-12-02",
+      "author": "Ln28",
+      "subject": "fix(governance): treat registry head as volatile",
+      "type": "fix",
+      "direction": "修复",
+      "scope": "governance",
+      "modules": [
+        "治理工具",
+        "治理文档",
+        "注册清单",
+        "清单"
+      ],
+      "files": 6
+    },
+    {
+      "sha": "e548e16",
+      "date": "2026-12-02",
+      "author": "Ln28",
+      "subject": "chore(governance): close C5 final convergence",
+      "type": "chore",
+      "direction": "维护",
+      "scope": "governance",
+      "modules": [
+        "审计文档",
+        "工作流",
+        "文档",
+        "根目录",
+        "治理文档",
+        "注册清单",
+        "清单",
+        "项目真值"
+      ],
+      "files": 13
+    },
+    {
+      "sha": "a16792d",
+      "date": "2026-12-02",
+      "author": "Ln28",
+      "subject": "chore(governance): final convergence to one source of truth",
+      "type": "chore",
+      "direction": "维护",
+      "scope": "governance",
+      "modules": [
+        "CI",
+        "审计文档",
+        "工作流",
+        "应用",
+        "文档",
+        "文档导出",
+        "文档归档",
+        "根目录",
+        "治理工具",
+        "治理文档",
+        "注册清单",
+        "清单",
+        "设计",
+        "项目真值"
+      ],
+      "files": 58
+    },
+    {
+      "sha": "879fef9",
+      "date": "2026-12-02",
+      "author": "Ln28",
+      "subject": "chore: 同步 1165 受控文件并修正进度 tag 锚点",
+      "type": "chore",
+      "direction": "维护",
+      "scope": "",
+      "modules": [
+        "审计文档",
+        "工作流",
+        "工具",
+        "文档",
+        "文档导出",
+        "根目录",
+        "项目真值"
+      ],
+      "files": 11
+    },
+    {
+      "sha": "62d6207",
+      "date": "2026-12-02",
+      "author": "Ln28",
+      "subject": "test: 重启 AVD 后补平台壳视觉证据",
+      "type": "test",
+      "direction": "测试",
+      "scope": "",
+      "modules": [
+        "审计文档",
+        "工作流",
+        "项目真值"
+      ],
+      "files": 4
+    },
+    {
+      "sha": "c496219",
+      "date": "2026-12-02",
+      "author": "Ln28",
+      "subject": "docs: 去掉易漂移的 HEAD 绝对口径",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "",
+      "modules": [
+        "项目真值"
+      ],
+      "files": 1
+    },
+    {
+      "sha": "d84c070",
+      "date": "2026-12-02",
+      "author": "Ln28",
+      "subject": "docs: 记录 319d5de 进度源与 ABI 提交",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "",
+      "modules": [
+        "工作流",
+        "项目真值"
+      ],
+      "files": 6
+    },
+    {
+      "sha": "319d5de",
+      "date": "2026-12-02",
+      "author": "Ln28",
+      "subject": "chore: 建立唯一进度机器源并解阻 x86_64 debug",
+      "type": "chore",
+      "direction": "维护",
+      "scope": "",
+      "modules": [
+        "审计文档",
+        "工作流",
+        "工具",
+        "应用",
+        "文档",
+        "文档导出",
+        "根目录",
+        "项目真值"
+      ],
+      "files": 18
+    },
+    {
+      "sha": "593220e",
+      "date": "2026-12-02",
+      "author": "Ln28",
+      "subject": "fix(docs): correct weighted delivery formula",
+      "type": "fix",
+      "direction": "修复",
+      "scope": "docs",
+      "modules": [
+        "审计文档",
+        "文档",
+        "文档导出"
+      ],
+      "files": 3
+    },
+    {
+      "sha": "24858c5",
+      "date": "2026-12-02",
+      "author": "Ln28",
+      "subject": "chore(release): record C4 closeout and dashboard publish",
+      "type": "chore",
+      "direction": "维护",
+      "scope": "release",
+      "modules": [
+        "审计文档",
+        "工作流",
+        "文档",
+        "文档导出",
+        "根目录",
+        "项目真值"
+      ],
+      "files": 12
+    },
+    {
+      "sha": "48af897",
+      "date": "2026-12-02",
+      "author": "Ln28",
+      "subject": "docs(canon): sync single-version status and progress dashboard",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "canon",
+      "modules": [
+        "审计文档",
+        "工具",
+        "文档",
+        "文档导出",
+        "根目录",
+        "项目真值"
+      ],
+      "files": 13
+    },
+    {
+      "sha": "484d075",
+      "date": "2026-12-02",
+      "author": "Ln28",
+      "subject": "feat(ui): use platform bottom sheet for template details",
+      "type": "feat",
+      "direction": "功能",
+      "scope": "ui",
+      "modules": [
+        "应用"
+      ],
+      "files": 2
+    },
+    {
+      "sha": "fc15a6c",
+      "date": "2026-12-02",
+      "author": "Ln28",
+      "subject": "chore(repo): collapse design and workflow to single active versions",
+      "type": "chore",
+      "direction": "维护",
+      "scope": "repo",
+      "modules": [
+        "审计文档",
+        "工作流",
+        "工具",
+        "文档导出",
+        "文档归档",
+        "根目录",
+        "设计"
+      ],
+      "files": 122
+    },
+    {
+      "sha": "1a259bb",
+      "date": "2026-12-02",
+      "author": "Ln28",
+      "subject": "workflow: record successful push to 28Ln remote",
+      "type": "workflow",
+      "direction": "其他",
+      "scope": "",
+      "modules": [
+        "工作流"
+      ],
+      "files": 1
+    },
+    {
+      "sha": "63a054d",
+      "date": "2026-12-02",
+      "author": "Ln28",
+      "subject": "workflow: record G0 closeout state and ready queue",
+      "type": "workflow",
+      "direction": "其他",
+      "scope": "",
+      "modules": [
+        "工作流"
+      ],
+      "files": 1
+    },
+    {
+      "sha": "3503008",
+      "date": "2026-12-02",
+      "author": "Ln28",
+      "subject": "ui: close G0 shell composition and typography gaps",
+      "type": "ui",
+      "direction": "其他",
+      "scope": "",
+      "modules": [
+        "审计文档",
+        "工作流",
+        "应用",
+        "根目录",
+        "项目真值"
+      ],
+      "files": 13
+    },
+    {
+      "sha": "985060f",
+      "date": "2026-12-02",
+      "author": "Ln28",
+      "subject": "workflow: add 1to1 closeout task graph and composition contract",
+      "type": "workflow",
+      "direction": "其他",
+      "scope": "",
+      "modules": [
+        "工作流",
+        "设计"
+      ],
+      "files": 3
+    },
+    {
+      "sha": "863fc60",
+      "date": "2026-12-02",
+      "author": "Ln28",
+      "subject": "docs: add prototype 1:1 audit and correct stale UI claims",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "",
+      "modules": [
+        "审计文档",
+        "设计",
+        "项目真值"
+      ],
+      "files": 20
+    },
+    {
+      "sha": "2a0ac44",
+      "date": "2026-12-02",
+      "author": "Ln28",
+      "subject": "docs: record final lint and push blocker",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "",
+      "modules": [
+        "项目真值"
+      ],
+      "files": 2
+    },
+    {
+      "sha": "d5feb02",
+      "date": "2026-12-02",
+      "author": "Ln28",
+      "subject": "docs: sync canon and close V03/V04 verification",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "",
+      "modules": [
+        "审计文档",
+        "文档导出",
+        "根目录",
+        "项目真值"
+      ],
+      "files": 11
+    },
+    {
+      "sha": "b5d3cd6",
+      "date": "2026-12-02",
+      "author": "Ln28",
+      "subject": "fix(ui): close platform new-task flow and privacy dialog",
+      "type": "fix",
+      "direction": "修复",
+      "scope": "ui",
+      "modules": [
+        "应用"
+      ],
+      "files": 6
+    },
+    {
+      "sha": "eef6580",
+      "date": "2026-12-01",
+      "author": "Ln28",
+      "subject": "fix(ui): remove subpage skeleton after load",
+      "type": "fix",
+      "direction": "修复",
+      "scope": "ui",
+      "modules": [
+        "审计文档",
+        "工作流",
+        "应用",
+        "项目真值"
+      ],
+      "files": 7
+    },
+    {
+      "sha": "0b0d7ce",
+      "date": "2026-12-01",
+      "author": "Ln28",
+      "subject": "docs: record device verification and correct completion claim",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "",
+      "modules": [
+        "审计文档",
+        "项目真值"
+      ],
+      "files": 2
+    },
+    {
+      "sha": "9473334",
+      "date": "2026-12-01",
+      "author": "Ln28",
+      "subject": "docs(progress): 回填推送实测Permission denied",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "progress",
+      "modules": [
+        "项目真值"
+      ],
+      "files": 1
+    },
+    {
+      "sha": "e5a29e3",
+      "date": "2026-12-01",
+      "author": "Ln28",
+      "subject": "docs(truth): 回填1223跟踪文件与33任务校验",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "truth",
+      "modules": [
+        "项目真值"
+      ],
+      "files": 1
+    },
+    {
+      "sha": "d19c7fb",
+      "date": "2026-12-01",
+      "author": "Ln28",
+      "subject": "docs(agents): 更新当前阶段为条件可交付与三契约口径",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "agents",
+      "modules": [
+        "根目录"
+      ],
+      "files": 1
+    },
+    {
+      "sha": "acac4ec",
+      "date": "2026-12-01",
+      "author": "Ln28",
+      "subject": "docs(ledger): 登记ADR-007三契约与当前开放清单",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "ledger",
+      "modules": [
+        "项目真值"
+      ],
+      "files": 1
+    },
+    {
+      "sha": "e01a53d",
+      "date": "2026-12-01",
+      "author": "Ln28",
+      "subject": "docs(index): 更新当前阶段为交付收口与9/31债务",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "index",
+      "modules": [
+        "项目真值"
+      ],
+      "files": 1
+    },
+    {
+      "sha": "0c31fd5",
+      "date": "2026-12-01",
+      "author": "Ln28",
+      "subject": "docs(progress): 收口最终交付状态并清理G4/64用例陈旧口径",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "progress",
+      "modules": [
+        "项目真值"
+      ],
+      "files": 1
+    },
+    {
+      "sha": "35943cc",
+      "date": "2026-12-01",
+      "author": "Ln28",
+      "subject": "docs(truth): 回填2026-12-01交付tag/APK/测试/设计包事实",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "truth",
+      "modules": [
+        "项目真值"
+      ],
+      "files": 1
+    },
+    {
+      "sha": "cb92e99",
+      "date": "2026-12-01",
+      "author": "Ln28",
+      "subject": "docs(blueprint): 补任务包/执行/证据三契约与Build-Run-Platform目标",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "blueprint",
+      "modules": [
+        "项目真值"
+      ],
+      "files": 1
+    },
+    {
+      "sha": "ece5f52",
+      "date": "2026-12-01",
+      "author": "Ln28",
+      "subject": "docs(ledger): 同步D27矩阵计数为48/42",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "ledger",
+      "modules": [
+        "项目真值"
+      ],
+      "files": 1
+    },
+    {
+      "sha": "0db165f",
+      "date": "2026-12-01",
+      "author": "Ln28",
+      "subject": "docs(audit): 修正未完成清单，D21已关闭",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "audit",
+      "modules": [
+        "审计文档"
+      ],
+      "files": 1
+    },
+    {
+      "sha": "10909dd",
+      "date": "2026-12-01",
+      "author": "Ln28",
+      "subject": "chore: 忽略bundle校验旁车文件",
+      "type": "chore",
+      "direction": "维护",
+      "scope": "",
+      "modules": [
+        "根目录"
+      ],
+      "files": 1
+    },
+    {
+      "sha": "c2035d4",
+      "date": "2026-12-01",
+      "author": "Ln28",
+      "subject": "docs(release): 修正bundle哈希记录方式",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "release",
+      "modules": [
+        "文档"
+      ],
+      "files": 1
+    },
+    {
+      "sha": "4f75882",
+      "date": "2026-12-01",
+      "author": "Ln28",
+      "subject": "docs(release): 登记交付tag、APK与bundle哈希",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "release",
+      "modules": [
+        "文档"
+      ],
+      "files": 1
+    },
+    {
+      "sha": "5379a7f",
+      "date": "2026-12-01",
+      "author": "Ln28",
+      "subject": "docs(audit): 收口17+1债务、11段链路、评分4.03与发布文档 (D21/D27)",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "audit",
+      "modules": [
+        "审计文档",
+        "工作流",
+        "应用",
+        "文档",
+        "根目录",
+        "项目真值"
+      ],
+      "files": 58
+    },
+    {
+      "sha": "a497ca0",
+      "date": "2026-12-01",
+      "author": "Ln28",
+      "subject": "test(audit): 90条交叉矩阵、Debug启动入口与CI门禁 (D20/D22/D27)",
+      "type": "test",
+      "direction": "测试",
+      "scope": "audit",
+      "modules": [
+        "CI",
+        "审计文档",
+        "工作流"
+      ],
+      "files": 14
+    },
+    {
+      "sha": "3b2ed06",
+      "date": "2026-12-01",
+      "author": "Ln28",
+      "subject": "refactor(app): 收口日志TAG、LLM配置、调试入口与Gradle兼容 (D15/D16/D20/D23)",
+      "type": "refactor",
+      "direction": "维护",
+      "scope": "app",
+      "modules": [
+        "共享库",
+        "应用",
+        "根目录"
+      ],
+      "files": 8
+    },
+    {
+      "sha": "801a77b",
+      "date": "2026-12-01",
+      "author": "Ln28",
+      "subject": "test(risk): 覆盖 admit 允许/拒绝/待确认三态 (D08)",
+      "type": "test",
+      "direction": "测试",
+      "scope": "risk",
+      "modules": [
+        "应用"
+      ],
+      "files": 3
+    },
+    {
+      "sha": "70cea64",
+      "date": "2026-12-01",
+      "author": "Ln28",
+      "subject": "fix(presets): 金额写入后回读校验一致再提交 (D02)",
+      "type": "fix",
+      "direction": "修复",
+      "scope": "presets",
+      "modules": [
+        "工具",
+        "应用"
+      ],
+      "files": 2
+    },
+    {
+      "sha": "119c872",
+      "date": "2026-12-01",
+      "author": "Ln28",
+      "subject": "fix(state): 持久化最近信号与待确认队列恢复 (D24/D25)",
+      "type": "fix",
+      "direction": "修复",
+      "scope": "state",
+      "modules": [
+        "应用"
+      ],
+      "files": 5
+    },
+    {
+      "sha": "5a5a36a",
+      "date": "2026-12-01",
+      "author": "Ln28",
+      "subject": "fix(signal): 暴露运行计数并在执行器断开时 503 (D12/D13/D14)",
+      "type": "fix",
+      "direction": "修复",
+      "scope": "signal",
+      "modules": [
+        "应用"
+      ],
+      "files": 5
+    },
+    {
+      "sha": "9c4490e",
+      "date": "2026-12-01",
+      "author": "Ln28",
+      "subject": "fix(llm): 扩展敏感包判定与不可信控件树动作闸门 (D10/D11)",
+      "type": "fix",
+      "direction": "修复",
+      "scope": "llm",
+      "modules": [
+        "应用"
+      ],
+      "files": 6
+    },
+    {
+      "sha": "dfdc637",
+      "date": "2026-12-01",
+      "author": "Ln28",
+      "subject": "fix(security): signal token 加密存储并仅绑定回环 (D07)",
+      "type": "fix",
+      "direction": "修复",
+      "scope": "security",
+      "modules": [
+        "应用"
+      ],
+      "files": 4
+    },
+    {
+      "sha": "235aaf3",
+      "date": "2026-12-01",
+      "author": "Ln28",
+      "subject": "fix(signal): 限制请求体并加同组信号幂等 (D05/D06)",
+      "type": "fix",
+      "direction": "修复",
+      "scope": "signal",
+      "modules": [
+        "应用"
+      ],
+      "files": 4
+    },
+    {
+      "sha": "f3c814e",
+      "date": "2026-12-01",
+      "author": "Ln28",
+      "subject": "fix(risk): 确认逐条独立通知与收件箱真实放行 (D04)",
+      "type": "fix",
+      "direction": "修复",
+      "scope": "risk",
+      "modules": [
+        "应用"
+      ],
+      "files": 6
+    },
+    {
+      "sha": "0c41e07",
+      "date": "2026-12-01",
+      "author": "Ln28",
+      "subject": "docs(workflow): 更新全量交付 Claude Code Prompt",
+      "type": "docs",
+      "direction": "文档",
+      "scope": "workflow",
+      "modules": [
+        "工作流"
+      ],
+      "files": 2
+    },
+    {
+      "sha": "69831db",
+      "date": "2026-12-01",
+      "author": "Ln28",
+      "subject": "design(ui): 二次审计补全 v2 交互与可访问性",
+      "type": "design",
+      "direction": "其他",
+      "scope": "ui",
+      "modules": [
+        "审计文档",
+        "工作流",
+        "工具",
+        "设计"
+      ],
+      "files": 13
+    }
+  ],
+  "uncommitted": [
+    {
+      "status": "M",
+      "xy": "M ",
+      "staged": true,
+      "path": "HANDOFF.md",
+      "module": "根目录"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "STATE.json",
+      "module": "根目录"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "STATUS.md",
+      "module": "根目录"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "app/src/main/java/top/xjunz/tasker/App.kt",
+      "module": "应用"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "app/src/main/java/top/xjunz/tasker/ui/base/BaseBottomSheetDialog.kt",
+      "module": "应用"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "app/src/main/java/top/xjunz/tasker/ui/home/PlatformWorkbenchSection.kt",
+      "module": "应用"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformMainActivity.kt",
+      "module": "应用"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformPageFragment.kt",
+      "module": "应用"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/PlatformFilterRow.kt",
+      "module": "应用"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt",
+      "module": "应用"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "app/src/main/java/top/xjunz/tasker/ui/service/ServiceStarterDialog.kt",
+      "module": "应用"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "app/src/main/res/layout/fragment_workbench.xml",
+      "module": "应用"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "app/src/main/res/layout/item_task_row.xml",
+      "module": "应用"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "app/src/main/res/values/ids.xml",
+      "module": "应用"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "app/src/main/res/values/strings_autotask.xml",
+      "module": "应用"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "design/final/autotask-ui-final-v2.html",
+      "module": "设计"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "docs/00-canon/PROGRESS.md",
+      "module": "项目真值"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "docs/00-canon/TRUTH.md",
+      "module": "项目真值"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "docs/PROJECT_STATUS.html",
+      "module": "文档"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "docs/audit/INDEX.md",
+      "module": "审计文档"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "docs/exports/AutoTask-progress-2026-12-02.csv",
+      "module": "文档导出"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "docs/governance/AI-HANDOFF.md",
+      "module": "治理文档"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "docs/governance/GAP-ANALYSIS.md",
+      "module": "治理文档"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "manifests/asset-manifest.json",
+      "module": "清单"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "registry/task-registry.json",
+      "module": "注册清单"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "tools/check_freshness.js",
+      "module": "工具"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "workflow/README.md",
+      "module": "工作流"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "workflow/metrics.json",
+      "module": "工作流"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "workflow/progress-state.json",
+      "module": "工作流"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "workflow/ui-1to1-closeout-state.json",
+      "module": "工作流"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "workflow/ui-1to1-closeout.yaml",
+      "module": "工作流"
+    },
+    {
+      "status": "??",
+      "xy": "??",
+      "staged": false,
+      "path": "EVIDENCE/2026-12-04/task-0003/",
+      "module": "证据"
+    },
+    {
+      "status": "??",
+      "xy": "??",
+      "staged": false,
+      "path": "EVIDENCE/2026-12-04/ui-ir-research/",
+      "module": "证据"
+    },
+    {
+      "status": "??",
+      "xy": "??",
+      "staged": false,
+      "path": "EVIDENCE/2026-12-05/",
+      "module": "证据"
+    },
+    {
+      "status": "??",
+      "xy": "??",
+      "staged": false,
+      "path": "EVIDENCE/2026-12-06/",
+      "module": "证据"
+    },
+    {
+      "status": "??",
+      "xy": "??",
+      "staged": false,
+      "path": "EVIDENCE/2026-12-07/",
+      "module": "证据"
+    },
+    {
+      "status": "??",
+      "xy": "??",
+      "staged": false,
+      "path": "TASKS/TASK-0003-ui-ir-home-closeout.md",
+      "module": "任务卡"
+    },
+    {
+      "status": "??",
+      "xy": "??",
+      "staged": false,
+      "path": "TASKS/TASK-0004-tasks-ui-ir-closeout.md",
+      "module": "任务卡"
+    },
+    {
+      "status": "??",
+      "xy": "??",
+      "staged": false,
+      "path": "TASKS/TASK-0005-e2e-vertical-slice.md",
+      "module": "任务卡"
+    },
+    {
+      "status": "??",
+      "xy": "??",
+      "staged": false,
+      "path": "design/final/contract/",
+      "module": "设计"
+    },
+    {
+      "status": "??",
+      "xy": "??",
+      "staged": false,
+      "path": "design/final/ir/",
+      "module": "设计"
+    },
+    {
+      "status": "??",
+      "xy": "??",
+      "staged": false,
+      "path": "docs/archive/2026-12-06/",
+      "module": "文档归档"
+    },
+    {
+      "status": "??",
+      "xy": "??",
+      "staged": false,
+      "path": "docs/audit/2026-12-04-home-alignment-audit.md",
+      "module": "审计文档"
+    },
+    {
+      "status": "??",
+      "xy": "??",
+      "staged": false,
+      "path": "docs/audit/2026-12-04-ui-alignment-workflow.md",
+      "module": "审计文档"
+    },
+    {
+      "status": "??",
+      "xy": "??",
+      "staged": false,
+      "path": "docs/audit/2026-12-06-reverse-proof-audit.md",
+      "module": "审计文档"
+    },
+    {
+      "status": "??",
+      "xy": "??",
+      "staged": false,
+      "path": "docs/audit/evidence/1to1/2026-12-04/",
+      "module": "审计文档"
+    },
+    {
+      "status": "??",
+      "xy": "??",
+      "staged": false,
+      "path": "docs/audit/evidence/1to1/2026-12-05/",
+      "module": "审计文档"
+    },
+    {
+      "status": "??",
+      "xy": "??",
+      "staged": false,
+      "path": "tools/audit/capture-html-viewport.js",
+      "module": "审计工具"
+    },
+    {
+      "status": "??",
+      "xy": "??",
+      "staged": false,
+      "path": "tools/audit/check-ui-contract.js",
+      "module": "审计工具"
+    },
+    {
+      "status": "??",
+      "xy": "??",
+      "staged": false,
+      "path": "tools/ui-ir/",
+      "module": "UI工具"
+    },
+    {
+      "status": "??",
+      "xy": "??",
+      "staged": false,
+      "path": "workflow/8h-sprint-2026-12-07.md",
+      "module": "工作流"
+    },
+    {
+      "status": "??",
+      "xy": "??",
+      "staged": false,
+      "path": "workflow/ui-ir-align.ps1",
+      "module": "工作流"
+    }
+  ],
+  "dirty": [
+    {
+      "status": "M",
+      "xy": "M ",
+      "staged": true,
+      "path": "HANDOFF.md",
+      "module": "根目录"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "STATE.json",
+      "module": "根目录"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "STATUS.md",
+      "module": "根目录"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "app/src/main/java/top/xjunz/tasker/App.kt",
+      "module": "应用"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "app/src/main/java/top/xjunz/tasker/ui/base/BaseBottomSheetDialog.kt",
+      "module": "应用"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "app/src/main/java/top/xjunz/tasker/ui/home/PlatformWorkbenchSection.kt",
+      "module": "应用"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformMainActivity.kt",
+      "module": "应用"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformPageFragment.kt",
+      "module": "应用"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/PlatformFilterRow.kt",
+      "module": "应用"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt",
+      "module": "应用"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "app/src/main/java/top/xjunz/tasker/ui/service/ServiceStarterDialog.kt",
+      "module": "应用"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "app/src/main/res/layout/fragment_workbench.xml",
+      "module": "应用"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "app/src/main/res/layout/item_task_row.xml",
+      "module": "应用"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "app/src/main/res/values/ids.xml",
+      "module": "应用"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "app/src/main/res/values/strings_autotask.xml",
+      "module": "应用"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "design/final/autotask-ui-final-v2.html",
+      "module": "设计"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "docs/00-canon/PROGRESS.md",
+      "module": "项目真值"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "docs/00-canon/TRUTH.md",
+      "module": "项目真值"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "docs/PROJECT_STATUS.html",
+      "module": "文档"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "docs/audit/INDEX.md",
+      "module": "审计文档"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "docs/exports/AutoTask-progress-2026-12-02.csv",
+      "module": "文档导出"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "docs/governance/AI-HANDOFF.md",
+      "module": "治理文档"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "docs/governance/GAP-ANALYSIS.md",
+      "module": "治理文档"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "manifests/asset-manifest.json",
+      "module": "清单"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "registry/task-registry.json",
+      "module": "注册清单"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "tools/check_freshness.js",
+      "module": "工具"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "workflow/README.md",
+      "module": "工作流"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "workflow/metrics.json",
+      "module": "工作流"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "workflow/progress-state.json",
+      "module": "工作流"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "workflow/ui-1to1-closeout-state.json",
+      "module": "工作流"
+    },
+    {
+      "status": "M",
+      "xy": " M",
+      "staged": false,
+      "path": "workflow/ui-1to1-closeout.yaml",
+      "module": "工作流"
+    },
+    {
+      "status": "??",
+      "xy": "??",
+      "staged": false,
+      "path": "EVIDENCE/2026-12-04/task-0003/",
+      "module": "证据"
+    },
+    {
+      "status": "??",
+      "xy": "??",
+      "staged": false,
+      "path": "EVIDENCE/2026-12-04/ui-ir-research/",
+      "module": "证据"
+    },
+    {
+      "status": "??",
+      "xy": "??",
+      "staged": false,
+      "path": "EVIDENCE/2026-12-05/",
+      "module": "证据"
+    },
+    {
+      "status": "??",
+      "xy": "??",
+      "staged": false,
+      "path": "EVIDENCE/2026-12-06/",
+      "module": "证据"
+    },
+    {
+      "status": "??",
+      "xy": "??",
+      "staged": false,
+      "path": "EVIDENCE/2026-12-07/",
+      "module": "证据"
+    },
+    {
+      "status": "??",
+      "xy": "??",
+      "staged": false,
+      "path": "TASKS/TASK-0003-ui-ir-home-closeout.md",
+      "module": "任务卡"
+    },
+    {
+      "status": "??",
+      "xy": "??",
+      "staged": false,
+      "path": "TASKS/TASK-0004-tasks-ui-ir-closeout.md",
+      "module": "任务卡"
+    },
+    {
+      "status": "??",
+      "xy": "??",
+      "staged": false,
+      "path": "TASKS/TASK-0005-e2e-vertical-slice.md",
+      "module": "任务卡"
+    },
+    {
+      "status": "??",
+      "xy": "??",
+      "staged": false,
+      "path": "design/final/contract/",
+      "module": "设计"
+    },
+    {
+      "status": "??",
+      "xy": "??",
+      "staged": false,
+      "path": "design/final/ir/",
+      "module": "设计"
+    },
+    {
+      "status": "??",
+      "xy": "??",
+      "staged": false,
+      "path": "docs/archive/2026-12-06/",
+      "module": "文档归档"
+    },
+    {
+      "status": "??",
+      "xy": "??",
+      "staged": false,
+      "path": "docs/audit/2026-12-04-home-alignment-audit.md",
+      "module": "审计文档"
+    },
+    {
+      "status": "??",
+      "xy": "??",
+      "staged": false,
+      "path": "docs/audit/2026-12-04-ui-alignment-workflow.md",
+      "module": "审计文档"
+    },
+    {
+      "status": "??",
+      "xy": "??",
+      "staged": false,
+      "path": "docs/audit/2026-12-06-reverse-proof-audit.md",
+      "module": "审计文档"
+    },
+    {
+      "status": "??",
+      "xy": "??",
+      "staged": false,
+      "path": "docs/audit/evidence/1to1/2026-12-04/",
+      "module": "审计文档"
+    },
+    {
+      "status": "??",
+      "xy": "??",
+      "staged": false,
+      "path": "docs/audit/evidence/1to1/2026-12-05/",
+      "module": "审计文档"
+    },
+    {
+      "status": "??",
+      "xy": "??",
+      "staged": false,
+      "path": "tools/audit/capture-html-viewport.js",
+      "module": "审计工具"
+    },
+    {
+      "status": "??",
+      "xy": "??",
+      "staged": false,
+      "path": "tools/audit/check-ui-contract.js",
+      "module": "审计工具"
+    },
+    {
+      "status": "??",
+      "xy": "??",
+      "staged": false,
+      "path": "tools/ui-ir/",
+      "module": "UI工具"
+    },
+    {
+      "status": "??",
+      "xy": "??",
+      "staged": false,
+      "path": "workflow/8h-sprint-2026-12-07.md",
+      "module": "工作流"
+    },
+    {
+      "status": "??",
+      "xy": "??",
+      "staged": false,
+      "path": "workflow/ui-ir-align.ps1",
+      "module": "工作流"
+    }
+  ],
+  "origin": {
+    "remote": "origin",
+    "url": "ssh://git@ssh.github.com:443/28Ln/AutoTask.git",
+    "remote_tracking_ref": "origin/main",
+    "ref_present_locally": true,
+    "main_behind_origin_main": 0,
+    "main_ahead_of_origin_main": 0,
+    "current_upstream": "origin/main",
+    "current_upstream_ahead": 0,
+    "current_upstream_behind": 0,
+    "note": "未执行 git fetch；ahead/behind 仅基于本地 remote-tracking 引用，不代表远端实时状态。若 origin/main 本地引用缺失则对应字段为 null。"
+  },
+  "summary": {
+    "commits": 77,
+    "branches": 1,
+    "uncommitted": 52,
+    "dirty": 52,
+    "directions": {
+      "功能": 3,
+      "修复": 13,
+      "文档": 36,
+      "测试": 5,
+      "维护": 12,
+      "其他": 8
+    },
+    "raw_prefixes": {
+      "docs": 36,
+      "fix": 13,
+      "chore": 11,
+      "test": 5,
+      "ci": 3,
+      "feat": 3,
+      "workflow": 3,
+      "design": 1,
+      "refactor": 1,
+      "ui": 1
+    },
+    "other_prefixes": {
+      "ci": 3,
+      "workflow": 3,
+      "design": 1,
+      "ui": 1
+    },
+    "modules": {
+      "项目真值": 45,
+      "工作流": 35,
+      "审计文档": 25,
+      "根目录": 25,
+      "应用": 18,
+      "文档": 14,
+      "文档导出": 12,
+      "工具": 10,
+      "治理文档": 10,
+      "证据": 10,
+      "设计": 9,
+      "CI": 8,
+      "注册清单": 7,
+      "清单": 7,
+      "任务卡": 4,
+      "文档归档": 4,
+      "治理工具": 3,
+      "任务引擎": 2,
+      "共享库": 2,
+      "治理脚本": 2,
+      "UI自动化": 1,
+      "脚本": 1,
+      "辅助套件": 1
+    },
+    "daily": {
+      "2026-12-01": 28,
+      "2026-12-02": 22,
+      "2026-12-03": 20,
+      "2026-12-04": 7
+    },
+    "uncommitted_status": {
+      "M": 31,
+      "??": 21
+    },
+    "uncommitted_staged": 1,
+    "uncommitted_not_staged": 51,
+    "uncommitted_modules": {
+      "应用": 12,
+      "工作流": 7,
+      "审计文档": 6,
+      "证据": 5,
+      "任务卡": 3,
+      "根目录": 3,
+      "设计": 3,
+      "审计工具": 2,
+      "治理文档": 2,
+      "项目真值": 2,
+      "UI工具": 1,
+      "工具": 1,
+      "文档": 1,
+      "文档导出": 1,
+      "文档归档": 1,
+      "注册清单": 1,
+      "清单": 1
+    },
+    "current_branch_vs_main": {
+      "branch": "main",
+      "ahead": 0,
+      "behind": 0
+    }
+  }
+}
