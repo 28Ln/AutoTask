@@ -49,6 +49,8 @@
 | fresh clone | HEAD+工作树补丁还原后 `board_gate --check` **11/0/1/0 exit 0**，`generate --check` exit 0 | `fresh-clone-gate.txt` |
 | 线上包 | `file_count=20`、zip 4,456,844 B；解包 = index.html + 18 PNG；用导出包渲染 18 图 0 裂 0 console | `publish/online-manifest.json`、`publish/online-bundle-render.json` |
 | 独立只读审计 | 分母/分数/唯一入口/唯一 URL/Not Ready/壳 SHA 独立复算；4 个审计级问题已修复 | `audit/C-AUDIT-01.md` |
+| 独立只读审计（发布后） | A–E 硬项全 PASS：三方 SHA 一致、导出包 19 文件/18 图逐张 sha 一致、渲染 0 裂 0 console、门禁全绿、事实无夸绿 | `audit/C-AUDIT-02.md` |
+| CI（远端） | #40 `c6d9ddb` 4m15s、#41 `1cfea0e` 5m05s、#42 `e50ea7c` 5m00s、#43 `a6000e0` 4m04s —— 全 **success**；board 防漂移 step 在 CI 实跑 | `CI-RUN.md`、https://github.com/28Ln/AutoTask/actions/runs/48129107514 |
 
 ## 6. 线上 = 本地（唯一 URL）
 

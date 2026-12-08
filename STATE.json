@@ -109,11 +109,11 @@
     "正式发布前置：上架密钥、release notes、回滚路径、干净设备安装验证"
   ],
   "ci": {
-    "latest_run": 42,
-    "head": "e50ea7c",
+    "latest_run": 43,
+    "head": "a6000e0",
     "conclusion": "success",
-    "url": "https://github.com/28Ln/AutoTask/actions/runs/48126036900",
-    "verified_at": "2026-12-09T02:14:00+08:00",
-    "note": "#40 c6d9ddb 4m15s / #41 1cfea0e 5m05s / #42 e50ea7c 5m00s 全 success；Board anti-drift step（refresh/validate_data/新板 generate/board_gate）在 CI 实跑通过；唯一 annotation 是 continue-on-error 的 legacy Lint。"
+    "url": "https://github.com/28Ln/AutoTask/actions/runs/48129107514",
+    "verified_at": "2026-12-09T02:25:00+08:00",
+    "note": "#40 c6d9ddb 4m15s / #41 1cfea0e 5m05s / #42 e50ea7c 5m00s / #43 a6000e0 4m04s 全 success；Board anti-drift step 在 CI 实跑通过；唯一 annotation 是 continue-on-error 的 legacy Lint。此后仅剩记录性提交（本提交触发 #44）。"
   }
 }
