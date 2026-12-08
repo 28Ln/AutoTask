@@ -108,11 +108,11 @@
     "正式发布前置：上架密钥、release notes、回滚路径、干净设备安装验证"
   ],
   "ci": {
-    "latest_run": 37,
-    "head": "a35d282",
+    "latest_run": 41,
+    "head": "1cfea0e",
     "conclusion": "success",
-    "url": "https://github.com/28Ln/AutoTask/actions/runs/47984554818",
-    "verified_at": "2026-12-08T12:20:00+08:00",
-    "note": "本轮新增 CI 防漂移 step 需下一次推送后生效"
+    "url": "https://github.com/28Ln/AutoTask/actions/runs/48124618974",
+    "verified_at": "2026-12-09T02:10:00+08:00",
+    "note": "Board anti-drift step 已在 CI 实跑（refresh/validate_data/新板 generate/board_gate）全绿；Lint 唯一 annotation 为 continue-on-error 的 legacy lint。记录 CI 的提交会再触发 #42。"
   }
 }
