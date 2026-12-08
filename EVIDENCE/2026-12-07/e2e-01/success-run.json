@@ -1,0 +1,13 @@
+{
+  "id": "550629da-612e-4810-bbb3-fbc5c878fb6f",
+  "taskId": "5855d6c",
+  "taskTitle": "示例：进入退出应用提示",
+  "startedAt": 1796578427331,
+  "endedAt": 1796578427377,
+  "successful": true,
+  "running": false,
+  "durationMs": 46,
+  "log": "",
+  "completedSteps": 3,
+  "totalSteps": 3
+}

@@ -1,0 +1,89 @@
+diff --git a/app/src/main/java/top/xjunz/tasker/App.kt b/app/src/main/java/top/xjunz/tasker/App.kt
+index 2dcd841..eb5cc53 100644
+--- a/app/src/main/java/top/xjunz/tasker/App.kt
++++ b/app/src/main/java/top/xjunz/tasker/App.kt
+@@ -15,7 +15,6 @@ import top.xjunz.tasker.core.logging.AppLogger
+ import top.xjunz.tasker.core.logging.FileLogSink
+ import top.xjunz.tasker.ui.platform.data.RunStore
+ import java.io.File
+-import java.lang.ref.WeakReference
+ 
+ 
+ /**
+@@ -31,9 +30,12 @@ const val upForGrabs = true
+ 
+ class App : Application() {
+ 
+-    private lateinit var appThemeRef: WeakReference<Theme>
++    private var appThemeRef: Theme? = null
+ 
+-    val appTheme get() = requireNotNull(appThemeRef.get())
++    val appTheme: Theme
++        get() = checkNotNull(appThemeRef) {
++            "App theme is not initialized; call App.setAppTheme() before reading it"
++        }
+ 
+     companion object {
+ 
+@@ -44,7 +46,7 @@ class App : Application() {
+     }
+ 
+     fun setAppTheme(theme: Theme) {
+-        appThemeRef = WeakReference(theme)
++        appThemeRef = theme
+     }
+ 
+     fun getSharedFileCacheDir(): File {
+diff --git a/app/src/main/java/top/xjunz/tasker/ui/base/BaseBottomSheetDialog.kt b/app/src/main/java/top/xjunz/tasker/ui/base/BaseBottomSheetDialog.kt
+index 9a738e9..e4b1554 100644
+--- a/app/src/main/java/top/xjunz/tasker/ui/base/BaseBottomSheetDialog.kt
++++ b/app/src/main/java/top/xjunz/tasker/ui/base/BaseBottomSheetDialog.kt
+@@ -79,6 +79,21 @@ abstract class BaseBottomSheetDialog<T : ViewBinding> : BottomSheetDialogFragmen
+         super.dismiss()
+     }
+ 
++    /**
++     * 服务启动等异步回调可能在 Activity 已保存状态后才返回。
++     * 普通 dismiss() 会抛 IllegalStateException；这里保留 DialogStack 清理，
++     * 但在状态已保存时走 allowStateLoss，避免进程被杀。
++     */
++    fun dismissSafely() {
++        if (!isAdded) return
++        if (isStateSaved) {
++            mixin.doOnDismissOrCancel()
++            dismissAllowingStateLoss()
++        } else {
++            dismiss()
++        }
++    }
++
+     override fun onCancel(dialog: DialogInterface) {
+         mixin.doOnDismissOrCancel()
+         super.onCancel(dialog)
+diff --git a/app/src/main/java/top/xjunz/tasker/ui/platform/PlatformMainActivity.kt b/app/src/main/java/top/xjunz/tasker/ui/platform/PlatformMainActivity.kt
+index 47421d3..894aa5f 100644
+--- a/app/src/main/java/top/xjunz/tasker/ui/platform/PlatformMainActivity.kt
++++ b/app/src/main/java/top/xjunz/tasker/ui/platform/PlatformMainActivity.kt
+@@ -51,6 +51,9 @@ class PlatformMainActivity : AppCompatActivity() {
+         super.onCreate(savedInstanceState)
+         app.setAppTheme(theme)
+         installShell()
++        // TASK-0005: 服务从设置页返回后不会触发 Activity.onResume 的状态刷新，
++        // 直接观察 RUNNING_STATE，保证 livebar 与服务真实状态同源。
++        A11yAutomatorService.RUNNING_STATE.observe(this) { bindLiveBar() }
+         handleRoute(intent)
+         if (!Preferences.privacyPolicyAcknowledged) {
+             PrivacyPolicyDialog().show(supportFragmentManager)
+diff --git a/app/src/main/java/top/xjunz/tasker/ui/service/ServiceStarterDialog.kt b/app/src/main/java/top/xjunz/tasker/ui/service/ServiceStarterDialog.kt
+index 1e07ae6..ab8fb9c 100644
+--- a/app/src/main/java/top/xjunz/tasker/ui/service/ServiceStarterDialog.kt
++++ b/app/src/main/java/top/xjunz/tasker/ui/service/ServiceStarterDialog.kt
+@@ -90,7 +90,7 @@ class ServiceStarterDialog : BaseBottomSheetDialog<DialogServiceStarterBinding>(
+             repeat(120) {
+                 if (serviceController.isServiceRunning) {
+                     toast(R.string.service_started)
+-                    dismiss()
++                    dismissSafely()
+                     return@launch
+                 }
+                 delay(500)

@@ -1,0 +1,2 @@
+12-06 16:06:46.418 D/assists_log(23117): │ main, com.ven.assists.service.AssistsService.onServiceConnected(AssistsService.kt:77)
+12-06 16:08:36.793 D/assists_log(23117): │ main, com.ven.assists.service.AssistsService.onServiceConnected(AssistsService.kt:77)

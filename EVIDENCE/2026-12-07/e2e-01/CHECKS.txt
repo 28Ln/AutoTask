@@ -1,0 +1,342 @@
+== check_core ==
+{
+  "ok": true,
+  "gate_version": "2.0.1",
+  "root": "C:\\Users\\Administrator\\Desktop\\automation\\repos\\autotask",
+  "summary": {
+    "pass": 20,
+    "warn": 0,
+    "fail": 0
+  },
+  "checks": [
+    {
+      "level": "PASS",
+      "code": "required",
+      "message": "AGENTS.md exists"
+    },
+    {
+      "level": "PASS",
+      "code": "required",
+      "message": "PROJECT.md exists"
+    },
+    {
+      "level": "PASS",
+      "code": "required",
+      "message": "STATE.json exists"
+    },
+    {
+      "level": "PASS",
+      "code": "required",
+      "message": "HANDOFF.md exists"
+    },
+    {
+      "level": "PASS",
+      "code": "required",
+      "message": "STATUS.md exists"
+    },
+    {
+      "level": "PASS",
+      "code": "required",
+      "message": "TASKS/README.md exists"
+    },
+    {
+      "level": "PASS",
+      "code": "required",
+      "message": "EVIDENCE/README.md exists"
+    },
+    {
+      "level": "PASS",
+      "code": "agents_size",
+      "message": "AGENTS.md 87 lines"
+    },
+    {
+      "level": "PASS",
+      "code": "agents_entry",
+      "message": "AGENTS.md declares single entry"
+    },
+    {
+      "level": "PASS",
+      "code": "agents_dual",
+      "message": "no dual-entry claim in AGENTS.md"
+    },
+    {
+      "level": "PASS",
+      "code": "state_schema",
+      "message": "STATE.json has required keys"
+    },
+    {
+      "level": "PASS",
+      "code": "project_sections",
+      "message": "PROJECT.md has 5 sections"
+    },
+    {
+      "level": "PASS",
+      "code": "tasks",
+      "message": "5 task file(s)"
+    },
+    {
+      "level": "PASS",
+      "code": "task_sections",
+      "message": "all tasks have 目标/验收/不做/证据"
+    },
+    {
+      "level": "PASS",
+      "code": "evidence",
+      "message": "5 dated evidence dir(s)"
+    },
+    {
+      "level": "PASS",
+      "code": "handoff",
+      "message": "HANDOFF.md has next actions"
+    },
+    {
+      "level": "PASS",
+      "code": "status_name",
+      "message": "STATUS.md matches project name"
+    },
+    {
+      "level": "PASS",
+      "code": "status_verified",
+      "message": "STATUS.md has Last verified"
+    },
+    {
+      "level": "PASS",
+      "code": "root_clutter",
+      "message": "root clean"
+    },
+    {
+      "level": "PASS",
+      "code": "duplicates",
+      "message": "no duplicate STATE/STATUS"
+    }
+  ]
+}
+
+== check_governance ==
+=== AutoTask governance check ===
+[PASS] project identity — project_id=PRJ-AUTOTASK-001, version=2.1.0-fusion, head=
+[PASS] canonical uniqueness — BLUEPRINT.md=1, TRUTH.md=1, LEDGER.md=1, PROGRESS.md=1
+[PASS] prototype uniqueness — design/final/autotask-ui-final-v2.html
+[PASS] active task-graph uniqueness — repo-consolidation-tasks.json, ui-1to1-closeout-tasks.json
+[PASS] agent registry — 5 agents: orchestrator, foundation, design, qa, release
+[PASS] module registry — app, tasker-engine, ui-automator, coroutine-ui-automator, hidden-apis, assists, assists-log, assists-mp, assists-opcv, shared-library
+[PASS] component registry — 15 components
+[PASS] api registry — 3 APIs: POST /signal, GET /poll, GET /healthz
+[PASS] prototype manifest — 14 pages, 14 routes, source=design/final/autotask-ui-final-v2.html
+[PASS] asset manifest — 18 assets, 96 verified files
+[PASS] design-to-code map — 14 pages mapped; 42 code files
+[PASS] design tokens pointer — 29/29 colors, 9 type levels, 12 motion tokens
+[PASS] task registry — 36 tasks (done 17, doing 10, todo 9, blocked 0)
+[PASS] task package contract — 4 schema/doc files; tasks 11 / warnings 0 / result PASS
+[PASS] signal contract — 3 endpoints; contract + test present; SignalHub uses 17 builders
+[PASS] agent invocation log — 3 records; 3 unique request_id
+[PASS] compatibility matrix — v1/v2 × App 2.1.0-fusion; v2 manifest read gap recorded
+[PASS] evidence contract — 4-tuple sample valid; task_id AT-1TO1-005 resolvable
+[PASS] governance docs present — docs/governance/README.md, docs/governance/AUDIT-REPORT.md, docs/governance/GAP-ANALYSIS.md, docs/governance/IMPLEMENTATION-PLAN.md
+[PASS] entry pointers — AGENTS.md + canon INDEX point to governance index
+[PASS] CI governance gate — governance check is in Android CI
+[PASS] tracked secrets — no tracked local.properties / keystore / .env / .jks
+[PASS] document drift scan — no known drift
+---
+SUMMARY: PASS 23 / WARNING 0 / FAIL 0 / BLOCKED 0
+RESULT: PASS
+
+== check_freshness ==
+FRESHNESS: PASS
+as_of: 2026-12-06; head: 8c11463; metrics: 31; docs: 4
+
+== validate_dashboard ==
+DASHBOARD: PASS
+metrics: 12; csv rows: 32; page rows: 14
+weighted_delivery: 75.7%; 1:1: 51.3%
+
+== check_evidence ==
+{
+  "ok": true,
+  "checked_all_refs": 53,
+  "checked_done_refs": 29,
+  "graphs": [
+    "workflow/repo-consolidation-tasks.json",
+    "workflow/ui-1to1-closeout-tasks.json"
+  ],
+  "fail": [],
+  "warn": [
+    {
+      "graph": "workflow/repo-consolidation-tasks.json",
+      "task": "RC-002",
+      "status": "done",
+      "evidence": "git diff --stat",
+      "detail": "legacy non-file evidence: missing: git diff --stat"
+    },
+    {
+      "graph": "workflow/repo-consolidation-tasks.json",
+      "task": "RC-007",
+      "status": "done",
+      "evidence": "git ls-files",
+      "detail": "legacy non-file evidence: missing: git ls-files"
+    },
+    {
+      "graph": "workflow/repo-consolidation-tasks.json",
+      "task": "RC-012",
+      "status": "done",
+      "evidence": "fc15a6c chore(repo): collapse design and workflow to single active versions",
+      "detail": "legacy non-file evidence: missing: fc15a6c chore(repo): collapse design and workflow to single active versions"
+    },
+    {
+      "graph": "workflow/repo-consolidation-tasks.json",
+      "task": "RC-012",
+      "status": "done",
+      "evidence": "484d075 feat(ui): use platform bottom sheet for template details",
+      "detail": "legacy non-file evidence: missing: 484d075 feat(ui): use platform bottom sheet for template details"
+    },
+    {
+      "graph": "workflow/repo-consolidation-tasks.json",
+      "task": "RC-012",
+      "status": "done",
+      "evidence": "48af897 docs(canon): sync single-version status and progress dashboard",
+      "detail": "legacy non-file evidence: missing: 48af897 docs(canon): sync single-version status and progress dashboard"
+    },
+    {
+      "graph": "workflow/repo-consolidation-tasks.json",
+      "task": "RC-012",
+      "status": "done",
+      "evidence": "24858c5 docs(canon): record C4 consolidation delivery",
+      "detail": "legacy non-file evidence: missing: 24858c5 docs(canon): record C4 consolidation delivery"
+    },
+    {
+      "graph": "workflow/repo-consolidation-tasks.json",
+      "task": "RC-012",
+      "status": "done",
+      "evidence": "593220e docs(canon): correct weighted delivery formula",
+      "detail": "legacy non-file evidence: missing: 593220e docs(canon): correct weighted delivery formula"
+    },
+    {
+      "graph": "workflow/repo-consolidation-tasks.json",
+      "task": "RC-012",
+      "status": "done",
+      "evidence": "git ls-remote origin refs/heads/main = 593220e",
+      "detail": "legacy non-file evidence: missing: git ls-remote origin refs/heads/main = 593220e"
+    },
+    {
+      "graph": "workflow/repo-consolidation-tasks.json",
+      "task": "RC-013",
+      "status": "done",
+      "evidence": "tag consolidation-2026-12-02",
+      "detail": "verifiable tag, not a clickable file"
+    },
+    {
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "task": "AT-1TO1-008",
+      "status": "doing",
+      "evidence": "build/1to1/g2-home/",
+      "detail": "not a repo-relative evidence path: 'build/1to1/g2-home/'"
+    },
+    {
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "task": "AT-1TO1-009",
+      "status": "doing",
+      "evidence": "build/1to1/g2-tasks/",
+      "detail": "not a repo-relative evidence path: 'build/1to1/g2-tasks/'"
+    },
+    {
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "task": "AT-1TO1-010",
+      "status": "doing",
+      "evidence": "build/1to1/g2-service/",
+      "detail": "not a repo-relative evidence path: 'build/1to1/g2-service/'"
+    },
+    {
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "task": "AT-1TO1-011",
+      "status": "doing",
+      "evidence": "build/1to1/g2-detail/",
+      "detail": "not a repo-relative evidence path: 'build/1to1/g2-detail/'"
+    },
+    {
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "task": "AT-1TO1-012",
+      "status": "todo",
+      "evidence": "build/1to1/g2-editor/",
+      "detail": "not a repo-relative evidence path: 'build/1to1/g2-editor/'"
+    },
+    {
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "task": "AT-1TO1-012",
+      "status": "todo",
+      "evidence": "docs/audit/evidence/ui-states/2026-12-02-editor-real-tree.png",
+      "detail": "missing: docs/audit/evidence/ui-states/2026-12-02-editor-real-tree.png"
+    },
+    {
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "task": "AT-1TO1-013",
+      "status": "doing",
+      "evidence": "build/1to1/g2-runtime/",
+      "detail": "not a repo-relative evidence path: 'build/1to1/g2-runtime/'"
+    },
+    {
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "task": "AT-1TO1-014",
+      "status": "doing",
+      "evidence": "build/1to1/g2-config/",
+      "detail": "not a repo-relative evidence path: 'build/1to1/g2-config/'"
+    },
+    {
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "task": "AT-1TO1-015",
+      "status": "todo",
+      "evidence": "build/1to1/g3-states/",
+      "detail": "not a repo-relative evidence path: 'build/1to1/g3-states/'"
+    },
+    {
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "task": "AT-1TO1-015",
+      "status": "todo",
+      "evidence": "docs/audit/evidence/1to1/states/",
+      "detail": "missing: docs/audit/evidence/1to1/states"
+    },
+    {
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "task": "AT-1TO1-016",
+      "status": "todo",
+      "evidence": "build/1to1/g3-viewports/",
+      "detail": "not a repo-relative evidence path: 'build/1to1/g3-viewports/'"
+    },
+    {
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "task": "AT-1TO1-018",
+      "status": "todo",
+      "evidence": "docs/audit/evidence/e2e/engine-run.md",
+      "detail": "missing: docs/audit/evidence/e2e/engine-run.md"
+    },
+    {
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "task": "AT-1TO1-019",
+      "status": "todo",
+      "evidence": "docs/audit/evidence/e2e/signal-llm.md",
+      "detail": "missing: docs/audit/evidence/e2e/signal-llm.md"
+    },
+    {
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "task": "AT-1TO1-020",
+      "status": "todo",
+      "evidence": "docs/audit/evidence/e2e/evidence-export.md",
+      "detail": "missing: docs/audit/evidence/e2e/evidence-export.md"
+    },
+    {
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "task": "AT-1TO1-021",
+      "status": "todo",
+      "evidence": "docs/audit/evidence/1to1/scorecard.md",
+      "detail": "missing: docs/audit/evidence/1to1/scorecard.md"
+    },
+    {
+      "graph": "workflow/ui-1to1-closeout-tasks.json",
+      "task": "AT-1TO1-022",
+      "status": "todo",
+      "evidence": "docs/exports/autotask-delivery-2026-12-02-1to1/",
+      "detail": "missing: docs/exports/autotask-delivery-2026-12-02-1to1"
+    }
+  ],
+  "milestone_fail": []
+}
+
