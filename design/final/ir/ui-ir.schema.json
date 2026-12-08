@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://autotask.local/ui-ir/v1",
+  "title": "AutoTask UI IR v1",
+  "description": "平台无关的页面快照。HTML 和 Android 都先转成这个形状，再比较；它不是第二份 UI 规格，tokens.json / UI_SPEC.md / *.contract.json 仍是规格源。",
+  "type": "object",
+  "required": ["schema", "platform", "route", "screenState", "dataFixture", "theme", "viewport", "source", "sections"],
+  "properties": {
+    "schema": { "const": "autotask.ui-ir/v1" },
+    "platform": { "enum": ["html", "android"] },
+    "route": { "type": "string" },
+    "screenState": {
+      "enum": ["normal", "empty", "loading", "error", "denied", "long"]
+    },
+    "dataFixture": {
+      "type": "string",
+      "description": "数据条件，例如 0-tasks / 12-tasks / 48-tasks。必须和 screenState 分开。"
+    },
+    "theme": { "enum": ["dark", "light"] },
+    "viewport": {
+      "type": "object",
+      "required": ["w", "h", "unit"],
+      "properties": {
+        "w": { "type": "number" },
+        "h": { "type": "number" },
+        "unit": { "enum": ["dp", "px"] }
+      }
+    },
+    "fontScale": { "type": "number", "default": 1.0 },
+    "source": { "type": "string" },
+    "generatedAt": { "type": "string" },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "role", "present", "nodeCount", "texts", "fontSizes", "touchTargets"],
+        "properties": {
+          "id": { "type": "string" },
+          "role": { "type": "string" },
+          "present": { "type": "boolean" },
+          "visible": { "type": ["boolean", "null"], "description": "HTML 是真实可见性；Android 静态 XML 为 null 时表示需要运行时确认。" },
+          "bounds": {
+            "type": ["object", "null"],
+            "properties": {
+              "x": { "type": "number" },
+              "y": { "type": "number" },
+              "w": { "type": "number" },
+              "h": { "type": "number" }
+            }
+          },
+          "nodeCount": { "type": "integer" },
+          "texts": { "type": "array", "items": { "type": "string" } },
+          "fontSizes": { "type": "array", "items": { "type": "number" } },
+          "colors": { "type": "array", "items": { "type": "string" } },
+          "touchTargets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": { "type": ["string", "null"] },
+                "w": { "type": ["number", "null"] },
+                "h": { "type": ["number", "null"] }
+              }
+            }
+          },
+          "declaredVisibility": { "type": ["string", "null"] },
+          "runtimeStateUnknown": { "type": "boolean" },
+          "meta": { "type": "object" }
+        }
+      }
+    }
+  }
+}

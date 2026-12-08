@@ -1,0 +1,197 @@
+{
+  "schema": "autotask.ui-contract/v1",
+  "route": "tasks",
+  "canvas": { "w": 390, "h": 844, "unit": "dp" },
+  "compare": {
+    "yOriginSection": "head",
+    "note": "Compare section geometry in content coordinates: y is section y minus the page-head y. tasks has no live brand row; the page title block is the first stable anchor, so it owns the y origin. The OS status bar and the shell livebar are removed by this subtraction."
+  },
+  "stateModel": {
+    "screenState": ["normal", "empty", "loading", "error", "denied"],
+    "dataFixture": ["0-tasks", "1-task", "12-tasks", "48-tasks", "220-tasks"],
+    "note": "screenState and dataFixture are independent. This task only freezes one pair: normal + 48-tasks. empty/loading/error/denied keep the page identity (head/search/filter) and swap only the list region; they are declared here but are not gates in TASK-0004."
+  },
+  "source": {
+    "prototype": "design/final/autotask-ui-final-v2.html",
+    "prototypeAnchor": "#tasks (line 794) and renderTasks() (line 1479)",
+    "spec": "design/final/UI_SPEC.md",
+    "tokens": "design/final/tokens.json",
+    "composition": "design/final/ANDROID_1TO1_COMPOSITION.md",
+    "androidLayout": null,
+    "androidSource": "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt",
+    "androidSection": "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt",
+    "androidHost": "app/src/main/java/top/xjunz/tasker/ui/platform/PlatformPageFragment.kt",
+    "androidRow": "app/src/main/res/layout/item_task_row.xml",
+    "androidFixture": "app/src/debug/java/top/xjunz/tasker/ui/platform/fixture/DebugStateFixtures.kt",
+    "note": "tasks is assembled in Kotlin; there is no fragment_tasks.xml. androidIds below are runtime R.id.autotask_tasks_* values added to the section, and item_task_row.xml ids for rows."
+  },
+  "order": [
+    {
+      "id": "head",
+      "component": "PageHead",
+      "htmlSelector": "#tasks .pagehead",
+      "androidIds": [
+        "autotask_tasks_head",
+        "autotask_tasks_title",
+        "autotask_tasks_count",
+        "autotask_tasks_manage",
+        "autotask_tasks_new"
+      ]
+    },
+    {
+      "id": "search",
+      "component": "SearchBox",
+      "htmlSelector": "#tasks .searchbox",
+      "androidIds": ["autotask_tasks_search", "autotask_tasks_search_input", "autotask_tasks_search_clear"]
+    },
+    {
+      "id": "filters",
+      "component": "FilterChips",
+      "htmlSelector": "#tasks .filters",
+      "androidIds": ["autotask_tasks_filters"]
+    },
+    {
+      "id": "meta",
+      "component": "ListMeta",
+      "htmlSelector": "#tasks .listmeta",
+      "androidIds": ["autotask_tasks_meta"]
+    },
+    {
+      "id": "list",
+      "component": "TaskList",
+      "htmlSelector": "#tasks #taskList",
+      "androidIds": ["autotask_tasks_list", "autotask_tasks_list_legacy"]
+    },
+    {
+      "id": "row",
+      "component": "TaskRow",
+      "htmlSelector": "#tasks .taskrow",
+      "androidIds": ["task_card", "task_row", "task_title", "task_meta", "task_health", "task_status", "task_switch", "task_more"]
+    },
+    {
+      "id": "footer",
+      "component": "LoadMore",
+      "htmlSelector": "#tasks #taskFooter",
+      "androidIds": ["autotask_tasks_footer"]
+    },
+    {
+      "id": "empty",
+      "component": "EmptyState",
+      "htmlSelector": "#tasks .empty",
+      "androidIds": ["autotask_tasks_empty"]
+    }
+  ],
+  "states": {
+    "normal": {
+      "keep": ["head", "search", "filters", "meta", "list"],
+      "optional": ["footer"],
+      "hide": ["empty"],
+      "note": "48-tasks uses the legacy ScrollView list; 220-tasks switches to the paged RecyclerView. Do not compare 48 against 220."
+    },
+    "empty": {
+      "keep": ["head", "search", "filters", "list"],
+      "show": ["empty"],
+      "hide": ["row", "footer"],
+      "zero": ["meta"],
+      "forbid": ["hide:head", "hide:search", "hide:filters", "hide:list"]
+    },
+    "loading": {
+      "keep": ["head", "search", "filters"],
+      "skeletons": ["list"],
+      "hide": ["row", "empty", "footer"]
+    },
+    "error": {
+      "keep": ["head", "search", "filters"],
+      "show": ["empty"],
+      "action": "retry",
+      "hide": ["list", "row", "footer"]
+    },
+    "denied": {
+      "keep": ["head", "search", "filters"],
+      "show": ["empty"],
+      "action": "notification_permission",
+      "hide": ["list", "row", "footer"]
+    }
+  },
+  "tokens": {
+    "colors": [
+      "autotask_bg",
+      "autotask_surface",
+      "autotask_text",
+      "autotask_text_2",
+      "autotask_text_3",
+      "autotask_accent",
+      "autotask_accent_on",
+      "autotask_line",
+      "autotask_amber",
+      "autotask_amber_soft",
+      "autotask_amber_line",
+      "autotask_red",
+      "autotask_green"
+    ],
+    "typography": {
+      "display": "30sp",
+      "h1": "24sp",
+      "h2": "18sp",
+      "h3": "16sp",
+      "body": "14sp",
+      "bodySmall": "12sp",
+      "label": "12sp",
+      "micro": "10sp",
+      "mono": "12sp",
+      "metricValue": "22sp"
+    },
+    "spacing": ["2dp", "4dp", "6dp", "8dp", "10dp", "12dp", "16dp", "20dp", "24dp", "28dp", "32dp"],
+    "radius": {
+      "xs": "4dp",
+      "sm": "6dp",
+      "md": "8dp",
+      "lg": "12dp",
+      "xl": "14dp",
+      "card": "18dp",
+      "sheet": "24dp",
+      "pill": "999dp"
+    }
+  },
+  "copy": {
+    "autotask_tasks_title": { "preferred": "任务库", "severity": "fail" },
+    "autotask_tasks_head_count": { "preferred": "%1$d TASKS · %2$d GROUPS", "severity": "fail" },
+    "autotask_tasks_search_hint": { "preferred": "搜索任务名 / 分组 / 描述", "severity": "warn" },
+    "autotask_tasks_manage": { "preferred": "管理", "severity": "warn" },
+    "autotask_tasks_empty_title": { "preferred": "还没有任务", "severity": "fail" },
+    "autotask_tasks_empty_body": { "preferred": "从模板开始，或新建一个。任务不会凭空出现。", "severity": "warn" },
+    "autotask_tasks_empty_filter": { "preferred": "没有匹配的任务。换个关键词，或清除筛选。任务不会因为搜索而消失。", "severity": "warn" },
+    "autotask_action_new_task": { "preferred": "新建任务", "severity": "fail" }
+  },
+  "constraints": {
+    "minTouchDp": 48,
+    "minBodySp": 12,
+    "minMicroSp": 10,
+    "noHardcodedHex": true,
+    "noLiteralTextSize": true,
+    "requireContentDescriptionForImageButtons": true
+  },
+  "responsive": {
+    "w320": { "row": "compact" },
+    "w360": { "row": "compact", "filters": "scroll" },
+    "w390": { "row": "comfortable", "filters": "scroll" },
+    "w420": { "row": "comfortable", "filters": "scroll" },
+    "w600": { "contentMax": "600dp", "nav": "bottom" },
+    "w840": { "contentMax": "720dp", "nav": "bottom" }
+  },
+  "evidence": {
+    "required": ["normal", "empty", "loading", "error"],
+    "viewports": ["320x640", "360x800", "390x844", "412x915", "420x900"],
+    "themes": ["dark", "light"],
+    "fontScales": [1.0, 1.3, 2.0],
+    "fixtures": ["0-tasks", "1-task", "12-tasks", "48-tasks", "220-tasks"],
+    "lockedPair": {
+      "screenState": "normal",
+      "dataFixture": "48-tasks",
+      "htmlFixture": "taskData 48 rows / groupOrder 6 groups",
+      "androidFixture": "files/ui_fixture.mode=tasks48 (DebugStateFixtures.withTasks(48, groups = 6))",
+      "note": "TASK-0004 gates only this pair. Do not substitute 0-tasks for 48."
+    },
+    "metadata": ["route", "state", "theme", "viewport", "fontScale", "fixture", "commit"]
+  }
+}

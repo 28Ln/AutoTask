@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://autotask.local/ui-anchor-binding/v1",
+  "title": "autotask.ui-anchor-binding/v1",
+  "description": "G3 锚点绑定账 schema。每个契约 order[] 锚点在 *.bindings.json 中恰好有一条记录，且只归一类：direct/component/layout/series/dynamic/exempt/unknown。bound 只由前五类且 target 可解析到真实生产对象计算；exempt 与 unknown 一律不计 bound，分母不缩。语义权威源：docs/governance/MEASUREMENT-RULES.md §3。",
+  "type": "object",
+  "required": ["schema", "route", "as_of", "contract", "anchors", "summary"],
+  "additionalProperties": true,
+  "properties": {
+    "schema": {
+      "const": "autotask.ui-anchor-binding/v1"
+    },
+    "route": {
+      "type": "string",
+      "minLength": 1,
+      "description": "路由名，必须与对应 *.contract.json 的 route 一致，例如 home / tasks。"
+    },
+    "as_of": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "绑定账快照日期 YYYY-MM-DD；exempt 到期判断以该日期为基准。"
+    },
+    "contract": {
+      "type": "string",
+      "minLength": 1,
+      "description": "被绑定契约文件的相对路径（相对本绑定账文件所在目录，或相对仓库根）。"
+    },
+    "anchors": {
+      "type": "array",
+      "minItems": 1,
+      "description": "必须与契约 order[] 一一对应：同序、同 id、不多不少不重复。",
+      "items": { "$ref": "#/$defs/anchor" }
+    },
+    "summary": { "$ref": "#/$defs/summary" }
+  },
+  "$defs": {
+    "anchor": {
+      "type": "object",
+      "required": ["id", "class", "evidence"],
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "必须等于契约 order[].id。"
+        },
+        "class": {
+          "enum": ["direct", "component", "layout", "series", "dynamic", "exempt", "unknown"],
+          "description": "direct=选择器直接对应单一生产 view id；component=共享组件/自定义 View；layout=容器/栅格/布局约束；series=列表/重复行（一锚点代表 N 行）；dynamic=运行时注入、非静态布局；exempt=经批准不参与绑定（不计 bound）；unknown=无法判定/target 找不到（不计 bound）。"
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1,
+          "description": "真实生产对象：repo 相对路径#token（如 app/src/main/res/layout/fragment_workbench.xml#workbench_brand_row，或 .../PlatformFilterRow.kt#PlatformFilterRow），或可 grep 的裸 view id / 文件路径。exempt/unknown 可省略。"
+        },
+        "evidence": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "description": "证明 target 存在的仓库文件路径，可带 :line（如 app/src/main/res/layout/fragment_workbench.xml:7）。前五类至少 1 条。"
+        },
+        "note": {
+          "type": "string",
+          "description": "分类/注入点说明。unknown 必填原因；dynamic 按 MEASUREMENT-RULES §3 必填注入点说明。"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "description": "exempt 专属：为什么明确不参与绑定。"
+        },
+        "approver": {
+          "type": "string",
+          "minLength": 1,
+          "description": "exempt 专属：批准人/批准来源。"
+        },
+        "expires": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "exempt 专属：到期日 YYYY-MM-DD；到期即失效，须重新裁决或改回实际分类。"
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "class": { "const": "exempt" } }, "required": ["class"] },
+          "then": {
+            "required": ["reason", "approver", "expires"],
+            "properties": {
+              "reason": { "type": "string", "minLength": 1 },
+              "approver": { "type": "string", "minLength": 1 },
+              "expires": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "class": { "const": "unknown" } }, "required": ["class"] },
+          "then": {
+            "required": ["note"],
+            "properties": { "note": { "type": "string", "minLength": 1 } }
+          }
+        },
+        {
+          "if": {
+            "properties": { "class": { "enum": ["direct", "component", "layout", "series"] } },
+            "required": ["class"]
+          },
+          "then": {
+            "required": ["target", "evidence"],
+            "properties": {
+              "target": { "type": "string", "minLength": 1 },
+              "evidence": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "class": { "const": "dynamic" } }, "required": ["class"] },
+          "then": {
+            "required": ["target", "evidence", "note"],
+            "properties": {
+              "target": { "type": "string", "minLength": 1 },
+              "evidence": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+              "note": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      ]
+    },
+    "summary": {
+      "type": "object",
+      "required": ["anchors", "bound", "exempt", "unknown", "invalid"],
+      "additionalProperties": true,
+      "properties": {
+        "anchors": { "type": "integer", "minimum": 0, "description": "本 route 锚点总数，等于契约 order[].length。" },
+        "bound": { "type": "integer", "minimum": 0, "description": "direct/component/layout/series/dynamic 且 target 可解析的数量。" },
+        "exempt": { "type": "integer", "minimum": 0 },
+        "unknown": { "type": "integer", "minimum": 0 },
+        "invalid": { "type": "integer", "minimum": 0, "description": "未通过校验的锚点数（exempt 缺字段/过期、unknown 缺 note、正分类缺 target 或 target 不可解析等）。" }
+      }
+    }
+  }
+}

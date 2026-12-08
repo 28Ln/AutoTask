@@ -1,0 +1,195 @@
+{
+  "schema": "autotask.ui-contract/v1",
+  "route": "home",
+  "canvas": { "w": 390, "h": 844, "unit": "dp" },
+  "compare": {
+    "yOriginSection": "brand",
+    "note": "Compare section geometry in content coordinates: x is the absolute page x after shared page inset; y is section y minus the brand y. This removes the OS status bar/livebar offset while preserving inter-section spacing."
+  },
+  "stateModel": {
+    "screenState": ["normal", "empty", "loading", "error", "denied"],
+    "dataFixture": ["0-tasks", "1-task", "12-tasks", "48-tasks", "220-tasks"],
+    "note": "screenState and dataFixture are independent. A screenshot or comparison must record both; normal + 0-tasks is not the same contract state as empty + 0-tasks."
+  },
+  "source": {
+    "prototype": "design/final/autotask-ui-final-v2.html",
+    "spec": "design/final/UI_SPEC.md",
+    "tokens": "design/final/tokens.json",
+    "composition": "design/final/ANDROID_1TO1_COMPOSITION.md",
+    "androidLayout": "app/src/main/res/layout/fragment_workbench.xml",
+    "androidSection": "app/src/main/java/top/xjunz/tasker/ui/home/PlatformWorkbenchSection.kt"
+  },
+  "order": [
+    {
+      "id": "brand",
+      "component": "BrandHeader",
+      "htmlSelector": ".brandrow",
+      "androidIds": [
+        "workbench_brand_row",
+        "workbench_brand_title",
+        "workbench_brand_platform",
+        "workbench_theme_button",
+        "workbench_notification_button"
+      ]
+    },
+    {
+      "id": "hero",
+      "component": "Hero",
+      "htmlSelector": ".hero",
+      "androidIds": ["workbench_kicker", "workbench_hero", "workbench_hero_desc"]
+    },
+    {
+      "id": "metrics",
+      "component": "MetricRow",
+      "htmlSelector": ".metrics",
+      "androidIds": ["workbench_metric_row"]
+    },
+    {
+      "id": "notification",
+      "component": "PermissionBanner",
+      "htmlSelector": ".inline-banner",
+      "androidIds": ["workbench_notification_banner"]
+    },
+    {
+      "id": "empty",
+      "component": "EmptyState",
+      "htmlSelector": ".state-layer.home-empty",
+      "androidIds": ["workbench_empty_card"]
+    },
+    {
+      "id": "running",
+      "component": "RunningCard",
+      "htmlSelector": ".active-card",
+      "androidIds": ["workbench_running_card"]
+    },
+    {
+      "id": "quick",
+      "component": "QuickStartGrid",
+      "htmlSelector": ".quick-grid",
+      "androidIds": ["workbench_quick_grid"]
+    },
+    {
+      "id": "inbox",
+      "component": "InboxCard",
+      "htmlSelector": ".inbox-strip",
+      "androidIds": ["workbench_inbox_card"]
+    },
+    {
+      "id": "recent",
+      "component": "RecentRuns",
+      "htmlSelector": ".runrow",
+      "androidIds": ["workbench_recent_container"]
+    },
+    {
+      "id": "checks",
+      "component": "PlatformChecks",
+      "htmlSelector": ".health-row",
+      "androidIds": ["workbench_checks_container"]
+    }
+  ],
+  "states": {
+    "normal": {
+      "show": ["brand", "hero", "metrics", "running", "quick", "inbox", "recent", "checks"],
+      "optional": ["notification", "empty"]
+    },
+    "empty": {
+      "keep": ["brand", "hero", "metrics"],
+      "show": ["empty"],
+      "hide": ["running", "quick", "inbox", "recent", "checks"],
+      "zero": ["metrics"],
+      "forbid": ["hide:brand", "hide:hero", "hide:metrics"]
+    },
+    "loading": {
+      "keep": ["brand", "hero"],
+      "skeletons": ["metrics", "running"]
+    },
+    "error": {
+      "keep": ["brand", "hero", "metrics"],
+      "show": ["error_card"]
+    },
+    "denied": {
+      "keep": ["brand", "hero", "metrics"],
+      "show": ["notification"],
+      "action": "notification_permission"
+    }
+  },
+  "tokens": {
+    "colors": [
+      "autotask_bg",
+      "autotask_surface",
+      "autotask_text",
+      "autotask_text_2",
+      "autotask_text_3",
+      "autotask_accent",
+      "autotask_accent_on",
+      "autotask_amber",
+      "autotask_amber_soft",
+      "autotask_amber_line",
+      "autotask_red",
+      "autotask_green"
+    ],
+    "typography": {
+      "display": "30sp",
+      "h1": "24sp",
+      "h2": "18sp",
+      "h3": "16sp",
+      "body": "14sp",
+      "bodySmall": "12sp",
+      "label": "12sp",
+      "micro": "10sp",
+      "mono": "12sp",
+      "metricValue": "22sp"
+    },
+    "spacing": ["2dp", "4dp", "6dp", "8dp", "10dp", "12dp", "16dp", "20dp", "24dp", "28dp", "32dp"],
+    "radius": {
+      "xs": "4dp",
+      "sm": "6dp",
+      "md": "8dp",
+      "lg": "12dp",
+      "xl": "14dp",
+      "card": "18dp",
+      "sheet": "24dp",
+      "pill": "999dp"
+    }
+  },
+  "copy": {
+    "autotask_workbench_metric_today": { "preferred": "TODAY RUNS", "fallback": "RUNS", "severity": "warn" },
+    "autotask_workbench_metric_success": { "preferred": "SUCCESS", "severity": "fail" },
+    "autotask_workbench_metric_inbox": { "preferred": "INBOX", "severity": "fail" },
+    "autotask_workbench_metric_resident": { "preferred": "RESIDENT", "severity": "fail" },
+    "autotask_workbench_empty_title": { "preferred": "还没有任务", "severity": "fail" },
+    "autotask_workbench_quick_title": { "preferred": "快速开始", "severity": "fail" },
+    "autotask_workbench_section_running": { "preferred": "正在执行", "severity": "fail" },
+    "autotask_workbench_permission_title": { "preferred": "通知权限未开启", "severity": "fail" }
+  },
+  "constraints": {
+    "minTouchDp": 48,
+    "minBodySp": 12,
+    "minMicroSp": 10,
+    "noHardcodedHex": true,
+    "noLiteralTextSize": true,
+    "requireContentDescriptionForImageButtons": true
+  },
+  "responsive": {
+    "w320": { "metrics": "2x2", "livebar": "2x2" },
+    "w360": { "metrics": "4x1", "livebar": "4x1", "metricLabel": "RUNS" },
+    "w390": { "metrics": "4x1", "livebar": "4x1", "metricLabel": "TODAY RUNS" },
+    "w420": { "metrics": "4x1", "livebar": "4x1", "metricLabel": "TODAY RUNS" },
+    "w600": { "contentMax": "600dp", "cards": "2col", "nav": "bottom" },
+    "w840": { "contentMax": "720dp", "nav": "bottom" }
+  },
+  "evidence": {
+    "required": [
+      "normal",
+      "empty",
+      "loading",
+      "error",
+      "denied"
+    ],
+    "viewports": ["320x640", "360x800", "390x844", "412x915", "420x900"],
+    "themes": ["dark", "light"],
+    "fontScales": [1.0, 1.3, 2.0],
+    "fixtures": ["0-tasks", "1-task", "12-tasks", "48-tasks", "220-tasks"],
+    "metadata": ["route", "state", "theme", "viewport", "fontScale", "fixture", "commit"]
+  }
+}

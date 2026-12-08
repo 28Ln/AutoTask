@@ -1,0 +1,120 @@
+{
+  "schema": "autotask.ui-anchor-binding/v1",
+  "route": "home",
+  "as_of": "2026-12-08",
+  "contract": "home.contract.json",
+  "anchors": [
+    {
+      "id": "brand",
+      "class": "layout",
+      "target": "app/src/main/res/layout/fragment_workbench.xml#workbench_brand_row",
+      "evidence": [
+        "app/src/main/res/layout/fragment_workbench.xml:7",
+        "app/src/main/res/layout/fragment_workbench.xml:56",
+        "app/src/main/java/top/xjunz/tasker/ui/home/PlatformWorkbenchSection.kt:126"
+      ],
+      "note": "品牌行是静态 XML 水平容器（57dp），聚合品牌图标、标题、平台文案、主题与通知按钮，属容器布局而非单一控件，归 layout。"
+    },
+    {
+      "id": "hero",
+      "class": "direct",
+      "target": "app/src/main/res/layout/fragment_workbench.xml#workbench_hero",
+      "evidence": [
+        "app/src/main/res/layout/fragment_workbench.xml:85",
+        "app/src/main/res/layout/fragment_workbench.xml:77",
+        "app/src/main/java/top/xjunz/tasker/ui/home/PlatformWorkbenchSection.kt:128"
+      ],
+      "note": "原型 .hero 主标题直接对应静态 TextView workbench_hero；workbench_kicker/workbench_hero_desc 是同区兄弟节点。"
+    },
+    {
+      "id": "metrics",
+      "class": "layout",
+      "target": "app/src/main/res/layout/fragment_workbench.xml#workbench_metric_row",
+      "evidence": [
+        "app/src/main/res/layout/fragment_workbench.xml:104",
+        "app/src/main/java/top/xjunz/tasker/ui/home/PlatformWorkbenchSection.kt:130"
+      ],
+      "note": "指标行是静态水平 LinearLayout 容器，内含 today/success/inbox/resident 四张指标卡，属布局容器。"
+    },
+    {
+      "id": "notification",
+      "class": "layout",
+      "target": "app/src/main/res/layout/fragment_workbench.xml#workbench_notification_banner",
+      "evidence": [
+        "app/src/main/res/layout/fragment_workbench.xml:302",
+        "app/src/main/java/top/xjunz/tasker/ui/home/PlatformWorkbenchSection.kt:138"
+      ],
+      "note": "通知权限横幅是静态 MaterialCardView 容器（默认 gone，denied 态显示），含标题/正文/去开启/本次不再提示。"
+    },
+    {
+      "id": "empty",
+      "class": "layout",
+      "target": "app/src/main/res/layout/fragment_workbench.xml#workbench_empty_card",
+      "evidence": [
+        "app/src/main/res/layout/fragment_workbench.xml:370",
+        "app/src/main/java/top/xjunz/tasker/ui/home/PlatformWorkbenchSection.kt:141"
+      ],
+      "note": "空态卡是静态 LinearLayout 容器（minHeight 223dp），聚合图标、标题、正文与新建/模板两个按钮。"
+    },
+    {
+      "id": "running",
+      "class": "layout",
+      "target": "app/src/main/res/layout/fragment_workbench.xml#workbench_running_card",
+      "evidence": [
+        "app/src/main/res/layout/fragment_workbench.xml:462",
+        "app/src/main/java/top/xjunz/tasker/ui/home/PlatformWorkbenchSection.kt:144"
+      ],
+      "note": "正在执行卡是静态 MaterialCardView 容器，内部含标题、状态芯片、计时、进度、当前步骤与操作区。"
+    },
+    {
+      "id": "quick",
+      "class": "layout",
+      "target": "app/src/main/res/layout/fragment_workbench.xml#workbench_quick_grid",
+      "evidence": [
+        "app/src/main/res/layout/fragment_workbench.xml:600",
+        "app/src/main/java/top/xjunz/tasker/ui/home/PlatformWorkbenchSection.kt:146"
+      ],
+      "note": "快速开始是静态 GridLayout（2 列 2 行）容器，新建/手势/点击/导入四个入口卡均在 XML 内。"
+    },
+    {
+      "id": "inbox",
+      "class": "layout",
+      "target": "app/src/main/res/layout/fragment_workbench.xml#workbench_inbox_card",
+      "evidence": [
+        "app/src/main/res/layout/fragment_workbench.xml:809",
+        "app/src/main/java/top/xjunz/tasker/ui/home/PlatformWorkbenchSection.kt:147"
+      ],
+      "note": "收件箱卡是静态 MaterialCardView 容器，含计数、标题、正文与 REVIEW 入口。"
+    },
+    {
+      "id": "recent",
+      "class": "series",
+      "target": "app/src/main/res/layout/item_recent_run.xml#recent_title",
+      "evidence": [
+        "app/src/main/res/layout/item_recent_run.xml:32",
+        "app/src/main/res/layout/fragment_workbench.xml:895",
+        "app/src/main/java/top/xjunz/tasker/ui/home/PlatformWorkbenchSection.kt:528",
+        "app/src/main/java/top/xjunz/tasker/ui/home/PlatformWorkbenchSection.kt:561"
+      ],
+      "note": "最近运行是重复行集合：bindRecent() 对每条 Run inflate item_recent_run.xml 后 addView（最多 3 行），一个锚点代表 N 行，归 series。"
+    },
+    {
+      "id": "checks",
+      "class": "layout",
+      "target": "app/src/main/res/layout/fragment_workbench.xml#workbench_checks_container",
+      "evidence": [
+        "app/src/main/res/layout/fragment_workbench.xml:918",
+        "app/src/main/java/top/xjunz/tasker/ui/home/PlatformWorkbenchSection.kt:163",
+        "app/src/main/java/top/xjunz/tasker/ui/home/PlatformWorkbenchSection.kt:565"
+      ],
+      "note": "平台检查区根是静态垂直 LinearLayout 容器（workbench_checks_container）；4 个检查行由 bindChecks() 运行时注入容器，锚点绑定到静态容器 id，归 layout。"
+    }
+  ],
+  "summary": {
+    "anchors": 10,
+    "bound": 10,
+    "exempt": 0,
+    "unknown": 0,
+    "invalid": 0
+  }
+}

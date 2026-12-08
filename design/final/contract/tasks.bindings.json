@@ -1,0 +1,102 @@
+{
+  "schema": "autotask.ui-anchor-binding/v1",
+  "route": "tasks",
+  "as_of": "2026-12-08",
+  "contract": "tasks.contract.json",
+  "anchors": [
+    {
+      "id": "head",
+      "class": "dynamic",
+      "target": "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt#autotask_tasks_head",
+      "evidence": [
+        "app/src/main/res/values/ids.xml:7",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt:232",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt:241"
+      ],
+      "note": "tasks 页为 Kotlin 组装、无 fragment_tasks.xml；头部行在 buildHeader() 中 new LinearLayout 并赋 id（ids.xml 仅声明稳定 id），属运行时注入，归 dynamic。"
+    },
+    {
+      "id": "search",
+      "class": "dynamic",
+      "target": "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt#autotask_tasks_search",
+      "evidence": [
+        "app/src/main/res/values/ids.xml:12",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt:272",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt:295"
+      ],
+      "note": "搜索卡 MaterialCardView 在 buildSearch() 中代码创建并赋 id；搜索输入框 autotask_tasks_search_input 与清除按钮 autotask_tasks_search_clear 同为代码创建。"
+    },
+    {
+      "id": "filters",
+      "class": "component",
+      "target": "app/src/main/java/top/xjunz/tasker/ui/platform/pages/PlatformFilterRow.kt#PlatformFilterRow",
+      "evidence": [
+        "app/src/main/java/top/xjunz/tasker/ui/platform/pages/PlatformFilterRow.kt:24",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt:333",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt:338",
+        "app/src/main/res/values/ids.xml:15"
+      ],
+      "note": "筛选 chips 复用共享自定义 View PlatformFilterRow（HorizontalScrollView，tasks/templates/logs 共用）；在 buildFilterRow() 实例化并赋 autotask_tasks_filters，归 component。"
+    },
+    {
+      "id": "meta",
+      "class": "dynamic",
+      "target": "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt#autotask_tasks_meta",
+      "evidence": [
+        "app/src/main/res/values/ids.xml:16",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt:137"
+      ],
+      "note": "列表元信息 TextView 在 init 中代码创建并赋 id（metaText），随筛选/分页/加载状态更新文案，无静态布局节点。"
+    },
+    {
+      "id": "list",
+      "class": "dynamic",
+      "target": "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt#autotask_tasks_list",
+      "evidence": [
+        "app/src/main/res/values/ids.xml:17",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt:180",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt:145"
+      ],
+      "note": "列表宿主 FrameLayout（listHost）在 init 中代码创建并赋 autotask_tasks_list，内含 legacy ScrollView（autotask_tasks_list_legacy）与 Paging RecyclerView；具体任务行由 row 锚点单独绑定。"
+    },
+    {
+      "id": "row",
+      "class": "series",
+      "target": "app/src/main/res/layout/item_task_row.xml#task_card",
+      "evidence": [
+        "app/src/main/res/layout/item_task_row.xml:5",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt:610",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt:644",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt:1011"
+      ],
+      "note": "任务行是重复条目：inflateTaskRow() 与 TaskPagingAdapter 均 inflate item_task_row.xml，一个锚点代表 N 个任务行；task_title/task_meta/task_health/task_status/task_switch/task_more 等子 id 都在该行布局内。"
+    },
+    {
+      "id": "footer",
+      "class": "dynamic",
+      "target": "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt#autotask_tasks_footer",
+      "evidence": [
+        "app/src/main/res/values/ids.xml:19",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt:411"
+      ],
+      "note": "加载更多按钮在 rebuild() 中以 outlineButton 代码创建并赋 id，仅在存在更多数据时 addView 到列表尾部。"
+    },
+    {
+      "id": "empty",
+      "class": "dynamic",
+      "target": "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt#autotask_tasks_empty",
+      "evidence": [
+        "app/src/main/res/values/ids.xml:20",
+        "app/src/main/java/top/xjunz/tasker/ui/platform/tasks/PlatformTaskListSection.kt:781"
+      ],
+      "note": "空态容器在空态渲染分支中代码创建并赋 id（含清除筛选按钮），tasks 页无 fragment_tasks.xml 静态节点。"
+    }
+  ],
+  "summary": {
+    "anchors": 8,
+    "bound": 8,
+    "exempt": 0,
+    "unknown": 0,
+    "invalid": 0
+  }
+}
