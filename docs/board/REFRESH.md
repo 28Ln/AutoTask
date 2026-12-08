@@ -32,6 +32,13 @@ python tools/board/refresh.py --check
 
 `--check` 模式不写任何文件：它在内存里算出“将要写什么”，若 `_inputs` digest 不一致或派生字段有漂移，直接判 **STALE/DRIFT** 并提示 `run python tools/board/refresh.py`；无漂移时再跑上面的只读门禁，全绿才 exit 0。
 
+**`--check` 不重采活快照（重要，2026-12-08 修正）**：`pulse.json` 与 `governance.drift_auto` 记录的是"最后一次真写刷新时"的 git 状态，HEAD 每提交一次都会变。如果 `--check` 去重算它们，防漂移门禁就会**每提交必红**，等于又变成"追 HEAD"。
+所以：
+
+- `--check` 只判定**底层输入**（`_inputs` 里各文件 sha256）与**可复现派生**（G3 绑定、G4 状态格、任务图/TASK 卡计数）是否落后；
+- 活快照（pulse / drift_auto）只在 `python tools/board/refresh.py` 真写时刷新，属于 session 收尾动作，不参与 CI 判定；
+- 需要新脉搏时，显式跑一次真写（`refresh.py`），CI 不会因为"HEAD 前进"而变红。
+
 ### 幂等
 
 连跑两次真写：第二次的**业务 diff 必须为 0**（`generated_at`、`_inputs`、`_refresh`、`_provenance` 以及 dirty 快照不计入业务 diff）。

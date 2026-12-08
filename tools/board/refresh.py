@@ -474,26 +474,36 @@ def derive_governance(obj: dict, git: dict, as_of: str) -> bool:
 
 
 # ---------------------------------------------------------------- 主流程
-def build_new_objects(git: dict, now_iso: str, as_of: str) -> tuple[dict, dict, list[str]]:
-    """在内存中构建 5 个 JSON 的新对象（不写盘）。返回 {文件名: obj}, 旧对象快照, 说明。"""
+def build_new_objects(git: dict, now_iso: str, as_of: str, live: bool = True) -> tuple[dict, dict, list[str]]:
+    """在内存中构建 5 个 JSON 的新对象（不写盘）。返回 {文件名: obj}, 旧对象快照, 说明。
+
+    live=False（--check）：**不重采活快照**。pulse 与 governance.drift_auto 记录的是"最后一次刷新时"
+    的 git 状态，HEAD 每提交一次就会变；若 check 时重算，防漂移门禁会每提交必红，变成"追 HEAD"。
+    因此 check 只比对真正的底层输入（_inputs 的 sha256）与可复现派生（contract/g3/g4/task 计数），
+    活快照由 refresh 真写时刷新（口径见 docs/board/REFRESH.md）。
+    """
     old = {name: load_json(DATA_DIR / name) for name in DATA_FILES}
     new = copy.deepcopy(old)
     notes: list[str] = []
 
     # pulse：整段重采，保留 _provenance/_inputs/_refresh 由后续统一处理
-    pulse_payload = collect_pulse_payload(git, now_iso)
-    old_pulse = new["pulse.json"]
-    preserved_prov = old_pulse.get("_provenance")
-    new_pulse = pulse_payload
-    new_pulse["head"] = git["head"]
-    if isinstance(preserved_prov, dict):
-        new_pulse["_provenance"] = preserved_prov  # 先保留，ensure_provenance(prune) 再清理/补登
-    new["pulse.json"] = new_pulse
+    if live:
+        pulse_payload = collect_pulse_payload(git, now_iso)
+        old_pulse = new["pulse.json"]
+        preserved_prov = old_pulse.get("_provenance")
+        new_pulse = pulse_payload
+        new_pulse["head"] = git["head"]
+        if isinstance(preserved_prov, dict):
+            new_pulse["_provenance"] = preserved_prov  # 先保留，ensure_provenance(prune) 再清理/补登
+        new["pulse.json"] = new_pulse
 
     # contract / governance 派生
     c_changed, c_notes = derive_contract(new["contract.json"], as_of)
     notes.extend(c_notes)
-    g_changed = derive_governance(new["governance.json"], git, as_of)
+    if live:
+        g_changed = derive_governance(new["governance.json"], git, as_of)
+    else:
+        g_changed = False  # check 模式保留已记录的 drift_auto 活快照
 
     # 统一：_inputs + _refresh + provenance 补登记
     for name in DATA_FILES:
@@ -520,9 +530,10 @@ def build_new_objects(git: dict, now_iso: str, as_of: str) -> tuple[dict, dict, 
     if g_changed:
         new["governance.json"]["head"] = git["head"]
         new["governance.json"]["as_of"] = as_of
-    # pulse 每次重采都带新 head/as_of
-    new["pulse.json"]["head"] = git["head"]
-    new["pulse.json"]["as_of"] = as_of
+    # pulse 每次重采都带新 head/as_of（check 模式不重采，保留已记录快照）
+    if live:
+        new["pulse.json"]["head"] = git["head"]
+        new["pulse.json"]["as_of"] = as_of
 
     return new, old, notes
 
@@ -636,7 +647,7 @@ def main(argv=None) -> int:
     print(f"[refresh] HEAD={git['head']} branch={git['branch']} dirty={git['dirty_count']} "
           f"ahead={git['ahead_of_origin']} behind={git['behind_origin']} mode={'CHECK' if args.check else 'WRITE'}")
 
-    new, old, notes = build_new_objects(git, now_iso, as_of)
+    new, old, notes = build_new_objects(git, now_iso, as_of, live=not args.check)
     for n in notes:
         print(n)
 
